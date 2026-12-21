@@ -1,13 +1,12 @@
 {
   "skill": "read-gooddata",
-  "file_count": 11,
+  "file_count": 10,
   "copied_from": {
     "plugins/gooddata-to-sigma/skills/gooddata-assessment": [
       "assessment/PRIVACY.md",
       "assessment/SKILL.md",
       "assessment/scripts/assess.py",
-      "assessment/scripts/assess_platform.py",
-      "assessment/scripts/dup-dashboards.py"
+      "assessment/scripts/assess_platform.py"
     ],
     "plugins/gooddata-to-sigma/skills/gooddata-to-sigma": [
       "refs/gooddata-api.md",

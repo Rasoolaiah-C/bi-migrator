@@ -1,6 +1,6 @@
 {
   "skill": "read-metabase",
-  "file_count": 23,
+  "file_count": 22,
   "copied_from": {
     "plugins/metabase-to-powerbi/skills/metabase-to-powerbi": [
       "scripts/lib/metabase-api.mjs",
@@ -20,7 +20,6 @@
       "assessment/refs/scoring-rubric.md",
       "assessment/refs/usage-telemetry.md",
       "assessment/scripts/discover-metabase.sh",
-      "assessment/scripts/dup-dashboards.py",
       "assessment/scripts/mb-bulk-split.py",
       "assessment/scripts/pmbql-normalize.mjs",
       "assessment/scripts/render-report.mjs",
