@@ -16,9 +16,9 @@ test-data/<tool>/<set>/<case>
 | Set | What it holds | Used by |
 |---|---|---|
 | `converter/` | Example exports of each tool, copied with ATA's converters. Tests loop over every case in a tool's `converter/` folder, so only add a case here if every reader and writer should handle it. | every reader and writer test in `engine/tests/`; `server/tests/test_compiled_*.py`, `test_connections.py` |
-| `direct/` | Extra cases written for one tool's direct reader (`engine/read/<tool>/direct/`) | `engine/tests/frontend-<tool>-direct.test.mjs` |
-| `samples/` | Example exports that used to ship inside the read skills, for dry runs without credentials. Qlik's are the Qlik reader's test inputs. | `engine/tests/compile.test.mjs`, `backend-tableau.test.mjs`; `server/tests/test_read.py`, `test_compiled.py`; people trying a tool offline |
-| `backend/` | Inputs for one writer's own tests (Streamlit: a Power BI project over SQLite) | `engine/tests/backend-streamlit.test.mjs` |
+| `direct/` | Extra cases written for one tool's direct reader (`engine/read/<tool>/direct/`) | `engine/tests/read-<tool>-direct.test.mjs` |
+| `samples/` | Example exports that used to ship inside the read skills, for dry runs without credentials. Qlik's are the Qlik reader's test inputs. | `engine/tests/compile.test.mjs`, `write-tableau.test.mjs`; `server/tests/test_read.py`, `test_compiled.py`; people trying a tool offline |
+| `backend/` | Inputs for one writer's own tests (Streamlit: a Power BI project over SQLite) | `engine/tests/write-streamlit.test.mjs` |
 
 A sample that was byte-for-byte the same as a `converter/` or `direct/` case is stored only there (34 cases),
 so a tool's `samples/` folder doesn't repeat them.

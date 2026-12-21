@@ -1,4 +1,4 @@
-// node --test engine/tests/frontend-domo-direct.test.mjs
+// node --test engine/tests/read-domo-direct.test.mjs
 // The direct Domo reader (read/domo/direct): cards / pages / Beast Modes / DataSets -> neutral summary, no Power BI
 // model. Fixtures: test-data/domo/converter (copies of ATA's) and test-data/domo/direct/ops-review (raw card definitions,
 // page stacks with a layout, no DataSet schema, a CSV landing, windows, nested FIXED, slicers ...).

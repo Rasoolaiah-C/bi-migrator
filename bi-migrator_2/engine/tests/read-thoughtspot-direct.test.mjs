@@ -1,4 +1,4 @@
-// node --test engine/tests/
+// node --test "engine/tests/*.test.mjs"
 // The direct ThoughtSpot reader (read/thoughtspot/direct): TML -> TML objects + formula trees -> neutral summary,
 // no Power BI model. Fixtures: test-data/thoughtspot/converter (complex-retail, e2e-sales), ATA's retail-analytics and a
 // worksheet + answer export (test-data/thoughtspot/direct/).

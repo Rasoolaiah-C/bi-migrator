@@ -1,4 +1,4 @@
-// node --test engine/tests/
+// node --test "engine/tests/*.test.mjs"
 // The direct MicroStrategy reader (read/microstrategy/direct): export -> expression trees -> neutral summary,
 // no Power BI model. Fixtures: test-data/microstrategy/converter (bundle, e2e-sales: copies of ATA's) and
 // test-data/microstrategy/direct (levels, conditionality, OLAP, Apply*, filters, selectors, prompts; reports only).

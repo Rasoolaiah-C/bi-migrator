@@ -1,4 +1,4 @@
-// node --test engine/tests/
+// node --test "engine/tests/*.test.mjs"
 // Mode reports via ATA's mode-to-powerbi converter (read/mode/via-powerbi). Fixtures are copies of ATA's.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

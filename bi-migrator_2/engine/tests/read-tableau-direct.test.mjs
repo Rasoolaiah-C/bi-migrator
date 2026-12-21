@@ -1,4 +1,4 @@
-// node --test engine/tests/
+// node --test "engine/tests/*.test.mjs"
 // The direct Tableau reader (read/tableau/direct): .twb/.twbx -> Tableau syntax tree -> neutral summary,
 // with no Power BI model in between. Every Tableau fixture must pass the summary checks, build through every
 // backend, and be at least as good as the ATA route (more exact, no more unresolved).

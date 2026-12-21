@@ -1,4 +1,4 @@
-// node --test engine/tests/
+// node --test "engine/tests/*.test.mjs"
 // The direct Mode reader (read/mode/direct): report JSON -> neutral summary, no Power BI model.
 // Fixtures: test-data/mode/converter (copies of ATA's mode-to-powerbi fixtures) and test-data/mode/direct.
 import { test } from 'node:test';

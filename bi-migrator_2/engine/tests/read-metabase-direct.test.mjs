@@ -1,4 +1,4 @@
-// node --test engine/tests/
+// node --test "engine/tests/*.test.mjs"
 // The direct Metabase reader (read/metabase/direct): API JSON -> MBQL / native SQL -> neutral summary, no Power BI model.
 // Fixtures: test-data/metabase/converter/* (copies of ATA's), the whole ATA metabase-to-powerbi fixture set
 // (test-data/metabase/direct/ata-estate) and a hand-written one (test-data/metabase/direct/retail-hand).

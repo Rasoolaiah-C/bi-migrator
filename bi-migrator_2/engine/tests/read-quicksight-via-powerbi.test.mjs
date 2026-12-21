@@ -1,4 +1,4 @@
-// node --test engine/tests/frontend-quicksight.test.mjs
+// node --test engine/tests/read-quicksight-via-powerbi.test.mjs
 // Amazon QuickSight through ATA's quicksight-to-powerbi converter (read/quicksight/via-powerbi). Fixtures are copies of ATA's.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

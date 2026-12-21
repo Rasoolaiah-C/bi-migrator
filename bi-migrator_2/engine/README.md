@@ -86,7 +86,7 @@ into `read/<tool>/via-powerbi/vendor/`): it already reads the export and transla
 converter's Power BI model is read back and lowered once, by `summary/daxlower.mjs`, so one DAX lowering serves 15
 sources. The source tool's expression stays as each item's `source_expression`; what the converter couldn't translate
 (a `BLANK()` placeholder) becomes an unresolved item with a gap, for the fallback lane. To pick up ATA fixes, copy a
-plugin's `scripts/lib/` again and run the tests (`tests/frontend-<tool>.test.mjs`).
+plugin's `scripts/lib/` again and run the tests (`tests/read-<tool>-via-powerbi.test.mjs`).
 
 `read/qlik/direct/vendor/` holds ATA's `qvs.mjs`, `qexpr.mjs` and `qmodel.mjs`. Only the parser of `qexpr.mjs` and
 the Qlik half of `qmodel.mjs` are used (via the `QlikStructure` subclass); their DAX emitters are not.

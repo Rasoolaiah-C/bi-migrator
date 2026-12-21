@@ -1,4 +1,4 @@
-// node --test engine/tests/
+// node --test "engine/tests/*.test.mjs"
 // The direct QuickSight reader (read/quicksight/direct): analysis + datasets -> neutral summary, no Power BI model.
 // Fixtures: test-data/quicksight/converter/{complex-retail,e2e-sales}, ATA's orders-overview fixture and a hand-written
 // export with multi-column joins, parameters and table calculations (test-data/quicksight/direct/).

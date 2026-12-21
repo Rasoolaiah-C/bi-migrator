@@ -1,4 +1,4 @@
-// node --test engine/tests/frontend-metabase.test.mjs
+// node --test engine/tests/read-metabase-via-powerbi.test.mjs
 // Metabase through ATA's metabase-to-powerbi converter (read/metabase/via-powerbi). Fixtures are copies of ATA's.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,4 +1,4 @@
-// node --test engine/tests/
+// node --test "engine/tests/*.test.mjs"
 // The direct Sisense reader (read/sisense/direct): data model + dashboard JAQL -> neutral summary, no Power BI model.
 // Fixtures: test-data/sisense/converter (copies of ATA's sisense-to-powerbi fixtures) and test-data/sisense/direct.
 import { test } from 'node:test';

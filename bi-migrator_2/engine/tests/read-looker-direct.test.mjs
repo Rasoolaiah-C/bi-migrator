@@ -1,4 +1,4 @@
-// node --test engine/tests/
+// node --test "engine/tests/*.test.mjs"
 // The direct Looker reader (read/looker/direct): LookML -> its tree -> neutral summary, no Power BI model.
 // Fixtures: test-data/looker/converter/complex-retail and ATA's looker-to-powerbi fixtures (test-data/looker/direct/).
 import { test } from 'node:test';

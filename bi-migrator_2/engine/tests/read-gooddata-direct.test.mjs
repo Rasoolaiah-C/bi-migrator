@@ -1,4 +1,4 @@
-// node --test engine/tests/
+// node --test "engine/tests/*.test.mjs"
 // The direct GoodData reader (read/gooddata/direct): declarative layout -> LDM + MAQL trees -> neutral summary,
 // no Power BI model. Fixtures: test-data/gooddata/converter (copies of ATA's) and test-data/gooddata/direct/feature-mix.
 import { test } from 'node:test';

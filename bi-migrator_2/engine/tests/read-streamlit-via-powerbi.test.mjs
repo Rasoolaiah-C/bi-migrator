@@ -1,4 +1,4 @@
-// node --test engine/tests/frontend-streamlit.test.mjs
+// node --test engine/tests/read-streamlit-via-powerbi.test.mjs
 // Streamlit through ATA's streamlit-to-powerbi converter (read/streamlit/via-powerbi; the Python is read statically,
 // never run). Fixtures are copies of ATA's.
 import { test } from 'node:test';

@@ -53,7 +53,7 @@ their example exports from `test-data/` (see `test-data/README.md`). The web app
 
 | Task | Where |
 |---|---|
-| Change how a source tool is read | Code converter: `engine/read/<tool>/direct/`; agent: `skills/read/read-<tool>/`. Add a test case under `test-data/<tool>/direct/` and a test in `engine/tests/frontend-<tool>-direct.test.mjs`. |
+| Change how a source tool is read | Code converter: `engine/read/<tool>/direct/`; agent: `skills/read/read-<tool>/`. Add a test case under `test-data/<tool>/direct/` and a test in `engine/tests/read-<tool>-direct.test.mjs`. |
 | Change how a target is built | Code converter: `engine/write/<target>/build.mjs`; agent: `skills/write/write-<target>/` |
 | Change the BI summary format | `skills/contracts/bi-summary.md` and `bi-summary.schema.json` (bim-verify reads the schema at run time), then `engine/summary/validate.mjs` |
 | Change the Power BI library | `engine/lib/powerbi/`, then `python tools\check_shared_libs.py --fix` to update the four skills' copies |

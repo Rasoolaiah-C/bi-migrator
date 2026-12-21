@@ -1,4 +1,4 @@
-// node --test engine/tests/
+// node --test "engine/tests/*.test.mjs"
 // The direct Omni reader (read/omni/direct): Omni model files + dashboard documents -> neutral summary, with no
 // Power BI model in between. Fixtures: test-data/omni/converter/{complex-retail,e2e-sales}, ATA's orders-overview, a model
 // written by the Omni backend from the Looker complex-retail summary (roundtrip-looker-retail: level_of_detail,

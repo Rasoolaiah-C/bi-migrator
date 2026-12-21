@@ -1,5 +1,5 @@
 // The Tableau backend: every fixture (all compiler frontends + the Qlik samples) -> bi-summary.json -> .twb.
-// node --test engine/tests/
+// node --test "engine/tests/*.test.mjs"
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

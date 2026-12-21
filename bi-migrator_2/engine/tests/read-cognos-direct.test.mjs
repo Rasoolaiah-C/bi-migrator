@@ -1,4 +1,4 @@
-// node --test engine/tests/
+// node --test "engine/tests/*.test.mjs"
 // The direct Cognos reader (read/cognos/direct): data modules, Framework Manager model.xml, report
 // specifications and print layouts -> Cognos syntax tree -> neutral summary, with no other tool's model in between.
 // Fixtures: test-data/cognos/direct (copies of read/read-cognos/samples, two folders pairing a report with its

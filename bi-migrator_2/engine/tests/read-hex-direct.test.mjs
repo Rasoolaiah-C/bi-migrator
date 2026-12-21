@@ -1,4 +1,4 @@
-// node --test engine/tests/
+// node --test "engine/tests/*.test.mjs"
 // The direct Hex reader (read/hex/direct): project YAML -> neutral summary, no Power BI model.
 // Fixtures: test-data/hex/converter (copies of ATA's hex-to-powerbi fixtures) and test-data/hex/direct.
 import { test } from 'node:test';

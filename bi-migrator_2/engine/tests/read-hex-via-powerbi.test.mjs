@@ -1,4 +1,4 @@
-// node --test engine/tests/
+// node --test "engine/tests/*.test.mjs"
 // Hex projects (YAML export) via ATA's hex-to-powerbi converter (read/hex/via-powerbi). Fixtures are copies of ATA's.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

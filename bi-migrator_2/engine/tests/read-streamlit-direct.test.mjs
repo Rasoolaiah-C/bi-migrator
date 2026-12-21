@@ -1,4 +1,4 @@
-// node --test engine/tests/
+// node --test "engine/tests/*.test.mjs"
 // The direct Streamlit reader (read/streamlit/direct): the app's Python, read statically -> neutral summary,
 // no Power BI model. Fixtures: test-data/streamlit/converter/* and ATA's streamlit-to-powerbi fixtures plus a patterns app
 // (test-data/streamlit/direct/).

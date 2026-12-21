@@ -1,4 +1,4 @@
-// node --test engine/tests/
+// node --test "engine/tests/*.test.mjs"
 // Omni model + dashboard exports via ATA's omni-to-powerbi converter (read/omni/via-powerbi). Fixtures are copies of ATA's.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,4 +1,4 @@
-// node --test engine/tests/
+// node --test "engine/tests/*.test.mjs"
 // Frontends that end in a Power BI model (summary/pbimodel.mjs + summary/daxlower.mjs): the Power BI source itself
 // and ATA's <source>-to-powerbi converters (read/via-powerbi-runner.mjs). Fixtures are copies of ATA's.
 import { test } from 'node:test';

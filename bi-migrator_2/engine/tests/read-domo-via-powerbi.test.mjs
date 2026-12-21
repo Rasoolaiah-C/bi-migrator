@@ -1,4 +1,4 @@
-// node --test engine/tests/frontend-domo.test.mjs
+// node --test engine/tests/read-domo-via-powerbi.test.mjs
 // Domo through ATA's domo-to-powerbi converter (read/domo/via-powerbi). Fixtures are copies of ATA's.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

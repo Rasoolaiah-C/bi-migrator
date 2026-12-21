@@ -1,4 +1,4 @@
-// node --test engine/tests/backend-quicksight.test.mjs
+// node --test engine/tests/write-quicksight.test.mjs
 // The Amazon QuickSight backend (write/quicksight) over every compiler fixture: each summary is compiled by its
 // frontend, then built; the definition must pass QsKit's validator, account for every summary item, and keep every
 // visual on one dataset. A few translations are pinned.

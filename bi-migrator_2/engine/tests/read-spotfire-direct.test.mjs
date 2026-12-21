@@ -1,4 +1,4 @@
-// node --test engine/tests/
+// node --test "engine/tests/*.test.mjs"
 // The direct Spotfire reader (read/spotfire/direct): manifest + source map -> Spotfire syntax tree -> neutral summary,
 // with no Power BI model in between. Fixtures: test-data/spotfire/converter (ATA's) and test-data/spotfire/direct.
 import { test } from 'node:test';
