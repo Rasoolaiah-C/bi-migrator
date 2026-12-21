@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BI Migrator briefing</title>
+<meta name="claude:search" content="A short briefing on PalTech BI Migrator: what it does, its three parts, the seven-stage flow, where rules and Claude are used, a Power BI to QuickSight example, how the plain-English summary, build plan and connections work, and how the folders are organised with clean-up suggestions. A one-page explainer like a team onboarding brief.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e6eef7);--mut:light-dark(#4a5d75,#9fb2c8);--sky:#4fb3e8;--field:light-dark(#4fb3e8,#0f2c47);--fieldink:light-dark(#0b1a2c,#e6eef7);--org:light-dark(#c24e06,#ff8a3d);--orgmark:#ff7a1a;--line:light-dark(#d5dee8,#2a4058);--card:light-dark(#f3f7fb,#10233a);--code:light-dark(#eef3f8,#0e2034)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-.01em;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(22px,2.6vw,28px);margin-bottom:12px}h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 10px;max-width:72ch}
+ul{margin:0;padding-left:1.15em}li{margin:3px 0}
+code{font:13.5px/1.5 ui-monospace,"Cascadia Code",Consolas,monospace;background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+a{color:inherit}
+.band{padding-block:clamp(24px,3.5vw,44px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--field);color:var(--fieldink)}
+.lede{font-size:18px;max-width:68ch;margin-top:12px}
+.hub{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:20px;font:600 17px Outfit,Inter,sans-serif}
+.hub span{background:color-mix(in srgb,var(--bg) 88%,transparent);color:var(--ink);padding:8px 14px;border-radius:8px}
+.hub span.k{outline:3px solid var(--ink)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5em,1fr));gap:14px 22px;margin-top:22px;border-top:1px solid color-mix(in srgb,var(--fieldink) 35%,transparent);padding-top:16px}
+.figs b{display:block;font:600 clamp(24px,3vw,32px)/1.05 Outfit,Inter,sans-serif;white-space:nowrap}
+.figs span{font-size:14px}
+nav.scroll{display:flex;gap:6px 18px;flex-wrap:wrap;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px;background:var(--bg)}
+nav.scroll a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+nav.scroll a:hover,nav.scroll a:focus-visible{border-color:var(--sky);outline:none}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+section{border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.card.c{border-left:5px solid var(--orgmark)}
+.card.p{border-left:5px solid var(--sky)}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:10px}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0;font-size:14.5px;line-height:1.45}
+.steps b{display:block;font:600 16px Outfit,Inter,sans-serif;margin-bottom:4px}
+.steps .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);font:600 14px Outfit,sans-serif;margin-right:6px;vertical-align:1px}
+.steps .c .n{background:var(--bg);color:var(--ink);border:3px solid var(--orgmark)}
+.steps .p .n{border-radius:6px;background:var(--sky);color:#0b1a2c}
+.steps small{display:block;color:var(--mut);margin-top:6px;font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--mut);margin-top:10px}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:50%;vertical-align:-2px;margin-right:6px;background:var(--ink)}
+.legend i.c{background:var(--bg);border:3px solid var(--orgmark)}.legend i.p{border-radius:3px;background:var(--sky)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;font-size:14px;color:var(--mut)}
+.note{font-size:14px;color:var(--mut)}
+.qa dt{font-weight:600;margin-top:10px}.qa dd{margin:2px 0 0}
+@media(max-width:600px){table{font-size:13.5px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:8px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mut);font-weight:500}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top band"><div class="wrap">
+<h1>BI Migrator in one page</h1>
+<p class="lede">PalTech BI Migrator moves a report from one BI tool to another. It reads the source, writes a plain-English summary that a person approves, then builds the target from that summary. Code does almost all the work, and Claude only fills in what the code can't.</p>
+<div class="hub" aria-label="Source report, then read, then BI summary, then a person approves, then write, then target report"><span>source report</span>→<span>read</span>→<span class="k">BI summary</span>→<span>a person approves</span>→<span>write</span>→<span>target report</span></div>
+<div class="figs">
+<div><b>17</b><span>source tools</span></div>
+<div><b>5</b><span>targets: Power BI, Tableau, QuickSight, Streamlit, Omni</span></div>
+<div><b>80</b><span>routes (any source to any target)</span></div>
+<div><b>7</b><span>stages per migration</span></div>
+<div><b>&lt; 1 s</b><span>to convert our Power BI sample to QuickSight</span></div>
+</div>
+</div></header>
+
+<nav class="scroll" aria-label="Sections"><a href="#parts">The 3 parts</a><a href="#flow">The flow</a><a href="#claude">Rules vs Claude</a><a href="#example">Example</a><a href="#inside">How it works inside</a><a href="#folders">Folders</a><a href="#cleanup">Clean-up</a><a href="#qa">Quick answers</a></nav>
+
+<main>
+<section class="band" id="parts" style="border-top:0"><div class="wrap">
+<h2>The 3 parts</h2>
+<div class="grid">
+<div class="card"><h3>web/ (the screens)</h3><p>An Angular app: projects, new migration, pipeline, review, reports, settings. It only talks to the server.</p></div>
+<div class="card"><h3>server/ (the engine, Python)</h3><ul><li><code>bim/api</code>: the web endpoints</li><li><code>bim/pipeline</code>: runs each migration stage by stage (<code>orchestrator.py</code>)</li><li><code>bim_mcp</code>: the gate checks, and extra tools for Claude</li><li>SQLite database; secrets are encrypted and stay local</li></ul></div>
+<div class="card"><h3>BIM_Agents/ (the know-how)</h3><ul><li><code>compile/</code>: the <b>compiler</b> (Node.js), which converts reports by code</li><li><code>read-&lt;tool&gt;</code> and <code>write-&lt;tool&gt;</code>: skills (instructions and scripts) for Claude</li><li><code>agents/</code>: 4 briefs that Claude follows</li><li><code>contracts/</code>: the formats of the hand-off files</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="flow"><div class="wrap">
+<h2>The flow: 7 stages</h2>
+<ol class="steps">
+<li><b><span class="n">1</span>Upload</b>The source file is checked and saved. A Power BI <code>.pbix</code> is refused because its model is binary; use <code>.pbip</code> or <code>.pbit</code>.</li>
+<li class="c"><b><span class="n">2</span>BI summary</b>The compiler reads the file and writes <code>bi-summary.json</code>, a readable <code>.md</code> version, and <code>review.md</code>.<small>Gate: Summary check</small></li>
+<li class="p"><b><span class="n">3</span>Pre-check</b>The server records where the data lives (<code>connections.json</code>). <b>A person reads the summary and approves it.</b><small>Gate: Source extract check</small></li>
+<li><b><span class="n">4</span>Semantic model</b>The compiler builds the target from the approved summary only, never from the source file.</li>
+<li><b><span class="n">5</span>Visuals and pages</b>Pages are built or confirmed.<small>Gate: every summary item is in the build plan</small></li>
+<li class="c"><b><span class="n">6</span>Validation</b>A Claude agent compares numbers with the source and writes the final report.<small>Gate: Parity</small></li>
+<li><b><span class="n">7</span>Publish</b>Open gaps are listed, and you download a zip. Deploying to the target is done by hand.<small>Gate first: Gaps reviewed</small></li>
+</ol>
+<div class="legend"><span><i></i>code only</span><span><i class="c"></i>Claude can run (Claude mode)</span><span><i class="p"></i>a person acts</span></div>
+<p class="note" style="margin-top:10px">Review mode stops at every gate for a person. Automatic mode approves the gates itself. Dry-run mode is a demo: no compiler, no Claude.</p>
+</div></section>
+
+<section class="band" id="claude"><div class="wrap">
+<h2>Where rules are used, and where Claude is used</h2>
+<div class="grid">
+<div class="card"><h3>Rules in code (nearly everything)</h3><ul><li>Reading the file, and translating formulas such as DAX into a neutral formula</li><li>Writing the plain English, the build plan and the reports</li><li>Building the target files, and every gate check</li></ul></div>
+<div class="card c"><h3>Claude (two places, Claude mode only)</h3><ul><li><b>Leftover formulas</b> that no rule covers. Claude's answer is checked, cached, and marked "interpreted", never "exact".</li><li><b>Validation</b>: a Claude Code agent checks parity.</li><li>Also a <b>fallback</b>: if the compiler fails, agents produce the summary instead.</li></ul></div>
+<div class="card"><h3>Skill and md files</h3><p>On the compiled route, code doesn't read any <code>SKILL.md</code>. Code checks files against <code>contracts/*.schema.json</code>. The skills and agent briefs are instructions for Claude, so they matter at Validation or in a fallback.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="example"><div class="wrap">
+<h2>Example: our Power BI sample to QuickSight</h2>
+<p>We ran the compiler on the repo's "Retail" sample (3 pages, 43 measures, Snowflake data). The output went to a scratch folder.</p>
+<div class="grid">
+<div class="card"><h3>Result</h3><ul><li>Summary in 0.06 s and build in 0.05 s, with 0 Claude calls</li><li>40 of 51 formulas translated exactly</li><li>27 Power BI visuals became 20 QuickSight visuals, and 7 tables became 5 datasets</li></ul></div>
+<div class="card"><h3>One measure's path</h3><p><code>CALCULATE([Total Sales], Channel="Online")</code><br>→ neutral: Total Sales, filtered to Channel = Online<br>→ English: "Total Sales, only where Channel is Online"<br>→ QuickSight: <code>sum(ifelse({Channel}="Online",{Amount},NULL))</code></p></div>
+<div class="card"><h3>What didn't convert (all listed as gaps)</h3><ul><li>5 DAX measures with no rule (TOPN, FORMAT, USERELATIONSHIP…)</li><li>Row-level security, which is always rebuilt by hand in QuickSight</li><li>Metrics that need two tables in different datasets</li><li>A Power Query filter step, so totals can differ</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="inside"><div class="wrap">
+<h2>How it works inside</h2>
+<table class="stack"><thead><tr><th>Question</th><th>Answer</th><th>Where</th></tr></thead><tbody>
+<tr><td>What reads a Power BI file?</td><td>The compiler's Power BI reader, using a parser copied from PalTech's older ATA tool. It reads tables, DAX, Power Query, relationships, security, pages and visuals. It reads definitions only; no data is copied.</td><td><code>frontends/powerbi</code>, <code>vendor/ata-powerbi/pbi-read.mjs</code></td></tr>
+<tr><td>How is the summary made?</td><td>DAX is translated into a <b>neutral formula tree</b>. The neutral formula and the English sentence both come from the same tree, so they can't disagree.</td><td><code>core/pbimodel.mjs</code>, <code>daxlower.mjs</code>, <code>neutral.mjs</code></td></tr>
+<tr><td>Who writes the plain English?</td><td><b>Code, from fixed templates</b>, for example SUM becomes "total" and / becomes "divided by". Claude writes English only for the leftovers it fills in.</td><td><code>neutral.mjs</code> → <code>english()</code></td></tr>
+<tr><td>How is the build plan made?</td><td>While building, every summary item gets a row: <b>built / adapted / placeholder / skipped</b>, with its QuickSight expression and a note. A gate checks that nothing is missing.</td><td><code>build.mjs</code> → <code>render.mjs</code> → <code>build-plan.md</code></td></tr>
+<tr><td>How does the summary become the target?</td><td>One writer per target, all with the same contract. For QuickSight: tables become datasets, measures become calculated fields, pages become sheets, filters become filter groups. Security becomes a gap.</td><td><code>backends/&lt;target&gt;/build.mjs</code></td></tr>
+<tr><td><code>bi-summary.json</code> vs <code>connections.json</code></td><td>The summary describes <b>what</b> the report is, and it's locked once approved. <code>connections.json</code> records <b>where the data lives today</b>, worked out at Pre-check from your choice, a saved connection, or the summary. It holds no passwords.</td><td><code>pipeline/connections.py</code></td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="folders"><div class="wrap">
+<h2>Folders in one line each</h2>
+<table class="stack"><thead><tr><th>Folder</th><th>What it does</th></tr></thead><tbody>
+<tr><td><code>server/bim/</code></td><td>Web server, database, settings, secrets, the Assistant chat</td></tr>
+<tr><td><code>server/bim/api/</code></td><td>One endpoint file per screen area (jobs, projects, connections…)</td></tr>
+<tr><td><code>server/bim/pipeline/</code></td><td>Runs migrations: orchestrator, stages, compiled route, Pre-check, connections, agents</td></tr>
+<tr><td><code>server/bim_mcp/</code></td><td>Gate checks (<code>verify/core.py</code>), upload rules, tools for Claude</td></tr>
+<tr><td><code>BIM_Agents/compile/</code></td><td>The compiler: <code>core</code> (shared), <code>frontends</code> (readers), <code>backends</code> (writers), <code>tests</code></td></tr>
+<tr><td><code>BIM_Agents/read/</code> and <code>write/</code></td><td>17 read skills and 5 write skills for Claude (instructions, scripts, assessment tools)</td></tr>
+<tr><td><code>BIM_Agents/agents/</code>, <code>bi-summarizer/</code></td><td>Agent briefs and the summary skill (used in a fallback and at Validation)</td></tr>
+<tr><td><code>BIM_Agents/contracts/</code></td><td>Hand-off formats and schemas that the gates check against</td></tr>
+<tr><td><code>docs/</code>, <code>bi-migrator-handoff/</code></td><td>Notes and design history; not used when the app runs</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="cleanup"><div class="wrap">
+<h2>Duplication, and how to tidy it</h2>
+<div class="grid">
+<div class="card"><h3>Copied code</h3><p>The same Power BI helper files exist 13 to 23 times across the compiler and the skills. The compiler also keeps copies of skill libraries. The copies exist because each piece was built to run on its own. <b>Suggestion:</b> keep one shared copy and point the imports at it.</p></div>
+<div class="card"><h3>Two readers per source</h3><p>Most tools have a <code>-direct</code> reader (new, used first) and an ATA route reader (the fallback, via Power BI). This is on purpose. <b>Suggestion:</b> retire each fallback once its direct reader covers everything.</p></div>
+<div class="card"><h3>Other overlaps</h3><p>There are three ways to make a summary (compiler, <code>summarize.py</code>, the agent). Gate scripts exist in <code>common/</code> and again in the server, and 12 scripts exist in both Python and Ruby. Docs are spread over many files. <b>Suggestion:</b> keep one fallback and one language, and make one start-here document.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="qa"><div class="wrap">
+<h2>Quick answers</h2>
+<dl class="qa">
+<dt>Is it AI that converts the report?</dt><dd>No, code does it. Claude helps only with leftovers and validation, and its work is checked and labelled.</dd>
+<dt>Does any data leave or move?</dt><dd>No data is copied. The target points at the same warehouse, and secrets stay encrypted on the machine.</dd>
+<dt>Can it publish straight to QuickSight?</dt><dd>It produces deploy-ready files. A person runs the deploy script with their AWS sign-in.</dd>
+<dt>What if something can't convert?</dt><dd>It's never dropped silently. It's listed as a gap with a reason, and a person reviews the gaps before publishing.</dd>
+<dt>Why approve the summary?</dt><dd>It's the single source of truth for the build. A person confirms the meaning once, and then any target can be built from it.</dd>
+</dl>
+</div></section>
+</main>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<section class="card" aria-label="Activity">
+  <div class="toolbar">
+    <label class="searchbox">
+      <span class="sr-only">Search activity</span>
+      <pt-icon icon="search" />
+      <input type="search" placeholder="Search activity" [value]="query()" (input)="query.set($any($event.target).value)" />
+    </label>
+    <label class="who">
+      <span class="muted">Who</span>
+      <select [value]="actor()" (change)="actor.set($any($event.target).value)">
+        <option value="all">Everyone</option>
+        <option value="person">People</option>
+        <option value="agent">Agents</option>
+        <option value="system">BI Migrator</option>
+      </select>
+    </label>
+    <button type="button" class="btn btn--md" style="margin-left: auto" [disabled]="!filtered().length" (click)="exportCsv()"><pt-icon icon="download" />Export CSV</button>
+    <div role="group" aria-label="Type" class="chips" style="flex-basis: 100%">
+      <button type="button" class="chip" [attr.aria-pressed]="type() === 'all'" (click)="type.set('all')">All</button>
+      @for (t of types(); track t.id) {
+        <button type="button" class="chip" [attr.aria-pressed]="type() === t.id" (click)="type.set(t.id)">{{ t.label }} {{ t.n }}</button>
+      }
+    </div>
+  </div>
+
+  <div aria-live="polite" class="sr-only">{{ filtered().length }} events shown</div>
+  @for (g of groups(); track g.label) {
+    <h3 class="day eyebrow">{{ g.label }}</h3>
+    <ol class="events">
+      @for (e of g.events; track e.id) {
+        <li class="event">
+          <span class="event__icon" [class]="'event__icon event__icon--' + e.actor.kind"><pt-icon [icon]="typeIcon[e.type]" [size]="14" /></span>
+          <div class="event__body">
+            <p class="event__text"><span class="strong">{{ e.actor.name }}</span>&ngsp;{{ e.text }}</p>
+            <div class="event__meta">
+              @if (e.migration && !job()) {
+                @if (e.job === sampleJob || api.online()) {
+                  <a class="mig" [routerLink]="['/migrations', e.job, 'pipeline']">{{ e.migration }}</a>
+                } @else {
+                  <span class="mig">{{ e.migration }}</span>
+                }
+              }
+              <span class="fs-12 muted">{{ typeLabel[e.type] }}</span>
+            </div>
+            @if (e.detail) {
+              <details class="event__detail">
+                <summary class="fs-12">Details</summary>
+                <pre class="mono">{{ e.detail }}</pre>
+              </details>
+            }
+          </div>
+          <time class="event__time fs-12 muted" [attr.datetime]="e.iso" [attr.title]="e.at.toLocaleString()">{{ e.when }}</time>
+        </li>
+      }
+    </ol>
+  } @empty {
+    <p class="fs-13 muted" style="margin: 0; padding: 24px 20px">No activity matches.</p>
+  }
+</section>

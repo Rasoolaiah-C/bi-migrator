@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BI Migrator — Overview</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/paltech-ds/colors_and_type.css">
+<script src="ds/paltech-ds/_ds_bundle.js"></script>
+<script src="ds/pt-palette/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#3a3ac8}a:hover{color:#2b2b9a}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; align-items: stretch; background: var(--bg-app); font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif; color: var(--fg-1); font-size: 14px; line-height: 20px">
+<dc-import name="Rail" active="overview" hint-size="248px,100%" style="flex: 1 1 248px; display: flex"></dc-import>
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<header style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 14px 32px; background: var(--bg-surface); border-bottom: 1px solid var(--grey-200)">
+<div style="flex: 1 1 200px; font-size: 13px; color: var(--grey-700)">Workspace / <span style="color: var(--fg-1); font-weight: 600">Overview</span></div>
+<label style="position: relative; flex: 0 1 360px; display: flex">
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search migrations, reports and items</span>
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#646464" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 12px; top: 12px"><path d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3"></path></svg>
+<input type="search" placeholder="Search migrations, reports, items" style="width: 100%; height: 40px; box-sizing: border-box; padding: 0 56px 0 36px; font: inherit; font-size: 13px; border: 1px solid var(--grey-200); border-radius: 12px; background: var(--grey-50); color: var(--fg-1)">
+<span style="position: absolute; right: 10px; top: 10px; font-size: 11px; line-height: 18px; color: var(--grey-700); background: #fff; border: 1px solid var(--grey-200); border-radius: 4px; padding: 0 5px; font-family: 'JetBrains Mono', monospace">Ctrl K</span>
+</label>
+<button type="button" aria-label="Notifications" style="width: 40px; height: 40px; border-radius: 8px; border: 1px solid var(--grey-200); background: #fff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#323232" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"></path></svg></button>
+</header>
+
+<div style="width: 100%; max-width: 1240px; box-sizing: border-box; margin: 0 auto; padding: 28px 32px 48px; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px">
+<div style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 6px">
+<h1 style="margin: 0; font-size: 28px; line-height: 34px; letter-spacing: -0.01em; font-weight: 700">Overview</h1>
+<p style="margin: 0; color: var(--grey-700); font-size: 14px">Every migration across your BI tools, what made it across, and what still needs a person.</p>
+</div>
+<a href="NewMigration.dc.html" style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 8px; background: var(--brand); color: #fff; font-weight: 600; text-decoration: none"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>New migration</a>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px">
+<div style="background: #fff; border: 1px solid var(--grey-100); border-radius: 16px; box-shadow: var(--shadow-card); padding: 18px 20px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 600; color: var(--grey-700)">Migrations</span>
+<span style="font-size: 30px; line-height: 34px; font-weight: 700">24</span>
+<span style="font-size: 12px; color: var(--grey-700)">12 published · 7 routes</span>
+</div>
+<div style="background: #fff; border: 1px solid var(--grey-100); border-radius: 16px; box-shadow: var(--shadow-card); padding: 18px 20px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 600; color: var(--grey-700)">Items migrated</span>
+<span style="font-size: 30px; line-height: 34px; font-weight: 700; color: var(--green-500)">412</span>
+<span style="font-size: 12px; color: var(--grey-700)">of 451 found (91%)</span>
+</div>
+<div style="background: #fff; border: 1px solid var(--grey-100); border-radius: 16px; box-shadow: var(--shadow-card); padding: 18px 20px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 600; color: var(--grey-700)">Items not migrated</span>
+<span style="font-size: 30px; line-height: 34px; font-weight: 700; color: var(--yellow-700)">39</span>
+<span style="font-size: 12px; color: var(--grey-700)">Placeholders to rebuild by hand</span>
+</div>
+<div style="background: #fff; border: 1px solid var(--grey-100); border-radius: 16px; box-shadow: var(--shadow-card); padding: 18px 20px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 600; color: var(--grey-700)">Changes required</span>
+<span style="font-size: 30px; line-height: 34px; font-weight: 700; color: var(--yellow-700)">17</span>
+<span style="font-size: 12px; color: var(--grey-700)">Open items on the checklists</span>
+</div>
+<div style="background: #fff; border: 1px solid var(--grey-100); border-radius: 16px; box-shadow: var(--shadow-card); padding: 18px 20px; display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 12px; font-weight: 600; color: var(--grey-700)">Numbers match</span>
+<span style="font-size: 30px; line-height: 34px; font-weight: 700">46<span style="font-size: 18px; color: var(--grey-700); font-weight: 600">/52</span></span>
+<span style="font-size: 12px; color: var(--grey-700)">Parity checks, source vs target</span>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">
+<section style="flex: 3 1 520px; min-width: 0; background: #fff; border: 1px solid var(--grey-100); border-radius: 16px; box-shadow: var(--shadow-card); display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; gap: 10px; padding: 18px 20px; border-bottom: 1px solid var(--grey-100)">
+<h2 style="margin: 0; font-size: 16px; line-height: 20px; font-weight: 700; flex: 1">Needs you</h2>
+<span style="font-size: 12px; font-weight: 600; color: #8a3f00; background: var(--yellow-100); border-radius: 9999px; padding: 2px 10px">5 waiting</span>
+</div>
+<sc-for list="{{needs}}" as="n" hint-placeholder-count="5">
+<a href="Pipeline.dc.html" style="display: flex; align-items: center; gap: 14px; padding: 14px 20px; border-bottom: 1px solid var(--grey-100); text-decoration: none; color: inherit">
+<span style="display: inline-flex; align-items: center; gap: 4px; flex: none">
+<span style="width: 30px; height: 30px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; background: {{n.fromBg}}; color: {{n.fromFg}}">{{n.fromCode}}</span>
+<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#646464" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+<span style="width: 30px; height: 30px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; background: {{n.toBg}}; color: {{n.toFg}}">{{n.toCode}}</span>
+</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<span style="font-weight: 600">{{n.name}}</span>
+<span style="font-size: 13px; color: var(--grey-700)">{{n.route}} · {{n.what}}</span>
+</span>
+<span style="flex: none; font-size: 12px; font-weight: 600; border-radius: 9999px; padding: 3px 10px; background: {{n.pillBg}}; color: {{n.pillFg}}">{{n.pill}}</span>
+<span style="flex: none; font-size: 12px; color: var(--grey-700); width: 64px; text-align: right">{{n.when}}</span>
+</a>
+</sc-for>
+</section>
+
+<section style="flex: 2 1 340px; min-width: 0; background: #fff; border: 1px solid var(--grey-100); border-radius: 16px; box-shadow: var(--shadow-card); display: flex; flex-direction: column">
+<div style="display: flex; align-items: center; gap: 10px; padding: 18px 20px; border-bottom: 1px solid var(--grey-100)">
+<h2 style="margin: 0; font-size: 16px; line-height: 20px; font-weight: 700; flex: 1">Routes in use</h2>
+<a href="NewMigration.dc.html" style="font-size: 13px; font-weight: 600; text-decoration: none">All 10 sources</a>
+</div>
+<div style="padding: 14px 20px 18px; display: flex; flex-direction: column; gap: 14px">
+<sc-for list="{{routes}}" as="r" hint-placeholder-count="7">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 13px">
+<span style="font-weight: 600; flex: 1">{{r.label}}</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--grey-700)">{{r.n}}</span>
+</div>
+<div style="height: 8px; border-radius: 9999px; background: var(--blue-100); overflow: hidden"><div style="height: 8px; border-radius: 9999px; background: var(--brand); width: {{r.pct}}"></div></div>
+</div>
+</sc-for>
+</div>
+</section>
+</div>
+
+<section style="background: #fff; border: 1px solid var(--grey-100); border-radius: 16px; box-shadow: var(--shadow-card); display: flex; flex-direction: column">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 18px 20px; border-bottom: 1px solid var(--grey-100)">
+<h2 style="margin: 0; font-size: 16px; line-height: 20px; font-weight: 700; flex: 1 1 200px">Projects</h2>
+<div role="group" aria-label="Filter projects" style="display: flex; gap: 6px; flex-wrap: wrap">
+<button type="button" aria-pressed="true" style="height: 32px; padding: 0 12px; border-radius: 9999px; border: 1px solid var(--brand); background: var(--blue-100); color: var(--blue-700); font: inherit; font-size: 13px; font-weight: 600">All 6</button>
+<button type="button" aria-pressed="false" style="height: 32px; padding: 0 12px; border-radius: 9999px; border: 1px solid var(--grey-200); background: #fff; color: var(--fg-1); font: inherit; font-size: 13px">Needs you 3</button>
+<button type="button" aria-pressed="false" style="height: 32px; padding: 0 12px; border-radius: 9999px; border: 1px solid var(--grey-200); background: #fff; color: var(--fg-1); font: inherit; font-size: 13px">Running 1</button>
+<button type="button" aria-pressed="false" style="height: 32px; padding: 0 12px; border-radius: 9999px; border: 1px solid var(--grey-200); background: #fff; color: var(--fg-1); font: inherit; font-size: 13px">Published 1</button>
+</div>
+<button type="button" style="height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--brand); background: #fff; color: var(--brand); font: inherit; font-size: 13px; font-weight: 600">New project</button>
+</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 980px; border-collapse: collapse; font-size: 13px">
+<thead>
+<tr style="text-align: left; color: var(--grey-700); font-size: 12px">
+<th style="padding: 10px 20px; font-weight: 600; border-bottom: 1px solid var(--grey-100)">Project</th>
+<th style="padding: 10px 12px; font-weight: 600; border-bottom: 1px solid var(--grey-100)">Routes</th>
+<th style="padding: 10px 12px; font-weight: 600; border-bottom: 1px solid var(--grey-100)">Status</th>
+<th style="padding: 10px 12px; font-weight: 600; border-bottom: 1px solid var(--grey-100); width: 220px">Items migrated</th>
+<th style="padding: 10px 12px; font-weight: 600; border-bottom: 1px solid var(--grey-100)">Reports</th>
+<th style="padding: 10px 12px; font-weight: 600; border-bottom: 1px solid var(--grey-100)">Changes</th>
+<th style="padding: 10px 12px; font-weight: 600; border-bottom: 1px solid var(--grey-100)">Tests</th>
+<th style="padding: 10px 12px; font-weight: 600; border-bottom: 1px solid var(--grey-100)">Last activity</th>
+<th style="padding: 10px 20px; border-bottom: 1px solid var(--grey-100)"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Action</span></th>
+</tr>
+</thead>
+<tbody>
+<sc-for list="{{projects}}" as="p" hint-placeholder-count="6">
+<tr>
+<td style="padding: 14px 20px; border-bottom: 1px solid var(--grey-100)"><div style="font-weight: 600; font-size: 14px">{{p.name}}</div><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--grey-700)">{{p.id}}</div></td>
+<td style="padding: 14px 12px; border-bottom: 1px solid var(--grey-100); color: var(--grey-800)">{{p.routes}}</td>
+<td style="padding: 14px 12px; border-bottom: 1px solid var(--grey-100)"><span style="font-size: 12px; font-weight: 600; border-radius: 9999px; padding: 3px 10px; white-space: nowrap; background: {{p.pillBg}}; color: {{p.pillFg}}">{{p.status}}</span></td>
+<td style="padding: 14px 12px; border-bottom: 1px solid var(--grey-100)">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div role="img" aria-label="{{p.meterLabel}}" style="display: flex; height: 8px; border-radius: 9999px; overflow: hidden; background: var(--grey-100); gap: 2px">
+<div style="background: var(--green-500); flex-grow: {{p.ok}}"></div>
+<div style="background: var(--yellow-500); flex-grow: {{p.not}}"></div>
+<div style="background: var(--grey-100); flex-grow: {{p.todo}}"></div>
+</div>
+<span style="font-size: 12px; color: var(--grey-700)">{{p.meterLabel}}</span>
+</div>
+</td>
+<td style="padding: 14px 12px; border-bottom: 1px solid var(--grey-100); font-family: 'JetBrains Mono', monospace; font-size: 12px">{{p.reports}}</td>
+<td style="padding: 14px 12px; border-bottom: 1px solid var(--grey-100)">{{p.changes}}</td>
+<td style="padding: 14px 12px; border-bottom: 1px solid var(--grey-100); font-family: 'JetBrains Mono', monospace; font-size: 12px">{{p.tests}}</td>
+<td style="padding: 14px 12px; border-bottom: 1px solid var(--grey-100); color: var(--grey-700)">{{p.when}}</td>
+<td style="padding: 14px 20px; border-bottom: 1px solid var(--grey-100); text-align: right"><a href="Pipeline.dc.html" style="display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--grey-200); color: var(--fg-1); text-decoration: none; font-weight: 600; font-size: 13px">{{p.action}}</a></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1320}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const tools = {
+      ql: ['Ql', '#d9f3e2', '#10533a'], tb: ['Tb', '#ffe4c4', '#8a3f00'], pb: ['PB', '#fef3c7', '#6f3d00'],
+      lk: ['Lk', '#f0e0ff', '#4a4493'], sg: ['Sg', '#ececfe', '#2b2b9a'], ts: ['TS', '#ffe3e0', '#7a1a14'],
+      do: ['Do', '#e9e9e9', '#323232'], fb: ['Fb', '#d9f3e2', '#176c49'], om: ['Om', '#ececfe', '#3a3ac8']
+    };
+    const tone = {
+      warn: ['#fef3c7', '#8a3f00'], run: ['#ececfe', '#2b2b9a'], bad: ['#ffe3e0', '#7a1a14'],
+      ok: ['#d9f3e2', '#10533a'], idle: ['#f2f2f2', '#4a4a4a']
+    };
+    const need = (name, f, t, route, what, pill, tn, when) => ({
+      name, route, what, pill, when,
+      fromCode: tools[f][0], fromBg: tools[f][1], fromFg: tools[f][2],
+      toCode: tools[t][0], toBg: tools[t][1], toFg: tools[t][2],
+      pillBg: tone[tn][0], pillFg: tone[tn][1]
+    });
+    const proj = (name, id, routes, status, tn, ok, not, todo, reports, changes, tests, when, action) => ({
+      name, id, routes, status, ok, not, todo, reports, changes, tests, when, action,
+      pillBg: tone[tn][0], pillFg: tone[tn][1],
+      meterLabel: ok + ' of ' + (ok + not + todo) + ' migrated' + (not ? ', ' + not + ' not' : '')
+    });
+    const total = 24;
+    const route = (label, n) => ({ label, n, pct: Math.round((n / 9) * 100) + '%' });
+    return {
+      needs: [
+        need('Sales Analysis', 'ql', 'pb', 'Qlik Sense → Power BI', 'Semantic model gate', 'Review', 'warn', '4m ago'),
+        need('Marketing Funnel', 'lk', 'sg', 'Looker → Sigma', 'Access filters: decide', 'Decision', 'warn', '18m ago'),
+        need('Regional P&L', 'pb', 'tb', 'Power BI → Tableau', '1 parity check failed', 'Check', 'bad', '1h ago'),
+        need('Customer 360', 'ts', 'pb', 'ThoughtSpot → Power BI', 'Microsoft sign-in waiting', 'Sign in', 'run', '2h ago'),
+        need('Inventory Health', 'do', 'fb', 'Domo → Fabric', 'Source returned 401', 'Failed', 'bad', '3h ago')
+      ],
+      routes: [
+        route('Qlik Sense → Power BI', 9), route('Tableau → Power BI', 6), route('Looker → Sigma', 3),
+        route('Power BI → Tableau', 2), route('Power BI → Omni', 2), route('ThoughtSpot → Power BI', 1), route('Domo → Fabric', 1)
+      ],
+      projects: [
+        proj('FY25 Sales Migration', 'PRJ-2026-0007', 'Qlik Sense → Power BI', 'Migrating', 'run', 96, 6, 40, '2/6', '4 open', '12/14', 'just now', 'Open'),
+        proj('Finance Close Q3', 'PRJ-2026-0006', 'Power BI → Tableau · Tableau → Power BI', 'Waiting for you', 'warn', 71, 4, 9, '3/4', '6 open', '15/16', '12m ago', 'Review'),
+        proj('Marketing Analytics', 'PRJ-2026-0005', 'Looker → Sigma', 'Waiting for you', 'warn', 38, 3, 0, '2/3', '3 open', '6/8', '18m ago', 'Review'),
+        proj('Executive KPIs', 'PRJ-2026-0004', 'Power BI → Omni', 'Published', 'ok', 54, 2, 0, '2/2', 'Done', '8/8', 'yesterday', 'View'),
+        proj('Supply Chain Ops', 'PRJ-2026-0003', 'Domo → Fabric · ThoughtSpot → Power BI', 'Some failed', 'bad', 21, 1, 30, '0/5', '2 open', '—', '3h ago', 'Open'),
+        proj('Customer 360 Pilot', 'PRJ-2026-0002', 'Tableau → Power BI', 'Not started', 'idle', 0, 0, 1, '0/4', '—', '—', 'Nov 14', 'Run')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

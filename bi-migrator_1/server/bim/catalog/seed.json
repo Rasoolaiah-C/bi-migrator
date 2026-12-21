@@ -1,0 +1,2144 @@
+{
+ "extensions": [
+  {
+   "enabled": true,
+   "id": "sr0",
+   "kind": "skill",
+   "name": "read-qlik",
+   "description": "Read Qlik Sense / Qlik Cloud: Qlik Sense / Qlik Cloud apps: load script, variables, set-analysis expressions, master items, sheets and objects, data connections (on-prem and cloud). Includes the qlik-assessment.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "routes": "Qlik Sense → any target",
+   "source": "read/read-qlik",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "sr1",
+   "kind": "skill",
+   "name": "read-tableau",
+   "description": "Read Tableau: Workbooks (.twb/.twbx), published datasources (.tds/.tdsx), calculated fields, LODs, table calcs, parameters, filters, dashboards and layout zones, custom SQL, view data (CSV) for parity, extracts / published-datasource data (landed to Snowflake or Databricks). Access: Tableau REST with a PAT, Tableau MCP, or local files. Includes the tableau-assessment. Can land the data in a warehouse.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "routes": "Tableau → any target",
+   "source": "read/read-tableau",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "sr2",
+   "kind": "skill",
+   "name": "read-powerbi",
+   "description": "Read Power BI: Semantic models (TMSL model.bim / TMDL), DAX measures, calculated columns and tables, Power Query (M), relationships, RLS roles, reports (PBIR / legacy Report-Layout), bookmarks; from .pbix/.pbit/PBIP files or Power BI Service / Fabric workspaces. Import-mode data can be landed to Snowflake. Includes the powerbi-assessment. Can land the data in a warehouse.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "routes": "Power BI → any target",
+   "source": "read/read-powerbi",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "sr3",
+   "kind": "skill",
+   "name": "read-looker",
+   "description": "Read Looker: LookML projects (models, views, explores, joins, dimension groups, measures), LookML / user-defined dashboards and Looks (Looker API), rendered tiles. Includes the looker-assessment.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "routes": "Looker → any target",
+   "source": "read/read-looker",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "sr4",
+   "kind": "skill",
+   "name": "read-thoughtspot",
+   "description": "Read ThoughtSpot: TML for models/worksheets, formulas, Liveboards and Answers; instance inventory through the REST API; rendered source screenshots. Includes the thoughtspot-assessment.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "routes": "ThoughtSpot → any target",
+   "source": "read/read-thoughtspot",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "sr5",
+   "kind": "skill",
+   "name": "read-domo",
+   "description": "Read Domo: DataSets (schemas, connector lineage), Beast Modes, cards, pages, rendered card visuals; API/upload DataSets landed to Snowflake. Includes the domo-assessment. Can land the data in a warehouse.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "routes": "Domo → any target",
+   "source": "read/read-domo",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "sr6",
+   "kind": "skill",
+   "name": "read-quicksight",
+   "description": "Read Amazon QuickSight: Analysis and dashboard definitions, datasets (joins, custom SQL, data prep), data sources, calculated fields, parameters, FilterGroups, sheets and visuals (AWS CLI / API). Includes the quicksight-assessment.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "routes": "Amazon QuickSight → any target",
+   "source": "read/read-quicksight",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "sr7",
+   "kind": "skill",
+   "name": "read-omni",
+   "description": "Read Omni: Model YAML (views, topics, relationships, measures), dashboards and query views (Omni API, read-only). Includes the omni-assessment.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "routes": "Omni → any target",
+   "source": "read/read-omni",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "sr8",
+   "kind": "skill",
+   "name": "read-metabase",
+   "description": "Read Metabase: Questions (MBQL and native SQL), models, dashboards and dashcards, collections (Metabase REST API). Includes the metabase-assessment.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "routes": "Metabase → any target",
+   "source": "read/read-metabase",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "sr9",
+   "kind": "skill",
+   "name": "read-microstrategy",
+   "description": "Read MicroStrategy (Strategy One): Schema objects (attributes, facts, tables), metrics, cubes, dossiers and reports (MicroStrategy REST). Includes the microstrategy-assessment.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "routes": "Strategy (MicroStrategy) → any target",
+   "source": "read/read-microstrategy",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "sr10",
+   "kind": "skill",
+   "name": "read-sisense",
+   "description": "Read Sisense: ElastiCube / Live data models, dashboards and widgets, JAQL formulas (Sisense REST). Includes the sisense-assessment.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "routes": "Sisense → any target",
+   "source": "read/read-sisense",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "sr11",
+   "kind": "skill",
+   "name": "read-gooddata",
+   "description": "Read GoodData: Workspace logical data model (LDM), MAQL metrics, insights (visualization objects), dashboards, filter contexts (GoodData Cloud / .CN and Platform APIs). Includes the gooddata-assessment.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "routes": "GoodData → any target",
+   "source": "read/read-gooddata",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "sr12",
+   "kind": "skill",
+   "name": "read-cognos",
+   "description": "Read IBM Cognos Analytics: Data modules, Framework Manager models, report specifications, content-store inventory (Cognos Analytics REST). Includes the cognos-assessment.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "routes": "IBM Cognos Analytics → any target",
+   "source": "read/read-cognos",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "sr13",
+   "kind": "skill",
+   "name": "read-spotfire",
+   "description": "Read Spotfire: Analysis files (.dxp) and the exported manifest + source map: data tables, relations, expressions, visualizations, filtering schemes, document properties. Includes the spotfire-assessment.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "routes": "Spotfire → any target",
+   "source": "read/read-spotfire",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "sr14",
+   "kind": "skill",
+   "name": "read-hex",
+   "description": "Read Hex: Project export file (YAML): SQL cells, single-value / METRIC cells, EXPLORE charts, input parameters, app layout. Includes the hex-assessment.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "routes": "Hex → any target",
+   "source": "read/read-hex",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "sr15",
+   "kind": "skill",
+   "name": "read-mode",
+   "description": "Read Mode: Reports: SQL queries, charts, filters and parameters; live-run column samples (Mode REST API). Includes the mode-assessment.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "routes": "Mode → any target",
+   "source": "read/read-mode",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "sr16",
+   "kind": "skill",
+   "name": "read-streamlit",
+   "description": "Read Streamlit: Streamlit app Python source, read statically: queries, transforms, charts, widgets, pages. Includes the streamlit-assessment.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "routes": "Streamlit → any target",
+   "source": "read/read-streamlit",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "sh0",
+   "kind": "skill",
+   "name": "bi-summarizer",
+   "description": "The hub: turns any reader’s source extract into a plain-English, tool-neutral BI summary (tables, metrics with neutral formulas, pages, parity checks, gaps) that a person approves before anything is built.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "routes": "All routes",
+   "source": "bi-summarizer",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "sw0",
+   "kind": "skill",
+   "name": "write-powerbi",
+   "description": "Write Power BI: A Power BI Project (PBIP): semantic model (TMSL, Power Query partitions, relationships, DAX measures and calculated columns, what-if parameters, RLS) + PBIR report (pages, visuals, slicers). Optional publish to a Fabric / Power BI workspace; optional local check in Power BI Desktop. Deterministic builder.",
+   "usedBy": [
+    "Migration agent",
+    "Test agent"
+   ],
+   "routes": "Any source → Power BI",
+   "source": "write/write-powerbi",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "sw2",
+   "kind": "skill",
+   "name": "write-tableau",
+   "description": "Write Tableau: A Tableau workbook (.twb): datasources with object-model relationships, calculated fields (incl. LOD and table calcs), parameters, worksheets, dashboards, filter actions. Optional publish via Tableau REST. Agent-authored.",
+   "usedBy": [
+    "Migration agent",
+    "Test agent"
+   ],
+   "routes": "Any source → Tableau",
+   "source": "write/write-tableau",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "sw3",
+   "kind": "skill",
+   "name": "write-omni",
+   "description": "Write Omni: Omni model files (views, topics, relationships, measures, access filters) published to a new branch, plus dashboards. Agent-authored.",
+   "usedBy": [
+    "Migration agent",
+    "Test agent"
+   ],
+   "routes": "Any source → Omni",
+   "source": "write/write-omni",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "sw4",
+   "kind": "skill",
+   "name": "write-quicksight",
+   "description": "Write Amazon QuickSight: Amazon QuickSight data source, datasets (joins, custom SQL, calculated fields), analysis (sheets, visuals, filter groups, controls, parameters) and dashboard, deployed with the AWS CLI. Deterministic builder.",
+   "usedBy": [
+    "Migration agent",
+    "Test agent"
+   ],
+   "routes": "Any source → Amazon QuickSight",
+   "source": "write/write-quicksight",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "sw5",
+   "kind": "skill",
+   "name": "write-streamlit",
+   "description": "Write Streamlit: A multi-page Streamlit app: one warehouse SQL query per visual, Altair charts, sidebar filters and parameters, page layout, plus a parity exporter. Deterministic builder.",
+   "usedBy": [
+    "Migration agent",
+    "Test agent"
+   ],
+   "routes": "Any source → Streamlit",
+   "source": "write/write-streamlit",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "sx1",
+   "kind": "skill",
+   "name": "domo-import-to-snowflake",
+   "description": "Lands Domo API and upload DataSets in Snowflake so the target can read the same data.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "routes": "Domo → any target",
+   "source": "read/read-domo/extract-to-warehouse/domo-import-to-snowflake",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "sx2",
+   "kind": "skill",
+   "name": "powerbi-import-to-snowflake",
+   "description": "Lands Import-mode Power BI data in Snowflake.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "routes": "Power BI → any target",
+   "source": "read/read-powerbi/extract-to-warehouse/powerbi-import-to-snowflake",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "sx3",
+   "kind": "skill",
+   "name": "tableau-vds-to-cdw",
+   "description": "Lands Tableau extracts and VizQL Data Service data in Snowflake or Databricks.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "routes": "Tableau → any target",
+   "source": "read/read-tableau/extract-to-warehouse/tableau-vds-to-cdw",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "sk-acme",
+   "kind": "skill",
+   "name": "Acme finance naming",
+   "description": "Prefix finance measures with Fin_, use € formats, keep fiscal year starting in April.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "routes": "All routes",
+   "instructions": "- Prefix every finance measure with Fin_\n- Currency format: #,##0.00 €\n- Fiscal year starts 1 April",
+   "builtIn": false
+  },
+  {
+   "enabled": true,
+   "id": "mv1",
+   "kind": "mcp",
+   "vendor": "Microsoft",
+   "note": "EULA required",
+   "name": "Power BI Modeling MCP",
+   "description": "Microsoft's Power BI Authoring MCP: builds the semantic model (parameters, tables, partitions, relationships, measures, RLS) in a PBIP folder or in the model open in Power BI Desktop. Not report visuals. Runs only after its EULA is accepted in BI Migrator.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "transport": "Local command",
+   "endpoint": "npx -y @microsoft/powerbi-modeling-mcp@latest --start",
+   "status": "Ready",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "mv2",
+   "kind": "mcp",
+   "vendor": "Microsoft",
+   "note": "Preview",
+   "name": "Power BI remote MCP",
+   "description": "Runs DAX queries against published models, for number checks.",
+   "usedBy": [
+    "Test agent"
+   ],
+   "transport": "Remote URL",
+   "endpoint": "https://api.fabric.microsoft.com/v1/mcp/powerbi",
+   "status": "Sign-in needed",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "mv3",
+   "kind": "mcp",
+   "vendor": "Tableau",
+   "name": "Tableau MCP",
+   "description": "Lists and reads workbooks, datasource metadata, view data and images; publishes workbooks in recent releases.",
+   "usedBy": [
+    "Migration agent",
+    "Test agent"
+   ],
+   "transport": "Local command",
+   "endpoint": "tableau-mcp",
+   "status": "Ready",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "mv4",
+   "kind": "mcp",
+   "vendor": "Qlik",
+   "note": "Qlik Cloud only",
+   "name": "Qlik MCP Server",
+   "description": "Discovery and queries on Qlik Cloud apps. Load scripts and set analysis still come from read-qlik.",
+   "usedBy": [
+    "Migration agent",
+    "Test agent"
+   ],
+   "transport": "Remote URL",
+   "endpoint": "Qlik Cloud tenant · OAuth",
+   "status": "Sign-in needed",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "mv5",
+   "kind": "mcp",
+   "vendor": "Google",
+   "name": "MCP Toolbox for Looker",
+   "description": "LookML project files, explores, dashboards and queries. Works with customer-hosted Looker.",
+   "usedBy": [
+    "Migration agent",
+    "Test agent"
+   ],
+   "transport": "Local command",
+   "endpoint": "toolbox --prebuilt=looker,looker-dev",
+   "status": "Not checked yet",
+   "builtIn": true
+  },
+  {
+   "enabled": false,
+   "id": "mv6",
+   "kind": "mcp",
+   "vendor": "ThoughtSpot",
+   "note": "Add-on licence",
+   "name": "ThoughtSpot Agentic MCP",
+   "description": "Questions and answers over ThoughtSpot models. TML export still comes from read-thoughtspot.",
+   "usedBy": [
+    "Test agent"
+   ],
+   "transport": "Remote URL",
+   "endpoint": "https://agent.thoughtspot.app/mcp",
+   "status": "Sign-in needed",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "mv7",
+   "kind": "mcp",
+   "vendor": "Omni",
+   "name": "Omni MCP",
+   "description": "Queries and model search with the signed-in user’s permissions.",
+   "usedBy": [
+    "Test agent"
+   ],
+   "transport": "Remote URL",
+   "endpoint": "https://callbacks.omniapp.co/callback/mcp",
+   "status": "Sign-in needed",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "mv10",
+   "kind": "mcp",
+   "vendor": "AWS Labs",
+   "name": "AWS API MCP Server",
+   "description": "Runs AWS CLI calls, used for QuickSight (QuickSight has no MCP server of its own).",
+   "usedBy": [
+    "Migration agent",
+    "Test agent"
+   ],
+   "transport": "Local command",
+   "endpoint": "uvx awslabs.aws-api-mcp-server",
+   "status": "Not checked yet",
+   "builtIn": true
+  },
+  {
+   "enabled": false,
+   "id": "mv11",
+   "kind": "mcp",
+   "vendor": "Metabase",
+   "note": "v0.60+",
+   "name": "Metabase MCP",
+   "description": "Built into Metabase: questions, models and dashboards, read and write.",
+   "usedBy": [
+    "Migration agent",
+    "Test agent"
+   ],
+   "transport": "Remote URL",
+   "endpoint": "https://<instance>/api/metabase-mcp",
+   "status": "Not checked yet",
+   "builtIn": true
+  },
+  {
+   "enabled": false,
+   "id": "mv12",
+   "kind": "mcp",
+   "vendor": "Strategy",
+   "name": "Strategy MCP",
+   "description": "Queries over Strategy agents and Mosaic models.",
+   "usedBy": [
+    "Test agent"
+   ],
+   "transport": "Remote URL",
+   "endpoint": "Strategy environment · admin enables",
+   "status": "Not checked yet",
+   "builtIn": true
+  },
+  {
+   "enabled": false,
+   "id": "mv13",
+   "kind": "mcp",
+   "vendor": "Sisense",
+   "note": "2026.3.1+",
+   "name": "Sisense MCP",
+   "description": "Queries with existing Sisense sign-in.",
+   "usedBy": [
+    "Test agent"
+   ],
+   "transport": "Remote URL",
+   "endpoint": "Sisense instance · OAuth",
+   "status": "Not checked yet",
+   "builtIn": true
+  },
+  {
+   "enabled": false,
+   "id": "mv14",
+   "kind": "mcp",
+   "vendor": "GoodData",
+   "note": "Experimental",
+   "name": "GoodData MCP",
+   "description": "Logical data model, metrics and insights.",
+   "usedBy": [
+    "Migration agent",
+    "Test agent"
+   ],
+   "transport": "Remote URL",
+   "endpoint": "GoodData organisation",
+   "status": "Not checked yet",
+   "builtIn": true
+  },
+  {
+   "enabled": false,
+   "id": "mv15",
+   "kind": "mcp",
+   "vendor": "Hex",
+   "note": "Team or Enterprise",
+   "name": "Hex MCP",
+   "description": "Projects and questions over Hex.",
+   "usedBy": [
+    "Test agent"
+   ],
+   "transport": "Remote URL",
+   "endpoint": "https://app.hex.tech/mcp",
+   "status": "Not checked yet",
+   "builtIn": true
+  },
+  {
+   "enabled": false,
+   "id": "mv16",
+   "kind": "mcp",
+   "vendor": "Domo",
+   "note": "Setup to confirm",
+   "name": "Domo MCP",
+   "description": "Announced March 2026; setup steps not published yet. read-domo uses the REST API meanwhile.",
+   "usedBy": [
+    "Test agent"
+   ],
+   "transport": "Remote URL",
+   "endpoint": "Domo instance",
+   "status": "Not checked yet",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "mv17",
+   "kind": "mcp",
+   "vendor": "Snowflake",
+   "name": "Snowflake-managed MCP",
+   "description": "Governed queries for number checks, distinct values and row counts.",
+   "usedBy": [
+    "Migration agent",
+    "Test agent"
+   ],
+   "transport": "Remote URL",
+   "endpoint": "Snowflake account MCP server object",
+   "status": "Ready",
+   "builtIn": true
+  },
+  {
+   "enabled": false,
+   "id": "mv18",
+   "kind": "mcp",
+   "vendor": "Databricks",
+   "note": "Preview",
+   "name": "Databricks managed MCP",
+   "description": "Databricks SQL and Unity Catalog, for number checks.",
+   "usedBy": [
+    "Test agent"
+   ],
+   "transport": "Remote URL",
+   "endpoint": "Databricks workspace",
+   "status": "Not checked yet",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "mv19",
+   "kind": "mcp",
+   "vendor": "Microsoft",
+   "name": "Playwright MCP",
+   "description": "Drives a browser for the test agent: open both reports, make selections, take screenshots.",
+   "usedBy": [
+    "Test agent"
+   ],
+   "transport": "Local command",
+   "endpoint": "npx @playwright/mcp",
+   "status": "Ready",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "mp1",
+   "kind": "mcp",
+   "name": "bim-read",
+   "description": "Reads the source report you upload for the Analysis and Scope tabs: tables and load script, master items, sheets and visuals, complexity (the read-qlik assessment rubric). Qlik Sense exports today, using read-qlik’s own parsers in BIM_Agents; the other readers run through the agent.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "transport": "Local command",
+   "endpoint": "bim-mcp read",
+   "status": "Ready",
+   "builtIn": true,
+   "note": "Qlik exports"
+  },
+  {
+   "enabled": true,
+   "id": "mp3",
+   "kind": "mcp",
+   "name": "bim-write",
+   "description": "Typed build and publish tools for the 6 writers, for agents that prefer a tool call to the writers’ scripts.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "transport": "Local command",
+   "endpoint": "bim-mcp write",
+   "status": "Planned",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "mp4",
+   "kind": "mcp",
+   "name": "bim-verify",
+   "description": "Checks each hand-off against BIM_Agents’ contracts: the source extract, the BI summary (schema, nothing silently lost), the build plan, the write report and its parity results, and the gap sign-offs.",
+   "usedBy": [
+    "Migration agent",
+    "Test agent"
+   ],
+   "transport": "Local command",
+   "endpoint": "bim-mcp verify",
+   "status": "Ready",
+   "builtIn": true,
+   "note": "Hub contracts"
+  },
+  {
+   "enabled": true,
+   "id": "mc-acme",
+   "kind": "mcp",
+   "name": "Acme data catalog",
+   "description": "Looks up certified table owners and business definitions.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "transport": "Remote URL",
+   "endpoint": "https://catalog.acme.internal/mcp",
+   "status": "Not checked yet",
+   "secrets": "Authorization",
+   "builtIn": false
+  },
+  {
+   "enabled": true,
+   "id": "mb9",
+   "kind": "mcp",
+   "note": "Approvals",
+   "name": "bim-app",
+   "description": "BI Migrator's own actions for the Assistant: start, stop, re-run and restart migrations, answer the BI summary's questions, approve a waiting stage, read a source again, test a connection. It is also the Assistant's approval gate: anything that changes something, here or in Jira, Confluence or git, waits for your Approve in the chat. Switched off, the Assistant can only read.",
+   "usedBy": [
+    "Assistant"
+   ],
+   "transport": "Local command",
+   "endpoint": "bim-mcp app",
+   "status": "Ready",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "ma1",
+   "kind": "mcp",
+   "vendor": "Atlassian",
+   "note": "Sign in in your browser",
+   "name": "Atlassian Rovo MCP (Jira & Confluence)",
+   "description": "Atlassian's official MCP server: search, read, create and update Jira issues and Confluence pages in your Atlassian Cloud site. The first time it starts (Test), your browser opens so you sign in to Atlassian yourself; BI Migrator never sees a password or token. The Assistant asks before it changes anything.",
+   "usedBy": [
+    "Assistant"
+   ],
+   "transport": "Local command",
+   "endpoint": "npx -y mcp-remote@0.17.2 https://mcp.atlassian.com/v1/mcp",
+   "checkTimeout": 240,
+   "status": "Not checked yet",
+   "builtIn": true,
+   "signin": "browser"
+  },
+  {
+   "enabled": true,
+   "id": "mg1",
+   "kind": "mcp",
+   "vendor": "Git",
+   "note": "Uses your git sign-in",
+   "name": "Git MCP",
+   "description": "Git on this computer: status, diff, log, blame, branches, commit, pull, push, tags and stashes in any repository you name. Pushes use git's own sign-in (your credential manager or SSH key). The Assistant asks before it commits, pushes or changes a branch.",
+   "usedBy": [
+    "Assistant"
+   ],
+   "transport": "Local command",
+   "endpoint": "npx -y @cyanheads/git-mcp-server@2.15.3",
+   "env": {
+    "MCP_TRANSPORT_TYPE": "stdio",
+    "GIT_SIGN_COMMITS": "false",
+    "MCP_LOG_LEVEL": "error"
+   },
+   "checkTimeout": 120,
+   "status": "Not checked yet",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "pk1",
+   "kind": "package",
+   "name": "Ruby + Bundler",
+   "description": "Some read skills’ scripts (Domo and others) are Ruby.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "ecosystem": "Runtime",
+   "version": "3.x",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "pk2",
+   "kind": "package",
+   "name": "Python + uv",
+   "description": "Assessments, discovery and parity scripts.",
+   "usedBy": [
+    "Migration agent",
+    "Test agent"
+   ],
+   "ecosystem": "Runtime",
+   "version": "3.11",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "pk3",
+   "kind": "package",
+   "name": "Node.js",
+   "description": "The writers’ builders (PbiKit, QsKit, appgen) and the readers’ parsers.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "ecosystem": "Runtime",
+   "version": "22",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "pk4",
+   "kind": "package",
+   "name": "AWS CLI",
+   "description": "QuickSight read and deploy.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "ecosystem": "CLI",
+   "version": "2.x",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "pk5",
+   "kind": "package",
+   "name": "qlik-cli and corectl",
+   "description": "Qlik Cloud and engine access for read-qlik.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "ecosystem": "CLI",
+   "version": "latest",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "pk6",
+   "kind": "package",
+   "name": "Fabric CLI (fab)",
+   "description": "Publish to Microsoft Fabric workspaces.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "ecosystem": "CLI",
+   "version": "latest",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "pk7",
+   "kind": "package",
+   "name": "Snowflake CLI",
+   "description": "Warehouse landing and parity (snow sql).",
+   "usedBy": [
+    "Migration agent",
+    "Test agent"
+   ],
+   "ecosystem": "CLI",
+   "version": "latest",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "pk8",
+   "kind": "package",
+   "name": "@playwright/test + Chromium",
+   "description": "Runs the test agent’s scripts and screenshots.",
+   "usedBy": [
+    "Test agent"
+   ],
+   "ecosystem": "npm",
+   "version": "latest",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "pk9",
+   "kind": "package",
+   "name": "duckdb",
+   "description": "Local parity when no warehouse is reachable.",
+   "usedBy": [
+    "Test agent"
+   ],
+   "ecosystem": "Python",
+   "version": "latest",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "pk10",
+   "kind": "package",
+   "name": "mstrio",
+   "description": "Strategy (MicroStrategy) REST client for read-microstrategy.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "ecosystem": "Python",
+   "version": "latest",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "pk11",
+   "kind": "package",
+   "name": "gooddata-sdk",
+   "description": "GoodData client for read-gooddata.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "ecosystem": "Python",
+   "version": "latest",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "pk12",
+   "kind": "package",
+   "name": "altair",
+   "description": "Charts for the Streamlit target.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "ecosystem": "Python",
+   "version": "5.x",
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "pk-acme",
+   "kind": "package",
+   "name": "acme-fiscal-calendar",
+   "description": "Acme’s fiscal calendar table, used when a model needs one.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "ecosystem": "Python",
+   "version": "2.1.0",
+   "builtIn": false
+  },
+  {
+   "enabled": true,
+   "id": "ut1",
+   "kind": "utility",
+   "name": "Environment doctor",
+   "description": "Checks the runtimes the skills need (Node.js, Python, Ruby) and that BIM_Agents is in place.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "when": "Before",
+   "stage": "Pre-check",
+   "command": "bim doctor --route {pair}",
+   "blocking": true,
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "ut12",
+   "kind": "utility",
+   "name": "Source extract check",
+   "description": "The reader wrote 01-read/source-extract.json and it follows contracts/source-extract.schema.json.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "when": "After",
+   "stage": "Pre-check",
+   "command": "bim-verify check_extract",
+   "blocking": true,
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "ut2",
+   "kind": "utility",
+   "name": "Warehouse check",
+   "description": "Confirms the target can see the same tables and anchor values (verify-warehouse, verify-anchors).",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "when": "After",
+   "stage": "Pre-check",
+   "command": "bim-verify verify_warehouse",
+   "blocking": true,
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "ut3",
+   "kind": "utility",
+   "name": "Summary check",
+   "description": "The BI summary follows contracts/bi-summary.schema.json, nothing from the extract is silently lost, and every unresolved item has a gap.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "when": "After",
+   "stage": "BI summary",
+   "command": "bim-verify check_summary",
+   "blocking": true,
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "ut4",
+   "kind": "utility",
+   "name": "Format DAX",
+   "description": "Formats every measure the model stage wrote (daxfmt).",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "when": "After",
+   "stage": "Semantic model",
+   "command": "bim daxfmt ./model",
+   "blocking": false,
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "ut13",
+   "kind": "utility",
+   "name": "Build plan check",
+   "description": "build-plan.md maps every summary item to a target construct, and the build folder has files.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "when": "After",
+   "stage": "Visuals and pages",
+   "command": "bim-verify check_plan",
+   "blocking": true,
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "ut5",
+   "kind": "utility",
+   "name": "Layout and control lint",
+   "description": "Flags overlapping visuals and broken controls (layout_lint, control_lint, preflight_lint).",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "when": "After",
+   "stage": "Visuals and pages",
+   "command": "bim-verify lint_layout lint_controls",
+   "blocking": false,
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "ut6",
+   "kind": "utility",
+   "name": "Screenshots and look-alike",
+   "description": "Exports a PNG of each page in both tools and scores how alike they are.",
+   "usedBy": [
+    "Test agent"
+   ],
+   "when": "After",
+   "stage": "Visuals and pages",
+   "command": "bim-verify export_png compare_images",
+   "blocking": false,
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "ut7",
+   "kind": "utility",
+   "name": "Parity gate",
+   "description": "Every parity check in the write report passes, or a person signed off why not (not run, or a difference).",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "when": "After",
+   "stage": "Validation",
+   "command": "bim-verify check_parity",
+   "blocking": true,
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "ut8",
+   "kind": "utility",
+   "name": "Gaps reviewed gate",
+   "description": "Publishing waits until a person has a decision on every gap in the summary and the write report.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "when": "Before",
+   "stage": "Publish",
+   "command": "bim-verify assert_gaps_reviewed",
+   "blocking": true,
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "ut9",
+   "kind": "utility",
+   "name": "Gap escalation",
+   "description": "Turns anything that can’t be converted into an item on Changes required (escalate-gap).",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "when": "After",
+   "stage": "Every stage",
+   "command": "bim escalate-gaps",
+   "blocking": false,
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "ut10",
+   "kind": "utility",
+   "name": "Evidence ledger",
+   "description": "Records what each stage checked and why, for the report and the activity log.",
+   "usedBy": [
+    "Migration agent",
+    "Test agent"
+   ],
+   "when": "After",
+   "stage": "Every stage",
+   "command": "bim ledger",
+   "blocking": false,
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "ut11",
+   "kind": "utility",
+   "name": "Write migration notes",
+   "description": "Writes Changes required and what was converted to a Markdown file.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "when": "After",
+   "stage": "Publish",
+   "command": "bim notes --out ./notes.md",
+   "blocking": false,
+   "builtIn": true
+  },
+  {
+   "enabled": true,
+   "id": "ut-acme",
+   "kind": "utility",
+   "name": "Post summary to Teams",
+   "description": "Posts the validation result to the bi-migrations channel.",
+   "usedBy": [
+    "Migration agent"
+   ],
+   "when": "After",
+   "stage": "Validation",
+   "command": "python scripts/post_teams.py --channel bi-migrations",
+   "blocking": false,
+   "builtIn": false
+  }
+ ],
+ "projects": [
+  {
+   "id": "PRJ-2026-0007",
+   "name": "FY25 Sales Migration",
+   "description": "The sales team’s Qlik apps, moving to Power BI before the Qlik licence renewal in March.",
+   "runMode": "Review each stage",
+   "targetConnection": "Finance (Prod)",
+   "reports": [
+    {
+     "job": "JOB-2026-0112-01",
+     "name": "Sales Analysis",
+     "from": "ql",
+     "to": "pb",
+     "status": "Waiting for you",
+     "tone": "warn",
+     "stage": "Semantic model gate",
+     "ok": 42,
+     "not": 6,
+     "todo": 0,
+     "changes": 4,
+     "tests": "3/6",
+     "when": "just now"
+    },
+    {
+     "job": "JOB-2026-0111-01",
+     "name": "Sales Targets",
+     "from": "ql",
+     "to": "pb",
+     "status": "Published",
+     "tone": "ok",
+     "stage": "Published",
+     "ok": 31,
+     "not": 0,
+     "todo": 0,
+     "changes": 0,
+     "tests": "4/4",
+     "when": "yesterday"
+    },
+    {
+     "job": "JOB-2026-0110-01",
+     "name": "Pipeline Forecast",
+     "from": "ql",
+     "to": "pb",
+     "status": "Published",
+     "tone": "ok",
+     "stage": "Published",
+     "ok": 23,
+     "not": 0,
+     "todo": 0,
+     "changes": 0,
+     "tests": "5/5",
+     "when": "Nov 21"
+    },
+    {
+     "job": "JOB-2026-0113-01",
+     "name": "Customer Churn",
+     "from": "ql",
+     "to": "pb",
+     "status": "Migrating",
+     "tone": "run",
+     "stage": "Pre-check",
+     "ok": 0,
+     "not": 0,
+     "todo": 18,
+     "changes": 0,
+     "tests": "—",
+     "when": "2m ago"
+    },
+    {
+     "job": "JOB-2026-0114-01",
+     "name": "Product Mix",
+     "from": "ql",
+     "to": "pb",
+     "status": "Not started",
+     "tone": "idle",
+     "stage": "—",
+     "ok": 0,
+     "not": 0,
+     "todo": 12,
+     "changes": 0,
+     "tests": "—",
+     "when": "Nov 20"
+    },
+    {
+     "job": "JOB-2026-0115-01",
+     "name": "Rep Scorecard",
+     "from": "ql",
+     "to": "pb",
+     "status": "Not started",
+     "tone": "idle",
+     "stage": "—",
+     "ok": 0,
+     "not": 0,
+     "todo": 10,
+     "changes": 0,
+     "tests": "—",
+     "when": "Nov 20"
+    }
+   ]
+  },
+  {
+   "id": "PRJ-2026-0006",
+   "name": "Finance Close Q3",
+   "description": "Month-end close reports, moving both ways while finance trials Tableau.",
+   "runMode": "Review each stage",
+   "targetConnection": "acme · Tableau Cloud",
+   "reports": [
+    {
+     "job": "JOB-2026-0108-01",
+     "name": "Regional P&L",
+     "from": "pb",
+     "to": "tb",
+     "status": "Check failed",
+     "tone": "bad",
+     "stage": "Validation",
+     "ok": 20,
+     "not": 2,
+     "todo": 0,
+     "changes": 3,
+     "tests": "15/16",
+     "when": "1h ago"
+    },
+    {
+     "job": "JOB-2026-0107-01",
+     "name": "Cash Flow",
+     "from": "tb",
+     "to": "pb",
+     "status": "Published",
+     "tone": "ok",
+     "stage": "Published",
+     "ok": 25,
+     "not": 1,
+     "todo": 0,
+     "changes": 1,
+     "tests": "6/6",
+     "when": "Nov 22"
+    },
+    {
+     "job": "JOB-2026-0106-01",
+     "name": "Balance Sheet",
+     "from": "tb",
+     "to": "pb",
+     "status": "Published",
+     "tone": "ok",
+     "stage": "Published",
+     "ok": 18,
+     "not": 1,
+     "todo": 0,
+     "changes": 1,
+     "tests": "5/5",
+     "when": "Nov 22"
+    },
+    {
+     "job": "JOB-2026-0109-01",
+     "name": "Close Tracker",
+     "from": "pb",
+     "to": "tb",
+     "status": "Waiting for you",
+     "tone": "warn",
+     "stage": "Visuals and pages gate",
+     "ok": 8,
+     "not": 0,
+     "todo": 9,
+     "changes": 1,
+     "tests": "—",
+     "when": "12m ago"
+    }
+   ]
+  },
+  {
+   "id": "PRJ-2026-0004",
+   "name": "Executive KPIs",
+   "description": "Board and leadership dashboards, rebuilt in Omni.",
+   "runMode": "Automatic",
+   "targetConnection": "Acme Omni",
+   "reports": [
+    {
+     "job": "JOB-2026-0098-02",
+     "name": "Executive KPIs",
+     "from": "pb",
+     "to": "om",
+     "status": "Published",
+     "tone": "ok",
+     "stage": "Published",
+     "ok": 30,
+     "not": 2,
+     "todo": 0,
+     "changes": 0,
+     "tests": "5/5",
+     "when": "yesterday"
+    },
+    {
+     "job": "JOB-2026-0097-02",
+     "name": "Board Pack",
+     "from": "pb",
+     "to": "om",
+     "status": "Published",
+     "tone": "ok",
+     "stage": "Published",
+     "ok": 24,
+     "not": 0,
+     "todo": 0,
+     "changes": 0,
+     "tests": "3/3",
+     "when": "yesterday"
+    }
+   ]
+  },
+  {
+   "id": "PRJ-2026-0003",
+   "name": "Supply Chain Ops",
+   "description": "Operations reports from Domo and ThoughtSpot, consolidating on Microsoft.",
+   "runMode": "Review each stage",
+   "targetConnection": "Finance (Prod)",
+   "reports": [
+    {
+     "job": "JOB-2026-0104-01",
+     "name": "Inventory Health",
+     "from": "do",
+     "to": "fb",
+     "status": "Failed",
+     "tone": "bad",
+     "stage": "Pre-check: source returned 401",
+     "ok": 0,
+     "not": 0,
+     "todo": 14,
+     "changes": 0,
+     "tests": "—",
+     "when": "3h ago"
+    },
+    {
+     "job": "JOB-2026-0105-03",
+     "name": "Customer 360",
+     "from": "ts",
+     "to": "pb",
+     "status": "Waiting for you",
+     "tone": "run",
+     "stage": "Microsoft sign-in",
+     "ok": 21,
+     "not": 1,
+     "todo": 0,
+     "changes": 2,
+     "tests": "—",
+     "when": "2h ago"
+    },
+    {
+     "job": "JOB-2026-0116-01",
+     "name": "Supplier Scorecard",
+     "from": "do",
+     "to": "fb",
+     "status": "Not started",
+     "tone": "idle",
+     "stage": "—",
+     "ok": 0,
+     "not": 0,
+     "todo": 6,
+     "changes": 0,
+     "tests": "—",
+     "when": "Nov 17"
+    },
+    {
+     "job": "JOB-2026-0117-01",
+     "name": "Logistics",
+     "from": "do",
+     "to": "fb",
+     "status": "Not started",
+     "tone": "idle",
+     "stage": "—",
+     "ok": 0,
+     "not": 0,
+     "todo": 5,
+     "changes": 0,
+     "tests": "—",
+     "when": "Nov 17"
+    },
+    {
+     "job": "JOB-2026-0118-01",
+     "name": "Warehouse KPIs",
+     "from": "ts",
+     "to": "pb",
+     "status": "Not started",
+     "tone": "idle",
+     "stage": "—",
+     "ok": 0,
+     "not": 0,
+     "todo": 5,
+     "changes": 0,
+     "tests": "—",
+     "when": "Nov 17"
+    }
+   ]
+  },
+  {
+   "id": "PRJ-2026-0002",
+   "name": "Customer 360 Pilot",
+   "description": "Pilot of four Tableau workbooks. Not analysed yet.",
+   "runMode": "Review each stage",
+   "targetConnection": "Sales (Dev)",
+   "reports": [
+    {
+     "job": "JOB-2026-0091-01",
+     "name": "Customer Overview",
+     "from": "tb",
+     "to": "pb",
+     "status": "Not started",
+     "tone": "idle",
+     "stage": "—",
+     "ok": 0,
+     "not": 0,
+     "todo": 0,
+     "changes": 0,
+     "tests": "—",
+     "when": "Nov 14"
+    },
+    {
+     "job": "JOB-2026-0092-01",
+     "name": "Customer Segments",
+     "from": "tb",
+     "to": "pb",
+     "status": "Not started",
+     "tone": "idle",
+     "stage": "—",
+     "ok": 0,
+     "not": 0,
+     "todo": 0,
+     "changes": 0,
+     "tests": "—",
+     "when": "Nov 14"
+    },
+    {
+     "job": "JOB-2026-0093-01",
+     "name": "Retention",
+     "from": "tb",
+     "to": "pb",
+     "status": "Not started",
+     "tone": "idle",
+     "stage": "—",
+     "ok": 0,
+     "not": 0,
+     "todo": 0,
+     "changes": 0,
+     "tests": "—",
+     "when": "Nov 14"
+    },
+    {
+     "job": "JOB-2026-0094-01",
+     "name": "Support Tickets",
+     "from": "tb",
+     "to": "pb",
+     "status": "Not started",
+     "tone": "idle",
+     "stage": "—",
+     "ok": 0,
+     "not": 0,
+     "todo": 0,
+     "changes": 0,
+     "tests": "—",
+     "when": "Nov 14"
+    }
+   ]
+  }
+ ],
+ "connections": [
+  {
+   "id": "c1",
+   "kind": "bi",
+   "tool": "ql",
+   "name": "Acme Qlik Cloud (EU)",
+   "host": "acme.eu.qlikcloud.com",
+   "auth": "API key",
+   "secretSet": true,
+   "state": "ok",
+   "stateText": "Validated",
+   "found": "42 apps",
+   "usedBy": 9,
+   "checked": "2h ago",
+   "note": "Analytics team’s production tenant",
+   "checks": [
+    {
+     "name": "Qlik Cloud sign-in",
+     "state": "ok",
+     "detail": "Signed in as svc-bi-migrator."
+    },
+    {
+     "name": "Engine reachable",
+     "state": "ok",
+     "detail": "Engine 12.2155.0 answered from this computer."
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "kind": "bi",
+   "tool": "ql",
+   "name": "Northwind Sandbox",
+   "host": "northwind-dev.eu.qlikcloud.com",
+   "auth": "API key",
+   "secretSet": true,
+   "state": "fail",
+   "stateText": "Will not sign in",
+   "found": "12 apps",
+   "usedBy": 0,
+   "checked": "yesterday",
+   "checks": [
+    {
+     "name": "Qlik Cloud sign-in",
+     "state": "fail",
+     "detail": "The tenant returned 401: the API key has expired or was revoked. Generate a new key under Profile settings → API keys and paste it here."
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "kind": "bi",
+   "tool": "tb",
+   "name": "acme · Tableau Cloud",
+   "host": "https://prod-uk-a.online.tableau.com/#/site/acme",
+   "auth": "Personal access token",
+   "secretSet": true,
+   "state": "ok",
+   "stateText": "Validated",
+   "found": "128 workbooks",
+   "usedBy": 6,
+   "checked": "1h ago",
+   "checks": [
+    {
+     "name": "Tableau sign-in",
+     "state": "ok",
+     "detail": "Signed in with token “bi-migrator”; it expires in 11 days."
+    },
+    {
+     "name": "Can publish",
+     "state": "ok",
+     "detail": "Creator role on project “Migrated”."
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "kind": "bi",
+   "tool": "pb",
+   "name": "Finance (Prod)",
+   "host": "Finance (Prod)",
+   "auth": "Microsoft sign-in",
+   "secretSet": false,
+   "state": "ok",
+   "stateText": "Validated",
+   "found": "64 reports",
+   "usedBy": 11,
+   "checked": "Today 08:39",
+   "checks": [
+    {
+     "name": "Microsoft sign-in",
+     "state": "ok",
+     "detail": "Token valid for 54 more minutes; it refreshes on its own."
+    },
+    {
+     "name": "Workspace role",
+     "state": "ok",
+     "detail": "Contributor: can create semantic models and reports."
+    }
+   ]
+  },
+  {
+   "id": "c5",
+   "kind": "bi",
+   "tool": "pb",
+   "name": "Sales (Dev)",
+   "host": "Sales (Dev)",
+   "auth": "Microsoft sign-in",
+   "secretSet": false,
+   "state": "untested",
+   "stateText": "Not validated",
+   "usedBy": 1,
+   "checked": "never",
+   "checks": []
+  },
+  {
+   "id": "c6",
+   "kind": "bi",
+   "tool": "lk",
+   "name": "Acme Looker",
+   "host": "https://acme.cloud.looker.com",
+   "auth": "API client ID and secret",
+   "secretSet": true,
+   "state": "ok",
+   "stateText": "Validated",
+   "found": "57 dashboards",
+   "usedBy": 3,
+   "checked": "3h ago",
+   "checks": [
+    {
+     "name": "Looker API",
+     "state": "ok",
+     "detail": "API 4.0 answered; the client can read LookML projects."
+    }
+   ]
+  },
+  {
+   "id": "c7",
+   "kind": "bi",
+   "tool": "ts",
+   "name": "Acme ThoughtSpot",
+   "host": "https://acme.thoughtspot.cloud",
+   "auth": "Secret key (trusted auth)",
+   "secretSet": true,
+   "state": "ok",
+   "stateText": "Validated",
+   "found": "23 Liveboards",
+   "usedBy": 2,
+   "checked": "2h ago",
+   "checks": [
+    {
+     "name": "ThoughtSpot sign-in",
+     "state": "ok",
+     "detail": "Trusted auth token issued for svc-bi-migrator."
+    }
+   ]
+  },
+  {
+   "id": "c8",
+   "kind": "bi",
+   "tool": "do",
+   "name": "Acme Domo",
+   "host": "acme.domo.com",
+   "auth": "API client ID and secret",
+   "secretSet": true,
+   "state": "fail",
+   "stateText": "Will not sign in",
+   "usedBy": 4,
+   "checked": "3h ago",
+   "checks": [
+    {
+     "name": "Domo API",
+     "state": "fail",
+     "detail": "Returned 401. The client is missing the “data” scope. Add it in Domo under Admin → Authentication → Client, then check again."
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "kind": "bi",
+   "tool": "om",
+   "name": "Acme Omni",
+   "host": "https://acme.omniapp.co",
+   "auth": "API key",
+   "secretSet": true,
+   "state": "ok",
+   "stateText": "Validated",
+   "found": "19 dashboards",
+   "usedBy": 2,
+   "checked": "yesterday",
+   "checks": [
+    {
+     "name": "Omni API",
+     "state": "ok",
+     "detail": "Signed in; can push to model branches."
+    }
+   ]
+  },
+  {
+   "id": "d1",
+   "kind": "db",
+   "dbType": "SQL Server",
+   "name": "SalesDW",
+   "host": "sql-prod-02 / SalesDW",
+   "auth": "SQL login",
+   "secretSet": true,
+   "state": "ok",
+   "stateText": "Reachable",
+   "usedBy": 7,
+   "checked": "3h ago",
+   "checks": [
+    {
+     "name": "Server reachable",
+     "state": "ok",
+     "detail": "Answered on port 1433."
+    },
+    {
+     "name": "Can read",
+     "state": "ok",
+     "detail": "SELECT on dbo.FactSales and dbo.DimCustomer."
+    }
+   ]
+  },
+  {
+   "id": "d2",
+   "kind": "db",
+   "dbType": "Snowflake",
+   "name": "Snowflake_DW",
+   "host": "acme.eu-west-1 / SALES_DW",
+   "auth": "Key pair",
+   "secretSet": true,
+   "state": "ok",
+   "stateText": "Reachable",
+   "usedBy": 5,
+   "checked": "3h ago",
+   "checks": [
+    {
+     "name": "Account reachable",
+     "state": "ok",
+     "detail": "Warehouse BI_WH resumed and answered."
+    },
+    {
+     "name": "Role can read",
+     "state": "ok",
+     "detail": "BI_READER sees SALES_DW.PUBLIC (RETURNS has no rows)."
+    }
+   ]
+  },
+  {
+   "id": "d3",
+   "kind": "db",
+   "dbType": "SQL Server",
+   "name": "SQL_CRM",
+   "host": "crm-sql01.corp.local / CRM",
+   "auth": "Windows sign-in",
+   "secretSet": false,
+   "state": "fail",
+   "stateText": "Not reachable",
+   "usedBy": 1,
+   "checked": "yesterday",
+   "checks": [
+    {
+     "name": "Server reachable",
+     "state": "fail",
+     "detail": "Did not answer on port 1433 within 10 seconds. Check the server name, or that this computer is on the corporate network or VPN."
+    }
+   ]
+  }
+ ],
+ "libraryTests": [
+  {
+   "id": "lt1",
+   "name": "Totals by region match",
+   "kind": "Data",
+   "check": "Clear all filters, then compare total sales for every region in the source and the target.",
+   "tolerance": "± 0.5%",
+   "appliesTo": "all",
+   "runs": "After publish",
+   "enabled": true,
+   "last": {
+    "pass": 5,
+    "fail": 1
+   }
+  },
+  {
+   "id": "lt2",
+   "name": "Every page looks alike",
+   "kind": "Look",
+   "check": "Screenshot each page with no filters and compare it with the matching source sheet or dashboard.",
+   "tolerance": "≥ 95% similar",
+   "appliesTo": "all",
+   "runs": "After publish",
+   "enabled": true,
+   "last": {
+    "pass": 4,
+    "fail": 2
+   }
+  },
+  {
+   "id": "lt3",
+   "name": "West sales rep sees only West",
+   "kind": "Security",
+   "check": "Sign in as the test user in the West sales group and check that every visual shows only Region = West.",
+   "tolerance": "exact",
+   "appliesTo": [
+    "JOB-2026-0112-01",
+    "JOB-2026-0108-01"
+   ],
+   "runs": "After publish",
+   "enabled": true,
+   "last": {
+    "pass": 1,
+    "fail": 0
+   }
+  },
+  {
+   "id": "lt4",
+   "name": "Date range: last 12 months",
+   "kind": "Data",
+   "check": "Set the date filter to the last 12 months and compare monthly totals and the number of months.",
+   "tolerance": "± 0.5%",
+   "appliesTo": [
+    "JOB-2026-0112-01",
+    "JOB-2026-0105-03"
+   ],
+   "runs": "Nightly",
+   "enabled": true,
+   "last": {
+    "pass": 2,
+    "fail": 0
+   }
+  },
+  {
+   "id": "lt5",
+   "name": "Top N keeps the same order",
+   "kind": "Behaviour",
+   "check": "Set Top N to 5 on every top-customers table and compare the names and their order.",
+   "tolerance": "exact",
+   "appliesTo": [
+    "JOB-2026-0112-01",
+    "JOB-2026-0098-02"
+   ],
+   "runs": "After publish",
+   "enabled": true,
+   "last": {
+    "pass": 2,
+    "fail": 0
+   }
+  },
+  {
+   "id": "lt6",
+   "name": "Fiscal year starts in April",
+   "kind": "Data",
+   "check": "Pick fiscal year 2026 and check that it covers 1 April 2026 to 31 March 2027 in both tools.",
+   "tolerance": "exact",
+   "appliesTo": [
+    "JOB-2026-0108-01"
+   ],
+   "runs": "Manually",
+   "enabled": false,
+   "last": null
+  }
+ ],
+ "settings": {
+  "runMode": "Review each stage",
+  "gates": {
+   "Pre-check": true,
+   "Semantic model": true,
+   "Visuals and pages": true,
+   "Validation": true,
+   "Publish": true
+  },
+  "onUnconvertible": "placeholder",
+  "numberTolerance": "± 0.5%",
+  "lookAlike": 95,
+  "refineRounds": 2,
+  "migrationModel": "Claude Opus 5.5",
+  "testModel": "Claude Sonnet 5.5",
+  "maxTurns": 40,
+  "agentSees": "samples",
+  "keepDays": 30,
+  "outputFolder": "~/BI Migrator/projects",
+  "dateFormat": "locale",
+  "notifyGate": true,
+  "notifyTestFail": true,
+  "notifyPublish": false
+ },
+ "activity": [
+  {
+   "at": "2026-11-26T13:25:18.824Z",
+   "actor": {
+    "kind": "system",
+    "name": "BI Migrator"
+   },
+   "type": "approval",
+   "job": "JOB-2026-0112-01",
+   "migration": "Sales Analysis",
+   "text": "stopped at the Semantic model gate for review",
+   "detail": "Built in 94.6 s · 3 issues · 6/7 tables loaded · 7/8 measures returning",
+   "id": 23
+  },
+  {
+   "at": "2026-11-26T13:23:18.824Z",
+   "actor": {
+    "kind": "agent",
+    "name": "Migration agent"
+   },
+   "type": "agent",
+   "job": "JOB-2026-0112-01",
+   "migration": "Sales Analysis",
+   "text": "planned a change for the next re-run",
+   "detail": "Calendar[MonthStart]: Text → Date\nRolling 3M Sales: regenerate",
+   "id": 22
+  },
+  {
+   "at": "2026-11-26T13:22:18.824Z",
+   "actor": {
+    "kind": "person",
+    "name": "You"
+   },
+   "type": "agent",
+   "job": "JOB-2026-0112-01",
+   "migration": "Sales Analysis",
+   "text": "asked the agent: “Cast Calendar[MonthStart] to a date and regenerate Rolling 3M Sales.”",
+   "id": 21
+  },
+  {
+   "at": "2026-11-26T13:20:18.824Z",
+   "actor": {
+    "kind": "agent",
+    "name": "Migration agent"
+   },
+   "type": "agent",
+   "job": "JOB-2026-0112-01",
+   "migration": "Sales Analysis",
+   "text": "repaired Avg Order Value and proved it against the app",
+   "detail": "Before: DIVIDE(SUM(Sales[Sales]), COUNTROWS(Sales))\nAfter:  DIVIDE(SUM(Sales[Sales]), DISTINCTCOUNT(Sales[OrderID]))\nReturns 412.37, the same as Qlik.",
+   "id": 20
+  },
+  {
+   "at": "2026-11-26T13:18:18.824Z",
+   "actor": {
+    "kind": "system",
+    "name": "BI Migrator"
+   },
+   "type": "run",
+   "job": "JOB-2026-0112-01",
+   "migration": "Sales Analysis",
+   "text": "ran the Semantic model stage",
+   "detail": "10 files written · 1,272,903 rows loaded · Returns loaded no rows",
+   "id": 19
+  },
+  {
+   "at": "2026-11-26T13:16:18.824Z",
+   "actor": {
+    "kind": "person",
+    "name": "You"
+   },
+   "type": "approval",
+   "job": "JOB-2026-0112-01",
+   "migration": "Sales Analysis",
+   "text": "approved the Pre-check gate",
+   "id": 18
+  },
+  {
+   "at": "2026-11-26T13:14:18.824Z",
+   "actor": {
+    "kind": "system",
+    "name": "BI Migrator"
+   },
+   "type": "run",
+   "job": "JOB-2026-0112-01",
+   "migration": "Sales Analysis",
+   "text": "ran Pre-check: sources reachable, 6 of 6 data sources found",
+   "id": 17
+  },
+  {
+   "at": "2026-11-26T13:12:18.824Z",
+   "actor": {
+    "kind": "person",
+    "name": "You"
+   },
+   "type": "change",
+   "job": "JOB-2026-0112-01",
+   "migration": "Sales Analysis",
+   "text": "left the sheet “Scratch” out of scope (with its 4 objects)",
+   "id": 16
+  },
+  {
+   "at": "2026-11-26T12:54:18.824Z",
+   "actor": {
+    "kind": "agent",
+    "name": "Test agent"
+   },
+   "type": "test",
+   "job": "JOB-2026-0112-01",
+   "migration": "Sales Analysis",
+   "text": "ran “Region West, Category Technology: Sales by Month”: 1 difference",
+   "detail": "Nov: Qlik 81,092.77 · Power BI 76,410.25 · −5.77%\nOrder Date is local time in Qlik and UTC in the model.",
+   "id": 14
+  },
+  {
+   "at": "2026-11-26T12:53:18.824Z",
+   "actor": {
+    "kind": "agent",
+    "name": "Test agent"
+   },
+   "type": "test",
+   "job": "JOB-2026-0112-01",
+   "migration": "Sales Analysis",
+   "text": "ran “Top N = 5 on Top customers”: passed",
+   "id": 13
+  },
+  {
+   "at": "2026-11-26T12:26:18.824Z",
+   "actor": {
+    "kind": "agent",
+    "name": "Test agent"
+   },
+   "type": "test",
+   "job": "JOB-2026-0108-01",
+   "migration": "Regional P&L",
+   "text": "ran library test “Totals by region match”: failed in 1 region",
+   "detail": "EMEA: Power BI 1,204,330.10 · Tableau 1,198,744.02 · −0.46% (tolerance ± 0.5% passed)\nAPAC: Tableau returned no rows for Q4",
+   "id": 12
+  },
+  {
+   "at": "2026-11-26T11:26:18.824Z",
+   "actor": {
+    "kind": "system",
+    "name": "BI Migrator"
+   },
+   "type": "setup",
+   "job": "JOB-2026-0105-03",
+   "migration": "Customer 360",
+   "text": "is waiting for a Microsoft sign-in to the target workspace",
+   "id": 11
+  },
+  {
+   "at": "2026-11-26T10:26:18.824Z",
+   "actor": {
+    "kind": "system",
+    "name": "BI Migrator"
+   },
+   "type": "run",
+   "job": "JOB-2026-0104-01",
+   "migration": "Inventory Health",
+   "text": "Pre-check failed: Domo returned 401",
+   "detail": "The API client is missing the “data” scope.",
+   "id": 10
+  },
+  {
+   "at": "2026-11-26T10:21:18.824Z",
+   "actor": {
+    "kind": "person",
+    "name": "You"
+   },
+   "type": "setup",
+   "text": "added the connection “Acme Domo”",
+   "id": 9
+  },
+  {
+   "at": "2026-11-25T17:26:18.824Z",
+   "actor": {
+    "kind": "person",
+    "name": "You"
+   },
+   "type": "publish",
+   "job": "JOB-2026-0098-02",
+   "migration": "Executive KPIs",
+   "text": "approved the Publish gate; published to Acme Omni",
+   "detail": "Branch: migrated/executive-kpis · 3 dashboards · 32 views",
+   "id": 8
+  },
+  {
+   "at": "2026-11-25T16:26:18.824Z",
+   "actor": {
+    "kind": "person",
+    "name": "You"
+   },
+   "type": "publish",
+   "job": "JOB-2026-0111-01",
+   "migration": "Sales Targets",
+   "text": "approved the Publish gate; published to Finance (Prod)",
+   "id": 7
+  },
+  {
+   "at": "2026-11-25T15:26:18.824Z",
+   "actor": {
+    "kind": "agent",
+    "name": "Migration agent"
+   },
+   "type": "agent",
+   "job": "JOB-2026-0111-01",
+   "migration": "Sales Targets",
+   "text": "chose Clustered bar for “Target by Rep” (closest to the Qlik bar chart)",
+   "id": 6
+  },
+  {
+   "at": "2026-11-25T11:26:18.824Z",
+   "actor": {
+    "kind": "person",
+    "name": "You"
+   },
+   "type": "setup",
+   "text": "added the skill “Acme finance naming”",
+   "id": 5
+  },
+  {
+   "at": "2026-11-25T10:26:18.824Z",
+   "actor": {
+    "kind": "person",
+    "name": "You"
+   },
+   "type": "setup",
+   "text": "added the library test “Fiscal year starts in April” (Regional P&L)",
+   "id": 4
+  },
+  {
+   "at": "2026-11-24T11:26:18.824Z",
+   "actor": {
+    "kind": "person",
+    "name": "You"
+   },
+   "type": "change",
+   "job": "JOB-2026-0107-01",
+   "migration": "Cash Flow",
+   "text": "ticked “Set the data source credentials in the Power BI service”",
+   "id": 3
+  },
+  {
+   "at": "2026-11-24T09:26:18.824Z",
+   "actor": {
+    "kind": "person",
+    "name": "You"
+   },
+   "type": "publish",
+   "job": "JOB-2026-0107-01",
+   "migration": "Cash Flow",
+   "text": "approved the Publish gate; published to Finance (Prod)",
+   "id": 2
+  },
+  {
+   "at": "2026-11-23T13:26:18.824Z",
+   "actor": {
+    "kind": "person",
+    "name": "You"
+   },
+   "type": "setup",
+   "text": "created the project “Executive KPIs”",
+   "id": 1
+  }
+ ]
+}

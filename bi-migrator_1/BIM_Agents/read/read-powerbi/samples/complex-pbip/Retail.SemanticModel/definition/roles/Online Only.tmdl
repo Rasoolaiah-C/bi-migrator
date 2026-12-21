@@ -1,0 +1,4 @@
+role 'Online Only'
+	modelPermission: read
+
+	tablePermission Sales = Sales[Channel] = "Online" && [Total Sales] > 0

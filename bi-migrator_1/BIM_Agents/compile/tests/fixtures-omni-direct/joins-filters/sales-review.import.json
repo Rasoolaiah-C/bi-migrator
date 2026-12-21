@@ -1,0 +1,58 @@
+{
+  "exportVersion": "0.1",
+  "document": { "name": "Sales Review", "identifier": "sales-review" },
+  "workbookModel": {},
+  "dashboard": {
+    "metadata": {
+      "layouts": { "lg": [
+        { "i": "k1", "x": 0, "y": 0, "w": 6, "h": 4 }, { "i": "k2", "x": 6, "y": 0, "w": 6, "h": 4 },
+        { "i": "c1", "x": 12, "y": 0, "w": 12, "h": 8 }, { "i": "t1", "x": 0, "y": 8, "w": 12, "h": 10 },
+        { "i": "p1", "x": 12, "y": 8, "w": 12, "h": 10 }, { "i": "s1", "x": 0, "y": 18, "w": 12, "h": 8 },
+        { "i": "r1", "x": 12, "y": 18, "w": 12, "h": 8 }, { "i": "m1", "x": 0, "y": 26, "w": 24, "h": 3 },
+        { "i": "q1", "x": 0, "y": 29, "w": 12, "h": 6 } ] },
+      "tileFilterMap": {
+        "k1": { "region": "regions.name", "shipped": "order_lines.ship_date[date]" },
+        "c1": { "region": "regions.name", "shipped": "order_lines.ship_date[date]" },
+        "t1": { "region": "regions.name" },
+        "p1": { "region": "regions.name" }
+      }
+    },
+    "queryPresentationCollection": {
+      "filterOrder": ["region", "shipped"],
+      "queryPresentationCollectionMemberships": [
+        { "queryPresentation": { "id": "k1", "name": "Revenue", "topicName": "order_lines",
+          "query": { "table": "order_lines", "fields": ["order_lines.revenue"], "filters": {}, "sorts": [], "limit": 1, "pivots": [], "calculations": [], "join_paths_from_topic_name": "order_lines" },
+          "visConfig": { "chartType": "kpi" } } },
+        { "queryPresentation": { "id": "k2", "name": "Revenue vs target", "topicName": "order_lines",
+          "query": { "table": "order_lines", "fields": ["order_lines.revenue_vs_target", "targets.total_target"], "filters": {}, "sorts": [], "limit": 1, "pivots": [], "calculations": [], "join_paths_from_topic_name": "order_lines" },
+          "visConfig": { "chartType": "kpi" } } },
+        { "queryPresentation": { "id": "c1", "name": "Revenue by region", "topicName": "order_lines",
+          "query": { "table": "order_lines", "fields": ["order_lines.region_name", "order_lines.revenue", "order_lines.discount_share"],
+            "filters": { "order_lines.status": { "not": ["CANCELLED"] }, "order_lines.ship_date": { "between": ["2024-01-01", "2024-06-30"] } },
+            "sorts": [{ "column_name": "order_lines.revenue", "sort_descending": true }], "limit": 10, "pivots": [], "calculations": [], "join_paths_from_topic_name": "order_lines" },
+          "visConfig": { "chartType": "column" } } },
+        { "queryPresentation": { "id": "t1", "name": "Weekly detail", "topicName": "order_lines",
+          "query": { "table": "order_lines", "fields": ["order_lines.ship_date[week]", "shipments.carrier_label", "order_lines.units", "order_lines.aov", "shipments.shipment_count", "order_lines.shipping_per_order"],
+            "filters": { "order_lines.revenue": { "greater_than": 0 } }, "sorts": [{ "column_name": "order_lines.ship_date[week]", "sort_descending": false }], "limit": 500, "pivots": [],
+            "calculations": [{ "field": "calc_1", "label": "Units WoW", "expression": "${order_lines.units} - offset(${order_lines.units}, 1)" }], "join_paths_from_topic_name": "order_lines" },
+          "visConfig": { "chartType": "table" } } },
+        { "queryPresentation": { "id": "p1", "name": "Status by month", "topicName": "order_lines",
+          "query": { "table": "order_lines", "fields": ["order_lines.status_group", "order_lines.ship_date[month]", "order_lines.big_line_revenue"], "filters": { "order_lines.ship_date[date]": { "kind": "last", "value": 90, "unit": "day" } },
+            "sorts": [], "limit": 500, "pivots": ["order_lines.ship_date[month]"], "calculations": [], "join_paths_from_topic_name": "order_lines" },
+          "visConfig": { "chartType": "table" } } },
+        { "queryPresentation": { "id": "s1", "name": "Shipments by carrier", "topicName": "shipments_only",
+          "query": { "table": "shipments", "fields": ["shipments.carrier", "shipments.shipment_count", "shipments.total_freight"], "filters": {}, "sorts": [], "limit": 500, "pivots": [], "calculations": [] },
+          "visConfig": { "chartType": "barStacked" } } },
+        { "queryPresentation": { "id": "r1", "name": "Regional LOD", "topicName": "order_lines",
+          "query": { "table": "order_lines", "fields": ["order_lines.region_code", "order_lines.region_revenue", "order_lines.avg_order_revenue", "regions.region_count"], "filters": {}, "sorts": [], "limit": 500, "pivots": [], "calculations": [], "join_paths_from_topic_name": "order_lines" },
+          "visConfig": { "chartType": "areaStacked" } } },
+        { "queryPresentation": { "id": "m1", "name": "About", "type": "markdown", "markdown": "**Sales review** - revenue net of discounts", "visConfig": { "chartType": "markdown" } } },
+        { "queryPresentation": { "id": "q1", "name": "Raw SQL", "isSql": true, "query": { "table": "order_lines", "fields": [], "userEditedSQL": "select 1" }, "visConfig": { "chartType": "table" } } }
+      ]
+    }
+  },
+  "filterConfig": {
+    "region": { "type": "string", "label": "Region", "field": "regions.name", "default": { "is": ["West"] } },
+    "shipped": { "type": "date", "label": "Shipped", "field": "order_lines.ship_date" }
+  }
+}

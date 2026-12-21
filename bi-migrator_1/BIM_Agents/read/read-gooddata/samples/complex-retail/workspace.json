@@ -1,0 +1,2603 @@
+{
+ "ldm": {
+  "datasets": [
+   {
+    "id": "customer",
+    "title": "Customer",
+    "description": "",
+    "dataSourceTableId": {
+     "dataSourceId": "demo-snowflake",
+     "id": "CUSTOMER_DIM",
+     "type": "dataSource"
+    },
+    "attributes": [
+     {
+      "id": "customer",
+      "title": "Customer",
+      "description": "",
+      "sourceColumn": "CUSTOMER_KEY",
+      "sourceColumnDataType": "INT",
+      "labels": [
+       {
+        "id": "customer.name",
+        "title": "Customer",
+        "description": "",
+        "sourceColumn": "CUSTOMER_KEY",
+        "sourceColumnDataType": "INT",
+        "valueType": "TEXT"
+       }
+      ]
+     },
+     {
+      "id": "customer_name",
+      "title": "Customer Name",
+      "description": "",
+      "sourceColumn": "CUSTOMER_NAME",
+      "sourceColumnDataType": "STRING",
+      "labels": [
+       {
+        "id": "customer_name.name",
+        "title": "Customer Name",
+        "description": "",
+        "sourceColumn": "CUSTOMER_NAME",
+        "sourceColumnDataType": "STRING",
+        "valueType": "TEXT"
+       }
+      ]
+     },
+     {
+      "id": "region",
+      "title": "Region",
+      "description": "",
+      "sourceColumn": "REGION",
+      "sourceColumnDataType": "STRING",
+      "labels": [
+       {
+        "id": "region.name",
+        "title": "Region",
+        "description": "",
+        "sourceColumn": "REGION",
+        "sourceColumnDataType": "STRING",
+        "valueType": "TEXT"
+       }
+      ]
+     },
+     {
+      "id": "state",
+      "title": "State",
+      "description": "",
+      "sourceColumn": "STATE",
+      "sourceColumnDataType": "STRING",
+      "labels": [
+       {
+        "id": "state.name",
+        "title": "State",
+        "description": "",
+        "sourceColumn": "STATE",
+        "sourceColumnDataType": "STRING",
+        "valueType": "TEXT"
+       }
+      ]
+     },
+     {
+      "id": "segment",
+      "title": "Segment",
+      "description": "",
+      "sourceColumn": "SEGMENT",
+      "sourceColumnDataType": "STRING",
+      "labels": [
+       {
+        "id": "segment.name",
+        "title": "Segment",
+        "description": "",
+        "sourceColumn": "SEGMENT",
+        "sourceColumnDataType": "STRING",
+        "valueType": "TEXT"
+       }
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "lifetime_revenue",
+      "title": "Lifetime Revenue",
+      "description": "",
+      "sourceColumn": "LIFETIME_REVENUE",
+      "sourceColumnDataType": "NUMERIC"
+     }
+    ],
+    "aggregatedFacts": [],
+    "grain": [
+     {
+      "id": "customer",
+      "type": "attribute"
+     }
+    ],
+    "references": []
+   },
+   {
+    "id": "product",
+    "title": "Product",
+    "description": "",
+    "dataSourceTableId": {
+     "dataSourceId": "demo-snowflake",
+     "id": "PRODUCT_DIM",
+     "type": "dataSource"
+    },
+    "attributes": [
+     {
+      "id": "product",
+      "title": "Product",
+      "description": "",
+      "sourceColumn": "PRODUCT_KEY",
+      "sourceColumnDataType": "INT",
+      "labels": [
+       {
+        "id": "product.name",
+        "title": "Product",
+        "description": "",
+        "sourceColumn": "PRODUCT_KEY",
+        "sourceColumnDataType": "INT",
+        "valueType": "TEXT"
+       }
+      ]
+     },
+     {
+      "id": "product_name",
+      "title": "Product Name",
+      "description": "",
+      "sourceColumn": "PRODUCT_NAME",
+      "sourceColumnDataType": "STRING",
+      "labels": [
+       {
+        "id": "product_name.name",
+        "title": "Product Name",
+        "description": "",
+        "sourceColumn": "PRODUCT_NAME",
+        "sourceColumnDataType": "STRING",
+        "valueType": "TEXT"
+       }
+      ]
+     },
+     {
+      "id": "category",
+      "title": "Category",
+      "description": "",
+      "sourceColumn": "CATEGORY",
+      "sourceColumnDataType": "STRING",
+      "labels": [
+       {
+        "id": "category.name",
+        "title": "Category",
+        "description": "",
+        "sourceColumn": "CATEGORY",
+        "sourceColumnDataType": "STRING",
+        "valueType": "TEXT"
+       }
+      ]
+     },
+     {
+      "id": "sub_category",
+      "title": "Sub Category",
+      "description": "",
+      "sourceColumn": "SUB_CATEGORY",
+      "sourceColumnDataType": "STRING",
+      "labels": [
+       {
+        "id": "sub_category.name",
+        "title": "Sub Category",
+        "description": "",
+        "sourceColumn": "SUB_CATEGORY",
+        "sourceColumnDataType": "STRING",
+        "valueType": "TEXT"
+       }
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "list_price",
+      "title": "List Price",
+      "description": "",
+      "sourceColumn": "LIST_PRICE",
+      "sourceColumnDataType": "NUMERIC"
+     }
+    ],
+    "aggregatedFacts": [],
+    "grain": [
+     {
+      "id": "product",
+      "type": "attribute"
+     }
+    ],
+    "references": []
+   },
+   {
+    "id": "order",
+    "title": "Order",
+    "description": "",
+    "dataSourceTableId": {
+     "dataSourceId": "demo-snowflake",
+     "id": "ORDER_FACT",
+     "type": "dataSource"
+    },
+    "attributes": [
+     {
+      "id": "order",
+      "title": "Order",
+      "description": "",
+      "sourceColumn": "ORDER_ID",
+      "sourceColumnDataType": "STRING",
+      "labels": [
+       {
+        "id": "order.name",
+        "title": "Order",
+        "description": "",
+        "sourceColumn": "ORDER_ID",
+        "sourceColumnDataType": "STRING",
+        "valueType": "TEXT"
+       }
+      ]
+     },
+     {
+      "id": "status",
+      "title": "Status",
+      "description": "",
+      "sourceColumn": "ORDER_STATUS",
+      "sourceColumnDataType": "STRING",
+      "labels": [
+       {
+        "id": "status.name",
+        "title": "Status",
+        "description": "",
+        "sourceColumn": "ORDER_STATUS",
+        "sourceColumnDataType": "STRING",
+        "valueType": "TEXT"
+       }
+      ]
+     },
+     {
+      "id": "channel",
+      "title": "Channel",
+      "description": "",
+      "sourceColumn": "ORDER_CHANNEL",
+      "sourceColumnDataType": "STRING",
+      "labels": [
+       {
+        "id": "channel.name",
+        "title": "Channel",
+        "description": "",
+        "sourceColumn": "ORDER_CHANNEL",
+        "sourceColumnDataType": "STRING",
+        "valueType": "TEXT"
+       }
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "net_revenue",
+      "title": "Net Revenue",
+      "description": "",
+      "sourceColumn": "NET_REVENUE",
+      "sourceColumnDataType": "NUMERIC"
+     },
+     {
+      "id": "net_profit",
+      "title": "Net Profit",
+      "description": "",
+      "sourceColumn": "NET_PROFIT",
+      "sourceColumnDataType": "NUMERIC"
+     },
+     {
+      "id": "quantity",
+      "title": "Quantity",
+      "description": "",
+      "sourceColumn": "QUANTITY_ORDERED",
+      "sourceColumnDataType": "NUMERIC"
+     },
+     {
+      "id": "discount_pct",
+      "title": "Discount Pct",
+      "description": "",
+      "sourceColumn": "DISCOUNT_PCT",
+      "sourceColumnDataType": "NUMERIC"
+     }
+    ],
+    "aggregatedFacts": [],
+    "grain": [
+     {
+      "id": "order",
+      "type": "attribute"
+     }
+    ],
+    "references": [
+     {
+      "identifier": {
+       "id": "customer",
+       "type": "dataset"
+      },
+      "multivalue": false,
+      "sources": [
+       {
+        "column": "CUSTOMER_KEY",
+        "dataType": "INT",
+        "target": {
+         "id": "customer",
+         "type": "attribute"
+        }
+       }
+      ]
+     },
+     {
+      "identifier": {
+       "id": "product",
+       "type": "dataset"
+      },
+      "multivalue": false,
+      "sources": [
+       {
+        "column": "PRODUCT_KEY",
+        "dataType": "INT",
+        "target": {
+         "id": "product",
+         "type": "attribute"
+        }
+       }
+      ]
+     },
+     {
+      "identifier": {
+       "id": "date",
+       "type": "dataset"
+      },
+      "multivalue": false,
+      "sources": [
+       {
+        "column": "ORDER_DATE_KEY",
+        "dataType": "DATE",
+        "target": {
+         "id": "date.day",
+         "type": "attribute"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "dateInstances": [
+   {
+    "id": "date",
+    "title": "Date",
+    "description": "",
+    "granularities": [
+     "DAY",
+     "WEEK",
+     "MONTH",
+     "QUARTER",
+     "YEAR"
+    ],
+    "granularitiesFormatting": {
+     "titleBase": "",
+     "titlePattern": "%titleBase - %granularityTitle"
+    }
+   }
+  ]
+ },
+ "analytics": {
+  "analyticalDashboardExtensions": [],
+  "analyticalDashboards": [
+   {
+    "id": "d_complex",
+    "title": "Complex Retail",
+    "content": {
+     "filterContextRef": {
+      "identifier": {
+       "id": "fc_complex",
+       "type": "filterContext"
+      }
+     },
+     "layout": {
+      "type": "IDashboardLayout",
+      "sections": [
+       {
+        "type": "IDashboardLayoutSection",
+        "header": {
+         "title": "Headline"
+        },
+        "items": [
+         {
+          "type": "IDashboardLayoutItem",
+          "size": {
+           "xl": {
+            "gridWidth": 3,
+            "gridHeight": 10
+           }
+          },
+          "widget": {
+           "type": "insight",
+           "insight": {
+            "identifier": {
+             "id": "i_kpi",
+             "type": "visualizationObject"
+            }
+           },
+           "title": "Net Revenue",
+           "ignoreDashboardFilters": [],
+           "drills": []
+          }
+         },
+         {
+          "type": "IDashboardLayoutItem",
+          "size": {
+           "xl": {
+            "gridWidth": 3,
+            "gridHeight": 10
+           }
+          },
+          "widget": {
+           "type": "insight",
+           "insight": {
+            "identifier": {
+             "id": "i_kpi_margin",
+             "type": "visualizationObject"
+            }
+           },
+           "title": "Margin %",
+           "ignoreDashboardFilters": [],
+           "drills": []
+          }
+         },
+         {
+          "type": "IDashboardLayoutItem",
+          "size": {
+           "xl": {
+            "gridWidth": 3,
+            "gridHeight": 10
+           }
+          },
+          "widget": {
+           "type": "kpi",
+           "title": "Orders",
+           "kpi": {
+            "metric": {
+             "identifier": {
+              "id": "m_order_count",
+              "type": "metric"
+             }
+            },
+            "comparisonType": "previousPeriod",
+            "comparisonDirection": "growIsGood"
+           }
+          }
+         },
+         {
+          "type": "IDashboardLayoutItem",
+          "size": {
+           "xl": {
+            "gridWidth": 3,
+            "gridHeight": 10
+           }
+          },
+          "widget": {
+           "type": "richText",
+           "content": "## Retail KPIs\nNet of returns."
+          }
+         }
+        ]
+       },
+       {
+        "type": "IDashboardLayoutSection",
+        "header": {
+         "title": "Trends"
+        },
+        "items": [
+         {
+          "type": "IDashboardLayoutItem",
+          "size": {
+           "xl": {
+            "gridWidth": 6,
+            "gridHeight": 22
+           }
+          },
+          "widget": {
+           "type": "insight",
+           "insight": {
+            "identifier": {
+             "id": "i_col",
+             "type": "visualizationObject"
+            }
+           },
+           "title": "Revenue by Category and Channel",
+           "ignoreDashboardFilters": [],
+           "drills": []
+          }
+         },
+         {
+          "type": "IDashboardLayoutItem",
+          "size": {
+           "xl": {
+            "gridWidth": 6,
+            "gridHeight": 22
+           }
+          },
+          "widget": {
+           "type": "insight",
+           "insight": {
+            "identifier": {
+             "id": "i_line",
+             "type": "visualizationObject"
+            }
+           },
+           "title": "Revenue and Margin by Month",
+           "ignoreDashboardFilters": [],
+           "drills": []
+          }
+         },
+         {
+          "type": "IDashboardLayoutItem",
+          "size": {
+           "xl": {
+            "gridWidth": 6,
+            "gridHeight": 22
+           }
+          },
+          "widget": {
+           "type": "insight",
+           "insight": {
+            "identifier": {
+             "id": "i_combo",
+             "type": "visualizationObject"
+            }
+           },
+           "title": "Revenue vs AOV",
+           "ignoreDashboardFilters": [],
+           "drills": []
+          }
+         },
+         {
+          "type": "IDashboardLayoutItem",
+          "size": {
+           "xl": {
+            "gridWidth": 6,
+            "gridHeight": 22
+           }
+          },
+          "widget": {
+           "type": "insight",
+           "insight": {
+            "identifier": {
+             "id": "i_area",
+             "type": "visualizationObject"
+            }
+           },
+           "title": "Completed revenue",
+           "ignoreDashboardFilters": [],
+           "drills": []
+          }
+         }
+        ]
+       },
+       {
+        "type": "IDashboardLayoutSection",
+        "header": {
+         "title": "Breakdowns"
+        },
+        "items": [
+         {
+          "type": "IDashboardLayoutItem",
+          "size": {
+           "xl": {
+            "gridWidth": 6,
+            "gridHeight": 22
+           }
+          },
+          "widget": {
+           "type": "insight",
+           "insight": {
+            "identifier": {
+             "id": "i_bar",
+             "type": "visualizationObject"
+            }
+           },
+           "title": "Orders by Region",
+           "ignoreDashboardFilters": [],
+           "drills": []
+          }
+         },
+         {
+          "type": "IDashboardLayoutItem",
+          "size": {
+           "xl": {
+            "gridWidth": 6,
+            "gridHeight": 22
+           }
+          },
+          "widget": {
+           "type": "insight",
+           "insight": {
+            "identifier": {
+             "id": "i_pie",
+             "type": "visualizationObject"
+            }
+           },
+           "title": "Channel mix",
+           "ignoreDashboardFilters": [],
+           "drills": []
+          }
+         },
+         {
+          "type": "IDashboardLayoutItem",
+          "size": {
+           "xl": {
+            "gridWidth": 6,
+            "gridHeight": 22
+           }
+          },
+          "widget": {
+           "type": "insight",
+           "insight": {
+            "identifier": {
+             "id": "i_donut",
+             "type": "visualizationObject"
+            }
+           },
+           "title": "Segment mix",
+           "ignoreDashboardFilters": [],
+           "drills": []
+          }
+         },
+         {
+          "type": "IDashboardLayoutItem",
+          "size": {
+           "xl": {
+            "gridWidth": 12,
+            "gridHeight": 30
+           }
+          },
+          "widget": {
+           "type": "insight",
+           "insight": {
+            "identifier": {
+             "id": "i_pivot",
+             "type": "visualizationObject"
+            }
+           },
+           "title": "Revenue by Region and Quarter",
+           "ignoreDashboardFilters": [],
+           "drills": []
+          }
+         },
+         {
+          "type": "IDashboardLayoutItem",
+          "size": {
+           "xl": {
+            "gridWidth": 12,
+            "gridHeight": 30
+           }
+          },
+          "widget": {
+           "type": "insight",
+           "insight": {
+            "identifier": {
+             "id": "i_table",
+             "type": "visualizationObject"
+            }
+           },
+           "title": "Top products",
+           "ignoreDashboardFilters": [],
+           "drills": []
+          }
+         }
+        ]
+       },
+       {
+        "type": "IDashboardLayoutSection",
+        "header": {
+         "title": "Advanced"
+        },
+        "items": [
+         {
+          "type": "IDashboardLayoutItem",
+          "size": {
+           "xl": {
+            "gridWidth": 6,
+            "gridHeight": 22
+           }
+          },
+          "widget": {
+           "type": "insight",
+           "insight": {
+            "identifier": {
+             "id": "i_scatter",
+             "type": "visualizationObject"
+            }
+           },
+           "title": "Price vs revenue",
+           "ignoreDashboardFilters": [],
+           "drills": []
+          }
+         },
+         {
+          "type": "IDashboardLayoutItem",
+          "size": {
+           "xl": {
+            "gridWidth": 6,
+            "gridHeight": 22
+           }
+          },
+          "widget": {
+           "type": "insight",
+           "insight": {
+            "identifier": {
+             "id": "i_bubble",
+             "type": "visualizationObject"
+            }
+           },
+           "title": "Bubble",
+           "ignoreDashboardFilters": [],
+           "drills": []
+          }
+         },
+         {
+          "type": "IDashboardLayoutItem",
+          "size": {
+           "xl": {
+            "gridWidth": 6,
+            "gridHeight": 22
+           }
+          },
+          "widget": {
+           "type": "insight",
+           "insight": {
+            "identifier": {
+             "id": "i_heat",
+             "type": "visualizationObject"
+            }
+           },
+           "title": "Orders heatmap",
+           "ignoreDashboardFilters": [],
+           "drills": []
+          }
+         },
+         {
+          "type": "IDashboardLayoutItem",
+          "size": {
+           "xl": {
+            "gridWidth": 6,
+            "gridHeight": 22
+           }
+          },
+          "widget": {
+           "type": "insight",
+           "insight": {
+            "identifier": {
+             "id": "i_tree",
+             "type": "visualizationObject"
+            }
+           },
+           "title": "Revenue treemap",
+           "ignoreDashboardFilters": [],
+           "drills": []
+          }
+         },
+         {
+          "type": "IDashboardLayoutItem",
+          "size": {
+           "xl": {
+            "gridWidth": 6,
+            "gridHeight": 22
+           }
+          },
+          "widget": {
+           "type": "insight",
+           "insight": {
+            "identifier": {
+             "id": "i_bullet",
+             "type": "visualizationObject"
+            }
+           },
+           "title": "Revenue vs LY",
+           "ignoreDashboardFilters": [],
+           "drills": []
+          }
+         },
+         {
+          "type": "IDashboardLayoutItem",
+          "size": {
+           "xl": {
+            "gridWidth": 6,
+            "gridHeight": 22
+           }
+          },
+          "widget": {
+           "type": "insight",
+           "insight": {
+            "identifier": {
+             "id": "i_pushpin",
+             "type": "visualizationObject"
+            }
+           },
+           "title": "Revenue by state",
+           "ignoreDashboardFilters": [],
+           "drills": []
+          }
+         },
+         {
+          "type": "IDashboardLayoutItem",
+          "size": {
+           "xl": {
+            "gridWidth": 6,
+            "gridHeight": 22
+           }
+          },
+          "widget": {
+           "type": "insight",
+           "insight": {
+            "identifier": {
+             "id": "i_repeater",
+             "type": "visualizationObject"
+            }
+           },
+           "title": "Customer cards",
+           "ignoreDashboardFilters": [],
+           "drills": []
+          }
+         },
+         {
+          "type": "IDashboardLayoutItem",
+          "size": {
+           "xl": {
+            "gridWidth": 6,
+            "gridHeight": 22
+           }
+          },
+          "widget": {
+           "type": "insight",
+           "insight": {
+            "identifier": {
+             "id": "i_funnel",
+             "type": "visualizationObject"
+            }
+           },
+           "title": "Status funnel",
+           "ignoreDashboardFilters": [],
+           "drills": []
+          }
+         },
+         {
+          "type": "IDashboardLayoutItem",
+          "size": {
+           "xl": {
+            "gridWidth": 6,
+            "gridHeight": 22
+           }
+          },
+          "widget": {
+           "type": "insight",
+           "insight": {
+            "identifier": {
+             "id": "i_share",
+             "type": "visualizationObject"
+            }
+           },
+           "title": "Region share",
+           "ignoreDashboardFilters": [],
+           "drills": []
+          }
+         },
+         {
+          "type": "IDashboardLayoutItem",
+          "size": {
+           "xl": {
+            "gridWidth": 6,
+            "gridHeight": 22
+           }
+          },
+          "widget": {
+           "type": "insight",
+           "insight": {
+            "identifier": {
+             "id": "i_running",
+             "type": "visualizationObject"
+            }
+           },
+           "title": "Running revenue",
+           "ignoreDashboardFilters": [],
+           "drills": []
+          }
+         },
+         {
+          "type": "IDashboardLayoutItem",
+          "size": {
+           "xl": {
+            "gridWidth": 6,
+            "gridHeight": 22
+           }
+          },
+          "widget": {
+           "type": "insight",
+           "insight": {
+            "identifier": {
+             "id": "i_unknown",
+             "type": "visualizationObject"
+            }
+           },
+           "title": "Mystery",
+           "ignoreDashboardFilters": [],
+           "drills": []
+          }
+         },
+         {
+          "type": "IDashboardLayoutItem",
+          "size": {
+           "xl": {
+            "gridWidth": 6,
+            "gridHeight": 22
+           }
+          },
+          "widget": {
+           "type": "visualizationSwitcher",
+           "title": "Switcher",
+           "visualizations": [
+            {
+             "insight": {
+              "identifier": {
+               "id": "i_col",
+               "type": "visualizationObject"
+              }
+             }
+            },
+            {
+             "insight": {
+              "identifier": {
+               "id": "i_bar",
+               "type": "visualizationObject"
+              }
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "attributeHierarchies": [],
+  "dashboardPlugins": [],
+  "exportDefinitions": [],
+  "filterContexts": [
+   {
+    "id": "fc_complex",
+    "title": "filters",
+    "content": {
+     "filters": [
+      {
+       "dateFilter": {
+        "type": "relative",
+        "granularity": "GDC.time.month",
+        "from": -12,
+        "to": 0,
+        "dataSet": {
+         "identifier": {
+          "id": "date",
+          "type": "dataset"
+         }
+        }
+       }
+      },
+      {
+       "attributeFilter": {
+        "displayForm": {
+         "identifier": {
+          "id": "region.name",
+          "type": "label"
+         }
+        },
+        "negativeSelection": false,
+        "attributeElements": {
+         "uris": [
+          "West",
+          "East"
+         ]
+        },
+        "localIdentifier": "f_region",
+        "selectionMode": "multi"
+       }
+      },
+      {
+       "attributeFilter": {
+        "displayForm": {
+         "identifier": {
+          "id": "status.name",
+          "type": "label"
+         }
+        },
+        "negativeSelection": true,
+        "attributeElements": {
+         "uris": [
+          "cancelled"
+         ]
+        },
+        "localIdentifier": "f_status",
+        "selectionMode": "multi"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "memoryItems": [],
+  "metrics": [
+   {
+    "id": "m_net_revenue",
+    "title": "Net Revenue",
+    "content": {
+     "maql": "SELECT SUM({fact/net_revenue})",
+     "format": "$#,##0.00"
+    }
+   },
+   {
+    "id": "m_net_profit",
+    "title": "Net Profit",
+    "content": {
+     "maql": "SELECT SUM({fact/net_profit})",
+     "format": "$#,##0.00"
+    }
+   },
+   {
+    "id": "m_order_count",
+    "title": "Order Count",
+    "content": {
+     "maql": "SELECT COUNT({attribute/order})",
+     "format": "#,##0"
+    }
+   },
+   {
+    "id": "m_avg_order_value",
+    "title": "Avg Order Value",
+    "content": {
+     "maql": "SELECT {metric/m_net_revenue} / {metric/m_order_count}",
+     "format": "$#,##0.00"
+    }
+   },
+   {
+    "id": "m_margin_pct",
+    "title": "Margin %",
+    "content": {
+     "maql": "SELECT {metric/m_net_profit} / {metric/m_net_revenue}",
+     "format": "#,##0.0%"
+    }
+   },
+   {
+    "id": "m_completed_revenue",
+    "title": "Completed Revenue",
+    "content": {
+     "maql": "SELECT SUM({fact/net_revenue}) WHERE {label/status.name} IN (\"complete\", \"shipped\")",
+     "format": "$#,##0"
+    }
+   },
+   {
+    "id": "m_online_orders",
+    "title": "Online Orders",
+    "content": {
+     "maql": "SELECT COUNT({attribute/order}) WHERE {label/channel.name} = \"ONLINE\"",
+     "format": "#,##0"
+    }
+   },
+   {
+    "id": "m_avg_discount",
+    "title": "Avg Discount",
+    "content": {
+     "maql": "SELECT AVG({fact/discount_pct})",
+     "format": "#,##0.0%"
+    }
+   },
+   {
+    "id": "m_max_line",
+    "title": "Max Line",
+    "content": {
+     "maql": "SELECT MAX({fact/net_revenue})",
+     "format": "$#,##0"
+    }
+   },
+   {
+    "id": "m_region_share",
+    "title": "Region Share",
+    "content": {
+     "maql": "SELECT {metric/m_net_revenue} / (SELECT {metric/m_net_revenue} BY ALL {attribute/region})",
+     "format": "#,##0.0%"
+    }
+   },
+   {
+    "id": "m_revenue_ly",
+    "title": "Revenue LY",
+    "content": {
+     "maql": "SELECT {metric/m_net_revenue} FOR PREVIOUS ({attribute/date.year})",
+     "format": "$#,##0"
+    }
+   },
+   {
+    "id": "m_running",
+    "title": "Running Revenue",
+    "content": {
+     "maql": "SELECT RUNSUM({metric/m_net_revenue})",
+     "format": "$#,##0"
+    }
+   },
+   {
+    "id": "m_safe_margin",
+    "title": "Safe Margin",
+    "content": {
+     "maql": "SELECT IFNULL({metric/m_net_profit} / {metric/m_net_revenue}, 0)",
+     "format": "#,##0.0%"
+    }
+   },
+   {
+    "id": "m_big_flag",
+    "title": "Big Orders",
+    "content": {
+     "maql": "SELECT COUNT({attribute/order}) WHERE {fact/net_revenue} > 500",
+     "format": "#,##0"
+    }
+   },
+   {
+    "id": "m_median",
+    "title": "Median Line",
+    "content": {
+     "maql": "SELECT MEDIAN({fact/net_revenue})",
+     "format": "$#,##0"
+    }
+   },
+   {
+    "id": "m_rank",
+    "title": "Revenue Rank",
+    "content": {
+     "maql": "SELECT RANK({metric/m_net_revenue})",
+     "format": "#,##0"
+    }
+   }
+  ],
+  "parameters": [],
+  "visualizationObjects": [
+   {
+    "id": "i_kpi",
+    "title": "Net Revenue",
+    "content": {
+     "visualizationUrl": "local:headline",
+     "buckets": [
+      {
+       "localIdentifier": "measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "lm_m_net_revenue",
+          "title": "Net Revenue",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_net_revenue",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "secondary_measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "lm_m_revenue_ly",
+          "title": "Revenue LY",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_revenue_ly",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "filters": [],
+     "properties": {}
+    }
+   },
+   {
+    "id": "i_kpi_margin",
+    "title": "Margin %",
+    "content": {
+     "visualizationUrl": "local:headline",
+     "buckets": [
+      {
+       "localIdentifier": "measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "lm_m_margin_pct",
+          "title": "Margin %",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_margin_pct",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "filters": [],
+     "properties": {}
+    }
+   },
+   {
+    "id": "i_col",
+    "title": "Revenue by Category and Channel",
+    "content": {
+     "visualizationUrl": "local:column",
+     "buckets": [
+      {
+       "localIdentifier": "measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "lm_m_net_revenue",
+          "title": "Net Revenue",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_net_revenue",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "view",
+       "items": [
+        {
+         "attribute": {
+          "localIdentifier": "la_category",
+          "displayForm": {
+           "identifier": {
+            "id": "category.name",
+            "type": "label"
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "stack",
+       "items": [
+        {
+         "attribute": {
+          "localIdentifier": "la_channel",
+          "displayForm": {
+           "identifier": {
+            "id": "channel.name",
+            "type": "label"
+           }
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "filters": [],
+     "properties": {
+      "controls": {
+       "stackMeasures": true,
+       "legend": {
+        "enabled": true,
+        "position": "right"
+       }
+      }
+     }
+    }
+   },
+   {
+    "id": "i_bar",
+    "title": "Orders by Region",
+    "content": {
+     "visualizationUrl": "local:bar",
+     "buckets": [
+      {
+       "localIdentifier": "measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "lm_m_order_count",
+          "title": "Orders",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_order_count",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "view",
+       "items": [
+        {
+         "attribute": {
+          "localIdentifier": "la_region",
+          "displayForm": {
+           "identifier": {
+            "id": "region.name",
+            "type": "label"
+           }
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "filters": [
+      {
+       "positiveAttributeFilter": {
+        "displayForm": {
+         "identifier": {
+          "id": "status.name",
+          "type": "label"
+         }
+        },
+        "in": {
+         "values": [
+          "complete",
+          "shipped"
+         ]
+        }
+       }
+      }
+     ],
+     "properties": {}
+    }
+   },
+   {
+    "id": "i_line",
+    "title": "Revenue and Margin by Month",
+    "content": {
+     "visualizationUrl": "local:line",
+     "buckets": [
+      {
+       "localIdentifier": "measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "lm_m_net_revenue",
+          "title": "Net Revenue",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_net_revenue",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        },
+        {
+         "measure": {
+          "localIdentifier": "lm_m_margin_pct",
+          "title": "Margin %",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_margin_pct",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "trend",
+       "items": [
+        {
+         "attribute": {
+          "localIdentifier": "la_month",
+          "displayForm": {
+           "identifier": {
+            "id": "date.month.name",
+            "type": "label"
+           }
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "filters": [],
+     "properties": {}
+    }
+   },
+   {
+    "id": "i_pie",
+    "title": "Channel mix",
+    "content": {
+     "visualizationUrl": "local:pie",
+     "buckets": [
+      {
+       "localIdentifier": "measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "lm_m_order_count",
+          "title": "Orders",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_order_count",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "view",
+       "items": [
+        {
+         "attribute": {
+          "localIdentifier": "la_channel",
+          "displayForm": {
+           "identifier": {
+            "id": "channel.name",
+            "type": "label"
+           }
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "filters": [],
+     "properties": {}
+    }
+   },
+   {
+    "id": "i_donut",
+    "title": "Segment mix",
+    "content": {
+     "visualizationUrl": "local:donut",
+     "buckets": [
+      {
+       "localIdentifier": "measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "lm_m_net_revenue",
+          "title": "Net Revenue",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_net_revenue",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "view",
+       "items": [
+        {
+         "attribute": {
+          "localIdentifier": "la_segment",
+          "displayForm": {
+           "identifier": {
+            "id": "segment.name",
+            "type": "label"
+           }
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "filters": [],
+     "properties": {}
+    }
+   },
+   {
+    "id": "i_pivot",
+    "title": "Revenue by Region and Quarter",
+    "content": {
+     "visualizationUrl": "local:table",
+     "buckets": [
+      {
+       "localIdentifier": "measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "lm_m_net_revenue",
+          "title": "Net Revenue",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_net_revenue",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        },
+        {
+         "measure": {
+          "localIdentifier": "lm_m_order_count",
+          "title": "Orders",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_order_count",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "attribute",
+       "items": [
+        {
+         "attribute": {
+          "localIdentifier": "la_region",
+          "displayForm": {
+           "identifier": {
+            "id": "region.name",
+            "type": "label"
+           }
+          }
+         }
+        },
+        {
+         "attribute": {
+          "localIdentifier": "la_category",
+          "displayForm": {
+           "identifier": {
+            "id": "category.name",
+            "type": "label"
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "columns",
+       "items": [
+        {
+         "attribute": {
+          "localIdentifier": "la_quarter",
+          "displayForm": {
+           "identifier": {
+            "id": "date.quarter.name",
+            "type": "label"
+           }
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "filters": [],
+     "properties": {
+      "controls": {
+       "columnWidths": [],
+       "totals": [
+        {
+         "measureIdentifier": "lm_m_net_revenue",
+         "type": "sum",
+         "attributeIdentifier": "la_region"
+        }
+       ]
+      }
+     }
+    }
+   },
+   {
+    "id": "i_table",
+    "title": "Top products",
+    "content": {
+     "visualizationUrl": "local:table",
+     "buckets": [
+      {
+       "localIdentifier": "measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "lm_m_net_revenue",
+          "title": "Net Revenue",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_net_revenue",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        },
+        {
+         "measure": {
+          "localIdentifier": "lm_m_order_count",
+          "title": "Orders",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_order_count",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        },
+        {
+         "measure": {
+          "localIdentifier": "lm_m_margin_pct",
+          "title": "Margin %",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_margin_pct",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        },
+        {
+         "measure": {
+          "localIdentifier": "lm_m_rank",
+          "title": "Rank",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_rank",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "attribute",
+       "items": [
+        {
+         "attribute": {
+          "localIdentifier": "la_product_name",
+          "displayForm": {
+           "identifier": {
+            "id": "product_name.name",
+            "type": "label"
+           }
+          }
+         }
+        },
+        {
+         "attribute": {
+          "localIdentifier": "la_category",
+          "displayForm": {
+           "identifier": {
+            "id": "category.name",
+            "type": "label"
+           }
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "filters": [],
+     "properties": {
+      "sortItems": [
+       {
+        "measureSortItem": {
+         "direction": "desc",
+         "locators": [
+          {
+           "measureLocatorItem": {
+            "measureIdentifier": "lm_m_net_revenue"
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "i_scatter",
+    "title": "Price vs revenue",
+    "content": {
+     "visualizationUrl": "local:scatter",
+     "buckets": [
+      {
+       "localIdentifier": "measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "lm_m_net_revenue",
+          "title": "Net Revenue",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_net_revenue",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "secondary_measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "lm_m_avg_order_value",
+          "title": "AOV",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_avg_order_value",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "attribute",
+       "items": [
+        {
+         "attribute": {
+          "localIdentifier": "la_product_name",
+          "displayForm": {
+           "identifier": {
+            "id": "product_name.name",
+            "type": "label"
+           }
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "filters": [],
+     "properties": {}
+    }
+   },
+   {
+    "id": "i_bubble",
+    "title": "Bubble",
+    "content": {
+     "visualizationUrl": "local:bubble",
+     "buckets": [
+      {
+       "localIdentifier": "measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "lm_m_net_revenue",
+          "title": "m_net_revenue",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_net_revenue",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "secondary_measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "lm_m_net_profit",
+          "title": "m_net_profit",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_net_profit",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "tertiary_measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "lm_m_order_count",
+          "title": "m_order_count",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_order_count",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "view",
+       "items": [
+        {
+         "attribute": {
+          "localIdentifier": "la_category",
+          "displayForm": {
+           "identifier": {
+            "id": "category.name",
+            "type": "label"
+           }
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "filters": [],
+     "properties": {}
+    }
+   },
+   {
+    "id": "i_heat",
+    "title": "Orders heatmap",
+    "content": {
+     "visualizationUrl": "local:heatmap",
+     "buckets": [
+      {
+       "localIdentifier": "measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "lm_m_order_count",
+          "title": "Orders",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_order_count",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "view",
+       "items": [
+        {
+         "attribute": {
+          "localIdentifier": "la_region",
+          "displayForm": {
+           "identifier": {
+            "id": "region.name",
+            "type": "label"
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "stack",
+       "items": [
+        {
+         "attribute": {
+          "localIdentifier": "la_channel",
+          "displayForm": {
+           "identifier": {
+            "id": "channel.name",
+            "type": "label"
+           }
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "filters": [],
+     "properties": {}
+    }
+   },
+   {
+    "id": "i_tree",
+    "title": "Revenue treemap",
+    "content": {
+     "visualizationUrl": "local:treemap",
+     "buckets": [
+      {
+       "localIdentifier": "measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "lm_m_net_revenue",
+          "title": "m_net_revenue",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_net_revenue",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "view",
+       "items": [
+        {
+         "attribute": {
+          "localIdentifier": "la_category",
+          "displayForm": {
+           "identifier": {
+            "id": "category.name",
+            "type": "label"
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "segment",
+       "items": [
+        {
+         "attribute": {
+          "localIdentifier": "la_sub_category",
+          "displayForm": {
+           "identifier": {
+            "id": "sub_category.name",
+            "type": "label"
+           }
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "filters": [],
+     "properties": {}
+    }
+   },
+   {
+    "id": "i_combo",
+    "title": "Revenue vs AOV",
+    "content": {
+     "visualizationUrl": "local:combo",
+     "buckets": [
+      {
+       "localIdentifier": "measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "lm_m_net_revenue",
+          "title": "Net Revenue",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_net_revenue",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "secondary_measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "lm_m_avg_order_value",
+          "title": "AOV",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_avg_order_value",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "view",
+       "items": [
+        {
+         "attribute": {
+          "localIdentifier": "la_month2",
+          "displayForm": {
+           "identifier": {
+            "id": "date.month.name",
+            "type": "label"
+           }
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "filters": [],
+     "properties": {}
+    }
+   },
+   {
+    "id": "i_bullet",
+    "title": "Revenue vs LY",
+    "content": {
+     "visualizationUrl": "local:bullet",
+     "buckets": [
+      {
+       "localIdentifier": "measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "lm_m_net_revenue",
+          "title": "m_net_revenue",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_net_revenue",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "secondary_measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "lm_m_revenue_ly",
+          "title": "m_revenue_ly",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_revenue_ly",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "tertiary_measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "lm_m_completed_revenue",
+          "title": "m_completed_revenue",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_completed_revenue",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "view",
+       "items": [
+        {
+         "attribute": {
+          "localIdentifier": "la_region",
+          "displayForm": {
+           "identifier": {
+            "id": "region.name",
+            "type": "label"
+           }
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "filters": [],
+     "properties": {}
+    }
+   },
+   {
+    "id": "i_pushpin",
+    "title": "Revenue by state",
+    "content": {
+     "visualizationUrl": "local:pushpin",
+     "buckets": [
+      {
+       "localIdentifier": "location",
+       "items": [
+        {
+         "attribute": {
+          "localIdentifier": "la_state",
+          "displayForm": {
+           "identifier": {
+            "id": "state.name",
+            "type": "label"
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "size",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "lm_m_net_revenue",
+          "title": "m_net_revenue",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_net_revenue",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "filters": [],
+     "properties": {}
+    }
+   },
+   {
+    "id": "i_repeater",
+    "title": "Customer cards",
+    "content": {
+     "visualizationUrl": "local:repeater",
+     "buckets": [
+      {
+       "localIdentifier": "attribute",
+       "items": [
+        {
+         "attribute": {
+          "localIdentifier": "la_customer_name",
+          "displayForm": {
+           "identifier": {
+            "id": "customer_name.name",
+            "type": "label"
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "columns",
+       "items": [
+        {
+         "attribute": {
+          "localIdentifier": "la_region",
+          "displayForm": {
+           "identifier": {
+            "id": "region.name",
+            "type": "label"
+           }
+          }
+         }
+        },
+        {
+         "measure": {
+          "localIdentifier": "lm_m_net_revenue",
+          "title": "Net Revenue",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_net_revenue",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "filters": [],
+     "properties": {}
+    }
+   },
+   {
+    "id": "i_funnel",
+    "title": "Status funnel",
+    "content": {
+     "visualizationUrl": "local:funnel",
+     "buckets": [
+      {
+       "localIdentifier": "measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "lm_m_order_count",
+          "title": "m_order_count",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_order_count",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "view",
+       "items": [
+        {
+         "attribute": {
+          "localIdentifier": "la_status",
+          "displayForm": {
+           "identifier": {
+            "id": "status.name",
+            "type": "label"
+           }
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "filters": [],
+     "properties": {}
+    }
+   },
+   {
+    "id": "i_area",
+    "title": "Completed revenue by month",
+    "content": {
+     "visualizationUrl": "local:area",
+     "buckets": [
+      {
+       "localIdentifier": "measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "lm_m_completed_revenue",
+          "title": "Completed",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_completed_revenue",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        },
+        {
+         "measure": {
+          "localIdentifier": "lm_m_net_revenue",
+          "title": "Net",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_net_revenue",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "view",
+       "items": [
+        {
+         "attribute": {
+          "localIdentifier": "la_month3",
+          "displayForm": {
+           "identifier": {
+            "id": "date.month.name",
+            "type": "label"
+           }
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "filters": [],
+     "properties": {}
+    }
+   },
+   {
+    "id": "i_share",
+    "title": "Region share",
+    "content": {
+     "visualizationUrl": "local:column",
+     "buckets": [
+      {
+       "localIdentifier": "measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "lm_m_region_share",
+          "title": "Share",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_region_share",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "view",
+       "items": [
+        {
+         "attribute": {
+          "localIdentifier": "la_region",
+          "displayForm": {
+           "identifier": {
+            "id": "region.name",
+            "type": "label"
+           }
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "filters": [],
+     "properties": {}
+    }
+   },
+   {
+    "id": "i_running",
+    "title": "Running revenue",
+    "content": {
+     "visualizationUrl": "local:line",
+     "buckets": [
+      {
+       "localIdentifier": "measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "lm_m_running",
+          "title": "Running",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_running",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "trend",
+       "items": [
+        {
+         "attribute": {
+          "localIdentifier": "la_month4",
+          "displayForm": {
+           "identifier": {
+            "id": "date.month.name",
+            "type": "label"
+           }
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "filters": [],
+     "properties": {}
+    }
+   },
+   {
+    "id": "i_unknown",
+    "title": "Mystery",
+    "content": {
+     "visualizationUrl": "local:xyz_unknown",
+     "buckets": [
+      {
+       "localIdentifier": "measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "lm_m_net_revenue",
+          "title": "m_net_revenue",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_net_revenue",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "filters": [],
+     "properties": {}
+    }
+   }
+  ]
+ }
+}

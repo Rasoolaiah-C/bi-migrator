@@ -1,0 +1,64 @@
+{
+ "filters": {
+  "FL1": {
+   "information": {
+    "objectId": "FL1",
+    "name": "Online Orders",
+    "subType": "filter"
+   },
+   "qualification": {
+    "tree": {
+     "type": "predicate_form_qualification",
+     "predicateTree": {
+      "attribute": {
+       "objectId": "A5",
+       "name": "Channel"
+      },
+      "form": {
+       "name": "ID"
+      },
+      "function": "equals",
+      "parameters": [
+       {
+        "parameterType": "constant",
+        "constant": {
+         "type": "string",
+         "value": "ONLINE"
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  "FL2": {
+   "information": {
+    "objectId": "FL2",
+    "name": "East Stores",
+    "subType": "filter"
+   },
+   "qualification": {
+    "tree": {
+     "type": "predicate_element_list",
+     "predicateTree": {
+      "attribute": {
+       "objectId": "A2",
+       "name": "Region"
+      },
+      "function": "in",
+      "elements": [
+       {
+        "elementId": "hEast;6140BFA7309B406AA76A90454BC7BB53",
+        "display": "East"
+       },
+       {
+        "elementId": "hNortheast;6140BFA7309B406AA76A90454BC7BB53",
+        "display": "Northeast"
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

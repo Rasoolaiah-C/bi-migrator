@@ -1,0 +1,139 @@
+<p-confirmDialog />
+@if (p(); as p) {
+  <header class="topbar"><div class="crumbs"><a routerLink="/projects">Projects</a> / <span class="here">{{ p.name }}</span></div></header>
+
+  <div class="page">
+    <div class="head">
+      <div class="stack" style="gap: 6px; flex: 1 1 420px">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+          <h1 class="page-title">{{ p.name }}</h1>
+          <span class="pill pill--lg" [class]="'pill pill--lg tone-' + p.tone">{{ p.status }}</span>
+        </div>
+        <span class="mono fs-12 muted">{{ p.id }}</span>
+        @if (p.description) { <p class="page-lede">{{ p.description }}</p> }
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap">
+        <button type="button" class="btn btn--lg" (click)="edit()"><pt-icon icon="pencil" />Edit</button>
+        @if (api.online()) { <button type="button" class="btn btn--lg btn--danger" (click)="deleteProject()"><pt-icon icon="trash" />Delete</button> }
+        <a class="btn btn--lg btn--primary" routerLink="/migrations/new" [queryParams]="{ project: p.id }"><pt-icon icon="plus" [stroke]="2.25" />Add a report</a>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="card kpi"><span class="fs-12 semibold muted">Reports published</span><span class="kpi__v">{{ p.published }}<span class="muted" style="font-size: 16px">/{{ p.reports.length }}</span></span></div>
+      <div class="card kpi">
+        <span class="fs-12 semibold muted">Items migrated</span>
+        <div class="meter" style="margin-top: 8px" role="img" [attr.aria-label]="p.meterLabel">
+          <div class="meter__ok" [style.flex-grow]="p.ok"></div><div class="meter__not" [style.flex-grow]="p.not"></div><div [style.flex-grow]="p.todo || (p.ok + p.not ? 0 : 1)"></div>
+        </div>
+        <span class="fs-12 muted">{{ p.meterLabel }}</span>
+      </div>
+      <div class="card kpi"><span class="fs-12 semibold muted">Changes open</span><span class="kpi__v" [style.color]="p.openChanges ? 'var(--yellow-700)' : null">{{ p.openChanges }}</span></div>
+      <div class="card kpi"><span class="fs-12 semibold muted">Tests passing</span><span class="kpi__v">{{ p.tests }}</span></div>
+    </div>
+
+    <div class="split split--tight">
+      <section class="card" style="flex: 999 1 620px" aria-labelledby="rep-h">
+        <div class="card__head"><h2 class="card__title" id="rep-h" style="flex: 1">Reports</h2><span class="fs-12 muted">Each report is one migration</span></div>
+        @if (rows().length) {
+          <div class="table-wrap">
+            <table class="table reports" style="min-width: 860px">
+              <thead><tr><th>Report</th><th>Route</th><th>Status</th><th style="width: 190px">Items migrated</th><th>Changes</th><th>Tests</th><th>Last activity</th><th><span class="sr-only">Action</span></th></tr></thead>
+              <tbody>
+                @for (r of rows(); track r.job) {
+                  <tr>
+                    <td><div class="semibold">{{ r.name }}</div><div class="mono muted" style="font-size: 11px">{{ r.job }}</div></td>
+                    <td><span style="display: inline-flex; align-items: center; gap: 8px"><pt-route-pair [from]="r.from" [to]="r.to" [size]="24" [label]="false" /><span class="sr-only">{{ r.route }}</span></span></td>
+                    <td><span class="pill" [class]="'pill tone-' + r.tone">{{ r.status }}</span><div class="fs-12 muted" style="margin-top: 4px">{{ r.stage }}</div></td>
+                    <td>
+                      <div class="stack" style="gap: 6px">
+                        <div class="meter" role="img" [attr.aria-label]="r.meterLabel"><div class="meter__ok" [style.flex-grow]="r.ok"></div><div class="meter__not" [style.flex-grow]="r.not"></div><div [style.flex-grow]="r.todo || (r.total ? 0 : 1)"></div></div>
+                        <span class="fs-12 muted">{{ r.meterLabel }}</span>
+                      </div>
+                    </td>
+                    <td>{{ r.changes || '—' }}</td>
+                    <td class="mono fs-12">{{ r.tests }}</td>
+                    <td class="muted">{{ r.when }}</td>
+                    <td style="text-align: right">
+                      @if (r.job === sampleJob || api.online()) {
+                        <span style="display: inline-flex; gap: 6px">
+                          <a class="btn btn--sm" [routerLink]="['/migrations', r.job, 'pipeline']" [attr.aria-label]="'Open ' + r.name">Open</a>
+                          @if (api.online()) { <button type="button" class="btn btn--sm btn--danger" (click)="deleteReport(r)" [attr.aria-label]="'Delete ' + r.name"><pt-icon icon="trash" [size]="14" /></button> }
+                        </span>
+                      } @else {
+                        <button type="button" class="btn btn--sm" (click)="openReport(r)" [attr.aria-label]="'Open ' + r.name">Open</button>
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        } @else {
+          <div class="card--pad stack" style="gap: 10px; align-items: flex-start">
+            <span class="semibold">No reports yet</span>
+            <span class="fs-13 muted">Add the first report to migrate. It uses this project’s defaults.</span>
+            <a class="btn btn--md btn--primary" routerLink="/migrations/new" [queryParams]="{ project: p.id }"><pt-icon icon="plus" />Add a report</a>
+          </div>
+        }
+      </section>
+
+      <aside class="side" aria-label="Project settings">
+        <section class="card card--pad" aria-labelledby="def-h">
+          <div class="stack" style="gap: 2px"><h2 class="card__title" id="def-h">Defaults for new migrations</h2><span class="fs-13 muted">Each migration can change them.</span></div>
+          <div class="field">
+            <label for="pd-mode">How migrations run</label>
+            <p-select inputId="pd-mode" [options]="runModes" [ngModel]="p.runMode" (ngModelChange)="setDefault({ runMode: $event })" />
+          </div>
+          <div class="field">
+            <label for="pd-target">Publish to</label>
+            <p-select inputId="pd-target" [options]="targets()" [ngModel]="p.targetConnection" (ngModelChange)="setDefault({ targetConnection: $event })" />
+            <a class="fs-12" routerLink="/connections">Manage connections</a>
+          </div>
+        </section>
+
+        <section class="card card--pad" aria-labelledby="lib-h">
+          <div class="stack" style="gap: 2px"><h2 class="card__title" id="lib-h">Library tests that run here</h2><span class="fs-13 muted">From the test library, after each report publishes.</span></div>
+          @if (libraryTests().length) {
+            <ul class="lib">
+              @for (t of libraryTests(); track t.name) { <li><span class="semibold">{{ t.name }}</span><span class="fs-12 muted">{{ t.where }}</span></li> }
+            </ul>
+          } @else {
+            <span class="fs-13 muted">None yet.</span>
+          }
+          <a class="fs-13 semibold" routerLink="/tests" style="text-decoration: none">Open the test library →</a>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <p-dialog [visible]="open()" (visibleChange)="open.set($event)" [modal]="true" header="Edit project" [style]="{ width: '520px' }"
+    [breakpoints]="{ '600px': '94vw' }" [draggable]="false" [dismissableMask]="true">
+    @if (open()) {
+    <form class="form" (ngSubmit)="save()" novalidate>
+      <div class="field">
+        <label for="pd-name">Name</label>
+        <input pInputText id="pd-name" name="name" [(ngModel)]="draft.name" autocomplete="off" [attr.aria-invalid]="!!nameError()" [attr.aria-describedby]="nameError() ? 'pde-name' : null" />
+        @if (nameError()) { <span class="err" id="pde-name">{{ nameError() }}</span> }
+      </div>
+      <div class="field">
+        <label for="pd-desc">Description</label>
+        <textarea pTextarea id="pd-desc" name="desc" rows="3" [(ngModel)]="draft.description"></textarea>
+      </div>
+      <div class="form__actions">
+        <button type="button" class="btn btn--md" (click)="open.set(false)">Cancel</button>
+        <button type="submit" class="btn btn--md btn--primary">Save</button>
+      </div>
+    </form>
+  }
+  </p-dialog>
+} @else {
+  <header class="topbar"><div class="crumbs"><a routerLink="/projects">Projects</a> / <span class="here">Not found</span></div></header>
+  <div class="page">
+    <section class="card card--pad">
+      <h1 class="card__title">There’s no project {{ id() }}</h1>
+      <p class="fs-13 muted" style="margin: 0">It may have been removed, or the link is wrong.</p>
+      <a class="btn btn--md" routerLink="/projects" style="align-self: flex-start">All projects</a>
+    </section>
+  </div>
+}

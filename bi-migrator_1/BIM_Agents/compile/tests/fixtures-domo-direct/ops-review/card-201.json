@@ -1,0 +1,27 @@
+{
+  "id": 201,
+  "definition": {
+    "title": "Weekly Revenue",
+    "charts": { "main": { "chartType": "badge_vert_bar" } },
+    "subscriptions": {
+      "main": {
+        "columns": [
+          { "column": "order_date", "mapping": "ITEM" },
+          { "column": "revenue", "aggregation": "SUM", "alias": "Revenue", "mapping": "VALUE" },
+          { "column": "Rev Share", "mapping": "VALUE" }
+        ],
+        "groupBy": [{ "column": "order_date" }],
+        "filters": [
+          { "column": "status", "values": ["Shipped", "Closed"], "operand": "IN" },
+          { "column": "qty", "values": [5], "operand": "GREATER_THAN" }
+        ],
+        "dateGrain": { "column": "order_date", "dateTimeElement": "WEEK" }
+      },
+      "big_number": { "columns": [{ "column": "revenue", "aggregation": "SUM", "alias": "Total Revenue" }] }
+    },
+    "formulas": [
+      { "name": "Rev Share", "formula": "100 * SUM(`revenue`) / SUM(SUM(`revenue`) FIXED ())" }
+    ],
+    "slicers": [{ "column": "region", "name": "Region" }]
+  }
+}

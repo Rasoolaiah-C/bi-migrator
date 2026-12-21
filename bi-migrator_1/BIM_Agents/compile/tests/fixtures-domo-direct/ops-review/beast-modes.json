@@ -1,0 +1,10 @@
+[
+  { "id": "bm-1", "name": "Order Month", "sql": "DATE_FORMAT(`order_date`, '%Y-%m')", "dataSourceId": "ds-orders" },
+  { "id": "bm-2", "name": "Net Revenue", "sql": "SUM(`revenue`) - SUM(IFNULL(`discount`, 0) * `revenue`)", "dataSourceId": "ds-orders" },
+  { "id": "bm-3", "name": "Running Revenue", "sql": "SUM(SUM(`revenue`)) OVER (ORDER BY `order_date`)", "dataSourceId": "ds-orders" },
+  { "id": "bm-4", "name": "Total Revenue All", "sql": "SUM(SUM(`revenue`)) OVER ()", "dataSourceId": "ds-orders" },
+  { "id": "bm-5", "name": "Bad TZ", "sql": "CONVERT_TZ(`order_date`, 'UTC', 'EST')", "dataSourceId": "ds-orders" },
+  { "id": "bm-6", "name": "Pipe Concat", "sql": "`region` || '-x'", "dataSourceId": "ds-orders" },
+  { "id": "bm-7", "name": "Revenue Rank", "sql": "DENSE_RANK() OVER (ORDER BY SUM(`revenue`) DESC)", "dataSourceId": "ds-orders", "cardId": "206" },
+  { "id": "bm-8", "name": "Ship Date", "sql": "STR_TO_DATE(`ship_text`, '%Y-%m-%d')", "dataSourceId": "ds-orders" }
+]

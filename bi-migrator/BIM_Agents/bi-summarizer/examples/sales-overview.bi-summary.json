@@ -1,0 +1,126 @@
+{
+  "summary_version": "1.0",
+  "source": { "tool": "tableau", "object_type": "workbook", "object_name": "Sales Overview", "extract": "../01-read/source-extract.json" },
+  "purpose": {
+    "english": "Executive view of retail sales: how much we sell, how profitable it is, how it trends month by month, and which regions and products drive it.",
+    "audience": "Sales leadership and regional managers"
+  },
+  "data_sources": [
+    { "id": "wh", "type": "snowflake", "database": "ANALYTICS", "schema": "RETAIL", "english": "Retail warehouse" }
+  ],
+  "tables": [
+    {
+      "id": "orders", "name": "Orders", "data_source": "wh",
+      "english": "Every sold order line with its price, cost and profit.",
+      "grain": "one row per order line",
+      "physical": { "database": "ANALYTICS", "schema": "RETAIL", "table": "ORDERS" },
+      "columns": [
+        { "name": "Order ID", "physical_name": "ORDER_ID", "type": "text", "role": "key", "english": "Order identifier (several lines per order)" },
+        { "name": "Customer ID", "physical_name": "CUSTOMER_ID", "type": "text", "role": "key", "english": "Who placed the order" },
+        { "name": "Order Date", "physical_name": "ORDER_DATE", "type": "date", "role": "date", "english": "Date the order was placed" },
+        { "name": "Region", "physical_name": "REGION", "type": "text", "role": "dimension", "english": "Sales region" },
+        { "name": "Category", "physical_name": "CATEGORY", "type": "text", "role": "dimension", "english": "Product category" },
+        { "name": "Status", "physical_name": "STATUS", "type": "text", "role": "dimension", "english": "Shipped, Pending or Returned" },
+        { "name": "Sales", "physical_name": "SALES", "type": "number", "role": "measure_base", "english": "Line revenue in USD", "format": "$#,##0" },
+        { "name": "Profit", "physical_name": "PROFIT", "type": "number", "role": "measure_base", "english": "Line profit in USD", "format": "$#,##0" }
+      ],
+      "source_ref": "ds.orders"
+    },
+    {
+      "id": "customers", "name": "Customers", "data_source": "wh",
+      "english": "Customer master data.", "grain": "one row per customer",
+      "physical": { "database": "ANALYTICS", "schema": "RETAIL", "table": "CUSTOMERS" },
+      "columns": [
+        { "name": "Customer ID", "physical_name": "CUSTOMER_ID", "type": "text", "role": "key", "english": "Customer identifier" },
+        { "name": "Segment", "physical_name": "SEGMENT", "type": "text", "role": "dimension", "english": "Consumer, Corporate or Home Office" }
+      ],
+      "source_ref": "ds.customers"
+    }
+  ],
+  "relationships": [
+    { "from": "Orders.Customer ID", "to": "Customers.Customer ID", "cardinality": "many_to_one", "join": "left", "active": true,
+      "english": "Each order line belongs to one customer; orders without a known customer are kept." }
+  ],
+  "calculated_fields": [
+    { "id": "cf_shipped", "name": "Is Shipped", "table": "Orders", "type": "boolean",
+      "english": "True when the order line has shipped.", "formula": "${Orders.Status} = 'Shipped'",
+      "confidence": "exact", "source_ref": "calc.is_shipped", "source_expression": "[Status] = \"Shipped\"", "source_language": "tableau-calc" }
+  ],
+  "metrics": [
+    { "id": "m_sales", "name": "Total Sales", "english": "Sum of revenue across all order lines in view.",
+      "formula": "SUM(${Orders.Sales})", "home_table": "Orders", "format": "$#,##0", "confidence": "exact",
+      "source_ref": "agg.sales", "source_expression": "SUM([Sales])", "source_language": "tableau-calc" },
+    { "id": "m_margin", "name": "Profit Ratio", "english": "Total profit divided by total sales (ratio of totals, not an average of line ratios). Blank when sales are zero.",
+      "formula": "SUM(${Orders.Profit}) / NULLIF(SUM(${Orders.Sales}), 0)", "home_table": "Orders", "format": "0.0%", "confidence": "exact",
+      "source_ref": "calc.profit_ratio", "source_expression": "SUM([Profit])/SUM([Sales])", "source_language": "tableau-calc" },
+    { "id": "m_shipped_sales", "name": "Shipped Sales", "english": "Revenue from shipped order lines only.",
+      "formula": "SUM(${Orders.Sales})", "filters": ["${Orders.Status} = 'Shipped'"], "home_table": "Orders", "format": "$#,##0", "confidence": "exact",
+      "source_ref": "calc.shipped_sales", "source_expression": "SUM(IF [Status]=\"Shipped\" THEN [Sales] END)", "source_language": "tableau-calc" },
+    { "id": "m_cust_ltv", "name": "Customer Lifetime Sales", "english": "Each customer's total sales across all time, regardless of the date or region shown.",
+      "formula": "SUM(${Orders.Sales})", "grain": { "type": "fixed", "dimensions": ["Orders.Customer ID"], "ignore_filters_on": ["Orders.Order Date", "Orders.Region"] },
+      "home_table": "Orders", "format": "$#,##0", "confidence": "interpreted",
+      "notes": "Tableau FIXED LODs ignore ordinary filters but respect context filters; this workbook has no context filters, so all report filters are ignored.",
+      "source_ref": "calc.cust_ltv", "source_expression": "{FIXED [Customer ID] : SUM([Sales])}", "source_language": "tableau-calc" },
+    { "id": "m_sales_running", "name": "Running Sales", "english": "Cumulative sales from the first month shown up to each month.",
+      "formula": "SUM(${Orders.Sales})", "window": { "type": "running_total", "order_by": ["Orders.Order Date"], "partition_by": [] },
+      "home_table": "Orders", "format": "$#,##0", "confidence": "exact",
+      "source_ref": "calc.running", "source_expression": "RUNNING_SUM(SUM([Sales])) [compute using MONTH(Order Date)]", "source_language": "tableau-calc" },
+    { "id": "m_sales_py", "name": "Sales Prior Year", "english": "Sales for the same period one year earlier.",
+      "formula": "SUM(${Orders.Sales})", "time_intelligence": { "type": "prior_year", "date": "Orders.Order Date" },
+      "home_table": "Orders", "format": "$#,##0", "confidence": "exact",
+      "source_ref": "calc.sales_py", "source_expression": "LOOKUP(SUM([Sales]), -12) [compute using MONTH(Order Date)]", "source_language": "tableau-calc",
+      "notes": "Source used a table-calc lookup 12 months back; equivalent when every month has data." },
+    { "id": "m_on_target", "name": "Margin Status", "english": "'On target' when the profit ratio reaches the Margin Target parameter, otherwise 'Below target'.",
+      "formula": "CASE WHEN SUM(${Orders.Profit}) / NULLIF(SUM(${Orders.Sales}), 0) >= ${param:Margin Target} THEN 'On target' ELSE 'Below target' END",
+      "home_table": "Orders", "confidence": "exact",
+      "source_ref": "calc.on_target", "source_expression": "IF [Profit Ratio] >= [Parameters].[Margin Target] THEN \"On target\" ELSE \"Below target\" END", "source_language": "tableau-calc" }
+  ],
+  "parameters": [
+    { "id": "p_target", "name": "Margin Target", "english": "Profit-ratio target used to color regions.", "type": "number", "default": 0.12,
+      "allowed": { "kind": "range", "min": 0, "max": 0.5, "step": 0.01 }, "used_by": ["m_on_target"] }
+  ],
+  "filters": [
+    { "id": "f_year", "scope": "global", "field": "Orders.Order Date", "english": "Users pick the date range; defaults to the last 24 months.",
+      "condition": null, "control": { "kind": "relative_date", "default": "last 24 months" }, "source_ref": "filter.date" },
+    { "id": "f_region", "scope": "page", "applies_to": ["p_overview"], "field": "Orders.Region", "english": "Users pick one or more regions; all by default.",
+      "condition": null, "control": { "kind": "multi_select", "default": "all" }, "source_ref": "filter.region" },
+    { "id": "f_no_returns", "scope": "global", "field": "Orders.Status", "english": "Returned lines are always excluded.",
+      "condition": "${Orders.Status} <> 'Returned'", "control": { "kind": "none" }, "source_ref": "dsfilter.status" }
+  ],
+  "pages": [
+    {
+      "id": "p_overview", "name": "Overview", "english": "Headline numbers, the monthly trend and the regional breakdown.",
+      "visuals": [
+        { "id": "v_kpi_sales", "title": "Sales", "kind": "kpi", "english": "Total sales for the selected period.", "fields": { "values": ["metric:Total Sales"] },
+          "position": { "col": 0, "row": 0, "width": 3, "height": 3 }, "source_ref": "sheet.KPI Sales" },
+        { "id": "v_kpi_margin", "title": "Profit Ratio", "kind": "kpi", "english": "Profit ratio for the selected period.", "fields": { "values": ["metric:Profit Ratio"] },
+          "position": { "col": 3, "row": 0, "width": 3, "height": 3 }, "source_ref": "sheet.KPI Margin" },
+        { "id": "v_trend", "title": "Monthly Sales vs Prior Year", "kind": "line", "english": "Monthly sales line with the prior-year line for comparison.",
+          "fields": { "x": ["Orders.Order Date"], "values": ["metric:Total Sales", "metric:Sales Prior Year"] }, "format": { "date_grain": "month" },
+          "position": { "col": 0, "row": 3, "width": 8, "height": 8 }, "source_ref": "sheet.Trend" },
+        { "id": "v_region", "title": "Sales by Region", "kind": "bar", "english": "Horizontal bars ranking regions by sales, colored by profit ratio.",
+          "fields": { "y": ["Orders.Region"], "values": ["metric:Total Sales"], "color": ["metric:Profit Ratio"] },
+          "sort": [{ "by": "metric:Total Sales", "direction": "desc" }], "format": { "horizontal": true },
+          "position": { "col": 8, "row": 3, "width": 4, "height": 8 }, "source_ref": "sheet.Region" }
+      ]
+    }
+  ],
+  "interactions": [
+    { "kind": "cross_filter", "from": "v_region", "to": "v_trend", "english": "Clicking a region filters the trend chart to that region." }
+  ],
+  "security": [
+    { "kind": "row_level", "english": "Regional managers only see their own region.", "rule": "${Orders.Region} = ${user:attribute:region}", "applies_to": ["Orders"] }
+  ],
+  "theme": { "palette": ["#1F77B4", "#FF7F0E", "#2CA02C"], "font": "Tableau Book → any sans-serif", "notes": "Light background" },
+  "parity_checks": [
+    { "id": "pc_total", "english": "Total sales over the default period", "metric": "Total Sales", "by": [], "filters": ["${Orders.Status} <> 'Returned'"],
+      "expected": [{ "Total Sales": 2297201.07 }], "source_ref": "v_kpi_sales" },
+    { "id": "pc_region", "english": "Sales by region", "metric": "Total Sales", "by": ["Orders.Region"], "filters": ["${Orders.Status} <> 'Returned'"], "source_ref": "v_region" }
+  ],
+  "gaps": [
+    { "item": "v_region tooltip", "english": "The source tooltip embeds a mini-chart (viz-in-tooltip); most targets show plain tooltips.", "severity": "cosmetic", "suggestion": "Show Profit Ratio and Shipped Sales in the tooltip instead." }
+  ],
+  "open_questions": [
+    { "question": "Should Customer Lifetime Sales respect the Region filter? The source ignores it.", "blocking": false, "answer": null }
+  ]
+}

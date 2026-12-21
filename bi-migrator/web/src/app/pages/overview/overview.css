@@ -1,0 +1,34 @@
+.search { position: relative; flex: 0 1 360px; display: flex; }
+.search__icon { position: absolute; left: 12px; top: 12px; color: var(--grey-700); }
+.search input { width: 100%; height: 40px; padding: 0 64px 0 36px; font: inherit; font-size: 13px; border: 1px solid var(--grey-200); border-radius: 12px; background: var(--grey-50); color: var(--fg-1); }
+.search input::placeholder { color: var(--grey-700); }
+.search kbd { position: absolute; right: 10px; top: 10px; font-size: 11px; line-height: 18px; color: var(--grey-700); background: #fff; border: 1px solid var(--grey-200); border-radius: 4px; padding: 0 5px; }
+
+.intro { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; }
+
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+.kpi { padding: 18px 20px; gap: 6px; }
+.kpi__label { font-size: 12px; font-weight: 600; color: var(--grey-700); }
+.kpi__value { font-size: 30px; line-height: 34px; font-weight: 700; }
+.kpi__of { font-size: 18px; color: var(--grey-700); font-weight: 600; }
+.kpi__note { font-size: 12px; color: var(--grey-700); }
+
+.need { display: flex; align-items: center; gap: 14px; padding: 14px 20px; border-bottom: 1px solid var(--grey-100); text-decoration: none; color: inherit; }
+.need:last-child { border-bottom: 0; border-radius: 0 0 16px 16px; }
+.need:hover { background: var(--grey-50); color: inherit; }
+.need__text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.need__when { flex: none; width: 64px; text-align: right; }
+
+.routes { padding: 14px 20px 18px; display: flex; flex-direction: column; gap: 14px; }
+.route__row { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.projects { min-width: 980px; }
+.projects td { padding-top: 14px; padding-bottom: 14px; vertical-align: middle; }
+
+@media (max-width: 560px) {
+  .need { flex-wrap: wrap; }
+  .need__when { width: auto; }
+}
+.proj-link { display: block; font-size: 14px; color: var(--fg-1); text-decoration: none; }
+.proj-link:hover { color: var(--blue-700); text-decoration: underline; }

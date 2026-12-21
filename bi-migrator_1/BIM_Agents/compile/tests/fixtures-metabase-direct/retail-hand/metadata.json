@@ -1,0 +1,32 @@
+{
+  "id": 3, "name": "Retail Postgres", "engine": "postgres", "details": { "host": "pg.example.internal", "dbname": "retail" },
+  "tables": [
+    { "id": 301, "name": "sales", "schema": "public", "display_name": "Sales", "fields": [
+      { "id": 3011, "table_id": 301, "name": "sale_id", "display_name": "Sale ID", "base_type": "type/Integer", "semantic_type": "type/PK" },
+      { "id": 3012, "table_id": 301, "name": "store_id", "display_name": "Store ID", "base_type": "type/Integer", "semantic_type": "type/FK", "fk_target_field_id": 3021 },
+      { "id": 3013, "table_id": 301, "name": "product_id", "display_name": "Product ID", "base_type": "type/Integer", "semantic_type": "type/FK", "fk_target_field_id": 3031 },
+      { "id": 3014, "table_id": 301, "name": "sold_at", "display_name": "Sold At", "base_type": "type/DateTime" },
+      { "id": 3015, "table_id": 301, "name": "quantity", "display_name": "Quantity", "base_type": "type/Integer" },
+      { "id": 3016, "table_id": 301, "name": "unit_price", "display_name": "Unit Price", "base_type": "type/Float" },
+      { "id": 3017, "table_id": 301, "name": "discount", "display_name": "Discount", "base_type": "type/Float" },
+      { "id": 3018, "table_id": 301, "name": "channel", "display_name": "Channel", "base_type": "type/Text", "semantic_type": "type/Category" },
+      { "id": 3019, "table_id": 301, "name": "card_number", "display_name": "Card Number", "base_type": "type/Text", "visibility_type": "sensitive" }
+    ] },
+    { "id": 302, "name": "stores", "schema": "public", "display_name": "Stores", "fields": [
+      { "id": 3021, "table_id": 302, "name": "store_id", "display_name": "Store ID", "base_type": "type/Integer", "semantic_type": "type/PK" },
+      { "id": 3022, "table_id": 302, "name": "store_name", "display_name": "Store Name", "base_type": "type/Text" },
+      { "id": 3023, "table_id": 302, "name": "region", "display_name": "Region", "base_type": "type/Text", "semantic_type": "type/Category" },
+      { "id": 3024, "table_id": 302, "name": "opened_on", "display_name": "Opened On", "base_type": "type/Date" }
+    ] },
+    { "id": 303, "name": "products", "schema": "public", "display_name": "Products", "fields": [
+      { "id": 3031, "table_id": 303, "name": "product_id", "display_name": "Product ID", "base_type": "type/Integer", "semantic_type": "type/PK" },
+      { "id": 3032, "table_id": 303, "name": "category", "display_name": "Category", "base_type": "type/Text", "semantic_type": "type/Category" },
+      { "id": 3033, "table_id": 303, "name": "cost", "display_name": "Cost", "base_type": "type/Float" }
+    ] },
+    { "id": 304, "name": "inventory", "schema": "public", "display_name": "Inventory", "fields": [
+      { "id": 3041, "table_id": 304, "name": "store_id", "display_name": "Store ID", "base_type": "type/Integer", "semantic_type": "type/PK" },
+      { "id": 3042, "table_id": 304, "name": "product_id", "display_name": "Product ID", "base_type": "type/Integer", "semantic_type": "type/PK" },
+      { "id": 3043, "table_id": 304, "name": "on_hand", "display_name": "On Hand", "base_type": "type/Integer" }
+    ] }
+  ]
+}

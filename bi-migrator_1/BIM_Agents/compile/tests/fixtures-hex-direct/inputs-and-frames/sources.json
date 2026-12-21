@@ -1,0 +1,1 @@
+{ "conn-pg": { "class": "postgres", "server": "pg.example.com", "dbname": "saas" } }

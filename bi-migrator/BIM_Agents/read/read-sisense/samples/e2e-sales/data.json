@@ -1,0 +1,86 @@
+{
+ "commerce": [
+  {
+   "visit_id": 1,
+   "brand_id": 1,
+   "gender": "Male",
+   "revenue": 120.5,
+   "quantity": 2,
+   "order_date": "2024-01-05 10:00:00"
+  },
+  {
+   "visit_id": 2,
+   "brand_id": 1,
+   "gender": "Female",
+   "revenue": 40,
+   "quantity": 1,
+   "order_date": "2024-01-20 12:30:00"
+  },
+  {
+   "visit_id": 2,
+   "brand_id": 2,
+   "gender": "Female",
+   "revenue": 250,
+   "quantity": 5,
+   "order_date": "2024-02-11 09:00:00"
+  },
+  {
+   "visit_id": 3,
+   "brand_id": 3,
+   "gender": "Male",
+   "revenue": 75,
+   "quantity": 1,
+   "order_date": "2024-02-28 23:59:00"
+  },
+  {
+   "visit_id": 4,
+   "brand_id": 3,
+   "gender": "Female",
+   "revenue": null,
+   "quantity": 3,
+   "order_date": "2024-03-01 08:00:00"
+  },
+  {
+   "visit_id": 5,
+   "brand_id": 99,
+   "gender": "Male",
+   "revenue": 60,
+   "quantity": 1,
+   "order_date": "2025-01-15 15:00:00"
+  },
+  {
+   "visit_id": 5,
+   "brand_id": 2,
+   "gender": "Unspecified",
+   "revenue": 5,
+   "quantity": 1,
+   "order_date": "2025-03-03 11:11:00"
+  },
+  {
+   "visit_id": 6,
+   "brand_id": 2,
+   "gender": null,
+   "revenue": 310,
+   "quantity": 4,
+   "order_date": null
+  }
+ ],
+ "brand": [
+  {
+   "brand_id": 1,
+   "brand": "Acme"
+  },
+  {
+   "brand_id": 2,
+   "brand": "Bolt"
+  },
+  {
+   "brand_id": 3,
+   "brand": "Crest"
+  },
+  {
+   "brand_id": 4,
+   "brand": "Dune"
+  }
+ ]
+}

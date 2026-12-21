@@ -1,0 +1,150 @@
+{
+ "DataSet": {
+  "Arn": "arn:aws:quicksight:us-east-1:1:dataset/e2e",
+  "DataSetId": "e2e",
+  "Name": "Sales",
+  "ImportMode": "DIRECT_QUERY",
+  "PhysicalTableMap": {
+   "o": {
+    "RelationalTable": {
+     "DataSourceArn": "arn:aws:quicksight:us-east-1:1:datasource/wh",
+     "Schema": "main",
+     "Name": "orders",
+     "InputColumns": [
+      {
+       "Name": "order_id",
+       "Type": "INTEGER"
+      },
+      {
+       "Name": "customer_id",
+       "Type": "INTEGER"
+      },
+      {
+       "Name": "channel",
+       "Type": "STRING"
+      },
+      {
+       "Name": "amount",
+       "Type": "DECIMAL"
+      },
+      {
+       "Name": "profit",
+       "Type": "DECIMAL"
+      },
+      {
+       "Name": "created_at",
+       "Type": "DATETIME"
+      }
+     ]
+    }
+   },
+   "c": {
+    "RelationalTable": {
+     "DataSourceArn": "arn:aws:quicksight:us-east-1:1:datasource/wh",
+     "Schema": "main",
+     "Name": "customers",
+     "InputColumns": [
+      {
+       "Name": "cust_id",
+       "Type": "INTEGER"
+      },
+      {
+       "Name": "region",
+       "Type": "STRING"
+      },
+      {
+       "Name": "segment",
+       "Type": "STRING"
+      }
+     ]
+    }
+   }
+  },
+  "LogicalTableMap": {
+   "lo": {
+    "Alias": "orders",
+    "Source": {
+     "PhysicalTableId": "o"
+    }
+   },
+   "lc": {
+    "Alias": "customers",
+    "Source": {
+     "PhysicalTableId": "c"
+    }
+   },
+   "joined": {
+    "Alias": "Sales",
+    "Source": {
+     "JoinInstruction": {
+      "LeftOperand": "lo",
+      "RightOperand": "lc",
+      "Type": "LEFT",
+      "OnClause": "{customer_id} = {cust_id}"
+     }
+    },
+    "DataTransforms": [
+     {
+      "RenameColumnOperation": {
+       "ColumnName": "segment",
+       "NewColumnName": "Segment"
+      }
+     },
+     {
+      "CreateColumnsOperation": {
+       "Columns": [
+        {
+         "ColumnName": "Margin",
+         "ColumnId": "m",
+         "Expression": "{profit} / {amount}"
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "OutputColumns": [
+   {
+    "Name": "order_id",
+    "Type": "INTEGER"
+   },
+   {
+    "Name": "customer_id",
+    "Type": "INTEGER"
+   },
+   {
+    "Name": "channel",
+    "Type": "STRING"
+   },
+   {
+    "Name": "amount",
+    "Type": "DECIMAL"
+   },
+   {
+    "Name": "profit",
+    "Type": "DECIMAL"
+   },
+   {
+    "Name": "created_at",
+    "Type": "DATETIME"
+   },
+   {
+    "Name": "cust_id",
+    "Type": "INTEGER"
+   },
+   {
+    "Name": "region",
+    "Type": "STRING"
+   },
+   {
+    "Name": "Segment",
+    "Type": "STRING"
+   },
+   {
+    "Name": "Margin",
+    "Type": "DECIMAL"
+   }
+  ]
+ }
+}

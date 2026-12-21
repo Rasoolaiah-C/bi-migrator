@@ -1,0 +1,96 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "rk1",
+  "position": {
+    "x": 420,
+    "y": 70,
+    "z": 1000,
+    "width": 250,
+    "height": 100,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "kpi",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Indicator": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Returns"
+                    }
+                  },
+                  "Property": "Return Qty"
+                }
+              },
+              "queryRef": "Returns.Return Qty",
+              "nativeQueryRef": "Return Qty"
+            }
+          ]
+        },
+        "TrendLine": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendar"
+                    }
+                  },
+                  "Property": "Year Month"
+                }
+              },
+              "queryRef": "Calendar.Year Month",
+              "nativeQueryRef": "Year Month"
+            }
+          ]
+        },
+        "Goal": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Returns"
+                    }
+                  },
+                  "Property": "Returns Last 3 Months"
+                }
+              },
+              "queryRef": "Returns.Returns Last 3 Months",
+              "nativeQueryRef": "Returns Last 3 Months"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Returns trend'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

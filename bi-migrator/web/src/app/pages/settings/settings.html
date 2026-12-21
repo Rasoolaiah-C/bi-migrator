@@ -1,0 +1,175 @@
+<header class="topbar"><div class="crumbs">Workspace / <span class="here">Settings</span></div></header>
+
+<div class="page settings">
+  <div class="intro">
+    <div class="stack" style="gap: 6px; flex: 1 1 420px">
+      <h1 class="page-title">Settings</h1>
+      <p class="page-lede">Defaults every new migration starts from, how the agents work, and what this computer has.</p>
+    </div>
+    <button type="button" class="btn btn--md" [disabled]="isDefault()" (click)="resetToDefaults()">Reset to defaults</button>
+  </div>
+
+  <div class="layout">
+    <nav class="toc card" aria-label="Settings sections">
+      @for (s of sections; track s.id) {
+        <a [routerLink]="[]" [fragment]="s.id">{{ s.label }}</a>
+      }
+    </nav>
+
+    <form class="stack sections" style="gap: 20px" (ngSubmit)="save()" novalidate>
+      <section class="card card--pad" id="defaults" aria-labelledby="h-defaults">
+        <h2 class="card__title" id="h-defaults">Migration defaults</h2>
+        <fieldset class="fs">
+          <legend class="label">How new migrations run</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="runMode" value="Review each stage" [(ngModel)]="draft.runMode" /><span><span class="semibold">Review each stage</span><span class="hint">Stops at a gate for a person to approve, reject or ask for changes.</span></span></label>
+            <label class="opt"><input type="radio" name="runMode" value="Automatic" [(ngModel)]="draft.runMode" /><span><span class="semibold">Automatic</span><span class="hint">Every stage decides for itself; you see what it chose in the report.</span></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="fs" [disabled]="draft.runMode === 'Automatic'" [attr.aria-describedby]="errors()['gates'] ? 'se-gates' : null">
+          <legend class="label">Stages that stop for review</legend>
+          <div class="checks">
+            @for (st of stages; track st; let i = $index) {
+              <label class="check"><input type="checkbox" class="checkbox" [id]="i === 0 ? 's-gates' : null" [name]="'gate' + i" [(ngModel)]="draft.gates[st]" />{{ st }}</label>
+            }
+          </div>
+          @if (draft.runMode === 'Automatic') { <span class="hint">Only used with Review each stage.</span> }
+          @if (errors()['gates']) { <span class="err" id="se-gates">{{ errors()['gates'] }}</span> }
+        </fieldset>
+        <fieldset class="fs">
+          <legend class="label">When something can’t be converted</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="unconv" value="placeholder" [(ngModel)]="draft.onUnconvertible" /><span><span class="semibold">Leave a placeholder and list it</span><span class="hint">The migration carries on; the item goes on Changes required.</span></span></label>
+            <label class="opt"><input type="radio" name="unconv" value="stop" [(ngModel)]="draft.onUnconvertible" /><span><span class="semibold">Stop the stage</span><span class="hint">Nothing moves on until a person decides.</span></span></label>
+          </div>
+        </fieldset>
+        <div class="grid3">
+          <div class="field">
+            <label for="s-numberTolerance">Number check tolerance</label>
+            <input pInputText id="s-numberTolerance" name="tol" class="mono" [(ngModel)]="draft.numberTolerance" [attr.aria-invalid]="!!errors()['numberTolerance']" />
+            @if (errors()['numberTolerance']) { <span class="err">{{ errors()['numberTolerance'] }}</span> }
+          </div>
+          <div class="field">
+            <label for="s-lookAlike">Look-alike threshold (%)</label>
+            <input pInputText id="s-lookAlike" name="look" type="number" min="50" max="100" [(ngModel)]="draft.lookAlike" [attr.aria-invalid]="!!errors()['lookAlike']" />
+            @if (errors()['lookAlike']) { <span class="err">{{ errors()['lookAlike'] }}</span> }
+          </div>
+          <div class="field">
+            <label for="s-refineRounds">Refine rounds per page</label>
+            <input pInputText id="s-refineRounds" name="rounds" type="number" min="0" max="5" [(ngModel)]="draft.refineRounds" [attr.aria-invalid]="!!errors()['refineRounds']" />
+            @if (errors()['refineRounds']) { <span class="err">{{ errors()['refineRounds'] }}</span> }
+          </div>
+        </div>
+      </section>
+
+      <section class="card card--pad" id="agents" aria-labelledby="h-agents">
+        <h2 class="card__title" id="h-agents">Agents</h2>
+        <div class="grid3">
+          <div class="field">
+            <label for="s-mm">Migration agent model</label>
+            <p-select inputId="s-mm" name="mm" [options]="models" [(ngModel)]="draft.migrationModel" />
+          </div>
+          <div class="field">
+            <label for="s-tm">Test agent and chat model</label>
+            <p-select inputId="s-tm" name="tm" [options]="models" [(ngModel)]="draft.testModel" />
+          </div>
+          <div class="field">
+            <label for="s-maxTurns">Steps per stage, at most</label>
+            <input pInputText id="s-maxTurns" name="turns" type="number" min="5" max="200" [(ngModel)]="draft.maxTurns" [attr.aria-invalid]="!!errors()['maxTurns']" />
+            @if (errors()['maxTurns']) { <span class="err">{{ errors()['maxTurns'] }}</span> }
+          </div>
+        </div>
+        <fieldset class="fs">
+          <legend class="label">What the agents can see</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="sees" value="structure" [(ngModel)]="draft.agentSees" /><span><span class="semibold">Structure only</span><span class="hint">Tables, fields, formulas and layout. No data values; repairs are less certain.</span></span></label>
+            <label class="opt"><input type="radio" name="sees" value="samples" [(ngModel)]="draft.agentSees" /><span><span class="semibold">Structure and sample values</span><span class="hint">Up to 5 example values per field, to recognise dates, codes and formats.</span></span></label>
+            <label class="opt"><input type="radio" name="sees" value="results" [(ngModel)]="draft.agentSees" /><span><span class="semibold">Structure, samples and check results</span><span class="hint">Also the totals from number checks and tests, so it can explain differences.</span></span></label>
+          </div>
+          <span class="note fs-13" style="display: block">The agents run on Claude, so what they can see is sent to Anthropic’s API to do the work. Connections’ sign-ins are never sent.</span>
+        </fieldset>
+        <a class="fs-13 semibold" routerLink="/customize" style="text-decoration: none">Skills, MCP servers, packages and utilities are in Customize →</a>
+      </section>
+
+      <section class="card card--pad" id="files" aria-labelledby="h-files">
+        <h2 class="card__title" id="h-files">Files and data</h2>
+        <div class="grid2">
+          <div class="field">
+            <label for="s-outputFolder">Project folder</label>
+            <input pInputText id="s-outputFolder" name="folder" class="mono" [(ngModel)]="draft.outputFolder" [attr.aria-invalid]="!!errors()['outputFolder']" aria-describedby="sh-folder" />
+            <span class="hint" id="sh-folder">Where target projects, scripts and data copies are written on this computer.</span>
+            @if (errors()['outputFolder']) { <span class="err">{{ errors()['outputFolder'] }}</span> }
+          </div>
+          <div class="field">
+            <label for="s-keep">Keep run files</label>
+            <p-select inputId="s-keep" name="keep" [options]="keepOptions" optionLabel="label" optionValue="value" [(ngModel)]="draft.keepDays" />
+            <span class="hint">Logs, screenshots and data copies from each run. Published reports are never deleted.</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn--md btn--danger" style="align-self: flex-start" [disabled]="cleaning()" (click)="deleteRunFiles()"><pt-icon icon="trash" />{{ cleaning() ? 'Deleting…' : 'Delete run files now' }}</button>
+      </section>
+
+      <section class="card card--pad" id="notifications" aria-labelledby="h-notifications">
+        <h2 class="card__title" id="h-notifications">Notifications</h2>
+        <div class="toggles">
+          <div class="tog"><p-toggleswitch inputId="s-n1" name="n1" [(ngModel)]="draft.notifyGate" /><label for="s-n1">A migration is waiting for you at a gate</label></div>
+          <div class="tog"><p-toggleswitch inputId="s-n2" name="n2" [(ngModel)]="draft.notifyTestFail" /><label for="s-n2">A test or number check fails</label></div>
+          <div class="tog"><p-toggleswitch inputId="s-n3" name="n3" [(ngModel)]="draft.notifyPublish" /><label for="s-n3">A migration is published</label></div>
+        </div>
+        <span class="hint">Shown on this computer while BI Migrator is open.</span>
+      </section>
+
+      <section class="card card--pad" id="appearance" aria-labelledby="h-appearance">
+        <h2 class="card__title" id="h-appearance">Appearance</h2>
+        <fieldset class="fs">
+          <legend class="label">Theme</legend>
+          <div class="opts opts--row">
+            <label class="opt"><input type="radio" name="theme" checked /><span class="semibold">Light</span></label>
+            <label class="opt opt--off"><input type="radio" name="theme" disabled /><span><span class="semibold">Dark</span><span class="hint">Not available yet</span></span></label>
+          </div>
+        </fieldset>
+        <fieldset class="fs">
+          <legend class="label">Dates</legend>
+          <div class="opts opts--row">
+            <label class="opt"><input type="radio" name="date" value="locale" [(ngModel)]="draft.dateFormat" /><span><span class="semibold">This computer’s format</span><span class="hint">{{ localeDate }}</span></span></label>
+            <label class="opt"><input type="radio" name="date" value="iso" [(ngModel)]="draft.dateFormat" /><span><span class="semibold">ISO</span><span class="hint mono">2026-11-25</span></span></label>
+          </div>
+        </fieldset>
+      </section>
+
+      <section class="card" id="computer" aria-labelledby="h-computer">
+        <div class="card__head">
+          <div class="stack" style="flex: 1 1 240px; gap: 2px">
+            <h2 class="card__title" id="h-computer">This computer</h2>
+            <span class="fs-13 muted">
+              @if (probesLive()) { What BI Migrator found here. } @else { Sample results: the backend isn’t running. }
+              Version <span class="mono">3.0</span>.
+            </span>
+          </div>
+          <button type="button" class="btn btn--md" [disabled]="checking()" (click)="checkComputer()"><pt-icon icon="refresh" />{{ checking() ? 'Checking…' : 'Check again' }}</button>
+        </div>
+        <div class="table-wrap" [attr.aria-busy]="checking()">
+          <table class="table">
+            <tbody>
+              @for (p of probes(); track p.name) {
+                <tr>
+                  <td class="semibold" style="width: 230px">{{ p.name }}</td>
+                  <td style="width: 100px"><span class="state" [class]="'state state--' + p.state">{{ p.state === 'pass' ? 'Passed' : p.state === 'warn' ? 'Warning' : 'Failed' }}</span></td>
+                  <td class="muted">{{ p.detail }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      @if (changedKeys().length) {
+        <div class="savebar" role="region" aria-label="Unsaved changes">
+          <span class="fs-13"><span class="strong">{{ changedKeys().length }} unsaved change{{ changedKeys().length === 1 ? '' : 's' }}</span></span>
+          <button type="button" class="btn btn--md" (click)="discard()">Discard</button>
+          <button type="submit" class="btn btn--md btn--primary">Save settings</button>
+        </div>
+      }
+    </form>
+  </div>
+</div>

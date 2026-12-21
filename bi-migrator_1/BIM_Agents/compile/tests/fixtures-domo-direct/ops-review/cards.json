@@ -1,0 +1,30 @@
+[
+  {
+    "id": 203, "title": "Top Regions", "chartType": "badge_horiz_bar",
+    "columns": [
+      { "column": "region", "mapping": "ITEM" },
+      { "column": "revenue", "aggregation": "SUM", "alias": "Region Revenue", "mapping": "VALUE" }
+    ],
+    "groupBy": ["region"],
+    "orderBy": [{ "column": "revenue", "aggregation": "SUM", "order": "DESC" }],
+    "limit": 5,
+    "filters": [
+      { "column": "region", "values": ["west"], "operand": "CONTAINS" },
+      { "column": "order_date", "values": ["2024-01-01", "2024-12-31"], "operand": "BETWEEN" }
+    ],
+    "dateRange": { "dateTimeRange": { "dateTimeRangeType": "LAST_N_DAYS" } },
+    "conditionalFormats": [{ "column": "revenue", "color": "#f00" }],
+    "drillPath": [{ "column": "city" }]
+  },
+  { "id": 204, "title": "Notes", "chartType": "badge_text", "text": "Revenue excludes returns." },
+  {
+    "id": 205, "title": "Revenue Flow", "datasetId": "ds-orders", "chartType": "badge_sankey",
+    "columns": [ { "column": "region" }, { "column": "Order Month" }, { "column": "Bad TZ" }, { "column": "revenue", "aggregation": "SUM", "alias": "Region Revenue" } ]
+  },
+  {
+    "id": 206, "title": "Running Revenue", "chartType": "badge_line",
+    "columns": [ { "column": "order_date", "mapping": "ITEM" }, { "column": "Running Revenue", "mapping": "VALUE" }, { "column": "Revenue Rank", "mapping": "VALUE" } ],
+    "groupBy": ["order_date"],
+    "dateGrain": { "column": "order_date", "dateTimeElement": "MONTH" }
+  }
+]

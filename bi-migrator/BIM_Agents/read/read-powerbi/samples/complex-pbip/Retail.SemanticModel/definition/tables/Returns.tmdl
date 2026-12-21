@@ -1,0 +1,93 @@
+/// Returned order lines (a second fact table on the same dimensions)
+table Returns
+	lineageTag: 00000000-0000-0000-0000-000000000007
+
+	measure 'Return Qty' = SUM(Returns[ReturnQty])
+		formatString: #,0
+
+	measure 'Return Rate' = DIVIDE([Return Qty], SUM(Sales[Quantity]), 0)
+		formatString: 0.0%
+
+	measure 'Returns Last 3 Months' = CALCULATE([Return Qty], DATESINPERIOD('Calendar'[Date], MAX('Calendar'[Date]), -3, MONTH))
+
+	measure 'Return Qty QTD' = TOTALQTD([Return Qty], 'Calendar'[Date])
+
+	measure 'Avg Return per Product' = AVERAGEX(VALUES(Product[Product]), [Return Qty])
+
+	measure 'Return Reason Count' = COUNTROWS(Returns)
+
+	measure 'Selected Reason Qty' = CALCULATE([Return Qty], KEEPFILTERS(Returns[Reason] = "Damaged"))
+
+	measure 'Return Rank' = RANKX(ALLSELECTED(Product[Category]), [Return Qty], , ASC)
+
+	measure 'Reason Label' = IF(HASONEVALUE(Returns[Reason]), SELECTEDVALUE(Returns[Reason]), "Several")
+
+	measure 'Return Qty Formatted' = FORMAT([Return Qty], "#,0")
+
+	measure 'Month End' = EOMONTH(MAX(Returns[ReturnDate]), 0)
+
+	measure 'Return Share by Category' = DIVIDE([Return Qty], CALCULATE([Return Qty], ALLEXCEPT(Returns, Product[Category])))
+
+	measure 'Has Returns' = NOT ISBLANK([Return Qty])
+
+	measure 'Return Qty (Big Orders)' = CALCULATE([Return Qty], Sales[Amount] > 500)
+
+	column ReturnId
+		dataType: string
+		isKey
+		sourceColumn: RETURN_ID
+		summarizeBy: none
+
+	column OrderId
+		dataType: string
+		sourceColumn: ORDER_ID
+		summarizeBy: none
+
+	column ReturnDate
+		dataType: dateTime
+		formatString: Short Date
+		sourceColumn: RETURN_DATE
+		summarizeBy: none
+
+	column CustomerKey
+		dataType: string
+		isHidden
+		sourceColumn: CUSTOMER_KEY
+		summarizeBy: none
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		sourceColumn: PRODUCT_KEY
+		summarizeBy: none
+
+	column Reason
+		dataType: string
+		sourceColumn: REASON
+		summarizeBy: none
+
+	column ReturnQty
+		dataType: int64
+		sourceColumn: RETURN_QTY
+		summarizeBy: sum
+
+	column 'Days Since Return' = DATEDIFF(Returns[ReturnDate], TODAY(), DAY)
+		dataType: int64
+		summarizeBy: none
+
+	column 'Is Recent' = Returns[ReturnDate] >= DATE(2025, 1, 1)
+		dataType: boolean
+		summarizeBy: none
+
+	partition Returns = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases(SfServer, "WH_M"),
+				    Db = Source{[Name = "RETAIL", Kind = "Database"]}[Data],
+				    Sch = Db{[Name = "CORE", Kind = "Schema"]}[Data],
+				    Tbl = Sch{[Name = "RETURNS", Kind = "Table"]}[Data]
+				in
+				    Tbl
+
+	annotation PBI_ResultType = Table

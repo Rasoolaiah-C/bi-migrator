@@ -1,0 +1,36 @@
+{
+  "skill": "read-gooddata",
+  "file_count": 23,
+  "copied_from": {
+    "plugins/gooddata-to-powerbi/skills/gooddata-to-powerbi": [
+      "samples/complex-retail/workspace.json",
+      "samples/e2e-sales/data.json",
+      "samples/e2e-sales/sources.json",
+      "samples/e2e-sales/workspace.json",
+      "samples/expected_flags.json",
+      "samples/test_workspace_orders.json"
+    ],
+    "plugins/gooddata-to-sigma/skills/gooddata-assessment": [
+      "assessment/PRIVACY.md",
+      "assessment/SKILL.md",
+      "assessment/refs/environment.md",
+      "assessment/scripts/assess.py",
+      "assessment/scripts/assess_platform.py",
+      "assessment/scripts/bootstrap.ps1",
+      "assessment/scripts/bootstrap.sh",
+      "assessment/scripts/doctor.ps1",
+      "assessment/scripts/doctor.sh",
+      "assessment/scripts/dup-dashboards.py"
+    ],
+    "plugins/gooddata-to-sigma/skills/gooddata-to-sigma": [
+      "refs/gooddata-api.md",
+      "refs/gooddata-platform-api.md",
+      "scripts/discover.py",
+      "scripts/discover_platform.py",
+      "scripts/lib/coverage_catalog.py",
+      "scripts/maql.py",
+      "scripts/platform_auth.py"
+    ]
+  },
+  "skipped_variants": {}
+}

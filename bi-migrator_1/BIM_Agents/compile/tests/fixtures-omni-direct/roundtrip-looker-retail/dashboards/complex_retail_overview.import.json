@@ -1,0 +1,586 @@
+{
+  "baseModelId": "<OMNI_SHARED_MODEL_ID>",
+  "exportVersion": "0.1",
+  "document": {
+    "name": "Complex Retail Overview"
+  },
+  "identifier": "complex-retail-overview",
+  "workbookModel": {},
+  "queryModels": {},
+  "dashboard": {
+    "metadataVersion": 2,
+    "metadata": {
+      "hiddenTiles": [],
+      "layouts": {
+        "lg": [
+          {
+            "i": "75d941065c54",
+            "x": 0,
+            "y": 5,
+            "w": 6,
+            "h": 5
+          },
+          {
+            "i": "914e088a50ab",
+            "x": 6,
+            "y": 5,
+            "w": 6,
+            "h": 5
+          },
+          {
+            "i": "dfbfc36f4075",
+            "x": 12,
+            "y": 5,
+            "w": 6,
+            "h": 5
+          },
+          {
+            "i": "3696753f9952",
+            "x": 18,
+            "y": 5,
+            "w": 6,
+            "h": 5
+          },
+          {
+            "i": "758439ef6d44",
+            "x": 0,
+            "y": 11,
+            "w": 12,
+            "h": 11
+          },
+          {
+            "i": "49b69c5e550e",
+            "x": 12,
+            "y": 11,
+            "w": 12,
+            "h": 11
+          },
+          {
+            "i": "9a663b72eef8",
+            "x": 0,
+            "y": 21,
+            "w": 8,
+            "h": 11
+          },
+          {
+            "i": "9e7cfc28ef4e",
+            "x": 8,
+            "y": 21,
+            "w": 8,
+            "h": 11
+          },
+          {
+            "i": "cf649fa17d1f",
+            "x": 16,
+            "y": 21,
+            "w": 8,
+            "h": 11
+          },
+          {
+            "i": "f0afd2fdb42a",
+            "x": 0,
+            "y": 32,
+            "w": 16,
+            "h": 13
+          },
+          {
+            "i": "784e698807cd",
+            "x": 16,
+            "y": 32,
+            "w": 8,
+            "h": 13
+          },
+          {
+            "i": "e5d0bcd4ca29",
+            "x": 0,
+            "y": 45,
+            "w": 12,
+            "h": 11
+          },
+          {
+            "i": "ea0569d1000d",
+            "x": 12,
+            "y": 45,
+            "w": 12,
+            "h": 11
+          }
+        ]
+      },
+      "textTiles": [],
+      "tileControlMap": {},
+      "tileFilterMap": {},
+      "tileSettings": {}
+    },
+    "queryPresentationCollection": {
+      "filterOrder": [],
+      "queryPresentationCollectionMemberships": [
+        {
+          "queryPresentation": {
+            "id": "75d941065c54",
+            "miniUuid": "75d941065c54",
+            "queryIdentifierMapKey": "75d941065c54",
+            "name": "Net Revenue",
+            "topicName": "order_fact",
+            "prefersChart": true,
+            "automaticVis": false,
+            "isSql": false,
+            "query": {
+              "table": "order_fact",
+              "fields": [
+                "order_fact.total_net_revenue"
+              ],
+              "sorts": [],
+              "filters": {},
+              "limit": 1,
+              "pivots": [],
+              "calculations": [],
+              "join_paths_from_topic_name": "order_fact",
+              "visConfig": {
+                "chartType": "kpi"
+              }
+            },
+            "visConfig": {
+              "chartType": "kpi"
+            }
+          }
+        },
+        {
+          "queryPresentation": {
+            "id": "914e088a50ab",
+            "miniUuid": "914e088a50ab",
+            "queryIdentifierMapKey": "914e088a50ab",
+            "name": "Orders",
+            "topicName": "order_fact",
+            "prefersChart": true,
+            "automaticVis": false,
+            "isSql": false,
+            "query": {
+              "table": "order_fact",
+              "fields": [
+                "order_fact.order_count"
+              ],
+              "sorts": [],
+              "filters": {
+                "order_fact.order_status": {
+                  "is": [
+                    "COMPLETE",
+                    "SHIPPED"
+                  ]
+                }
+              },
+              "limit": 1,
+              "pivots": [],
+              "calculations": [],
+              "join_paths_from_topic_name": "order_fact",
+              "visConfig": {
+                "chartType": "kpi"
+              }
+            },
+            "visConfig": {
+              "chartType": "kpi"
+            }
+          }
+        },
+        {
+          "queryPresentation": {
+            "id": "dfbfc36f4075",
+            "miniUuid": "dfbfc36f4075",
+            "queryIdentifierMapKey": "dfbfc36f4075",
+            "name": "Avg Order Value",
+            "topicName": "order_fact",
+            "prefersChart": true,
+            "automaticVis": false,
+            "isSql": false,
+            "query": {
+              "table": "order_fact",
+              "fields": [
+                "order_fact.average_order_value"
+              ],
+              "sorts": [],
+              "filters": {},
+              "limit": 1,
+              "pivots": [],
+              "calculations": [],
+              "join_paths_from_topic_name": "order_fact",
+              "visConfig": {
+                "chartType": "kpi"
+              }
+            },
+            "visConfig": {
+              "chartType": "kpi"
+            }
+          }
+        },
+        {
+          "queryPresentation": {
+            "id": "3696753f9952",
+            "miniUuid": "3696753f9952",
+            "queryIdentifierMapKey": "3696753f9952",
+            "name": "Return Rate",
+            "topicName": "order_fact",
+            "prefersChart": true,
+            "automaticVis": false,
+            "isSql": false,
+            "query": {
+              "table": "order_fact",
+              "fields": [
+                "order_fact.return_rate"
+              ],
+              "sorts": [],
+              "filters": {},
+              "limit": 1,
+              "pivots": [],
+              "calculations": [],
+              "join_paths_from_topic_name": "order_fact",
+              "visConfig": {
+                "chartType": "kpi"
+              }
+            },
+            "visConfig": {
+              "chartType": "kpi"
+            }
+          }
+        },
+        {
+          "queryPresentation": {
+            "id": "758439ef6d44",
+            "miniUuid": "758439ef6d44",
+            "queryIdentifierMapKey": "758439ef6d44",
+            "name": "Selected Metric by Month and Channel",
+            "topicName": "order_fact",
+            "prefersChart": true,
+            "automaticVis": false,
+            "isSql": false,
+            "query": {
+              "table": "order_fact",
+              "fields": [
+                "order_fact.order_month",
+                "order_fact.order_channel",
+                "order_fact.selected_metric"
+              ],
+              "sorts": [
+                {
+                  "column_name": "order_fact.order_month",
+                  "sort_descending": false
+                },
+                {
+                  "column_name": "order_fact.order_channel",
+                  "sort_descending": false
+                }
+              ],
+              "filters": {},
+              "limit": 1000,
+              "pivots": [],
+              "calculations": [],
+              "join_paths_from_topic_name": "order_fact",
+              "visConfig": {
+                "chartType": "line"
+              }
+            },
+            "visConfig": {
+              "chartType": "line"
+            }
+          }
+        },
+        {
+          "queryPresentation": {
+            "id": "49b69c5e550e",
+            "miniUuid": "49b69c5e550e",
+            "queryIdentifierMapKey": "49b69c5e550e",
+            "name": "Revenue vs Target by Region",
+            "topicName": "order_fact",
+            "prefersChart": true,
+            "automaticVis": false,
+            "isSql": false,
+            "query": {
+              "table": "order_fact",
+              "fields": [
+                "customer_dim.region",
+                "order_fact.total_net_revenue",
+                "order_fact.revenue_yoy_pct"
+              ],
+              "sorts": [
+                {
+                  "column_name": "order_fact.total_net_revenue",
+                  "sort_descending": true
+                }
+              ],
+              "filters": {},
+              "limit": 20,
+              "pivots": [],
+              "calculations": [],
+              "join_paths_from_topic_name": "order_fact",
+              "visConfig": {
+                "chartType": "columnStacked"
+              }
+            },
+            "visConfig": {
+              "chartType": "columnStacked"
+            }
+          }
+        },
+        {
+          "queryPresentation": {
+            "id": "9a663b72eef8",
+            "miniUuid": "9a663b72eef8",
+            "queryIdentifierMapKey": "9a663b72eef8",
+            "name": "Revenue by Category and Price Band",
+            "topicName": "order_fact",
+            "prefersChart": true,
+            "automaticVis": false,
+            "isSql": false,
+            "query": {
+              "table": "order_fact",
+              "fields": [
+                "product_dim.category",
+                "product_dim.price_band",
+                "order_fact.total_net_revenue"
+              ],
+              "sorts": [
+                {
+                  "column_name": "order_fact.total_net_revenue",
+                  "sort_descending": true
+                }
+              ],
+              "filters": {},
+              "limit": 1000,
+              "pivots": [],
+              "calculations": [],
+              "join_paths_from_topic_name": "order_fact",
+              "visConfig": {
+                "chartType": "barStacked"
+              }
+            },
+            "visConfig": {
+              "chartType": "barStacked"
+            }
+          }
+        },
+        {
+          "queryPresentation": {
+            "id": "9e7cfc28ef4e",
+            "miniUuid": "9e7cfc28ef4e",
+            "queryIdentifierMapKey": "9e7cfc28ef4e",
+            "name": "Channel Mix",
+            "topicName": "order_fact",
+            "prefersChart": true,
+            "automaticVis": false,
+            "isSql": false,
+            "query": {
+              "table": "order_fact",
+              "fields": [
+                "order_fact.channel_group",
+                "order_fact.order_count"
+              ],
+              "sorts": [
+                {
+                  "column_name": "order_fact.order_count",
+                  "sort_descending": true
+                }
+              ],
+              "filters": {},
+              "limit": 10,
+              "pivots": [],
+              "calculations": [],
+              "join_paths_from_topic_name": "order_fact",
+              "visConfig": {
+                "chartType": "pie"
+              }
+            },
+            "visConfig": {
+              "chartType": "pie"
+            }
+          }
+        },
+        {
+          "queryPresentation": {
+            "id": "cf649fa17d1f",
+            "miniUuid": "cf649fa17d1f",
+            "queryIdentifierMapKey": "cf649fa17d1f",
+            "name": "Big Orders Share by Tier",
+            "topicName": "order_fact",
+            "prefersChart": true,
+            "automaticVis": false,
+            "isSql": false,
+            "query": {
+              "table": "order_fact",
+              "fields": [
+                "order_fact.order_week",
+                "order_fact.amount_tier",
+                "order_fact.big_order_share"
+              ],
+              "sorts": [
+                {
+                  "column_name": "order_fact.order_week",
+                  "sort_descending": false
+                }
+              ],
+              "filters": {},
+              "limit": 1000,
+              "pivots": [],
+              "calculations": [],
+              "join_paths_from_topic_name": "order_fact",
+              "visConfig": {
+                "chartType": "area"
+              }
+            },
+            "visConfig": {
+              "chartType": "area"
+            }
+          }
+        },
+        {
+          "queryPresentation": {
+            "id": "f0afd2fdb42a",
+            "miniUuid": "f0afd2fdb42a",
+            "queryIdentifierMapKey": "f0afd2fdb42a",
+            "name": "Top Products",
+            "topicName": "order_fact",
+            "prefersChart": true,
+            "automaticVis": false,
+            "isSql": false,
+            "query": {
+              "table": "order_fact",
+              "fields": [
+                "product_dim.product_name",
+                "product_dim.category",
+                "order_fact.total_net_revenue",
+                "order_fact.total_units",
+                "order_fact.margin_pct",
+                "order_fact.order_count"
+              ],
+              "sorts": [
+                {
+                  "column_name": "order_fact.total_net_revenue",
+                  "sort_descending": true
+                }
+              ],
+              "filters": {},
+              "limit": 1000,
+              "pivots": [],
+              "calculations": [],
+              "join_paths_from_topic_name": "order_fact",
+              "visConfig": {
+                "chartType": "table"
+              }
+            },
+            "visConfig": {
+              "chartType": "table"
+            }
+          }
+        },
+        {
+          "queryPresentation": {
+            "id": "784e698807cd",
+            "miniUuid": "784e698807cd",
+            "queryIdentifierMapKey": "784e698807cd",
+            "name": "Ship Lag vs Revenue",
+            "topicName": "order_fact",
+            "prefersChart": true,
+            "automaticVis": false,
+            "isSql": false,
+            "query": {
+              "table": "order_fact",
+              "fields": [
+                "customer_dim.customer_name",
+                "order_fact.avg_line_value",
+                "order_fact.total_net_revenue",
+                "order_fact.order_count"
+              ],
+              "sorts": [
+                {
+                  "column_name": "order_fact.total_net_revenue",
+                  "sort_descending": true
+                }
+              ],
+              "filters": {},
+              "limit": 200,
+              "pivots": [],
+              "calculations": [],
+              "join_paths_from_topic_name": "order_fact",
+              "visConfig": {
+                "chartType": "point"
+              }
+            },
+            "visConfig": {
+              "chartType": "point"
+            }
+          }
+        },
+        {
+          "queryPresentation": {
+            "id": "e5d0bcd4ca29",
+            "miniUuid": "e5d0bcd4ca29",
+            "queryIdentifierMapKey": "e5d0bcd4ca29",
+            "name": "Revenue by State",
+            "topicName": "order_fact",
+            "prefersChart": true,
+            "automaticVis": false,
+            "isSql": false,
+            "query": {
+              "table": "order_fact",
+              "fields": [
+                "customer_dim.region",
+                "order_fact.total_net_revenue"
+              ],
+              "sorts": [
+                {
+                  "column_name": "order_fact.total_net_revenue",
+                  "sort_descending": true
+                }
+              ],
+              "filters": {},
+              "limit": 60,
+              "pivots": [],
+              "calculations": [],
+              "join_paths_from_topic_name": "order_fact",
+              "visConfig": {
+                "chartType": "map"
+              }
+            },
+            "visConfig": {
+              "chartType": "map"
+            }
+          }
+        },
+        {
+          "queryPresentation": {
+            "id": "ea0569d1000d",
+            "miniUuid": "ea0569d1000d",
+            "queryIdentifierMapKey": "ea0569d1000d",
+            "name": "Returns by Reason",
+            "topicName": "returns",
+            "prefersChart": true,
+            "automaticVis": false,
+            "isSql": false,
+            "query": {
+              "table": "returns",
+              "fields": [
+                "returns.reason",
+                "returns.return_count",
+                "returns.total_return_amount"
+              ],
+              "sorts": [
+                {
+                  "column_name": "returns.return_count",
+                  "sort_descending": true
+                }
+              ],
+              "filters": {},
+              "limit": 10,
+              "pivots": [],
+              "calculations": [],
+              "join_paths_from_topic_name": "returns",
+              "visConfig": {
+                "chartType": "table"
+              }
+            },
+            "visConfig": {
+              "chartType": "table"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

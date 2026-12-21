@@ -1,0 +1,34 @@
+table Targets
+	lineageTag: 00000000-0000-0000-0000-000000000006
+
+	measure 'Target Sales' = SUM(Targets[Target])
+		formatString: \$#,0
+
+	measure 'Target Attainment' = DIVIDE([Total Sales], [Target Sales])
+		formatString: 0%
+
+	column Region
+		dataType: string
+		sourceColumn: REGION
+		summarizeBy: none
+
+	column Year
+		dataType: int64
+		sourceColumn: TARGET_YEAR
+		summarizeBy: none
+
+	column Target
+		dataType: double
+		sourceColumn: TARGET_SALES
+		summarizeBy: sum
+
+	partition Targets = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases(SfServer, "WH_M"),
+				    Db = Source{[Name = "RETAIL", Kind = "Database"]}[Data],
+				    Sch = Db{[Name = "PLAN", Kind = "Schema"]}[Data],
+				    Tbl = Sch{[Name = "TARGETS", Kind = "Table"]}[Data]
+				in
+				    Tbl

@@ -1,0 +1,185 @@
+<div class="page page--wide">
+@if (store.isSample() || !store.live()) {
+  <section class="card card--pad" aria-labelledby="across-h">
+    <div class="across">
+      <div class="stack" style="flex: 1 1 300px; gap: 2px">
+        <h2 class="card__title" id="across-h">What made it across</h2>
+        <span class="fs-13 muted">Every source object is listed with what happened to it.</span>
+      </div>
+      <span class="big">88%<span class="muted" style="font-size: 14px; font-weight: 500"> · 42 of 48 items migrated</span></span>
+    </div>
+    <div class="meter meter--lg" role="img" aria-label="42 migrated, 6 not migrated">
+      <div class="meter__ok" style="flex-grow: 42"></div>
+      <div class="meter__not" style="flex-grow: 6"></div>
+    </div>
+    <div class="legend">
+      <span><span class="swatch" style="background: var(--green-500)"></span>Migrated</span>
+      <span><span class="swatch" style="background: var(--yellow-500)"></span>Placeholder, rebuild by hand</span>
+    </div>
+    <div class="grid-auto">
+      @for (k of kinds; track k.l) {
+        <div class="stat" style="gap: 4px">
+          <span class="fs-12 semibold muted">{{ k.l }}</span>
+          <span style="font-size: 18px; line-height: 24px; font-weight: 700">{{ k.v }}</span>
+          <span class="fs-12" [style.color]="k.done ? 'var(--green-600)' : 'var(--yellow-700)'">{{ k.note }}</span>
+        </div>
+      }
+    </div>
+  </section>
+
+  <div class="split split--tight">
+    <app-changes-list style="flex: 1 1 520px" />
+
+    <div class="stack" style="flex: 1 1 460px; min-width: 0; gap: 20px">
+      <section class="card" aria-labelledby="num-h">
+        <div class="card__head">
+          <div class="stack" style="flex: 1 1 200px; gap: 2px">
+            <h2 class="card__title" id="num-h">Check the numbers</h2>
+            <span class="fs-13 muted">Same query in {{ fromName() }} and in {{ toName() }}</span>
+          </div>
+          <span class="pill tone-warn">{{ matched }}/{{ checks.length }} match</span>
+          <button type="button" class="btn btn--md btn--brand-outline" (click)="runAgain()">Run again</button>
+        </div>
+        @for (t of checks; track t.name) {
+          <div class="check">
+            <span class="check__status" [class]="'check__status ' + t.tone">{{ t.status }}</span>
+            <span class="stack" style="flex: 1; min-width: 0"><span class="semibold fs-13">{{ t.name }}</span><span class="fs-12 muted">{{ t.detail }}</span></span>
+          </div>
+        }
+      </section>
+
+      <section class="card look" aria-labelledby="look-h">
+        <div class="stack" style="gap: 2px">
+          <h2 class="card__title" id="look-h">Does it look the same?</h2>
+          <span class="fs-13 muted">Rendered pages compared with the source, 2 refine rounds</span>
+        </div>
+        @for (p of pages; track p.name) {
+          <div class="stack" style="gap: 6px">
+            <div style="display: flex; align-items: center; gap: 8px; font-size: 13px">
+              <span class="semibold" style="flex: 1">{{ p.name }}</span>
+              <span class="mono fs-12 semibold" [style.color]="p.good ? 'var(--green-600)' : 'var(--yellow-700)'">{{ p.pct }}%</span>
+            </div>
+            <div class="bar" role="img" [attr.aria-label]="p.name + ': ' + p.pct + '% similar'">
+              <span [style.width.%]="p.pct" [style.background]="p.good ? 'var(--green-500)' : 'var(--yellow-500)'"></span>
+            </div>
+            <span class="fs-12 muted">{{ p.note }}</span>
+          </div>
+        }
+        <a class="fs-13 semibold" routerLink="../tests" style="text-decoration: none">Custom tests →</a>
+      </section>
+    </div>
+  </div>
+} @else {
+  @let r = live();
+  <section class="card card--pad" aria-labelledby="sum-h">
+    <div class="across">
+      <div class="stack" style="flex: 1 1 300px; gap: 2px">
+        <h2 class="card__title" id="sum-h">The BI summary</h2>
+        <span class="fs-13 muted">What the {{ fromName() }} report means, in plain English: the hand-off every writer builds from.</span>
+      </div>
+      @if (r?.summary; as s) {
+        <span class="pill" [class.tone-ok]="s.approved" [class.tone-warn]="!s.approved">{{ s.approved ? 'Approved' : 'Waiting for approval' }}</span>
+      }
+    </div>
+    @if (r?.summary; as s) {
+      @if (s.purpose) { <p class="fs-14" style="margin: 0">{{ s.purpose }}</p> }
+      <div class="grid-auto">
+        @for (k of countList(); track k.l) {
+          <div class="stat" style="gap: 4px"><span class="fs-12 semibold muted">{{ k.l }}</span><span style="font-size: 18px; line-height: 24px; font-weight: 700">{{ k.v }}</span></div>
+        }
+      </div>
+      <p class="fs-13 muted" style="margin: 0">Logic: {{ s.confidence.exact }} exact, {{ s.confidence.interpreted }} interpreted (with a stated assumption), {{ s.confidence.unresolved }} unresolved.</p>
+      @if (s.openQuestions.length) {
+        <div class="stack" style="gap: 6px">
+          <span class="semibold fs-13">Open questions</span>
+          @for (q of s.openQuestions; track q.question) {
+            <span class="fs-13">{{ q.blocking ? 'Blocking: ' : '' }}{{ q.question }}@if (q.answer) { <span class="muted"> · Answered: {{ q.answer }}</span> }</span>
+          }
+        </div>
+      }
+    } @else {
+      <p class="fs-13 muted" style="margin: 0">The summary appears here once the Semantic model stage has written it.</p>
+    }
+  </section>
+
+  <section class="card card--pad" aria-labelledby="across-h">
+    <div class="across">
+      <div class="stack" style="flex: 1 1 300px; gap: 2px">
+        <h2 class="card__title" id="across-h">What made it across</h2>
+        <span class="fs-13 muted">Every summary item and what the {{ toName() }} writer did with it.</span>
+      </div>
+      @if (r?.built) {
+        <span class="big">{{ builtPct() }}%<span class="muted" style="font-size: 14px; font-weight: 500"> · {{ builtOk() }} of {{ builtTotal() }} items built</span></span>
+      }
+    </div>
+    @if (r?.built; as b) {
+      <div class="meter meter--lg" role="img" [attr.aria-label]="builtOk() + ' built, ' + (builtTotal() - builtOk()) + ' not'">
+        <div class="meter__ok" [style.flex-grow]="builtOk()"></div>
+        <div class="meter__not" [style.flex-grow]="builtTotal() - builtOk()"></div>
+      </div>
+      <div class="legend">
+        @for (s of statusList(); track s.k) { <span><span class="pill" [class]="'pill ' + statusTone[s.k]">{{ s.n }}</span>{{ statusLabel[s.k] }}</span> }
+      </div>
+      @if (notOk().length) {
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Item</th><th>Kind</th><th>Result</th><th>Note</th></tr></thead>
+            <tbody>
+              @for (i of notOk(); track i.id) {
+                <tr>
+                  <td><span class="semibold">{{ i.name }}</span><div class="fs-12 muted mono">{{ i.id }}</div></td>
+                  <td>{{ i.kind }}</td>
+                  <td><span class="pill" [class]="'pill ' + (statusTone[i.status] || 'tone-idle')">{{ statusLabel[i.status] || i.status }}</span></td>
+                  <td class="fs-13 muted">{{ i.note }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+      @if (b.nextSteps.length) {
+        <div class="stack" style="gap: 6px">
+          <span class="semibold fs-13">Left for a person</span>
+          @for (n of b.nextSteps; track n) { <span class="fs-13">· {{ n }}</span> }
+        </div>
+      }
+    } @else {
+      <p class="fs-13 muted" style="margin: 0">This fills in once the Validation stage has written the write report.</p>
+    }
+  </section>
+
+  <div class="split split--tight">
+    <section class="card" aria-labelledby="num-h" style="flex: 1 1 460px">
+      <div class="card__head">
+        <div class="stack" style="flex: 1 1 200px; gap: 2px">
+          <h2 class="card__title" id="num-h">Check the numbers</h2>
+          <span class="fs-13 muted">The summary's parity checks, run against {{ toName() }}</span>
+        </div>
+        @if (r?.parity?.length) { <span class="pill" [class.tone-ok]="parityPassed() === r!.parity.length" [class.tone-warn]="parityPassed() !== r!.parity.length">{{ parityPassed() }}/{{ r!.parity.length }} match</span> }
+        <button type="button" class="btn btn--md btn--brand-outline" (click)="runAgain()">Run again</button>
+      </div>
+      @for (t of r?.parity ?? []; track t.id) {
+        <div class="check">
+          <span class="check__status" [class]="'check__status ' + (verdictTone[t.verdict] || 'tone-idle')">{{ t.verdict }}</span>
+          <span class="stack" style="flex: 1; min-width: 0">
+            <span class="semibold fs-13">{{ t.title }}</span>
+            <span class="fs-12 muted">{{ t.detail }}@if (t.signoff) { · Signed off: {{ t.signoff.decision }} ({{ t.signoff.reason }}) }</span>
+          </span>
+        </div>
+      } @empty {
+        <p class="fs-13 muted empty">No number checks have run yet.</p>
+      }
+    </section>
+
+    <section class="card look" aria-labelledby="gap-h" style="flex: 1 1 360px">
+      <div class="stack" style="gap: 2px">
+        <h2 class="card__title" id="gap-h">What needs a person</h2>
+        <span class="fs-13 muted">Gaps from the summary and the write report</span>
+      </div>
+      <span class="fs-14">{{ r?.gaps?.length ?? 0 }} gap(s), {{ openGaps() }} without a decision yet.</span>
+      <a class="fs-13 semibold" routerLink="../changes" style="text-decoration: none">Review them in Changes required →</a>
+      <span class="fs-12 muted">{{ r?.files ? r!.files + ' file(s) ready to download from the header.' : 'Nothing built to download yet.' }}</span>
+    </section>
+  </div>
+}
+</div>

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Power BI to QuickSight explained</title>
+<meta name="claude:search" content="An explainer of how BI Migrator moves one Power BI project to Amazon QuickSight: the stages in order, which folder and file runs at each step, what each file leaves behind, and where a person or Claude steps in. Includes an architecture diagram, a pipeline line, a compiler map, a run-folder map, and a list of files that are used, used only as fallback, or redundant copies. Like an onboarding brief or system walkthrough.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#ececea);--mute:light-dark(#555,#a9a9a4);--plane:light-dark(#d8d8d4,#2b2b29);--line:light-dark(#bdbdb8,#3d3d3a);--y:#ffe600;--yink:#111}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.plane{background:var(--plane)}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:500;margin:0 0 14px;max-width:22ch}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;font-weight:500;margin:0 0 10px}
+h3{font-size:18px;margin:0 0 6px;font-weight:700}
+p{margin:0 0 12px;max-width:72ch}
+.lede{font-size:18px;color:var(--mute);max-width:70ch}
+code{font-size:.9em;overflow-wrap:anywhere;background:light-dark(#efefec,#262624);padding:1px 4px;border-radius:3px}
+.plane code{background:light-dark(#ececea,#1f1f1e)}
+pre,.scroll{overflow-x:auto}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px}
+nav a{color:var(--ink);flex:none}
+html{scroll-padding-top:20px}
+figure{margin:18px 0 0}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px;max-width:80ch}
+svg{width:100%;height:auto;display:block}
+svg text{font-family:"Hanken Grotesk",system-ui,sans-serif}
+.wide{overflow-x:auto}.wide svg{min-width:760px}
+.key{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px;margin:12px 0 0}
+.key span{display:inline-flex;align-items:center;gap:7px}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);display:inline-block}
+.dot.c{background:var(--y);border-color:var(--yink)}
+.dia{width:12px;height:12px;transform:rotate(45deg);background:var(--ink);display:inline-block}
+.stages{display:grid;gap:0;margin-top:18px;border-top:2px solid var(--ink)}
+.st{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:8px 28px;padding:18px 0;border-bottom:1px solid var(--line)}
+.st .who{font-size:14px;color:var(--mute)}
+.st dl{display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:4px 14px;margin:0}
+.st dt{font-weight:700;font-size:14px;padding-top:2px}
+.st dd{margin:0}
+.st.cl h3::after{content:"Claude";font-size:12px;font-weight:700;background:var(--y);color:var(--yink);padding:1px 7px;border-radius:9px;margin-left:8px;vertical-align:2px}
+.st.ps h3::after{content:"person approves";font-size:12px;font-weight:700;background:var(--ink);color:var(--bg);padding:1px 7px;border-radius:9px;margin-left:8px;vertical-align:2px}
+@media(max-width:700px){.st{grid-template-columns:1fr}.st dl{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-size:14px;border-bottom:2px solid var(--ink)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border-radius:9px;white-space:nowrap}
+.t1{background:var(--ink);color:var(--bg)}
+.t2{background:var(--y);color:var(--yink)}
+.t3{background:var(--plane);color:var(--ink);border:1px solid var(--line)}
+.t4{border:1.5px dashed var(--ink)}
+.t5{border:1.5px solid var(--ink);text-decoration:line-through}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px 40px;margin-top:16px}
+.fold{border-top:2px solid var(--ink);padding-top:10px}
+.fold ul{list-style:none;padding:0;margin:8px 0 0}
+.fold li{padding:5px 0;border-bottom:1px solid var(--line);display:flex;gap:10px;justify-content:space-between;align-items:baseline;flex-wrap:wrap}
+.bar{display:flex;height:38px;border:2px solid var(--ink);margin:10px 0 6px}
+.bar div{display:flex;align-items:center;padding:0 10px;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden}
+.big{font-size:clamp(34px,5vw,48px);font-weight:500;line-height:1}
+ol.fix{padding-left:22px;margin:10px 0 0}ol.fix li{margin-bottom:12px;max-width:80ch}
+.talk{counter-reset:t;display:grid;gap:12px;margin-top:14px;padding:0;list-style:none}
+.talk li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;max-width:86ch}
+.talk li::before{counter-increment:t;content:counter(t);width:36px;height:36px;border-radius:50%;background:var(--y);color:var(--yink);display:grid;place-items:center;font-weight:700}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="in">
+<h1>Power BI to QuickSight, one file at a time</h1>
+<p class="lede">Python moves the job through six stages. Node code does the conversion. Claude is only a backup: it handles DAX the rules can't translate and runs the Validation stage. A person approves the summary in the middle. Everything below was checked against the code in <code>bi-migrator_1/</code>.</p>
+
+<figure>
+<div class="wide">
+<svg viewBox="0 0 1000 290" role="img" aria-label="The route as a line of stations: Upload and BI summary in the read band, Pre-check where a person approves, then Semantic model, Visuals and pages, Validation and Publish in the write band, and Deploy done by hand outside the app.">
+<g fill="none" stroke="none">
+<rect x="10" y="22" width="300" height="250" fill="var(--plane)"/>
+<rect x="320" y="22" width="140" height="250" fill="var(--plane)"/>
+<rect x="470" y="22" width="430" height="250" fill="var(--plane)"/>
+</g>
+<g font-size="13" font-weight="700" fill="currentColor">
+<text x="22" y="44">Read Power BI → neutral summary</text>
+<text x="332" y="44">Approve</text>
+<text x="482" y="44">Write QuickSight from the summary only</text>
+<text x="912" y="44">By hand</text>
+</g>
+<line x1="80" y1="150" x2="950" y2="150" stroke="currentColor" stroke-width="3"/>
+<line x1="850" y1="150" x2="950" y2="150" stroke="var(--bg)" stroke-width="3" stroke-dasharray="6 6"/>
+<g stroke="currentColor" stroke-width="3" fill="var(--bg)">
+<circle cx="80" cy="150" r="15"/>
+<circle cx="230" cy="150" r="15" fill="#ffe600"/>
+<circle cx="520" cy="150" r="15"/>
+<circle cx="630" cy="150" r="15"/>
+<circle cx="740" cy="150" r="15" fill="#ffe600"/>
+<circle cx="850" cy="150" r="15"/>
+<circle cx="950" cy="150" r="15"/>
+</g>
+<rect x="377" y="137" width="26" height="26" transform="rotate(45 390 150)" fill="currentColor"/>
+<g font-size="12" fill="currentColor" text-anchor="middle" opacity=".75">
+<text x="80" y="112">Python</text>
+<text x="230" y="112">Python → Node</text>
+<text x="390" y="112">Python</text>
+<text x="520" y="112">Python → Node</text>
+<text x="630" y="112">Python</text>
+<text x="740" y="112">Claude agent</text>
+<text x="850" y="112">Python</text>
+<text x="950" y="112">AWS CLI</text>
+</g>
+<g font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">
+<text x="80" y="192">Upload</text>
+<text x="230" y="192">BI summary</text>
+<text x="390" y="192">Pre-check</text>
+<text x="520" y="192">Semantic</text><text x="520" y="208">model</text>
+<text x="630" y="192">Visuals</text><text x="630" y="208">and pages</text>
+<text x="740" y="192">Validation</text>
+<text x="850" y="192">Publish</text>
+<text x="950" y="192">Deploy</text>
+</g>
+<g font-size="12" fill="currentColor" text-anchor="middle">
+<text x="80" y="246">before Start</text>
+<text x="230" y="246">gate ut3</text>
+<text x="390" y="246">gate ut12 + you</text>
+<text x="520" y="246">no real gate</text>
+<text x="630" y="246">gate ut13</text>
+<text x="740" y="246">gate ut7</text>
+<text x="850" y="246">gate ut8 first</text>
+<text x="950" y="246">not in app</text>
+</g>
+</svg>
+</div>
+<figcaption>The six pipeline stages are listed in <code>server/bim/pipeline/stages.py</code>. Upload happens before you press Start, and deploying is done by hand, so neither is a stage. A yellow station is one where Claude can run. The diamond is where you approve.</figcaption>
+<div class="key"><span><i class="dot"></i>rules in code only</span><span><i class="dot c"></i>Claude may run here</span><span><i class="dia"></i>a person approves</span></div>
+</figure>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#arch">Architecture</a><a href="#stages">Stage by stage</a><a href="#compiler">Compiler map</a><a href="#run">Run folder</a><a href="#used">Used or not</a><a href="#dupes">Redundant copies</a><a href="#fixes">Corrections</a><a href="#meet">For the meeting</a>
+</nav>
+
+<section class="band" id="arch">
+<div class="in">
+<h2>Three programs, one shared folder</h2>
+<p>The browser screens (<code>web/</code>) talk to a Python server (<code>server/</code>). The server never converts anything itself. It starts the Node compiler (<code>BIM_Agents/compile/</code>), and the two hand files to each other through a run folder on disk. Claude is called from two places, and only when it's needed.</p>
+<figure>
+<div class="wide">
+<svg viewBox="0 0 1000 400" role="img" aria-label="Architecture: you use the web UI, which calls the Python server, which starts the Node compiler. Both write to a run folder. Gates read the run folder. Claude is called by the compiler for leftover DAX and by the server for Validation. Publish produces QuickSight files you deploy by hand.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g fill="var(--bg)" stroke="currentColor" stroke-width="2">
+<rect x="10" y="150" width="120" height="70"/>
+<rect x="170" y="150" width="150" height="70"/>
+<rect x="370" y="130" width="210" height="110"/>
+<rect x="640" y="130" width="200" height="110"/>
+<rect x="370" y="300" width="210" height="70"/>
+<rect x="640" y="300" width="200" height="70" fill="var(--plane)"/>
+<rect x="870" y="300" width="120" height="70"/>
+</g>
+<rect x="870" y="20" width="120" height="70" fill="#ffe600" stroke="#111" stroke-width="2" stroke-dasharray="6 4"/>
+<g font-size="14" font-weight="700" fill="currentColor" text-anchor="middle">
+<text x="70" y="182">You</text>
+<text x="245" y="182">web/</text>
+<text x="475" y="162">server/</text>
+<text x="740" y="162">BIM_Agents/compile/</text>
+<text x="475" y="328">bim_mcp/verify/</text>
+<text x="740" y="328">Run folder</text>
+<text x="930" y="328">QuickSight files</text>
+<text x="930" y="50" fill="#111">Claude CLI</text>
+</g>
+<g font-size="12" fill="currentColor" text-anchor="middle">
+<text x="70" y="200">in a browser</text>
+<text x="245" y="200">Angular screens</text>
+<text x="475" y="182">FastAPI + SQLite</text>
+<text x="475" y="200">orchestrator.py</text>
+<text x="475" y="218">moves the job</text>
+<text x="740" y="182">Node compiler</text>
+<text x="740" y="200">compile.mjs</text>
+<text x="740" y="218">does the conversion</text>
+<text x="475" y="346">core.py: the gates</text>
+<text x="740" y="346">~/.bi-migrator/…</text>
+<text x="930" y="346">zip download</text>
+<text x="930" y="68" fill="#111">claude -p</text>
+</g>
+<g stroke="currentColor" stroke-width="1.8" fill="none" marker-end="url(#ar)">
+<line x1="130" y1="185" x2="168" y2="185"/>
+<line x1="320" y1="185" x2="368" y2="185"/>
+<line x1="580" y1="185" x2="638" y2="185"/>
+<line x1="475" y1="240" x2="475" y2="298"/>
+<line x1="740" y1="240" x2="740" y2="298"/>
+<line x1="580" y1="335" x2="638" y2="335"/>
+<line x1="840" y1="335" x2="868" y2="335"/>
+<line x1="800" y1="130" x2="880" y2="92" stroke-dasharray="5 4"/>
+<path d="M520 130 L520 55 L868 55" stroke-dasharray="5 4"/>
+</g>
+<g font-size="12" fill="currentColor">
+<text x="134" y="176">uses</text>
+<text x="326" y="176">/api</text>
+<text x="583" y="176">starts</text>
+<text x="483" y="275">runs gates</text>
+<text x="748" y="275">writes files</text>
+<text x="590" y="326">reads</text>
+<text x="528" y="48">Validation agent</text>
+<text x="790" y="104" text-anchor="end">leftover DAX</text>
+</g>
+</svg>
+</div>
+<figcaption>Dashed lines are optional calls to Claude. With <code>BIM_AGENT=dry-run</code>, nothing calls Claude or the compiler. With <code>BIM_COMPILE=0</code>, Claude agents do every stage instead of the compiler. The run folder is the only hand-off between stages.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band plane" id="stages">
+<div class="in">
+<h2>Stage by stage: what runs, what it uses, what it leaves</h2>
+<p>Each row names the function that runs, the files it uses, what it writes into the run folder, and the gate that must pass before the job moves on.</p>
+<div class="stages" id="stagelist"></div>
+</div>
+</section>
+
+<section class="band" id="compiler">
+<div class="in">
+<h2>Inside the compiler: two halves joined only by the summary</h2>
+<p>The left half reads Power BI and writes <code>bi-summary.json</code>. The right half reads only that file and writes QuickSight. The QuickSight writer never opens the Power BI project. That's why one writer can serve all 17 source tools.</p>
+<figure>
+<div class="wide">
+<svg viewBox="0 0 1000 470" role="img" aria-label="Compiler map: compile.mjs, the Power BI frontend, the parser, pbimodel, fallback and validate/render on the read side feed bi-summary.json. On the write side, compile.mjs checks approval, then build.mjs and qskit.mjs write the QuickSight folder, which qsdeploy.mjs deploys by hand.">
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g fill="var(--bg)" stroke="currentColor" stroke-width="2" id="cboxes"></g>
+<g id="ctext" fill="currentColor"></g>
+<g stroke="currentColor" stroke-width="1.6" fill="none" marker-end="url(#ar2)">
+<line x1="135" y1="76" x2="135" y2="93"/>
+<line x1="135" y1="151" x2="135" y2="168"/>
+<line x1="135" y1="226" x2="135" y2="243"/>
+<line x1="135" y1="301" x2="135" y2="318"/>
+<line x1="135" y1="376" x2="135" y2="393"/>
+<path d="M250 440 L520 440 L520 292"/>
+<path d="M590 240 L610 240 L610 123 L638 123"/>
+<line x1="750" y1="151" x2="750" y2="168"/>
+<line x1="750" y1="226" x2="750" y2="243"/>
+<line x1="750" y1="301" x2="750" y2="318"/>
+<line x1="750" y1="376" x2="750" y2="393" stroke-dasharray="5 4"/>
+</g>
+<g stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3">
+<line x1="250" y1="198" x2="270" y2="198"/>
+<line x1="250" y1="254" x2="270" y2="254"/>
+<line x1="250" y1="286" x2="270" y2="286"/>
+<line x1="250" y1="412" x2="270" y2="412"/>
+<line x1="860" y1="196" x2="880" y2="196"/>
+</g>
+</svg>
+</div>
+<figcaption>Small boxes are helper files that the main box imports. The yellow box is the only step on this side where Claude can be called. Two helpers come from other skill folders: <code>sqlexpr.mjs</code> from the Power BI writer's folder, and the Power BI parser copied into <code>compile/vendor/ata-powerbi/</code>.</figcaption>
+</figure>
+</div>
+</section>
+
+<section class="band plane" id="run">
+<div class="in">
+<h2>The run folder: every file, who writes it, who reads it</h2>
+<p>It lives in <code>~/.bi-migrator/</code>, one folder per migration. Because stages talk only through these files, you can always open them to see exactly where a migration stopped.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>File</th><th>Written by</th><th>Read by</th><th>What it is</th></tr></thead>
+<tbody id="runrows"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band" id="used">
+<div class="in">
+<h2>Which files this route uses, and which it doesn't</h2>
+<p>The project holds code for 17 source tools and 5 target tools, plus older copies and notes, so most files have nothing to do with this route. Each file below has one of five labels:</p>
+<div class="key">
+<span><b class="tag t1">every run</b> runs on every Power BI → QuickSight migration</span>
+<span><b class="tag t2">Claude / fallback</b> only in Claude mode or when the compiler fails</span>
+<span><b class="tag t3">other route</b> needed, but by other sources or targets</span>
+<span><b class="tag t4">docs / design</b> read by people, not code</span>
+<span><b class="tag t5">redundant</b> a copy or a stub; nothing needs it</span>
+</div>
+<div class="grid2" id="folders"></div>
+</div>
+</section>
+
+<section class="band plane" id="dupes">
+<div class="in">
+<h2>Redundancy: half the JavaScript files are copies</h2>
+<div class="grid2">
+<div>
+<p class="big">403 → 208</p>
+<p>There are 403 <code>.mjs</code> files under <code>BIM_Agents/</code>, but only 208 different ones. The other 195 are byte-for-byte copies, because each skill folder and each compiler frontend carries its own <code>vendor/</code> copy of the libraries it uses.</p>
+<div class="bar" role="img" aria-label="208 unique files and 195 duplicate copies">
+<div style="width:51.6%;background:var(--ink);color:var(--bg)">208 unique</div>
+<div style="width:48.4%;background:var(--y);color:#111">195 copies</div>
+</div>
+</div>
+<div>
+<h3>Most-copied files</h3>
+<div class="scroll"><table>
+<thead><tr><th>File</th><th>Copies</th></tr></thead>
+<tbody id="duprows"></tbody>
+</table></div>
+</div>
+</div>
+<h3 style="margin-top:28px">Copies that touch this route</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>The one that runs</th><th>The copy</th><th>Same?</th><th>Why the copy is there</th></tr></thead>
+<tbody id="pairrows"></tbody>
+</table></div>
+</div>
+</section>
+
+<section class="band" id="fixes">
+<div class="in">
+<h2>Five things the walkthrough gets slightly wrong or leaves out</h2>
+<ol class="fix">
+<li><b>Upload is not a stage.</b> <code>stages.py</code> lists six stages, starting at BI summary. Upload (<code>jobs.py → upload_source()</code>) happens before Start. Deploy happens outside the app. Counting both of them gives the walkthrough's "seven stations".</li>
+<li><b>The read-powerbi parser isn't an exact copy.</b> Six of the seven files in <code>read/read-powerbi/scripts/lib/powerbi/</code> are identical to <code>compile/vendor/ata-powerbi/</code>. The seventh, <code>pbi-read.mjs</code>, differs in two comment lines only ("Fabric extraction folder" vs "Power BI extraction folder"). The behaviour is the same.</li>
+<li><b>Most gates are placeholders.</b> <code>server/bim/catalog/seed.json</code> seeds 13 built-in gates. Only five do real checks: ut12, ut3, ut13, ut7 and ut8, all from <code>verify/core.py</code>. Seven of the others (ut2 warehouse, ut4 DAX format, ut5 lint, ut6 screenshots, ut9 escalation, ut10 ledger, ut11 notes) log "Skipped: needs …, which isn't built yet" on every run (<code>orchestrator._gates()</code>, <code>stages.BUILTIN_UTILITY_NEEDS</code>). ut1 (doctor) is replaced by each stage's own needs check.</li>
+<li><b>A sample gate that calls a missing script.</b> The sample data (<code>seed.py → seed_samples()</code>) adds "Post summary to Teams" (<code>ut-acme</code>). It runs <code>python scripts/post_teams.py</code> after Validation, but no such script exists in the repo. It isn't blocking, so it should only log a failure. <b>(inferred:</b> only where sample data was seeded and the utility is still enabled.)</li>
+<li><b>The compiler loads Power BI writer code on a QuickSight run.</b> <code>compile.mjs</code> imports <code>args.mjs</code> and <code>kit.mjs</code> from <code>write/write-powerbi/scripts/lib/powerbi/</code>. <code>kit.mjs</code> in turn loads <code>mquery.mjs</code>, <code>pbip.mjs</code> and <code>daxfmt.mjs</code>, even though this route only needs <code>safeName()</code> and <code>migrationReportMd()</code> from it. Moving or deleting the write-powerbi folder would break every route, QuickSight included.</li>
+</ol>
+</div>
+</section>
+
+<section class="band plane" id="meet">
+<div class="in">
+<h2>Explaining it in the meeting: six sentences</h2>
+<ol class="talk">
+<li><span><b>It's a hub.</b> Every source tool is read into one neutral file, <code>bi-summary.json</code>, and every target is written from that file alone. 17 readers and 5 writers, instead of a translator for every pair of tools.</span></li>
+<li><span><b>Python moves, Node converts.</b> <code>server/bim/pipeline/orchestrator.py</code> steps through six stages. At BI summary and Semantic model it starts <code>BIM_Agents/compile/compile.mjs</code>, which does the actual conversion in well under a second.</span></li>
+<li><span><b>Rules first, Claude second.</b> DAX is translated by rules in <code>core/daxlower.mjs</code>. Only the leftovers (here, 5 of 43 measures) go to Claude, and Claude's answer is kept only if it parses and every reference exists.</span></li>
+<li><span><b>A person signs off in the middle.</b> The summary is approved at Pre-check, which writes <code>Status: approved</code> into <code>review.md</code>. The build refuses to start without it.</span></li>
+<li><span><b>Nothing is lost silently.</b> Every source item ends up built, adapted, a placeholder or skipped, and each one has a reason in <code>gaps.json</code> and <code>build-plan.md</code>.</span></li>
+<li><span><b>The output is files, not a live dashboard.</b> Publish gives you a zip. Deploying to AWS is a manual <code>qsdeploy.mjs</code> run. Because of that, Validation usually can't compare numbers yet.</span></li>
+</ol>
+</div>
+</section>
+
+<script>
+{
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const c=s=>s.replace(/`([^`]+)`/g,(m,x)=>'<code>'+esc(x)+'</code>');
+
+const stages=[
+{n:'Upload',w:'Python · before Start',k:'',d:[
+['Runs','`server/bim/api/jobs.py → upload_source()`, which calls `server/bim_mcp/read/uploads.py → describe()`.'],
+['Takes','A zipped `.pbip` project, a `.pbit` template or a `model.bim`. A `.pbix` is refused, because its model is stored in a binary format.'],
+['Writes','The job\'s input folder. Pressing Start queues the job, and `Orchestrator._run_job()` picks it up.']]},
+{n:'BI summary',w:'Python → Node · stage 1',k:'cl',d:[
+['Runs','`orchestrator._summary()` → `compiled.can_summarize()`, then `compiled.summarize()`, which runs `node compile.mjs --stage summary`.'],
+['Inside Node','`compile.mjs → readSource()`: Power BI has no "direct" reader, so it uses `frontends/powerbi/index.mjs`. Then `pbi-read.mjs` parses the project, `core/pbimodel.mjs` builds the summary (DAX through `daxlower.mjs`), `core/fallback.mjs` handles leftovers, `core/validate.mjs` checks the result, and `render.mjs` and `extract.mjs` write the files.'],
+['Claude','Only in Claude mode, and only for leftover DAX (`fallback.mjs → callClaude()`, cached). If the compiler fails outright: the `bi-read-handoff` agent, then `server/bim/summarize.py`, then `bi-summarizer-agent`.'],
+['Writes','`01-read/source-extract.json`, `read-notes.md`, `02-summary/bi-summary.json` and `.md`, `review.md`, `compile-report.json`.'],
+['Gate after','ut3 Summary check (`verify/core.py → assert_summary()`). This stage never pauses for review.']]},
+{n:'Pre-check',w:'Python · stage 2',k:'ps',d:[
+['Runs','`pipeline/precheck.py → run()`, `connections.py → resolve()`, `compiled.needs()` (Node and the compiler only).'],
+['Writes','`connections.json`: host, database, schema and warehouse for each source, never secrets.'],
+['Gate after','ut12 Source extract check (`assert_extract()`). ut2 is a placeholder and is skipped. Then you approve, and `verify.record_approval()` writes `Status: approved` into `review.md`. Automatic mode approves for you.']]},
+{n:'Semantic model',w:'Python → Node · stage 3',k:'',d:[
+['Runs','`orchestrator._compiles()` is true, so `compiled.build()` runs `node compile.mjs --stage write --connections connections.json`.'],
+['Inside Node','The compiler refuses unless `review.md` says approved. It then reads `bi-summary.json` and runs `backends/quicksight/build.mjs → summaryToQuickSight()` with `vendor/quicksight/qskit.mjs`.'],
+['Writes','All of `03-write-quicksight/`: datasets, analysis, dashboard, build plan, gaps, parity plan and write report. The model and the sheets are built in one pass.'],
+['Gate after','Only ut4 (Format DAX), a placeholder that is skipped.']]},
+{n:'Visuals and pages',w:'Python · stage 4',k:'',d:[
+['Runs','`compiled.pages()`. It only checks that `build/quicksight/analysis.json` exists, because stage 3 already built the sheets.'],
+['Gate after','ut13 Build plan check (`assert_plan()`). ut5 and ut6 are placeholders and are skipped.']]},
+{n:'Validation',w:'Claude agent · stage 5',k:'cl',d:[
+['Runs','`orchestrator._validation()`. `datacheck.applies()` is false for QuickSight, so it goes straight to `ClaudeCodeAgent` (`pipeline/agent.py`): `claude -p --plugin-dir … --mcp-config …`.'],
+['Claude gets','The brief `BIM_Agents/agents/bi-write-handoff.md`, the skill `write/write-quicksight/` (`SKILL.md`, `refs/from-bi-summary.md`, `qsparity.mjs`) and the goal text from `stages.py`.'],
+['Writes','`write-report.json` and `.md`, plus `parity/`. Nothing is deployed yet, so checks are most likely `not_run` (inferred).'],
+['Gate after','ut7 Parity gate (`assert_parity()`). Checks that didn\'t run are skipped by default. In dry-run mode, `DryRunAgent` stands in for Claude.']]},
+{n:'Publish',w:'Python · stage 6',k:'',d:[
+['Gate before','ut8 Gaps reviewed (`assert_gaps_reviewed()`). By default it lists open gaps without blocking.'],
+['Runs','`orchestrator._files_only()` counts the files. The job becomes `published`, and you download a zip.']]},
+{n:'Deploy',w:'You · outside the app',k:'',d:[
+['Runs','`backends/quicksight/vendor/quicksight/qsdeploy.mjs → deploy()` with the AWS CLI signed in. `build/README.md` has the exact command.'],
+['Before it','Create a QuickSight data source for each entry in `datasources-needed.json`. Until then, the datasets point at `REPLACE-WITH-DATA-SOURCE-ID`.']]}
+];
+document.getElementById('stagelist').innerHTML=stages.map(s=>`<div class="st ${s.k}"><div><h3>${esc(s.n)}</h3><div class="who">${esc(s.w)}</div></div><dl>${s.d.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${c(esc(b))}</dd>`).join('')}</dl></div>`).join('');
+
+/* compiler map */
+const B=[
+[20,20,230,56,'compile.mjs','readSource() → FRONTENDS.powerbi',0],
+[20,95,230,56,'frontends/powerbi/index.mjs','findPowerBiInput()',0],
+[20,170,230,56,'vendor/ata-powerbi/pbi-read.mjs','readPowerBi() → model + report',0],
+[20,245,230,56,'core/pbimodel.mjs','pbiToSummary(): 12 steps',0],
+[20,320,230,56,'core/fallback.mjs','resolveResidue(): leftover DAX',1],
+[20,395,230,56,'validate · render · extract','check, then write .md + extract',0],
+[270,184,150,28,'tmdl.mjs · zip.mjs','',2],
+[270,240,150,28,'daxlower · neutral','',2],
+[270,272,150,28,'mparse · daxparse · calctable','',2],
+[270,398,150,28,'sqlexpr.mjs (write-powerbi)','',2],
+[450,190,140,100,'bi-summary.json','the hub · 02-summary/',3],
+[640,95,220,56,'compile.mjs --stage write','stops unless review.md approved',0],
+[640,170,220,56,'backends/quicksight/build.mjs','summaryToQuickSight(): 7 passes',0],
+[640,245,220,56,'vendor/quicksight/qskit.mjs','QsKit → QuickSight API JSON',0],
+[640,320,220,56,'03-write-quicksight/','datasets · analysis · dashboard',0],
+[640,395,220,56,'qsdeploy.mjs','deploy to AWS, by hand',0],
+[880,182,112,28,'sqlexpr · mparse','',2],
+[880,214,112,28,'sqlparams.mjs','',2]
+];
+document.getElementById('cboxes').innerHTML=B.map(([x,y,w,h,,, t])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" ${t==1?'fill="#ffe600" stroke="#111"':t==2?'fill="var(--plane)" stroke-width="1"':t==3?'stroke-width="3"':''}/>`).join('');
+document.getElementById('ctext').innerHTML=B.map(([x,y,w,h,a,b,t])=>{
+const cx=x+w/2,ink=t==1?' fill="#111"':'';
+if(t==2)return `<text x="${cx}" y="${y+18}" font-size="11.5" text-anchor="middle">${esc(a)}</text>`;
+if(t==3)return `<text x="${cx}" y="${y+46}" font-size="14" font-weight="700" text-anchor="middle">${esc(a)}</text><text x="${cx}" y="${y+66}" font-size="12" text-anchor="middle">${esc(b)}</text>`;
+return `<text x="${cx}" y="${y+23}" font-size="13" font-weight="700" text-anchor="middle"${ink}>${esc(a)}</text><text x="${cx}" y="${y+42}" font-size="12" text-anchor="middle"${ink}>${esc(b)}</text>`;
+}).join('');
+
+const run=[
+['01-read/source-extract.json','compiler (extract.mjs)','ut12 and ut3 gates','Every Power BI item with an id, so nothing can be dropped silently'],
+['01-read/read-notes.md','compiler','people','What the reader saw and skipped'],
+['02-summary/bi-summary.json','compiler (pbimodel.mjs)','ut3 gate, compile.mjs --stage write','The hub: tables, metrics, pages, filters, security, parity checks and gaps'],
+['02-summary/bi-summary.md','compiler (render.mjs)','people','The same summary, in readable form'],
+['02-summary/review.md','compiler, then verify.record_approval()','compile.mjs, summary_approved()','Starts as "AWAITING REVIEW". Your approval adds the line Status: approved'],
+['compile-report.json','compiler','server, people','Timings, counts, which reader ran'],
+['connections.json','precheck.py / connections.py','compile.mjs --stage write','Where each data source is: host, database, schema. No secrets'],
+['03-write-quicksight/build-plan.md','compiler (render.mjs)','ut13 gate','One row for every summary item, with its status'],
+['03-write-quicksight/gaps.json','compiler (build.mjs)','ut8 gate, people','What didn\'t convert, and why'],
+['03-write-quicksight/parity-plan.json','compiler','Validation agent','The number checks to run'],
+['03-write-quicksight/write-report.json + .md','compiler, then the Validation agent','ut7 gate','Final status of every item, plus parity results'],
+['03-write-quicksight/build/quicksight/','compiler (qskit.mjs)','qsdeploy.mjs, you','analysis.json, dashboard.json, datasets/, datasources-needed.json'],
+['03-write-quicksight/build/README.md','compiler','you','The exact deploy command'],
+['signoff.json','server (verify.sign_off())','ut7 and ut8 gates','A person\'s decision on each gap or failed check']
+];
+document.getElementById('runrows').innerHTML=run.map(r=>`<tr>${r.map((v,i)=>`<td>${i==0?'<code>'+esc(v)+'</code>':esc(v)}</td>`).join('')}</tr>`).join('');
+
+const T={1:['t1','every run'],2:['t2','Claude / fallback'],3:['t3','other route'],4:['t4','docs / design'],5:['t5','redundant']};
+const F=[
+['server/ (Python)',[
+['bim/api/jobs.py',1],['bim_mcp/read/uploads.py',1],['bim/pipeline/orchestrator.py',1],['bim/pipeline/stages.py',1],['bim/pipeline/compiled.py',1],['bim/pipeline/precheck.py',1],['bim/pipeline/connections.py',1],['bim_mcp/verify/core.py',1],['bim/catalog/seed.json (gate list)',1],['bim/pipeline/agent.py',2],['bim/summarize.py',2],['bim/pipeline/datacheck.py (Power BI targets)',3],['bim/pipeline/sourcedata.py (.twbx / .qvf data)',3],['bim_mcp/read/qlik*.py',3],['bim_mcp/verify/pbi/',3],['bim/catalog/capability-matrix.json (fallback copy)',5]]],
+['BIM_Agents/compile/ (Node)',[
+['compile.mjs',1],['frontends/powerbi/index.mjs',1],['vendor/ata-powerbi/ (7 files)',1],['core/pbimodel · daxlower · neutral',1],['core/validate · render · extract · sqlparams',1],['backends/quicksight/build.mjs',1],['backends/quicksight/vendor/quicksight/qskit.mjs',1],['core/fallback.mjs',2],['backends/quicksight/vendor/quicksight/qsdeploy.mjs (by hand)',2],['frontends/ata/runner.mjs',3],['frontends/*-direct/, other frontends/ (16 tools)',3],['backends/powerbi · tableau · streamlit · omni',3],['tests/',4]]],
+['BIM_Agents/ skill folders',[
+['contracts/*.schema.json (read by gates)',1],['write/write-powerbi/scripts/lib/powerbi/ args · kit · sqlexpr · daxfmt · mquery · pbip',1],['agents/bi-write-handoff.md',2],['write/write-quicksight/ SKILL.md · refs · qsparity.mjs',2],['agents/bi-read-handoff.md + read/read-powerbi/SKILL.md + scripts/*.py',2],['agents/bi-summarizer-agent.md + bi-summarizer/',2],['contracts/neutral-formula.md (fallback prompt)',2],['contracts/bi-summary.md · source-extract.md · write-report.md',4],['bi-summarizer/templates/bi-summary.template.md (render.mjs writes .md in code)',4],['read/read-powerbi/samples/',4],['read/read-powerbi/assessment/ and extract-to-warehouse/',3],['agents/bi-migration-orchestrator.md (no stage uses role "orchestrate")',5],['read/read-powerbi/scripts/lib/powerbi/*.mjs (copy of vendor/ata-powerbi)',5],['write/write-quicksight/scripts/lib/quicksight/qskit · qsdeploy (copies)',5],['common/scripts/assert-*.py and .rb (server uses verify/core.py)',5],['capability-matrix.json',1]]],
+['Around the project',[
+['web/ (Angular screens)',1],['docs/mcp-and-tools-plan.md',4],['HANDOVER.md',4],['bi-migrator-handoff/ (design screens, UI templates)',4],['PROJECT_REFERENCE.md, .reference/',4],['../_onboarding/, ../_reference/',4],['../bi-migrator/ (an older copy of the whole project, with no compile/ folder)',5],['docs/reference/ (left over from a stopped run today)',5]]]
+];
+document.getElementById('folders').innerHTML=F.map(([h,l])=>`<div class="fold"><h3>${esc(h)}</h3><ul>${l.map(([f,t])=>`<li><code>${esc(f)}</code><b class="tag ${T[t][0]}">${T[t][1]}</b></li>`).join('')}</ul></div>`).join('');
+
+const D=[['daxfmt.mjs',23],['daxparse.mjs',17],['args.mjs',16],['pbip.mjs',15],['parity.mjs',15],['mquery.mjs',15],['sqlexpr.mjs',14],['kit.mjs',14],['fabric.mjs',14],['yaml.mjs',13],['daxeval.mjs',13],['sqlreport.mjs',11]];
+document.getElementById('duprows').innerHTML=D.map(([f,n])=>`<tr><td><code>${f}</code></td><td>${n}</td></tr>`).join('');
+
+const P=[
+['compile/vendor/ata-powerbi/ (7 files)','read/read-powerbi/scripts/lib/powerbi/','6 identical; pbi-read.mjs differs in 2 comments','The read skill ships on its own, for the Claude read agent'],
+['compile/backends/quicksight/vendor/quicksight/qskit.mjs, qsdeploy.mjs','write/write-quicksight/scripts/lib/quicksight/','Identical','The write skill ships on its own, for the Claude write agent'],
+['bim_mcp/verify/core.py (the gates)','common/scripts/assert-*.py and assert-*.rb','Same checks, ported','Python and Ruby versions for running a skill without the server'],
+['BIM_Agents/capability-matrix.json','server/bim/catalog/capability-matrix.json','Identical','Fallback when BIM_Agents can\'t be found (platforms.py)'],
+['bi-migrator_1/','../bi-migrator/','Older: 22 files differ, no compile/ folder','A previous snapshot of the project']
+];
+document.getElementById('pairrows').innerHTML=P.map(r=>`<tr>${r.map((v,i)=>`<td>${i<2?'<code>'+esc(v)+'</code>':esc(v)}</td>`).join('')}</tr>`).join('');
+}
+</script>
+</body>
+</html>

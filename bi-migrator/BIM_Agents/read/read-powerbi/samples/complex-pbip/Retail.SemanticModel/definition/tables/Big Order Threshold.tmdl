@@ -1,0 +1,17 @@
+table 'Big Order Threshold'
+	lineageTag: 00000000-0000-0000-0000-000000000005
+
+	measure 'Big Order Threshold Value' = SELECTEDVALUE('Big Order Threshold'[Big Order Threshold], 500)
+		formatString: \$#,0
+
+	column 'Big Order Threshold'
+		dataType: int64
+		isNameInferred
+		sourceColumn: [Value]
+		summarizeBy: none
+
+	partition 'Big Order Threshold' = calculated
+		mode: import
+		source = GENERATESERIES(100, 2000, 100)
+
+	annotation PBI_ParameterType = WhatIf

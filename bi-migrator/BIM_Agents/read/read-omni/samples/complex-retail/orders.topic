@@ -1,0 +1,15 @@
+base_view: orders
+label: Orders
+joins:
+  users: {}
+  products: {}
+  returns: {}
+access_filters:
+  - field: users.region
+    user_attribute: region
+    values_for_unfiltered: ["all"]
+default_filters:
+  orders.status:
+    not: true
+    is: TEST
+fields: [all_views.*, -users.ssn_hash]

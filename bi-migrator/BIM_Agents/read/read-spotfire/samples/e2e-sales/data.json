@@ -1,0 +1,441 @@
+{
+ "SALES": [
+  {
+   "ORDER_ID": 1001,
+   "ORDER_DATE": "2023-02-02 01:15:00",
+   "REGION": "West",
+   "CHANNEL": "Store",
+   "CUSTOMER_ID": 2,
+   "REVENUE": 87.25,
+   "COST": 43.5,
+   "QUANTITY": 7
+  },
+  {
+   "ORDER_ID": 1002,
+   "ORDER_DATE": "2023-03-03 02:15:00",
+   "REGION": "North",
+   "CHANNEL": "Phone",
+   "CUSTOMER_ID": 3,
+   "REVENUE": 124.5,
+   "COST": 66.5,
+   "QUANTITY": 5
+  },
+  {
+   "ORDER_ID": 1003,
+   "ORDER_DATE": "2024-04-04 03:15:00",
+   "REGION": null,
+   "CHANNEL": "Web",
+   "CUSTOMER_ID": 4,
+   "REVENUE": 161.75,
+   "COST": 89.5,
+   "QUANTITY": 3
+  },
+  {
+   "ORDER_ID": 1004,
+   "ORDER_DATE": "2023-05-05 04:15:00",
+   "REGION": "East",
+   "CHANNEL": "Store",
+   "CUSTOMER_ID": 5,
+   "REVENUE": 199.0,
+   "COST": 112.5,
+   "QUANTITY": 1
+  },
+  {
+   "ORDER_ID": 1005,
+   "ORDER_DATE": "2023-06-06 05:15:00",
+   "REGION": "West",
+   "CHANNEL": "Phone",
+   "CUSTOMER_ID": 6,
+   "REVENUE": 236.25,
+   "COST": 135.5,
+   "QUANTITY": 8
+  },
+  {
+   "ORDER_ID": 1006,
+   "ORDER_DATE": "2024-07-07 06:15:00",
+   "REGION": "North",
+   "CHANNEL": "Web",
+   "CUSTOMER_ID": 7,
+   "REVENUE": 273.5,
+   "COST": 158.5,
+   "QUANTITY": 6
+  },
+  {
+   "ORDER_ID": 1007,
+   "ORDER_DATE": "2023-08-08 07:15:00",
+   "REGION": null,
+   "CHANNEL": "Store",
+   "CUSTOMER_ID": 8,
+   "REVENUE": 309.0,
+   "COST": 181.5,
+   "QUANTITY": 4
+  },
+  {
+   "ORDER_ID": 1008,
+   "ORDER_DATE": "2023-09-09 08:15:00",
+   "REGION": "East",
+   "CHANNEL": "Phone",
+   "CUSTOMER_ID": 1,
+   "REVENUE": 346.25,
+   "COST": 204.5,
+   "QUANTITY": 2
+  },
+  {
+   "ORDER_ID": 1009,
+   "ORDER_DATE": "2024-10-10 00:15:00",
+   "REGION": null,
+   "CHANNEL": "Web",
+   "CUSTOMER_ID": 2,
+   "REVENUE": 383.5,
+   "COST": 27.5,
+   "QUANTITY": 0
+  },
+  {
+   "ORDER_ID": 1010,
+   "ORDER_DATE": "2023-11-11 01:15:00",
+   "REGION": "North",
+   "CHANNEL": null,
+   "CUSTOMER_ID": 3,
+   "REVENUE": 420.75,
+   "COST": 50.5,
+   "QUANTITY": 7
+  },
+  {
+   "ORDER_ID": 1011,
+   "ORDER_DATE": "2023-12-12 02:15:00",
+   "REGION": null,
+   "CHANNEL": "Phone",
+   "CUSTOMER_ID": 4,
+   "REVENUE": null,
+   "COST": 73.5,
+   "QUANTITY": 5
+  },
+  {
+   "ORDER_ID": 1012,
+   "ORDER_DATE": "2024-01-13 03:15:00",
+   "REGION": "East",
+   "CHANNEL": "Web",
+   "CUSTOMER_ID": 5,
+   "REVENUE": 95.25,
+   "COST": 96.5,
+   "QUANTITY": 3
+  },
+  {
+   "ORDER_ID": 1013,
+   "ORDER_DATE": "2023-02-14 04:15:00",
+   "REGION": "West",
+   "CHANNEL": "Store",
+   "CUSTOMER_ID": 6,
+   "REVENUE": 0,
+   "COST": 119.5,
+   "QUANTITY": 1
+  },
+  {
+   "ORDER_ID": 1014,
+   "ORDER_DATE": "2023-03-15 05:15:00",
+   "REGION": "North",
+   "CHANNEL": "Phone",
+   "CUSTOMER_ID": 7,
+   "REVENUE": 168.0,
+   "COST": 142.5,
+   "QUANTITY": null
+  },
+  {
+   "ORDER_ID": 1015,
+   "ORDER_DATE": "2024-04-16 06:15:00",
+   "REGION": null,
+   "CHANNEL": "Web",
+   "CUSTOMER_ID": 8,
+   "REVENUE": 205.25,
+   "COST": 165.5,
+   "QUANTITY": 6
+  },
+  {
+   "ORDER_ID": 1016,
+   "ORDER_DATE": "2023-05-17 07:15:00",
+   "REGION": "East",
+   "CHANNEL": "Store",
+   "CUSTOMER_ID": 1,
+   "REVENUE": 242.5,
+   "COST": 188.5,
+   "QUANTITY": 4
+  },
+  {
+   "ORDER_ID": 1017,
+   "ORDER_DATE": "2023-06-18 08:15:00",
+   "REGION": "West",
+   "CHANNEL": "Phone",
+   "CUSTOMER_ID": 2,
+   "REVENUE": 279.75,
+   "COST": null,
+   "QUANTITY": 2
+  },
+  {
+   "ORDER_ID": 1018,
+   "ORDER_DATE": "2024-07-19 00:15:00",
+   "REGION": null,
+   "CHANNEL": "Web",
+   "CUSTOMER_ID": 3,
+   "REVENUE": 317.0,
+   "COST": 34.5,
+   "QUANTITY": 0
+  },
+  {
+   "ORDER_ID": 1019,
+   "ORDER_DATE": "2023-08-20 01:15:00",
+   "REGION": null,
+   "CHANNEL": "Store",
+   "CUSTOMER_ID": 4,
+   "REVENUE": 354.25,
+   "COST": 57.5,
+   "QUANTITY": 7
+  },
+  {
+   "ORDER_ID": 1020,
+   "ORDER_DATE": "2023-09-21 02:15:00",
+   "REGION": "East",
+   "CHANNEL": null,
+   "CUSTOMER_ID": 5,
+   "REVENUE": 391.5,
+   "COST": 80.5,
+   "QUANTITY": 5
+  },
+  {
+   "ORDER_ID": 1021,
+   "ORDER_DATE": "2024-10-22 03:15:00",
+   "REGION": "West",
+   "CHANNEL": "Web",
+   "CUSTOMER_ID": 6,
+   "REVENUE": 427.0,
+   "COST": 103.5,
+   "QUANTITY": 3
+  },
+  {
+   "ORDER_ID": 1022,
+   "ORDER_DATE": "2023-11-23 04:15:00",
+   "REGION": "North",
+   "CHANNEL": "Store",
+   "CUSTOMER_ID": 7,
+   "REVENUE": null,
+   "COST": 126.5,
+   "QUANTITY": 1
+  },
+  {
+   "ORDER_ID": 1023,
+   "ORDER_DATE": "2023-12-24 05:15:00",
+   "REGION": null,
+   "CHANNEL": "Phone",
+   "CUSTOMER_ID": 8,
+   "REVENUE": 101.5,
+   "COST": 149.5,
+   "QUANTITY": 8
+  },
+  {
+   "ORDER_ID": 1024,
+   "ORDER_DATE": "2024-01-25 06:15:00",
+   "REGION": "East",
+   "CHANNEL": "Web",
+   "CUSTOMER_ID": 1,
+   "REVENUE": 138.75,
+   "COST": 172.5,
+   "QUANTITY": 6
+  },
+  {
+   "ORDER_ID": 1025,
+   "ORDER_DATE": "2023-02-26 07:15:00",
+   "REGION": "West",
+   "CHANNEL": "Store",
+   "CUSTOMER_ID": 2,
+   "REVENUE": 176.0,
+   "COST": 195.5,
+   "QUANTITY": 4
+  },
+  {
+   "ORDER_ID": 1026,
+   "ORDER_DATE": "2023-03-27 08:15:00",
+   "REGION": "North",
+   "CHANNEL": "Phone",
+   "CUSTOMER_ID": 3,
+   "REVENUE": 0,
+   "COST": 218.5,
+   "QUANTITY": 2
+  },
+  {
+   "ORDER_ID": 1027,
+   "ORDER_DATE": "2024-04-01 00:15:00",
+   "REGION": null,
+   "CHANNEL": "Web",
+   "CUSTOMER_ID": 4,
+   "REVENUE": 250.5,
+   "COST": 41.5,
+   "QUANTITY": 0
+  },
+  {
+   "ORDER_ID": 1028,
+   "ORDER_DATE": "2023-05-02 01:15:00",
+   "REGION": "East",
+   "CHANNEL": "Store",
+   "CUSTOMER_ID": 5,
+   "REVENUE": 286.0,
+   "COST": 64.5,
+   "QUANTITY": 7
+  },
+  {
+   "ORDER_ID": 1029,
+   "ORDER_DATE": "2023-06-03 02:15:00",
+   "REGION": "West",
+   "CHANNEL": "Phone",
+   "CUSTOMER_ID": 6,
+   "REVENUE": 323.25,
+   "COST": 87.5,
+   "QUANTITY": 5
+  },
+  {
+   "ORDER_ID": 1030,
+   "ORDER_DATE": "2024-07-04 03:15:00",
+   "REGION": "North",
+   "CHANNEL": null,
+   "CUSTOMER_ID": 7,
+   "REVENUE": 360.5,
+   "COST": 110.5,
+   "QUANTITY": 3
+  },
+  {
+   "ORDER_ID": 1031,
+   "ORDER_DATE": "2023-08-05 04:15:00",
+   "REGION": null,
+   "CHANNEL": "Store",
+   "CUSTOMER_ID": 8,
+   "REVENUE": 397.75,
+   "COST": 133.5,
+   "QUANTITY": 1
+  },
+  {
+   "ORDER_ID": 1032,
+   "ORDER_DATE": "2023-09-06 05:15:00",
+   "REGION": "East",
+   "CHANNEL": "Phone",
+   "CUSTOMER_ID": 1,
+   "REVENUE": 435.0,
+   "COST": 156.5,
+   "QUANTITY": 8
+  },
+  {
+   "ORDER_ID": 1033,
+   "ORDER_DATE": "2024-10-07 06:15:00",
+   "REGION": "West",
+   "CHANNEL": "Web",
+   "CUSTOMER_ID": 2,
+   "REVENUE": null,
+   "COST": 179.5,
+   "QUANTITY": 6
+  },
+  {
+   "ORDER_ID": 1034,
+   "ORDER_DATE": "2023-11-08 07:15:00",
+   "REGION": "North",
+   "CHANNEL": "Store",
+   "CUSTOMER_ID": 3,
+   "REVENUE": 109.5,
+   "COST": null,
+   "QUANTITY": 4
+  },
+  {
+   "ORDER_ID": 1035,
+   "ORDER_DATE": "2023-12-09 08:15:00",
+   "REGION": null,
+   "CHANNEL": "Phone",
+   "CUSTOMER_ID": 4,
+   "REVENUE": 145.0,
+   "COST": 25.5,
+   "QUANTITY": 2
+  },
+  {
+   "ORDER_ID": 1036,
+   "ORDER_DATE": "2024-01-10 00:15:00",
+   "REGION": null,
+   "CHANNEL": "Web",
+   "CUSTOMER_ID": 5,
+   "REVENUE": 182.25,
+   "COST": 48.5,
+   "QUANTITY": 0
+  },
+  {
+   "ORDER_ID": 1037,
+   "ORDER_DATE": "2023-02-11 01:15:00",
+   "REGION": "West",
+   "CHANNEL": "Store",
+   "CUSTOMER_ID": 6,
+   "REVENUE": 219.5,
+   "COST": 71.5,
+   "QUANTITY": 7
+  },
+  {
+   "ORDER_ID": 1038,
+   "ORDER_DATE": "2023-03-12 02:15:00",
+   "REGION": "North",
+   "CHANNEL": "Phone",
+   "CUSTOMER_ID": 7,
+   "REVENUE": 256.75,
+   "COST": 94.5,
+   "QUANTITY": 5
+  },
+  {
+   "ORDER_ID": 1039,
+   "ORDER_DATE": "2024-04-13 03:15:00",
+   "REGION": null,
+   "CHANNEL": "Web",
+   "CUSTOMER_ID": 8,
+   "REVENUE": 0,
+   "COST": 117.5,
+   "QUANTITY": 3
+  },
+  {
+   "ORDER_ID": 1040,
+   "ORDER_DATE": "2023-05-14 04:15:00",
+   "REGION": "East",
+   "CHANNEL": null,
+   "CUSTOMER_ID": 1,
+   "REVENUE": 331.25,
+   "COST": 140.5,
+   "QUANTITY": 1
+  }
+ ],
+ "CUSTOMERS": [
+  {
+   "CUSTOMER_ID": 1,
+   "CUSTOMER_NAME": "Customer 1",
+   "SEGMENT": "SMB"
+  },
+  {
+   "CUSTOMER_ID": 2,
+   "CUSTOMER_NAME": "Customer 2",
+   "SEGMENT": "Enterprise"
+  },
+  {
+   "CUSTOMER_ID": 3,
+   "CUSTOMER_NAME": "Customer 3",
+   "SEGMENT": "Retail"
+  },
+  {
+   "CUSTOMER_ID": 4,
+   "CUSTOMER_NAME": "Customer 4",
+   "SEGMENT": "SMB"
+  },
+  {
+   "CUSTOMER_ID": 5,
+   "CUSTOMER_NAME": "Customer 5",
+   "SEGMENT": "Enterprise"
+  },
+  {
+   "CUSTOMER_ID": 6,
+   "CUSTOMER_NAME": "Customer 6",
+   "SEGMENT": "Retail"
+  },
+  {
+   "CUSTOMER_ID": 7,
+   "CUSTOMER_NAME": "Customer 7",
+   "SEGMENT": "SMB"
+  }
+ ]
+}

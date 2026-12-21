@@ -1,0 +1,23 @@
+schema: SALES
+table_name: SHIPMENTS
+
+dimensions:
+  order_id:
+    sql: '"ORDER_ID"'
+  line_no:
+    sql: '"LINE_NO"'
+  carrier:
+    sql: '"CARRIER"'
+  carrier_label:
+    sql: COALESCE(${shipments.carrier}, 'Unassigned')
+  freight:
+    sql: '"FREIGHT"'
+  shipped_at:
+    sql: '"SHIPPED_AT"'
+
+measures:
+  shipment_count:
+    aggregate_type: count
+  total_freight:
+    sql: ${shipments.freight}
+    aggregate_type: sum

@@ -1,0 +1,3 @@
+base_view: product_dim
+label: Product Dim
+joins: {}

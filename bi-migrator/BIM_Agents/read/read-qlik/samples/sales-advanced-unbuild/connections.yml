@@ -1,0 +1,7 @@
+connections:
+  Warehouse:
+    type: snowflake
+    connectionstring: redacted
+  Archive:
+    type: folder
+    connectionstring: redacted

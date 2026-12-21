@@ -1,0 +1,37 @@
+{
+  "skill": "read-spotfire",
+  "file_count": 24,
+  "copied_from": {
+    "plugins/spotfire-to-powerbi/skills/spotfire-to-powerbi": [
+      "samples/complex-retail/source-map.json",
+      "samples/complex-retail/spotfire-manifest.json",
+      "samples/e2e-sales/data.json",
+      "samples/e2e-sales/source-map.json",
+      "samples/e2e-sales/sources.json",
+      "samples/e2e-sales/spotfire-manifest.json",
+      "samples/source-map.json",
+      "samples/spotfire-manifest.json"
+    ],
+    "plugins/spotfire-to-sigma/skills/spotfire-assessment": [
+      "assessment/PRIVACY.md",
+      "assessment/README.md",
+      "assessment/SKILL.md",
+      "assessment/fixtures/full/manifest.json",
+      "assessment/fixtures/metadata-only/library-items.json",
+      "assessment/refs/complexity-scoring.md",
+      "assessment/refs/evidence-tiers.md",
+      "assessment/refs/library-rest-v2.md",
+      "assessment/run-offline.sh",
+      "assessment/scripts/assess.py",
+      "assessment/scripts/dup-dashboards.py"
+    ],
+    "plugins/spotfire-to-sigma/skills/spotfire-to-sigma": [
+      "refs/spotfire-exporter.md",
+      "refs/spotfire-source-map.example.json",
+      "refs/spotfire-source-map.schema.json",
+      "scripts/export_spotfire_manifest.py",
+      "scripts/inspect_dxp.py"
+    ]
+  },
+  "skipped_variants": {}
+}

@@ -1,0 +1,13 @@
+sql: |
+  SELECT CODE, NAME, COUNTRY FROM SALES.REGIONS WHERE ACTIVE = 1
+dimensions:
+  code:
+    primary_key: true
+    sql: '"CODE"'
+  name:
+    sql: '"NAME"'
+  country:
+    sql: '"COUNTRY"'
+measures:
+  region_count:
+    aggregate_type: count

@@ -1,0 +1,23 @@
+relationship 0f0e0d0c-0000-0000-0000-000000000001
+	fromColumn: Sales.CustomerKey
+	toColumn: Customer.CustomerKey
+
+relationship 0f0e0d0c-0000-0000-0000-000000000002
+	fromColumn: Sales.ProductKey
+	toColumn: Product.ProductKey
+
+relationship 0f0e0d0c-0000-0000-0000-000000000003
+	fromColumn: Sales.OrderDate
+	toColumn: Calendar.Date
+
+relationship 0f0e0d0c-0000-0000-0000-000000000004
+	isActive: false
+	fromColumn: Sales.ShipDate
+	toColumn: Calendar.Date
+
+relationship 0f0e0d0c-0000-0000-0000-000000000005
+	crossFilteringBehavior: bothDirections
+	fromColumn: Targets.Region
+	toColumn: Customer.Region
+	fromCardinality: many
+	toCardinality: many

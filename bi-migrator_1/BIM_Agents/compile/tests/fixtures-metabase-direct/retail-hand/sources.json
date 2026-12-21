@@ -1,0 +1,1 @@
+{ "*": { "class": "postgres", "server": "pg.example.internal", "dbname": "retail" } }

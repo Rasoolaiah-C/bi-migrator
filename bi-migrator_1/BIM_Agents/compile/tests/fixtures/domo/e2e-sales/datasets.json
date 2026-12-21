@@ -1,0 +1,3 @@
+[ { "id": "ds-sales", "name": "Sales", "schema": { "columns": [
+  { "name": "region", "type": "STRING" }, { "name": "channel", "type": "STRING" }, { "name": "amount", "type": "DOUBLE" },
+  { "name": "profit", "type": "DOUBLE" }, { "name": "created_at", "type": "DATETIME" }, { "name": "closed_at", "type": "DATETIME" } ] } } ]

@@ -1,0 +1,36 @@
+schema: public
+table_name: users
+
+dimensions:
+  id:
+    primary_key: true
+    sql: '"ID"'
+  first_name:
+    sql: '"FIRST_NAME"'
+  last_name:
+    sql: '"LAST_NAME"'
+  full_name:
+    label: Full Name
+    sql: CONCAT(${users.first_name}, ' ', ${users.last_name})
+  region:
+    sql: '"REGION"'
+  state:
+    sql: '"STATE"'
+  segment:
+    sql: COALESCE("SEGMENT", 'Unknown')
+  signup_at:
+    sql: '"SIGNUP_AT"'
+    timeframes: [date, month, year]
+  ssn_hash:
+    hidden: true
+    sql: '"SSN_HASH"'
+  tenure_years:
+    sql: DATEDIFF('year', ${users.signup_at}, CURRENT_DATE())
+
+measures:
+  count:
+    aggregate_type: count
+    label: User Count
+  avg_tenure:
+    sql: ${users.tenure_years}
+    aggregate_type: average

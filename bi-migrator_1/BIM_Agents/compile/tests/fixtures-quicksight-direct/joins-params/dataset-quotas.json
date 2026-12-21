@@ -1,0 +1,54 @@
+{
+ "Status": 200,
+ "DataSet": {
+  "Arn": "arn:aws:quicksight:us-east-1:111122223333:dataset/quotas",
+  "DataSetId": "quotas",
+  "Name": "Quotas",
+  "ImportMode": "SPICE",
+  "PhysicalTableMap": {
+   "pQ": {
+    "CustomSql": {
+     "DataSourceArn": "arn:aws:quicksight:us-east-1:111122223333:datasource/retail-sf",
+     "Name": "quotas",
+     "SqlQuery": "select REGION_CODE, QUARTER_START, QUOTA from RETAIL.SALES.QUOTAS",
+     "Columns": [
+      {
+       "Name": "REGION_CODE",
+       "Type": "STRING"
+      },
+      {
+       "Name": "QUARTER_START",
+       "Type": "DATETIME"
+      },
+      {
+       "Name": "QUOTA",
+       "Type": "DECIMAL"
+      }
+     ]
+    }
+   }
+  },
+  "LogicalTableMap": {
+   "lQ": {
+    "Alias": "quotas",
+    "Source": {
+     "PhysicalTableId": "pQ"
+    }
+   }
+  },
+  "OutputColumns": [
+   {
+    "Name": "REGION_CODE",
+    "Type": "STRING"
+   },
+   {
+    "Name": "QUARTER_START",
+    "Type": "DATETIME"
+   },
+   {
+    "Name": "QUOTA",
+    "Type": "DECIMAL"
+   }
+  ]
+ }
+}

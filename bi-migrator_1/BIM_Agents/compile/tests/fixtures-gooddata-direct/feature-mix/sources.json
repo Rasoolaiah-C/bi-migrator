@@ -1,0 +1,9 @@
+{
+ "wh": {
+  "class": "snowflake",
+  "server": "acct.snowflakecomputing.com",
+  "warehouse": "WH",
+  "dbname": "RETAIL",
+  "schema": "PUBLIC"
+ }
+}

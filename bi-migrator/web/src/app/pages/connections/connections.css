@@ -1,0 +1,25 @@
+.intro { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px; }
+
+.conns { list-style: none; margin: 0; padding: 6px 0; }
+.conn { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 20px; border: 0; border-left: 3px solid transparent; background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.conn:hover { background: var(--grey-50); }
+.conn[aria-current='true'] { background: var(--blue-50); border-left-color: var(--brand); }
+.conn__main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.conn__host { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.conn__side { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex: none; }
+.dbtile { width: 32px; height: 32px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; background: var(--grey-200); color: var(--grey-900); flex: none; }
+.dbtile--lg { width: 40px; height: 40px; border-radius: 10px; }
+
+.detail { flex: 2 1 340px; position: sticky; top: 16px; align-self: flex-start; }
+.detail__head { display: flex; align-items: center; gap: 12px; }
+.detail__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.chk { display: flex; gap: 10px; align-items: flex-start; }
+.chk .state { flex: none; width: 64px; justify-content: center; }
+
+:host ::ng-deep .w-full, :host ::ng-deep .p-password input { width: 100%; }
+
+@media (max-width: 1000px) { .detail { position: static; } }
+@media (max-width: 520px) {
+  .conn { flex-wrap: wrap; }
+  .conn__side { flex-direction: row; align-items: center; width: 100%; padding-left: 44px; }
+}

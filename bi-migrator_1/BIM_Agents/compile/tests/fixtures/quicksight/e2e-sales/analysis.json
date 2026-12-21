@@ -1,0 +1,368 @@
+{
+ "AnalysisId": "e2e",
+ "Name": "E2E Sales",
+ "Definition": {
+  "DataSetIdentifierDeclarations": [
+   {
+    "Identifier": "s",
+    "DataSetArn": "arn:aws:quicksight:us-east-1:1:dataset/e2e"
+   }
+  ],
+  "CalculatedFields": [
+   {
+    "DataSetIdentifier": "s",
+    "Name": "Avg Ticket",
+    "Expression": "sum({amount}) / count({order_id})"
+   },
+   {
+    "DataSetIdentifier": "s",
+    "Name": "Big Sales",
+    "Expression": "sumIf({amount}, {amount} > 100)"
+   },
+   {
+    "DataSetIdentifier": "s",
+    "Name": "Size",
+    "Expression": "ifelse({amount} > 100, 'Big', isNull({amount}), 'Unknown', 'Small')"
+   }
+  ],
+  "Sheets": [
+   {
+    "SheetId": "sh1",
+    "Name": "Sales",
+    "Visuals": [
+     {
+      "KPIVisual": {
+       "VisualId": "kpi",
+       "Title": {
+        "FormatText": {
+         "PlainText": "Total"
+        }
+       },
+       "ChartConfiguration": {
+        "FieldWells": {
+         "Values": [
+          {
+           "NumericalMeasureField": {
+            "FieldId": "k",
+            "Column": {
+             "DataSetIdentifier": "s",
+             "ColumnName": "amount"
+            },
+            "AggregationFunction": {
+             "SimpleNumericalAggregation": "SUM"
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "BarChartVisual": {
+       "VisualId": "bar",
+       "Title": {
+        "FormatText": {
+         "PlainText": "By Region"
+        }
+       },
+       "ChartConfiguration": {
+        "FieldWells": {
+         "BarChartAggregatedFieldWells": {
+          "Category": [
+           {
+            "CategoricalDimensionField": {
+             "FieldId": "b1",
+             "Column": {
+              "DataSetIdentifier": "s",
+              "ColumnName": "region"
+             }
+            }
+           }
+          ],
+          "Values": [
+           {
+            "NumericalMeasureField": {
+             "FieldId": "b2",
+             "Column": {
+              "DataSetIdentifier": "s",
+              "ColumnName": "amount"
+             },
+             "AggregationFunction": {
+              "SimpleNumericalAggregation": "SUM"
+             }
+            }
+           },
+           {
+            "NumericalMeasureField": {
+             "FieldId": "b3",
+             "Column": {
+              "DataSetIdentifier": "s",
+              "ColumnName": "Avg Ticket"
+             }
+            }
+           }
+          ]
+         }
+        },
+        "Orientation": "VERTICAL"
+       }
+      }
+     },
+     {
+      "TableVisual": {
+       "VisualId": "tbl",
+       "Title": {
+        "FormatText": {
+         "PlainText": "By Size"
+        }
+       },
+       "ChartConfiguration": {
+        "FieldWells": {
+         "TableAggregatedFieldWells": {
+          "GroupBy": [
+           {
+            "CategoricalDimensionField": {
+             "FieldId": "t1",
+             "Column": {
+              "DataSetIdentifier": "s",
+              "ColumnName": "Size"
+             }
+            }
+           }
+          ],
+          "Values": [
+           {
+            "NumericalMeasureField": {
+             "FieldId": "t2",
+             "Column": {
+              "DataSetIdentifier": "s",
+              "ColumnName": "Big Sales"
+             }
+            }
+           },
+           {
+            "CategoricalMeasureField": {
+             "FieldId": "t3",
+             "Column": {
+              "DataSetIdentifier": "s",
+              "ColumnName": "order_id"
+             },
+             "AggregationFunction": "DISTINCT_COUNT"
+            }
+           },
+           {
+            "NumericalMeasureField": {
+             "FieldId": "t4",
+             "Column": {
+              "DataSetIdentifier": "s",
+              "ColumnName": "Margin"
+             },
+             "AggregationFunction": {
+              "SimpleNumericalAggregation": "AVERAGE"
+             }
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     },
+     {
+      "LineChartVisual": {
+       "VisualId": "line",
+       "Title": {
+        "FormatText": {
+         "PlainText": "Monthly"
+        }
+       },
+       "ChartConfiguration": {
+        "FieldWells": {
+         "LineChartAggregatedFieldWells": {
+          "Category": [
+           {
+            "DateDimensionField": {
+             "FieldId": "l1",
+             "Column": {
+              "DataSetIdentifier": "s",
+              "ColumnName": "created_at"
+             },
+             "DateGranularity": "MONTH"
+            }
+           }
+          ],
+          "Values": [
+           {
+            "NumericalMeasureField": {
+             "FieldId": "l2",
+             "Column": {
+              "DataSetIdentifier": "s",
+              "ColumnName": "amount"
+             },
+             "AggregationFunction": {
+              "SimpleNumericalAggregation": "AVERAGE"
+             }
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     },
+     {
+      "PivotTableVisual": {
+       "VisualId": "piv",
+       "Title": {
+        "FormatText": {
+         "PlainText": "Region x Channel"
+        }
+       },
+       "ChartConfiguration": {
+        "FieldWells": {
+         "PivotTableAggregatedFieldWells": {
+          "Rows": [
+           {
+            "CategoricalDimensionField": {
+             "FieldId": "p1",
+             "Column": {
+              "DataSetIdentifier": "s",
+              "ColumnName": "region"
+             }
+            }
+           }
+          ],
+          "Columns": [
+           {
+            "CategoricalDimensionField": {
+             "FieldId": "p2",
+             "Column": {
+              "DataSetIdentifier": "s",
+              "ColumnName": "channel"
+             }
+            }
+           }
+          ],
+          "Values": [
+           {
+            "NumericalMeasureField": {
+             "FieldId": "p3",
+             "Column": {
+              "DataSetIdentifier": "s",
+              "ColumnName": "amount"
+             },
+             "AggregationFunction": {
+              "SimpleNumericalAggregation": "MAX"
+             }
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     }
+    ],
+    "Layouts": [
+     {
+      "Configuration": {
+       "GridLayout": {
+        "Elements": [
+         {
+          "ElementId": "kpi",
+          "ElementType": "VISUAL",
+          "ColumnIndex": 0,
+          "RowIndex": 0,
+          "ColumnSpan": 12,
+          "RowSpan": 6
+         },
+         {
+          "ElementId": "bar",
+          "ElementType": "VISUAL",
+          "ColumnIndex": 12,
+          "RowIndex": 0,
+          "ColumnSpan": 24,
+          "RowSpan": 12
+         }
+        ]
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "FilterGroups": [
+   {
+    "FilterGroupId": "g1",
+    "Status": "ENABLED",
+    "Filters": [
+     {
+      "CategoryFilter": {
+       "FilterId": "f1",
+       "Column": {
+        "DataSetIdentifier": "s",
+        "ColumnName": "channel"
+       },
+       "Configuration": {
+        "FilterListConfiguration": {
+         "MatchOperator": "DOES_NOT_CONTAIN",
+         "CategoryValues": [
+          "phone"
+         ],
+         "NullOption": "NON_NULLS_ONLY"
+        }
+       }
+      }
+     }
+    ],
+    "ScopeConfiguration": {
+     "SelectedSheets": {
+      "SheetVisualScopingConfigurations": [
+       {
+        "SheetId": "sh1",
+        "Scope": "SELECTED_VISUALS",
+        "VisualIds": [
+         "bar"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "FilterGroupId": "g2",
+    "Status": "ENABLED",
+    "Filters": [
+     {
+      "NumericRangeFilter": {
+       "FilterId": "f2",
+       "Column": {
+        "DataSetIdentifier": "s",
+        "ColumnName": "amount"
+       },
+       "RangeMinimum": {
+        "StaticValue": 10
+       },
+       "IncludeMinimum": true,
+       "NullOption": "NON_NULLS_ONLY"
+      }
+     }
+    ],
+    "ScopeConfiguration": {
+     "SelectedSheets": {
+      "SheetVisualScopingConfigurations": [
+       {
+        "SheetId": "sh1",
+        "Scope": "SELECTED_VISUALS",
+        "VisualIds": [
+         "piv"
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

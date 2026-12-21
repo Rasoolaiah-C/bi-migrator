@@ -1,0 +1,19 @@
+{
+  "orders": [
+    {"ID": 1, "USER_ID": 1, "STATUS": "complete", "CHANNEL": "web", "AMOUNT": 120.5, "QUANTITY": 2, "CREATED_AT": "2024-01-05 10:00:00"},
+    {"ID": 2, "USER_ID": 1, "STATUS": "pending", "CHANNEL": "Web", "AMOUNT": 40, "QUANTITY": 1, "CREATED_AT": "2024-01-20 12:30:00"},
+    {"ID": 3, "USER_ID": 2, "STATUS": "complete", "CHANNEL": "store", "AMOUNT": 250, "QUANTITY": 5, "CREATED_AT": "2024-02-11 09:00:00"},
+    {"ID": 4, "USER_ID": 3, "STATUS": "cancelled", "CHANNEL": "web", "AMOUNT": 75, "QUANTITY": 1, "CREATED_AT": "2024-02-28 23:59:00"},
+    {"ID": 5, "USER_ID": 3, "STATUS": "complete", "CHANNEL": "phone", "AMOUNT": null, "QUANTITY": 3, "CREATED_AT": "2024-03-01 08:00:00"},
+    {"ID": 6, "USER_ID": 99, "STATUS": "complete", "CHANNEL": "web", "AMOUNT": 60, "QUANTITY": 1, "CREATED_AT": "2025-01-15 15:00:00"},
+    {"ID": 7, "USER_ID": 4, "STATUS": "pending", "CHANNEL": "store", "AMOUNT": 5, "QUANTITY": 1, "CREATED_AT": "2025-03-03 11:11:00"},
+    {"ID": 8, "USER_ID": 2, "STATUS": "complete", "CHANNEL": null, "AMOUNT": 310, "QUANTITY": 4, "CREATED_AT": null}
+  ],
+  "users": [
+    {"ID": 1, "REGION": "East", "SEGMENT": "Retail"},
+    {"ID": 2, "REGION": "West", "SEGMENT": "Corporate"},
+    {"ID": 3, "REGION": "East", "SEGMENT": null},
+    {"ID": 4, "REGION": "North", "SEGMENT": "Retail"},
+    {"ID": 5, "REGION": "South", "SEGMENT": "Retail"}
+  ]
+}

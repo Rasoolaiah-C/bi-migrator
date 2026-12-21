@@ -1,0 +1,26 @@
+guid: ans-weekly
+answer:
+  name: Weekly Store Sales
+  tables:
+  - id: Store Sales
+    name: Store Sales
+    fqn: ws-store-sales
+  search_query: "[Sale Date].weekly [Store] [Amount] [Net] [Running Amount] [Amount Rank] [Region] = 'West' [Region] = 'East' [Sale Date].'2024' [Amount] > 10 sort by [Amount] descending top 10 growth"
+  answer_columns:
+  - name: Week(Sale Date)
+  - name: Store
+  - name: Total Amount
+  - name: Total Net
+  - name: Running Amount
+  - name: Amount Rank
+  chart:
+    type: LINE_COLUMN
+    axis_configs:
+    - x:
+      - Week(Sale Date)
+      "y":
+      - Total Amount
+      - Total Net
+      color:
+      - Store
+  display_mode: CHART_MODE

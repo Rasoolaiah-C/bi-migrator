@@ -1,0 +1,109 @@
+{
+ "ORDER_FACT": [
+  {
+   "ORDER_ID": "o1",
+   "ORDER_STORE_KEY": 1,
+   "PRODUCT_KEY": 10,
+   "CHANNEL": "web",
+   "NET_REVENUE": 120.5,
+   "QTY": 2
+  },
+  {
+   "ORDER_ID": "o2",
+   "ORDER_STORE_KEY": 1,
+   "PRODUCT_KEY": 10,
+   "CHANNEL": "web",
+   "NET_REVENUE": 40,
+   "QTY": 1
+  },
+  {
+   "ORDER_ID": "o3",
+   "ORDER_STORE_KEY": 2,
+   "PRODUCT_KEY": 20,
+   "CHANNEL": "store",
+   "NET_REVENUE": 250,
+   "QTY": 5
+  },
+  {
+   "ORDER_ID": "o4",
+   "ORDER_STORE_KEY": 3,
+   "PRODUCT_KEY": 10,
+   "CHANNEL": "store",
+   "NET_REVENUE": 75,
+   "QTY": 1
+  },
+  {
+   "ORDER_ID": "o5",
+   "ORDER_STORE_KEY": 3,
+   "PRODUCT_KEY": 30,
+   "CHANNEL": "phone",
+   "NET_REVENUE": null,
+   "QTY": 3
+  },
+  {
+   "ORDER_ID": "o6",
+   "ORDER_STORE_KEY": 9,
+   "PRODUCT_KEY": 20,
+   "CHANNEL": "web",
+   "NET_REVENUE": 60,
+   "QTY": 1
+  },
+  {
+   "ORDER_ID": "o7",
+   "ORDER_STORE_KEY": 4,
+   "PRODUCT_KEY": 30,
+   "CHANNEL": "store",
+   "NET_REVENUE": 5,
+   "QTY": 1
+  },
+  {
+   "ORDER_ID": "o7",
+   "ORDER_STORE_KEY": 4,
+   "PRODUCT_KEY": 30,
+   "CHANNEL": "store",
+   "NET_REVENUE": 7,
+   "QTY": 2
+  }
+ ],
+ "STORE_DIM": [
+  {
+   "STORE_KEY": 1,
+   "STORE_NAME": "S1",
+   "REGION": "East"
+  },
+  {
+   "STORE_KEY": 2,
+   "STORE_NAME": "S2",
+   "REGION": "West"
+  },
+  {
+   "STORE_KEY": 3,
+   "STORE_NAME": "S3",
+   "REGION": "East"
+  },
+  {
+   "STORE_KEY": 4,
+   "STORE_NAME": "S4",
+   "REGION": "North"
+  },
+  {
+   "STORE_KEY": 5,
+   "STORE_NAME": "S5",
+   "REGION": "South"
+  }
+ ],
+ "PRODUCT_DIM": [
+  {
+   "PRODUCT_KEY": 10,
+   "CATEGORY": "Toys"
+  },
+  {
+   "PRODUCT_KEY": 20,
+   "CATEGORY": "Books"
+  },
+  {
+   "PRODUCT_KEY": 30,
+   "CATEGORY": "Garden"
+  }
+ ]
+}

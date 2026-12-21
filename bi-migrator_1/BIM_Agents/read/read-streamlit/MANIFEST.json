@@ -1,0 +1,44 @@
+{
+  "skill": "read-streamlit",
+  "file_count": 31,
+  "copied_from": {
+    "plugins/streamlit-to-powerbi/skills/streamlit-to-powerbi": [
+      "samples/complex-retail/pages/2_Returns.py",
+      "samples/complex-retail/sql/orders.sql",
+      "samples/complex-retail/streamlit_app.py",
+      "samples/e2e-app/data.json",
+      "samples/e2e-app/sources.json",
+      "samples/e2e-app/streamlit_app.py",
+      "samples/retail-fulfillment-control-tower/.streamlit/config.toml",
+      "samples/retail-fulfillment-control-tower/EXPECTED.md",
+      "samples/retail-fulfillment-control-tower/INTERACTION-VALIDATION.md",
+      "samples/retail-fulfillment-control-tower/app_pages/exceptions.py",
+      "samples/retail-fulfillment-control-tower/app_pages/executive.py",
+      "samples/retail-fulfillment-control-tower/app_pages/fulfillment.py",
+      "samples/retail-fulfillment-control-tower/app_pages/returns.py",
+      "samples/retail-fulfillment-control-tower/lib/data.py",
+      "samples/retail-fulfillment-control-tower/lib/filters.py",
+      "samples/retail-fulfillment-control-tower/lib/metrics.py",
+      "samples/retail-fulfillment-control-tower/pyproject.toml",
+      "samples/retail-fulfillment-control-tower/snowflake.yml",
+      "samples/retail-fulfillment-control-tower/source-validation.sql",
+      "samples/retail-fulfillment-control-tower/sql/orders.sql",
+      "samples/retail-fulfillment-control-tower/streamlit_app.py",
+      "samples/simple-retail/.streamlit/config.toml",
+      "samples/simple-retail/pyproject.toml",
+      "samples/simple-retail/snowflake.yml",
+      "samples/simple-retail/streamlit_app.py"
+    ],
+    "plugins/streamlit-to-sigma/skills/streamlit-assessment": [
+      "assessment/SKILL.md",
+      "assessment/refs/migration-readout.md",
+      "assessment/scripts/assess-streamlit.py",
+      "assessment/scripts/dup-dashboards.py"
+    ],
+    "plugins/streamlit-to-sigma/skills/streamlit-to-sigma": [
+      "converter/analyzer.py",
+      "converter/model.py"
+    ]
+  },
+  "skipped_variants": {}
+}

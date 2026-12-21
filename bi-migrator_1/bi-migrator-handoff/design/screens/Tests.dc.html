@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BI Migrator — Custom tests</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/paltech-ds/colors_and_type.css">
+<script src="ds/paltech-ds/_ds_bundle.js"></script>
+<script src="ds/pt-palette/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#3a3ac8}a:hover{color:#2b2b9a}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; align-items: stretch; background: var(--bg-app); font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif; color: var(--fg-1); font-size: 14px; line-height: 20px">
+<dc-import name="Rail" active="tests" hint-size="248px,100%" style="flex: 1 1 248px; display: flex"></dc-import>
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<header style="display: flex; flex-direction: column; gap: 14px; padding: 16px 32px 0; background: var(--bg-surface); border-bottom: 1px solid var(--grey-200)">
+<div style="font-size: 13px; color: var(--grey-700)"><a href="Main.dc.html" style="color: var(--grey-700); text-decoration: none">FY25 Sales Migration</a> / <a href="Pipeline.dc.html" style="color: var(--grey-700); text-decoration: none">Sales Analysis</a> / <span style="color: var(--fg-1); font-weight: 600">Tests</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+<div style="flex: 1 1 260px; display: flex; flex-direction: column">
+<h1 style="margin: 0; font-size: 24px; line-height: 30px; letter-spacing: -0.01em; font-weight: 700">Sales Analysis</h1>
+<span style="font-size: 13px; color: var(--grey-700)">Qlik Sense → Power BI · published to Finance (Prod) · 3 pages, 27 visuals</span>
+</div>
+<button type="button" style="height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--grey-200); background: #fff; font: inherit; font-weight: 600; font-size: 13px; color: var(--fg-1)">Run all tests</button>
+</div>
+<nav aria-label="Migration sections" style="display: flex; gap: 4px; flex-wrap: wrap">
+<a href="Pipeline.dc.html" style="padding: 10px 14px; font-weight: 500; color: var(--grey-700); text-decoration: none; border-bottom: 2px solid transparent; display: inline-flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1f845a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Connect</a>
+<a href="Pipeline.dc.html" style="padding: 10px 14px; font-weight: 500; color: var(--grey-700); text-decoration: none; border-bottom: 2px solid transparent; display: inline-flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1f845a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Analysis <span style="font-size: 12px; font-weight: 700; color: var(--grey-800); background: var(--grey-100); border-radius: 9999px; padding: 1px 7px">138</span></a>
+<a href="Pipeline.dc.html" style="padding: 10px 14px; font-weight: 500; color: var(--grey-700); text-decoration: none; border-bottom: 2px solid transparent; display: inline-flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1f845a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Scope <span style="font-size: 12px; font-weight: 700; color: var(--grey-800); background: var(--grey-100); border-radius: 9999px; padding: 1px 7px">48</span></a>
+<a href="Pipeline.dc.html" style="padding: 10px 14px; font-weight: 500; color: var(--grey-700); text-decoration: none; border-bottom: 2px solid transparent">Pipeline</a>
+<a href="Report.dc.html" style="padding: 10px 14px; font-weight: 500; color: var(--grey-700); text-decoration: none; border-bottom: 2px solid transparent">Report</a>
+<a href="Report.dc.html" style="padding: 10px 14px; font-weight: 500; color: var(--grey-700); text-decoration: none; border-bottom: 2px solid transparent">Changes required <span style="font-size: 12px; font-weight: 700; color: #8a3f00; background: var(--yellow-100); border-radius: 9999px; padding: 1px 7px">4</span></a>
+<a href="Tests.dc.html" aria-current="page" style="padding: 10px 14px; font-weight: 700; color: var(--brand); text-decoration: none; border-bottom: 2px solid var(--brand)">Tests <span style="font-size: 12px; font-weight: 700; color: #7a1a14; background: var(--red-100); border-radius: 9999px; padding: 1px 7px">1 failed</span></a>
+<a href="Pipeline.dc.html" style="padding: 10px 14px; font-weight: 500; color: var(--grey-700); text-decoration: none; border-bottom: 2px solid transparent">Activity</a>
+</nav>
+</header>
+
+<div style="width: 100%; max-width: 1320px; box-sizing: border-box; margin: 0 auto; padding: 24px 32px 48px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+
+<aside aria-label="Test suite" style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<a href="Tests.dc.html" style="display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; border-radius: 8px; background: var(--brand); color: #fff; font-weight: 600; text-decoration: none"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>New custom test</a>
+<section style="background: #fff; border: 1px solid var(--grey-100); border-radius: 16px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; padding: 8px 0">
+<span style="padding: 10px 16px 6px; font-family: 'Plus Jakarta Sans', 'Figtree', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; color: var(--grey-700)">CUSTOM TESTS · 5</span>
+<sc-for list="{{suite}}" as="t" hint-placeholder-count="5">
+<a href="Tests.dc.html" aria-current="{{t.current}}" style="display: flex; flex-direction: column; gap: 4px; margin: 0 8px; padding: 10px 10px; border-radius: 10px; text-decoration: none; color: inherit; background: {{t.bg}}; border: {{t.border}}">
+<span style="font-weight: 600; font-size: 13px; line-height: 18px">{{t.name}}</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="font-size: 11px; font-weight: 700; border-radius: 9999px; padding: 1px 8px; background: {{t.pillBg}}; color: {{t.pillFg}}">{{t.status}}</span><span style="font-size: 12px; color: var(--grey-700)">{{t.meta}}</span></span>
+</a>
+</sc-for>
+<span style="padding: 14px 16px 6px; font-family: 'Plus Jakarta Sans', 'Figtree', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; color: var(--grey-700)">BUILT IN</span>
+<a href="Report.dc.html" style="display: flex; flex-direction: column; gap: 4px; margin: 0 8px 4px; padding: 10px; border-radius: 10px; text-decoration: none; color: inherit">
+<span style="font-weight: 600; font-size: 13px">Number checks</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="font-size: 11px; font-weight: 700; border-radius: 9999px; padding: 1px 8px; background: var(--yellow-100); color: #8a3f00">3/6 match</span><span style="font-size: 12px; color: var(--grey-700)">Runs after publish</span></span>
+</a>
+<a href="Report.dc.html" style="display: flex; flex-direction: column; gap: 4px; margin: 0 8px; padding: 10px; border-radius: 10px; text-decoration: none; color: inherit">
+<span style="font-weight: 600; font-size: 13px">Page look-alike</span>
+<span style="display: flex; align-items: center; gap: 8px"><span style="font-size: 11px; font-weight: 700; border-radius: 9999px; padding: 1px 8px; background: var(--green-100); color: var(--green-700)">3 pages</span><span style="font-size: 12px; color: var(--grey-700)">89–98% similar</span></span>
+</a>
+</section>
+</aside>
+
+<div style="flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+<section style="background: #fff; border: 1px solid var(--grey-100); border-radius: 16px; box-shadow: var(--shadow-card); padding: 20px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px">
+<div style="flex: 1 1 320px; display: flex; flex-direction: column; gap: 6px">
+<label for="ts-name" style="font-size: 13px; font-weight: 600">Test name</label>
+<input id="ts-name" type="text" value="Region West, Category Technology: Sales by Month" style="height: 44px; box-sizing: border-box; padding: 0 12px; border-radius: 8px; border: 1px solid var(--grey-400); font: inherit; font-size: 15px; font-weight: 600; color: inherit">
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button type="button" style="height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--grey-200); background: #fff; font: inherit; font-weight: 600; color: var(--fg-1)">Duplicate</button>
+<button type="button" style="height: 44px; padding: 0 18px; border-radius: 8px; border: 0; background: var(--brand); font: inherit; font-weight: 600; color: #fff; display: inline-flex; align-items: center; gap: 8px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M7 4v16l13-8z"></path></svg>Run test</button>
+</div>
+</section>
+
+<section style="background: #fff; border: 1px solid var(--grey-100); border-radius: 16px; box-shadow: var(--shadow-card); display: flex; flex-direction: column">
+<div style="padding: 18px 20px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; border-bottom: 1px solid var(--grey-100)">
+<span style="width: 26px; height: 26px; flex: none; border-radius: 9999px; background: var(--brand); color: #fff; font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; justify-content: center">1</span>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column"><h2 style="margin: 0; font-size: 16px; line-height: 20px; font-weight: 700">Pick items from the report</h2><span style="font-size: 13px; color: var(--grey-700)">Each item is paired with its match in the other tool. {{selCount}} selected.</span></div>
+<div role="group" aria-label="Item type" style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{types}}" as="ty" hint-placeholder-count="6">
+<button type="button" aria-pressed="{{ty.pressed}}" onClick="{{ty.pick}}" style="height: 32px; padding: 0 12px; border-radius: 9999px; font: inherit; font-size: 13px; cursor: pointer; border: {{ty.border}}; background: {{ty.bg}}; color: {{ty.fg}}; font-weight: {{ty.weight}}">{{ty.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="overflow-x: auto">
+<div style="min-width: 720px">
+<div style="display: grid; grid-template-columns: 44px 120px minmax(0, 1fr) minmax(0, 1fr) 120px; gap: 0; padding: 8px 20px; font-size: 12px; font-weight: 600; color: var(--grey-700); border-bottom: 1px solid var(--grey-100)">
+<span></span><span>Type</span><span>In Qlik Sense</span><span>In Power BI</span><span>Pairing</span>
+</div>
+<sc-for list="{{items}}" as="it" hint-placeholder-count="8">
+<div style="display: grid; grid-template-columns: 44px 120px minmax(0, 1fr) minmax(0, 1fr) 120px; align-items: center; padding: 10px 20px; border-bottom: 1px solid var(--grey-100); background: {{it.rowBg}}">
+<input type="checkbox" id="{{it.id}}" checked="{{it.checked}}" onChange="{{it.toggle}}" aria-label="{{it.aria}}" style="width: 18px; height: 18px; margin: 0; accent-color: #5353ef">
+<span><span style="font-size: 11px; font-weight: 700; border-radius: 6px; padding: 2px 7px; background: {{it.tyBg}}; color: {{it.tyFg}}">{{it.type}}</span></span>
+<label for="{{it.id}}" style="display: flex; flex-direction: column; min-width: 0; padding-right: 12px; cursor: pointer"><span style="font-weight: 600; font-size: 13px">{{it.src}}</span><span style="font-size: 12px; color: var(--grey-700); font-family: 'JetBrains Mono', monospace">{{it.srcKind}}</span></label>
+<span style="display: flex; flex-direction: column; min-width: 0; padding-right: 12px"><span style="font-weight: 600; font-size: 13px; color: {{it.dstFg}}">{{it.dst}}</span><span style="font-size: 12px; color: var(--grey-700); font-family: 'JetBrains Mono', monospace">{{it.dstKind}}</span></span>
+<span style="font-size: 12px; font-weight: 600; color: {{it.pairFg}}">{{it.pair}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<section style="background: #fff; border: 1px solid var(--grey-100); border-radius: 16px; box-shadow: var(--shadow-card); display: flex; flex-direction: column">
+<div style="padding: 18px 20px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; border-bottom: 1px solid var(--grey-100)">
+<span style="width: 26px; height: 26px; flex: none; border-radius: 9999px; background: var(--brand); color: #fff; font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; justify-content: center">2</span>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column"><h2 style="margin: 0; font-size: 16px; line-height: 20px; font-weight: 700">Tell the test agent what to do on each side</h2><span style="font-size: 13px; color: var(--grey-700)">Write it in your own words, or edit the steps. The agent turns them into actions.</span></div>
+<button type="button" role="switch" aria-checked="{{mirrorOn}}" onClick="{{toggleMirror}}" style="display: inline-flex; align-items: center; gap: 10px; height: 36px; padding: 0 4px; border: 0; background: transparent; font: inherit; font-size: 13px; font-weight: 600; color: var(--fg-1); cursor: pointer">
+<span style="width: 36px; height: 20px; border-radius: 9999px; display: inline-flex; align-items: center; padding: 2px; box-sizing: border-box; background: {{switchBg}}; justify-content: {{switchJustify}}"><span style="width: 16px; height: 16px; border-radius: 9999px; background: #fff"></span></span>
+Same steps on both sides</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 0">
+<sc-for list="{{sides}}" as="sd" hint-placeholder-count="2">
+<div style="padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 12px; border-right: 1px solid var(--grey-100)">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 30px; height: 30px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; background: {{sd.tileBg}}; color: {{sd.tileFg}}">{{sd.code}}</span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-weight: 700">{{sd.title}}</span><span style="font-size: 12px; color: var(--grey-700)">{{sd.where}}</span></span>
+</div>
+<label for="{{sd.askId}}" style="font-size: 13px; font-weight: 600">Ask or tell</label>
+<textarea id="{{sd.askId}}" rows="3" style="resize: vertical; box-sizing: border-box; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--grey-400); font: inherit; font-size: 13px; color: inherit; background: {{sd.askBg}}" value="{{sd.ask}}" onChange="{{sd.onAsk}}"></textarea>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{sd.steps}}" as="st" hint-placeholder-count="4">
+<li style="display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; background: var(--grey-50); border: 1px solid var(--grey-100)">
+<span style="width: 20px; flex: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--grey-700)">{{st.n}}</span>
+<span style="flex: none; width: 82px; font-size: 11px; font-weight: 700; text-align: center; border-radius: 6px; padding: 2px 0; background: {{st.verbBg}}; color: {{st.verbFg}}">{{st.verb}}</span>
+<span style="flex: 1; min-width: 0; font-size: 13px"><span style="font-weight: 600">{{st.item}}</span> <span style="color: var(--grey-700)">{{st.value}}</span></span>
+</li>
+</sc-for>
+</ol>
+<button type="button" style="align-self: flex-start; height: 32px; padding: 0 10px; border-radius: 8px; border: 1px dashed var(--grey-400); background: #fff; font: inherit; font-size: 13px; color: var(--grey-800)">Add step</button>
+</div>
+</sc-for>
+</div>
+<div style="margin: 0 20px 20px; padding: 12px 14px; border-radius: 12px; background: var(--blue-50); border: 1px solid var(--blue-100); display: flex; gap: 10px; font-size: 13px">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3a3ac8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+<span><span style="font-weight: 700">Test agent:</span> In Power BI, Region and Category are slicers on <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Orders</span>, so I select them there. The Qlik filter pane keeps selections across sheets; I clear them first on both sides so each run starts clean.</span>
+</div>
+</section>
+
+<section style="background: #fff; border: 1px solid var(--grey-100); border-radius: 16px; box-shadow: var(--shadow-card); display: flex; flex-direction: column">
+<div style="padding: 18px 20px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; border-bottom: 1px solid var(--grey-100)">
+<span style="width: 26px; height: 26px; flex: none; border-radius: 9999px; background: var(--brand); color: #fff; font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; justify-content: center">3</span>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column"><h2 style="margin: 0; font-size: 16px; line-height: 20px; font-weight: 700">What should match</h2><span style="font-size: 13px; color: var(--grey-700)">Checked after the last step on both sides</span></div>
+</div>
+<div style="padding: 14px 20px 18px; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{asserts}}" as="a" hint-placeholder-count="3">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--grey-200)">
+<span style="font-size: 11px; font-weight: 700; border-radius: 6px; padding: 2px 7px; background: var(--blue-100); color: var(--blue-800)">{{a.kind}}</span>
+<span style="flex: 1 1 260px; font-size: 13px"><span style="font-weight: 600">{{a.what}}</span> <span style="color: var(--grey-700)">{{a.rule}}</span></span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--grey-800); background: var(--grey-50); border: 1px solid var(--grey-100); border-radius: 6px; padding: 2px 8px">{{a.tol}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="background: #fff; border: 1px solid var(--grey-100); border-radius: 16px; box-shadow: var(--shadow-card); display: flex; flex-direction: column">
+<div style="padding: 18px 20px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; border-bottom: 1px solid var(--grey-100)">
+<span style="width: 26px; height: 26px; flex: none; border-radius: 9999px; background: var(--brand); color: #fff; font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; justify-content: center">4</span>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column"><h2 style="margin: 0; font-size: 16px; line-height: 20px; font-weight: 700">Playwright script</h2><span style="font-size: 13px; color: var(--grey-700)">Written by the test agent from steps 1 to 3 · regenerated 2m ago</span></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button type="button" style="height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--grey-200); background: #fff; font: inherit; font-size: 13px; font-weight: 600; color: var(--fg-1)">Regenerate</button>
+<button type="button" style="height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--grey-200); background: #fff; font: inherit; font-size: 13px; font-weight: 600; color: var(--fg-1)">Edit script</button>
+<button type="button" style="height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--grey-200); background: #fff; font: inherit; font-size: 13px; font-weight: 600; color: var(--fg-1)">Download</button>
+</div>
+</div>
+<div role="tablist" aria-label="Script files" style="display: flex; gap: 4px; padding: 10px 20px 0; flex-wrap: wrap">
+<sc-for list="{{files}}" as="f" hint-placeholder-count="2">
+<button type="button" role="tab" aria-selected="{{f.selected}}" onClick="{{f.pick}}" style="height: 34px; padding: 0 12px; border: 0; border-radius: 8px 8px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; cursor: pointer; background: {{f.bg}}; color: {{f.fg}}">{{f.name}}</button>
+</sc-for>
+</div>
+<div style="margin: 0 20px 20px; border-radius: 0 12px 12px 12px; background: #1e1e2e; overflow-x: auto">
+<pre style="margin: 0; padding: 16px 18px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 20px; color: #e4e4f5; white-space: pre">{{code}}</pre>
+</div>
+</section>
+
+<section style="background: #fff; border: 1px solid var(--grey-100); border-radius: 16px; box-shadow: var(--shadow-card); display: flex; flex-direction: column">
+<div style="padding: 18px 20px 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px; border-bottom: 1px solid var(--grey-100)">
+<div style="flex: 1 1 260px; display: flex; flex-direction: column"><h2 style="margin: 0; font-size: 16px; line-height: 20px; font-weight: 700">Last run</h2><span style="font-size: 13px; color: var(--grey-700)">Today 10:42 · 38 s · Chromium · ran as svc-bi-tests</span></div>
+<span style="font-size: 12px; font-weight: 600; border-radius: 9999px; padding: 4px 12px; background: var(--red-100); color: #7a1a14">Failed · 1 difference</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; padding: 16px 20px">
+<sc-for list="{{shots}}" as="sh" hint-placeholder-count="2">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px">
+<div role="img" aria-label="{{sh.aria}}" style="height: 170px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--grey-200); background: var(--grey-50); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 12px; font-weight: 700; color: var(--grey-800)">Sales by Month · West · Technology</span>
+<div style="flex: 1; display: flex; align-items: flex-end; gap: 8px">
+<sc-for list="{{sh.bars}}" as="b" hint-placeholder-count="6">
+<div style="flex: 1; border-radius: 4px 4px 0 0; height: {{b.h}}; background: {{b.c}}"></div>
+</sc-for>
+</div>
+</div>
+<figcaption style="font-size: 12px; color: var(--grey-700)">{{sh.caption}}</figcaption>
+</figure>
+</sc-for>
+</div>
+<div style="overflow-x: auto; padding: 0 20px 20px">
+<table style="width: 100%; min-width: 560px; border-collapse: collapse; font-size: 13px">
+<thead><tr style="text-align: left; font-size: 12px; color: var(--grey-700)">
+<th style="padding: 8px 10px; font-weight: 600; border-bottom: 1px solid var(--grey-100)">Month</th>
+<th style="padding: 8px 10px; font-weight: 600; border-bottom: 1px solid var(--grey-100); text-align: right">Qlik Sense</th>
+<th style="padding: 8px 10px; font-weight: 600; border-bottom: 1px solid var(--grey-100); text-align: right">Power BI</th>
+<th style="padding: 8px 10px; font-weight: 600; border-bottom: 1px solid var(--grey-100); text-align: right">Difference</th>
+<th style="padding: 8px 10px; font-weight: 600; border-bottom: 1px solid var(--grey-100)">Result</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+<tr style="background: {{r.bg}}">
+<td style="padding: 8px 10px; border-bottom: 1px solid var(--grey-100); font-weight: 600">{{r.m}}</td>
+<td style="padding: 8px 10px; border-bottom: 1px solid var(--grey-100); text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 12px">{{r.s}}</td>
+<td style="padding: 8px 10px; border-bottom: 1px solid var(--grey-100); text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 12px">{{r.t}}</td>
+<td style="padding: 8px 10px; border-bottom: 1px solid var(--grey-100); text-align: right; font-family: 'JetBrains Mono', monospace; font-size: 12px">{{r.d}}</td>
+<td style="padding: 8px 10px; border-bottom: 1px solid var(--grey-100)"><span style="font-size: 11px; font-weight: 700; border-radius: 6px; padding: 2px 7px; background: {{r.pBg}}; color: {{r.pFg}}">{{r.p}}</span></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+<div style="margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--yellow-50); border: 1px solid var(--yellow-200); font-size: 13px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<span style="flex: 1 1 320px"><span style="font-weight: 700">Test agent:</span> November is short in Power BI by the orders dated 30 Nov after 23:00 UTC. Qlik reads Order Date in local time; the Power BI model stores it in UTC.</span>
+<a href="Report.dc.html" style="display: inline-flex; align-items: center; height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--grey-400); background: #fff; color: var(--fg-1); text-decoration: none; font-weight: 600; font-size: 13px">Add to changes required</a>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2900}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { type: 'all', sel: { i1: true, i2: true, i5: true }, mirror: true, file: 0, askSrc: null, askDst: null }; }
+  renderVals() {
+    const { type, sel, mirror, file, askSrc, askDst } = this.state;
+    const TY = {
+      Filter: ['#ececfe', '#2b2b9a'], Parameter: ['#f0e0ff', '#4a4493'], Bookmark: ['#fef3c7', '#6f3d00'],
+      Visual: ['#d9f3e2', '#10533a'], Page: ['#e9e9e9', '#323232'], State: ['#ffe4c4', '#8a3f00']
+    };
+    const all = [
+      ['i1', 'Filter', 'Region', 'Filter pane · field', 'Region', 'Slicer · Orders[Region]', 'Matched'],
+      ['i2', 'Filter', 'Category', 'Filter pane · field', 'Category', 'Slicer · Orders[Category]', 'Matched'],
+      ['i3', 'Parameter', 'vTopN', 'Variable · input box', 'Top N', 'What-if parameter', 'Matched'],
+      ['i4', 'Bookmark', 'Q3 West review', 'Bookmark · Sales summary', 'Q3 West review', 'Bookmark · Sales summary', 'Matched'],
+      ['i5', 'Visual', 'Sales by Month', 'Line chart', 'Sales by Month', 'lineChart', 'Matched'],
+      ['i6', 'Visual', 'Top customers', 'Straight table', 'Top customers', 'tableEx · TOPN filter', 'Matched'],
+      ['i7', 'Page', 'Sales summary', 'Sheet', 'Sales summary', 'Report page', 'Matched'],
+      ['i8', 'State', 'Compare (alternate state)', 'Alternate state', 'Pick a Power BI item', 'No direct match', 'Pick one']
+    ];
+    const typeMap = { all: null, filters: 'Filter', params: 'Parameter', bookmarks: 'Bookmark', visuals: 'Visual', pages: 'Page' };
+    const types = [['all', 'All 8'], ['filters', 'Filters'], ['params', 'Parameters'], ['bookmarks', 'Bookmarks'], ['visuals', 'Visuals'], ['pages', 'Pages']].map(([k, label]) => ({
+      label, pressed: String(type === k), pick: () => this.setState({ type: k }),
+      border: type === k ? '1px solid #5353ef' : '1px solid #e9e9e9', bg: type === k ? '#ececfe' : '#ffffff',
+      fg: type === k ? '#3a3ac8' : '#323232', weight: type === k ? 600 : 400
+    }));
+    const items = all.filter((r) => !typeMap[type] || r[1] === typeMap[type] || (type === 'filters' && r[1] === 'State')).map(([id, t, src, srcKind, dst, dstKind, pair]) => ({
+      id: 'it-' + id, type: t, src, srcKind, dst, dstKind, pair, checked: !!sel[id],
+      aria: 'Use ' + src + ' in this test',
+      toggle: () => this.setState({ sel: { ...sel, [id]: !sel[id] } }),
+      rowBg: sel[id] ? '#f7f7ff' : '#ffffff', tyBg: TY[t][0], tyFg: TY[t][1],
+      dstFg: pair === 'Matched' ? '#323232' : '#b45309', pairFg: pair === 'Matched' ? '#176c49' : '#b45309'
+    }));
+    const V = { Clear: ['#e9e9e9', '#323232'], Select: ['#ececfe', '#2b2b9a'], 'Read data': ['#d9f3e2', '#10533a'], Screenshot: ['#fef3c7', '#6f3d00'], Open: ['#e9e9e9', '#323232'] };
+    const step = (n, verb, item, value) => ({ n, verb, item, value, verbBg: V[verb][0], verbFg: V[verb][1] });
+    const sides = [
+      { code: 'Ql', tileBg: '#d9f3e2', tileFg: '#10533a', title: 'Source report · Qlik Sense', where: 'Acme Qlik Cloud (EU) · Sales Analysis', askId: 'ts-ask-src', askBg: '#ffffff',
+        ask: askSrc ?? 'Open Sales summary, clear all selections, select West in Region and Technology in Category, then read Sales by Month.',
+        onAsk: (e) => this.setState({ askSrc: e.target.value }),
+        steps: [step(1, 'Open', 'Sales summary', 'sheet'), step(2, 'Clear', 'All selections', ''), step(3, 'Select', 'Region', '= West'), step(4, 'Select', 'Category', '= Technology'), step(5, 'Read data', 'Sales by Month', 'as table'), step(6, 'Screenshot', 'Sales by Month', '')] },
+      { code: 'PB', tileBg: '#fef3c7', tileFg: '#6f3d00', title: 'Target report · Power BI', where: 'Finance (Prod) · Sales Analysis', askId: 'ts-ask-dst', askBg: mirror ? '#f8f8f8' : '#ffffff',
+        ask: mirror ? 'Same as the source.' : (askDst ?? 'Open Sales summary, reset slicers, select West in Orders[Region] and Technology in Orders[Category], then export Sales by Month data.'),
+        onAsk: (e) => { if (!mirror) this.setState({ askDst: e.target.value }); },
+        steps: [step(1, 'Open', 'Sales summary', 'page'), step(2, 'Clear', 'All slicers', 'reset to default'), step(3, 'Select', 'Orders[Region]', '= West'), step(4, 'Select', 'Orders[Category]', '= Technology'), step(5, 'Read data', 'Sales by Month', 'show as table'), step(6, 'Screenshot', 'Sales by Month', '')] }
+    ];
+    const codeSpec = [
+      "import { test, expect } from '@playwright/test';",
+      "import { openQlik, openPowerBI } from './bi-pages';",
+      "import { compareTables, compareImages } from './compare';",
+      "",
+      "test('Region West, Category Technology: Sales by Month', async ({ browser }) => {",
+      "  // Source report: Qlik Sense",
+      "  const qlik = await openQlik(browser, { app: 'Sales Analysis', sheet: 'Sales summary' });",
+      "  await qlik.clearSelections();",
+      "  await qlik.filterPane('Region').select('West');",
+      "  await qlik.filterPane('Category').select('Technology');",
+      "  const source = await qlik.visual('Sales by Month').readTable();",
+      "  const sourceShot = await qlik.visual('Sales by Month').screenshot();",
+      "",
+      "  // Target report: Power BI",
+      "  const pbi = await openPowerBI(browser, { workspace: 'Finance (Prod)', report: 'Sales Analysis', page: 'Sales summary' });",
+      "  await pbi.resetSlicers();",
+      "  await pbi.slicer('Region').select('West');",
+      "  await pbi.slicer('Category').select('Technology');",
+      "  const target = await pbi.visual('Sales by Month').showAsTable();",
+      "  const targetShot = await pbi.visual('Sales by Month').screenshot();",
+      "",
+      "  expect(compareTables(source, target, { key: 'Month', tolerance: 0.005 })).toMatchObject({ mismatches: [] });",
+      "  expect(target.rows).toHaveLength(source.rows.length);",
+      "  expect(await compareImages(sourceShot, targetShot)).toBeGreaterThanOrEqual(0.95);",
+      "});"
+    ].join('\n');
+    const codePages = [
+      "// Locators the agent found by inspecting each report",
+      "export async function openPowerBI(browser, { workspace, report, page }) {",
+      "  const ctx = await browser.newContext({ storageState: '.auth/powerbi.json' });",
+      "  const p = await ctx.newPage();",
+      "  await p.goto(reportUrl(workspace, report));",
+      "  await p.getByRole('tab', { name: page }).click();",
+      "  return {",
+      "    slicer: (title) => {",
+      "      const box = p.locator('visual-container').filter({ has: p.getByText(title, { exact: true }) });",
+      "      return { select: (v) => box.getByRole('option', { name: v }).click() };",
+      "    },",
+      "    resetSlicers: () => p.getByRole('button', { name: 'Reset to default' }).click(),",
+      "    visual: (title) => powerbiVisual(p, title),",
+      "  };",
+      "}",
+      "",
+      "export async function openQlik(browser, { app, sheet }) {",
+      "  const ctx = await browser.newContext({ storageState: '.auth/qlik.json' });",
+      "  const p = await ctx.newPage();",
+      "  await p.goto(appUrl(app));",
+      "  await p.getByRole('link', { name: sheet }).click();",
+      "  return {",
+      "    clearSelections: () => p.getByTestId('clear-all-selections').click(),",
+      "    filterPane: (field) => qlikListbox(p, field),",
+      "    visual: (title) => qlikVisual(p, title),",
+      "  };",
+      "}"
+    ].join('\n');
+    const fileNames = ['region-west-technology.spec.ts', 'bi-pages.ts'];
+    const files = fileNames.map((name, i) => ({ name, selected: String(file === i), pick: () => this.setState({ file: i }),
+      bg: file === i ? '#1e1e2e' : '#f2f2f2', fg: file === i ? '#e4e4f5' : '#323232' }));
+    const S = [42, 55, 48, 63, 70, 81], T = [42, 55, 48, 63, 70, 76];
+    const bars = (arr, diffIdx) => arr.map((v, i) => ({ h: Math.round(v * 1.2) + 'px', c: i === diffIdx ? '#f59f00' : '#5353ef' }));
+    const st = (name, status, tone, meta, cur) => {
+      const P = { fail: ['#ffe3e0', '#7a1a14'], pass: ['#d9f3e2', '#10533a'], run: ['#ececfe', '#2b2b9a'], draft: ['#f2f2f2', '#4a4a4a'] }[tone];
+      return { name, status, meta, pillBg: P[0], pillFg: P[1], current: cur ? 'page' : 'false', bg: cur ? '#f7f7ff' : 'transparent', border: cur ? '1px solid #c3c3fb' : '1px solid transparent' };
+    };
+    const row = (m, s, t, d, ok) => ({ m, s, t, d, p: ok ? 'Match' : 'Differs', pBg: ok ? '#d9f3e2' : '#ffe3e0', pFg: ok ? '#10533a' : '#7a1a14', bg: ok ? '#ffffff' : '#fff5f5' });
+    return {
+      suite: [
+        st('Region West, Category Technology: Sales by Month', 'Failed', 'fail', '1 difference · 10:42', true),
+        st('Top N = 5 on Top customers', 'Passed', 'pass', '5 rows match · 10:41', false),
+        st('Bookmark Q3 West review', 'Passed', 'pass', 'KPIs and 3 visuals', false),
+        st('Drill Category → Sub-category', 'Running', 'run', 'Step 3 of 5', false),
+        st('Date range: last 12 months', 'Draft', 'draft', 'Not run yet', false)
+      ],
+      types, items, selCount: Object.values(sel).filter(Boolean).length,
+      sides, mirrorOn: String(mirror), toggleMirror: () => this.setState({ mirror: !mirror }),
+      switchBg: mirror ? '#5353ef' : '#bfbfbf', switchJustify: mirror ? 'flex-end' : 'flex-start',
+      asserts: [
+        { kind: 'Data', what: 'Sales by Month', rule: 'same value for every month', tol: '± 0.5%' },
+        { kind: 'Data', what: 'Sales by Month', rule: 'same number of months', tol: 'exact' },
+        { kind: 'Look', what: 'Sales by Month', rule: 'screenshots look alike', tol: '≥ 95% similar' }
+      ],
+      files, code: file === 0 ? codeSpec : codePages,
+      shots: [
+        { caption: 'Qlik Sense · after step 6', aria: 'Source chart screenshot, six monthly bars', bars: bars(S, -1) },
+        { caption: 'Power BI · after step 6 · November highlighted', aria: 'Target chart screenshot, November bar shorter', bars: bars(T, 5) }
+      ],
+      rows: [
+        row('Jun', '42,180.40', '42,180.40', '0.00%', true), row('Jul', '55,034.12', '55,034.12', '0.00%', true),
+        row('Aug', '48,377.90', '48,377.90', '0.00%', true), row('Sep', '63,215.65', '63,215.65', '0.00%', true),
+        row('Oct', '70,488.03', '70,488.03', '0.00%', true), row('Nov', '81,092.77', '76,410.25', '−5.77%', false)
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

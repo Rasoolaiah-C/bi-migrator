@@ -1,0 +1,19 @@
+base_view: order_lines
+label: Order Lines
+joins:
+  shipments: {}
+  regions: {}
+  targets: {}
+  calendar: {}
+always_where_sql: ${order_lines.status} <> 'TEST'
+always_where_filters:
+  regions.country:
+    is: US
+access_filters:
+  - field: regions.code
+    user_attribute: region_code
+default_filters:
+  order_lines.ship_date:
+    kind: last
+    value: 12
+    unit: month

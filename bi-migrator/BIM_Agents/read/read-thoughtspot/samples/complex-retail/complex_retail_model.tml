@@ -1,0 +1,437 @@
+guid: cccccccc-2222-4333-8444-555555555555
+model:
+  name: Complex Retail
+  description: "Worst-case model: role-played dates, many-to-many promo bridge, RLS, parameters, window + date + string formulas"
+  model_tables:
+  - name: ORDER_FACT
+    fqn: 7ccc4d3c-eb28-463e-bf74-790c67129a9e
+    joins:
+    - with: CUSTOMER_DIM
+      'on': '[ORDER_FACT::CUSTOMER_KEY] = [CUSTOMER_DIM::CUSTOMER_KEY]'
+      type: LEFT_OUTER
+      cardinality: MANY_TO_ONE
+    - with: PRODUCT_DIM
+      'on': '[ORDER_FACT::PRODUCT_KEY] = [PRODUCT_DIM::PRODUCT_KEY]'
+      type: INNER
+      cardinality: MANY_TO_ONE
+    - with: DATE_DIM
+      'on': '[ORDER_FACT::ORDER_DATE_KEY] = [DATE_DIM::DATE_KEY]'
+      type: LEFT_OUTER
+      cardinality: MANY_TO_ONE
+    - with: SHIP_DATE
+      'on': '[ORDER_FACT::SHIP_DATE_KEY] = [SHIP_DATE::DATE_KEY]'
+      type: LEFT_OUTER
+      cardinality: MANY_TO_ONE
+    - with: STORE_DIM
+      'on': '[ORDER_FACT::ORDER_STORE_KEY] = [STORE_DIM::STORE_KEY] AND [ORDER_FACT::REGION_CODE] = [STORE_DIM::REGION_CODE]'
+      type: LEFT_OUTER
+      cardinality: MANY_TO_ONE
+    - with: RETURNS
+      'on': '[ORDER_FACT::ORDER_ID] = [RETURNS::ORDER_ID]'
+      type: LEFT_OUTER
+      cardinality: ONE_TO_MANY
+    rls_rules:
+    - expr: '[ORDER_FACT::REGION_CODE] in ts_groups'
+    - expr: 'ts_username = [ORDER_FACT::OWNER_EMAIL]'
+  - name: CUSTOMER_DIM
+    fqn: 988bb03f-c374-4216-b77d-69fb188d47ca
+  - name: PRODUCT_DIM
+    fqn: ce0b9665-b271-487e-86e4-74d208178876
+  - name: STORE_DIM
+    fqn: 83b78191-f7d6-41f4-8bf2-5485e3b1ede1
+  - name: DATE_DIM
+    fqn: 774ac78d-f650-4d9b-b0cb-3b874eb8465d
+  - name: SHIP_DATE
+    fqn: 774ac78d-f650-4d9b-b0cb-3b874eb8465d
+  - name: RETURNS
+    fqn: 0a1b2c3d-4e5f-4677-8899-aabbccddeeff
+  table_paths:
+  - id: SHIP_DATE
+    table: DATE_DIM
+    join_path:
+    - join:
+      - ORDER_FACT_TO_SHIP_DATE
+  parameters:
+  - id: param_big_order
+    name: Big Order Threshold
+    data_type: DOUBLE
+    default_value: '500'
+  - id: param_currency
+    name: Currency
+    data_type: VARCHAR
+    default_value: USD
+    list_config:
+      list_choice_data_type: VARCHAR
+      choices:
+      - USD
+      - EUR
+  formulas:
+  - id: formula_Avg Order Value
+    name: Avg Order Value
+    expr: safe_divide ( sum ( [ORDER_FACT::NET_REVENUE] ) , unique_count ( [ORDER_FACT::ORDER_ID] ) )
+  - id: formula_Channel Group
+    name: Channel Group
+    expr: if ( [ORDER_FACT::ORDER_CHANNEL] in { "EMAIL" , "SMS" , "APP" } ) then "Digital" else if ( [ORDER_FACT::ORDER_CHANNEL] = "STORE" ) then "Retail" else "Other"
+  - id: formula_Gross Margin Pct
+    name: Gross Margin Pct
+    expr: if ( sum ( [ORDER_FACT::GROSS_REVENUE] ) > 0 ) then sum ( [ORDER_FACT::GROSS_PROFIT] ) / sum ( [ORDER_FACT::GROSS_REVENUE] ) else 0
+  - id: formula_Order Count
+    name: Order Count
+    expr: unique count ( [ORDER_FACT::ORDER_ID] )
+  - id: formula_Completed Revenue
+    name: Completed Revenue
+    expr: sum_if ( [ORDER_FACT::ORDER_STATUS] = 'COMPLETE' or [ORDER_FACT::ORDER_STATUS] = 'SHIPPED' , [ORDER_FACT::NET_REVENUE] )
+  - id: formula_Online Orders
+    name: Online Orders
+    expr: unique_count_if ( [ORDER_FACT::ORDER_CHANNEL] = 'ONLINE' , [ORDER_FACT::ORDER_ID] )
+  - id: formula_Big Order
+    name: Big Order
+    expr: if ( [ORDER_FACT::NET_REVENUE] >= [param_big_order] ) then 'Yes' else 'No'
+  - id: formula_Days To Ship
+    name: Days To Ship
+    expr: diff_days ( [ORDER_FACT::SHIP_DATE] , [ORDER_FACT::ORDER_DATE] )
+  - id: formula_Order Month
+    name: Order Month
+    expr: start_of_month ( [ORDER_FACT::ORDER_DATE] )
+  - id: formula_Order Year Month
+    name: Order Year Month
+    expr: concat ( to_string ( year ( [ORDER_FACT::ORDER_DATE] ) ) , '-' , to_string ( month_number ( [ORDER_FACT::ORDER_DATE] ) ) )
+  - id: formula_Is Weekend
+    name: Is Weekend
+    expr: if ( day_of_week ( [ORDER_FACT::ORDER_DATE] ) in { 1 , 7 } ) then true else false
+  - id: formula_Customer Initial
+    name: Customer Initial
+    expr: upper ( substr ( [CUSTOMER_DIM::CUSTOMER_NAME] , 0 , 1 ) )
+  - id: formula_Name Has Inc
+    name: Name Has Inc
+    expr: contains ( [CUSTOMER_DIM::CUSTOMER_NAME] , 'Inc' )
+  - id: formula_Running Revenue
+    name: Running Revenue
+    expr: cumulative_sum ( sum ( [ORDER_FACT::NET_REVENUE] ) , [DATE_DIM::CALENDAR_DATE] )
+  - id: formula_Revenue 3mo Avg
+    name: Revenue 3mo Avg
+    expr: moving_average ( sum ( [ORDER_FACT::NET_REVENUE] ) , 2 , 0 , [DATE_DIM::CALENDAR_DATE] )
+  - id: formula_Revenue Rank
+    name: Revenue Rank
+    expr: rank ( sum ( [ORDER_FACT::NET_REVENUE] ) )
+  - id: formula_Region Share
+    name: Region Share
+    expr: group_aggregate ( sum ( [ORDER_FACT::NET_REVENUE] ) , { [CUSTOMER_DIM::REGION] } , { } ) / group_aggregate ( sum ( [ORDER_FACT::NET_REVENUE] ) , { } , { } )
+  - id: formula_Prior Year Revenue
+    name: Prior Year Revenue
+    expr: sum_if ( year ( [ORDER_FACT::ORDER_DATE] ) = year ( today ( ) ) - 1 , [ORDER_FACT::NET_REVENUE] )
+  - id: formula_Return Rate
+    name: Return Rate
+    expr: safe_divide ( unique_count ( [RETURNS::RETURN_ID] ) , unique_count ( [ORDER_FACT::ORDER_ID] ) )
+  - id: formula_Revenue Local
+    name: Revenue Local
+    expr: if ( [param_currency] = 'EUR' ) then sum ( [ORDER_FACT::NET_REVENUE] ) * 0.92 else sum ( [ORDER_FACT::NET_REVENUE] )
+  - id: formula_Ship Lag Bucket
+    name: Ship Lag Bucket
+    expr: if ( [ORDER_FACT::DAYS_TO_SHIP] <= 2 ) then '0-2 days' else if ( [ORDER_FACT::DAYS_TO_SHIP] <= 7 ) then '3-7 days' else '8+ days'
+  - id: formula_Edit Dist
+    name: Edit Dist
+    expr: edit_distance ( [CUSTOMER_DIM::CUSTOMER_NAME] , [CUSTOMER_DIM::LEGAL_NAME] )
+  columns:
+  - name: Order ID
+    column_id: ORDER_FACT::ORDER_ID
+    properties:
+      column_type: ATTRIBUTE
+      index_type: DONT_INDEX
+  - name: Order Channel
+    column_id: ORDER_FACT::ORDER_CHANNEL
+    properties:
+      column_type: ATTRIBUTE
+      synonyms:
+      - channel
+      - sales channel
+  - name: Order Status
+    column_id: ORDER_FACT::ORDER_STATUS
+    properties:
+      column_type: ATTRIBUTE
+  - name: Region Code
+    column_id: ORDER_FACT::REGION_CODE
+    properties:
+      column_type: ATTRIBUTE
+      is_hidden: true
+  - name: Owner Email
+    column_id: ORDER_FACT::OWNER_EMAIL
+    properties:
+      column_type: ATTRIBUTE
+      is_hidden: true
+  - name: Order Date
+    column_id: ORDER_FACT::ORDER_DATE
+    properties:
+      column_type: ATTRIBUTE
+      calendar: default
+      format_pattern: MM/dd/yyyy
+  - name: Ship Date
+    column_id: ORDER_FACT::SHIP_DATE
+    properties:
+      column_type: ATTRIBUTE
+      calendar: default
+  - name: Customer Key
+    column_id: ORDER_FACT::CUSTOMER_KEY
+    properties:
+      column_type: ATTRIBUTE
+      is_hidden: true
+  - name: Product Key
+    column_id: ORDER_FACT::PRODUCT_KEY
+    properties:
+      column_type: ATTRIBUTE
+      is_hidden: true
+  - name: Gross Revenue
+    column_id: ORDER_FACT::GROSS_REVENUE
+    properties:
+      column_type: MEASURE
+      aggregation: SUM
+      format_pattern: '$#,##0.00'
+      currency_type:
+        is_browser: true
+  - name: Net Revenue
+    column_id: ORDER_FACT::NET_REVENUE
+    properties:
+      column_type: MEASURE
+      aggregation: SUM
+      format_pattern: '#,##0.00'
+  - name: Gross Profit
+    column_id: ORDER_FACT::GROSS_PROFIT
+    properties:
+      column_type: MEASURE
+      aggregation: SUM
+  - name: Quantity Ordered
+    column_id: ORDER_FACT::QUANTITY_ORDERED
+    properties:
+      column_type: MEASURE
+      aggregation: SUM
+      format_pattern: '#,##0'
+  - name: Days To Ship Raw
+    column_id: ORDER_FACT::DAYS_TO_SHIP
+    properties:
+      column_type: MEASURE
+      aggregation: AVERAGE
+  - name: Discount Pct
+    column_id: ORDER_FACT::DISCOUNT_PCT
+    properties:
+      column_type: MEASURE
+      aggregation: AVERAGE
+      format_pattern: '0.0%'
+  - name: Unique Customers
+    column_id: ORDER_FACT::CUSTOMER_KEY
+    properties:
+      column_type: MEASURE
+      aggregation: COUNT_DISTINCT
+  - name: Max Line
+    column_id: ORDER_FACT::NET_REVENUE
+    properties:
+      column_type: MEASURE
+      aggregation: MAX
+  - name: Customer Name
+    column_id: CUSTOMER_DIM::CUSTOMER_NAME
+    properties:
+      column_type: ATTRIBUTE
+  - name: Legal Name
+    column_id: CUSTOMER_DIM::LEGAL_NAME
+    properties:
+      column_type: ATTRIBUTE
+      is_hidden: true
+  - name: Region
+    column_id: CUSTOMER_DIM::REGION
+    properties:
+      column_type: ATTRIBUTE
+      geo_config:
+        latitude: false
+        region_name:
+          country: US
+          sub_nation: STATE
+  - name: Segment
+    column_id: CUSTOMER_DIM::SEGMENT
+    properties:
+      column_type: ATTRIBUTE
+  - name: Signup Date
+    column_id: CUSTOMER_DIM::SIGNUP_DATE
+    properties:
+      column_type: ATTRIBUTE
+      calendar: default
+  - name: Product Name
+    column_id: PRODUCT_DIM::PRODUCT_NAME
+    properties:
+      column_type: ATTRIBUTE
+  - name: Category
+    column_id: PRODUCT_DIM::CATEGORY
+    properties:
+      column_type: ATTRIBUTE
+  - name: Sub Category
+    column_id: PRODUCT_DIM::SUB_CATEGORY
+    properties:
+      column_type: ATTRIBUTE
+  - name: List Price
+    column_id: PRODUCT_DIM::LIST_PRICE
+    properties:
+      column_type: MEASURE
+      aggregation: AVERAGE
+  - name: Store Name
+    column_id: STORE_DIM::STORE_NAME
+    properties:
+      column_type: ATTRIBUTE
+  - name: Store City
+    column_id: STORE_DIM::CITY
+    properties:
+      column_type: ATTRIBUTE
+      geo_config:
+        latitude: false
+        region_name:
+          country: US
+          sub_nation: CITY
+  - name: Store Latitude
+    column_id: STORE_DIM::LATITUDE
+    properties:
+      column_type: ATTRIBUTE
+      geo_config:
+        latitude: true
+  - name: Store Longitude
+    column_id: STORE_DIM::LONGITUDE
+    properties:
+      column_type: ATTRIBUTE
+      geo_config:
+        longitude: true
+  - name: Calendar Date
+    column_id: DATE_DIM::CALENDAR_DATE
+    properties:
+      column_type: ATTRIBUTE
+      calendar: default
+  - name: Month Name
+    column_id: DATE_DIM::MONTH_NAME
+    properties:
+      column_type: ATTRIBUTE
+  - name: Fiscal Quarter
+    column_id: DATE_DIM::FISCAL_QUARTER
+    properties:
+      column_type: ATTRIBUTE
+  - name: Ship Calendar Date
+    column_id: SHIP_DATE::CALENDAR_DATE
+    properties:
+      column_type: ATTRIBUTE
+      calendar: default
+  - name: Ship Month Name
+    column_id: SHIP_DATE::MONTH_NAME
+    properties:
+      column_type: ATTRIBUTE
+  - name: Return ID
+    column_id: RETURNS::RETURN_ID
+    properties:
+      column_type: ATTRIBUTE
+  - name: Return Reason
+    column_id: RETURNS::REASON
+    properties:
+      column_type: ATTRIBUTE
+  - name: Return Amount
+    column_id: RETURNS::RETURN_AMOUNT
+    properties:
+      column_type: MEASURE
+      aggregation: SUM
+  - name: Avg Order Value
+    column_id: formula_Avg Order Value
+    properties:
+      column_type: MEASURE
+      aggregation: SUM
+      format_pattern: '$#,##0.00'
+  - name: Channel Group
+    column_id: formula_Channel Group
+    properties:
+      column_type: ATTRIBUTE
+  - name: Gross Margin Pct
+    column_id: formula_Gross Margin Pct
+    properties:
+      column_type: MEASURE
+      format_pattern: '0.0%'
+  - name: Order Count
+    column_id: formula_Order Count
+    properties:
+      column_type: MEASURE
+  - name: Completed Revenue
+    column_id: formula_Completed Revenue
+    properties:
+      column_type: MEASURE
+  - name: Online Orders
+    column_id: formula_Online Orders
+    properties:
+      column_type: MEASURE
+  - name: Big Order
+    column_id: formula_Big Order
+    properties:
+      column_type: ATTRIBUTE
+  - name: Days To Ship
+    column_id: formula_Days To Ship
+    properties:
+      column_type: MEASURE
+      aggregation: AVERAGE
+  - name: Order Month
+    column_id: formula_Order Month
+    properties:
+      column_type: ATTRIBUTE
+      calendar: default
+  - name: Order Year Month
+    column_id: formula_Order Year Month
+    properties:
+      column_type: ATTRIBUTE
+  - name: Is Weekend
+    column_id: formula_Is Weekend
+    properties:
+      column_type: ATTRIBUTE
+  - name: Customer Initial
+    column_id: formula_Customer Initial
+    properties:
+      column_type: ATTRIBUTE
+  - name: Name Has Inc
+    column_id: formula_Name Has Inc
+    properties:
+      column_type: ATTRIBUTE
+  - name: Running Revenue
+    column_id: formula_Running Revenue
+    properties:
+      column_type: MEASURE
+  - name: Revenue 3mo Avg
+    column_id: formula_Revenue 3mo Avg
+    properties:
+      column_type: MEASURE
+  - name: Revenue Rank
+    column_id: formula_Revenue Rank
+    properties:
+      column_type: MEASURE
+  - name: Region Share
+    column_id: formula_Region Share
+    properties:
+      column_type: MEASURE
+      format_pattern: '0.0%'
+  - name: Prior Year Revenue
+    column_id: formula_Prior Year Revenue
+    properties:
+      column_type: MEASURE
+  - name: Return Rate
+    column_id: formula_Return Rate
+    properties:
+      column_type: MEASURE
+      format_pattern: '0.0%'
+  - name: Revenue Local
+    column_id: formula_Revenue Local
+    properties:
+      column_type: MEASURE
+  - name: Ship Lag Bucket
+    column_id: formula_Ship Lag Bucket
+    properties:
+      column_type: ATTRIBUTE
+  - name: Edit Dist
+    column_id: formula_Edit Dist
+    properties:
+      column_type: MEASURE
+      aggregation: AVERAGE
+  filters:
+  - column:
+    - Order Status
+    oper: not in
+    values:
+    - TEST
+  properties:
+    is_bypass_rls: false
+    join_progressive: true

@@ -1,0 +1,97 @@
+<div class="page page--wide">
+  <div class="ends">
+    @for (e of ends(); track e.role) {
+      <section class="card card--pad" [attr.aria-labelledby]="'end-' + e.role">
+        <div class="end__head">
+          <pt-tool-tile [tool]="e.tool" [size]="40" />
+          <div class="stack" style="min-width: 0">
+            <span class="eyebrow">{{ e.role }} · {{ e.toolName }}</span>
+            <h2 class="card__title" [id]="'end-' + e.role">{{ e.title }}</h2>
+          </div>
+          <div class="end__actions">
+            <button type="button" class="btn btn--md" [disabled]="busy() === e.role" (click)="isSample() ? notify.info('Check ' + e.title + ' again', 'The Sales Analysis sample is fixed data.') : checkAgain(e)">
+              <pt-icon icon="refresh" />{{ busy() === e.role ? 'Checking…' : 'Check again' }}</button>
+            <button type="button" class="btn btn--md" (click)="startChange(e)">Change</button>
+          </div>
+        </div>
+        @if (picking() === e.role) {
+          <div class="end__pick">
+            <label class="sr-only" [for]="'pick-' + e.role">{{ e.role }} connection</label>
+            <p-select [inputId]="'pick-' + e.role" [options]="e.options" optionLabel="label" optionValue="value" [(ngModel)]="pick" styleClass="w-full" [style]="{ minWidth: '220px' }" />
+            <button type="button" class="btn btn--md btn--primary" (click)="saveChange(e)">Use it</button>
+            <button type="button" class="btn btn--md" (click)="picking.set(null)">Cancel</button>
+          </div>
+        }
+        <dl class="kv">
+          @for (r of e.rows; track r.k) {
+            <dt>{{ r.k }}</dt><dd [class.mono]="r.mono" [class.fs-12]="r.mono">{{ r.v }}</dd>
+          }
+        </dl>
+        <ul class="checks" [attr.aria-label]="e.role + ' checks'">
+          @for (c of e.checks; track c.name) {
+            <li><span class="state" [class]="'state state--' + c.state">{{ label[c.state] }}</span><span><span class="semibold">{{ c.name }}.</span>&ngsp;<span class="muted">{{ c.detail }}</span></span></li>
+          }
+        </ul>
+        <div class="lock"><pt-icon icon="shield" style="color: var(--grey-700)" /><span>{{ e.note }}</span></div>
+      </section>
+    }
+  </div>
+
+  <section class="card" aria-labelledby="ds-h">
+    <div class="card__head">
+      <div class="stack" style="flex: 1 1 280px; gap: 2px">
+        <h2 class="card__title" id="ds-h">Where the data comes from</h2>
+        <span class="fs-13 muted">{{ isSample() ? 'Every database and file the ' + ends()[0].toolName + ' load script reads, checked from this computer.' : 'The warehouses and in-report data the source extract found.' }}</span>
+      </div>
+      @if (toLook()) { <span class="pill tone-warn">{{ toLook() }} to look at</span> }
+      <button type="button" class="btn btn--md btn--brand-outline" (click)="recheckAll()"><pt-icon icon="refresh" />Re-check all</button>
+    </div>
+    @if (sourcesNote()) {
+      <p class="fs-13 muted" style="margin: 0 20px 20px">{{ sourcesNote() }}</p>
+    } @else {
+      <div class="table-wrap">
+        <table class="table src" style="min-width: 820px">
+          <thead><tr><th>Source</th><th>Type</th><th>Where</th><th>Feeds</th><th>Status</th><th>What was found</th></tr></thead>
+          <tbody>
+            @for (s of sources(); track s.name) {
+              <tr>
+                <td><span class="semibold">{{ s.name }}</span><div class="fs-12 muted">{{ s.kind }}</div></td>
+                <td>{{ s.type }}</td>
+                <td class="mono fs-12">{{ s.where }}</td>
+                <td>{{ s.tables }}</td>
+                <td><span class="state" [class]="'state state--' + s.state">{{ s.status }}</span></td>
+                <td class="fs-13 muted" style="max-width: 320px">{{ s.detail }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+    <div class="note" style="margin: 0 20px 20px">
+      Database credentials are never taken from {{ ends()[0].toolName }}. You sign in to each database once, in {{ ends()[1].toolName }}.
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="mc-h">
+    <div class="card__head">
+      <div class="stack" style="flex: 1 1 280px; gap: 2px">
+        <h2 class="card__title" id="mc-h">This computer</h2>
+        <span class="fs-13 muted">What the skills need locally{{ isSample() ? '. Checked when the migration started.' : ', checked now.' }}</span>
+      </div>
+      <span class="pill" [class.tone-ok]="machinePassed() === machine().length" [class.tone-warn]="machinePassed() !== machine().length">{{ machinePassed() }}/{{ machine().length }} passed</span>
+    </div>
+    <div class="table-wrap">
+      <table class="table">
+        <tbody>
+          @for (c of machine(); track c.name) {
+            <tr>
+              <td class="semibold" style="width: 240px">{{ c.name }}</td>
+              <td style="width: 110px"><span class="state" [class]="'state state--' + c.state">{{ c.state === 'pass' ? 'Passed' : c.state === 'fail' ? 'Missing' : 'Warning' }}</span></td>
+              <td class="muted">{{ c.detail }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,46 @@
+table Calendar
+	lineageTag: 00000000-0000-0000-0000-000000000004
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		sourceColumn: [Date]
+		summarizeBy: none
+
+	column Year = YEAR('Calendar'[Date])
+		dataType: int64
+		summarizeBy: none
+
+	column 'Month Number' = MONTH('Calendar'[Date])
+		dataType: int64
+		isHidden
+		summarizeBy: none
+
+	column Month = FORMAT('Calendar'[Date], "MMM")
+		dataType: string
+		summarizeBy: none
+		sortByColumn: 'Month Number'
+
+	column Quarter = "Q" & QUARTER('Calendar'[Date])
+		dataType: string
+		summarizeBy: none
+
+	column 'Year Month' = FORMAT('Calendar'[Date], "yyyy-MM")
+		dataType: string
+		summarizeBy: none
+
+	hierarchy 'Date Hierarchy'
+		level Year
+			column: Year
+		level Quarter
+			column: Quarter
+		level Month
+			column: Month
+
+	partition Calendar = calculated
+		mode: import
+		source = CALENDAR(DATE(2022, 1, 1), DATE(2026, 12, 31))
+
+	annotation PBI_ResultType = Table

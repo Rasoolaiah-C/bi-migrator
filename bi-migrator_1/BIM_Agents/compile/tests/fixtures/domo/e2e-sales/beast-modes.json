@@ -1,0 +1,5 @@
+[
+  { "id": "calc-1", "name": "Margin Pct", "sql": "CASE WHEN SUM(`amount`) = 0 THEN 0 ELSE SUM(`profit`) / SUM(`amount`) END" },
+  { "id": "calc-2", "name": "Size", "sql": "CASE WHEN `amount` > 100 THEN 'Big' ELSE 'Small' END" },
+  { "id": "calc-3", "name": "Days Open", "sql": "DATEDIFF(`closed_at`, `created_at`)" }
+]

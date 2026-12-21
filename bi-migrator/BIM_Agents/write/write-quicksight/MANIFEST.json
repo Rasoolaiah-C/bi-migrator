@@ -1,0 +1,12 @@
+{
+  "skill": "write-quicksight",
+  "file_count": 3,
+  "copied_from": {
+    "shared/lib/quicksight": [
+      "scripts/lib/quicksight/qsdeploy.mjs",
+      "scripts/lib/quicksight/qskit.mjs",
+      "scripts/lib/quicksight/qsparity.mjs"
+    ]
+  },
+  "skipped_variants": {}
+}

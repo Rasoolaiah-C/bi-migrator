@@ -1,0 +1,8 @@
+# Generated files: never commit
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+.angular/
+node_modules/
+*.log

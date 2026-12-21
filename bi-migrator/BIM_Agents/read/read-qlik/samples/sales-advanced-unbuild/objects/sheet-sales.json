@@ -1,0 +1,536 @@
+{
+  "qProperty": {
+    "qInfo": {
+      "qId": "sheet-sales",
+      "qType": "sheet"
+    },
+    "qMetaDef": {
+      "title": "Sales Overview"
+    },
+    "rank": 0,
+    "columns": 24,
+    "rows": 28,
+    "cells": [
+      {
+        "name": "txt",
+        "type": "text-image",
+        "col": 0,
+        "row": 0,
+        "colspan": 16,
+        "rowspan": 2
+      },
+      {
+        "name": "fp",
+        "type": "filterpane",
+        "col": 16,
+        "row": 0,
+        "colspan": 8,
+        "rowspan": 6
+      },
+      {
+        "name": "k-sales",
+        "type": "kpi",
+        "col": 0,
+        "row": 2,
+        "colspan": 8,
+        "rowspan": 4
+      },
+      {
+        "name": "k-ly",
+        "type": "kpi",
+        "col": 8,
+        "row": 2,
+        "colspan": 8,
+        "rowspan": 4
+      },
+      {
+        "name": "bar-region",
+        "type": "barchart",
+        "col": 0,
+        "row": 6,
+        "colspan": 12,
+        "rowspan": 6
+      },
+      {
+        "name": "line-month",
+        "type": "linechart",
+        "col": 12,
+        "row": 6,
+        "colspan": 12,
+        "rowspan": 6
+      },
+      {
+        "name": "combo-year",
+        "type": "combochart",
+        "col": 0,
+        "row": 12,
+        "colspan": 12,
+        "rowspan": 6
+      },
+      {
+        "name": "tbl-cust",
+        "type": "table",
+        "col": 12,
+        "row": 12,
+        "colspan": 12,
+        "rowspan": 6
+      },
+      {
+        "name": "pv",
+        "type": "pivot-table",
+        "col": 0,
+        "row": 18,
+        "colspan": 8,
+        "rowspan": 6
+      },
+      {
+        "name": "sc",
+        "type": "scatterplot",
+        "col": 8,
+        "row": 18,
+        "colspan": 8,
+        "rowspan": 6
+      },
+      {
+        "name": "bar-bulk",
+        "type": "barchart",
+        "col": 16,
+        "row": 18,
+        "colspan": 8,
+        "rowspan": 6
+      },
+      {
+        "name": "hist",
+        "type": "histogram",
+        "col": 0,
+        "row": 24,
+        "colspan": 24,
+        "rowspan": 4
+      }
+    ]
+  },
+  "qChildren": [
+    {
+      "qProperty": {
+        "qInfo": {
+          "qId": "txt",
+          "qType": "text-image"
+        },
+        "visualization": "text-image",
+        "markdown": "Sales Overview",
+        "qMetaDef": {
+          "title": ""
+        }
+      },
+      "qChildren": []
+    },
+    {
+      "qProperty": {
+        "qInfo": {
+          "qId": "fp",
+          "qType": "filterpane"
+        },
+        "visualization": "filterpane",
+        "qMetaDef": {
+          "title": ""
+        }
+      },
+      "qChildren": [
+        {
+          "qProperty": {
+            "qInfo": {
+              "qId": "lb-region",
+              "qType": "listbox"
+            },
+            "title": "Region",
+            "qListObjectDef": {
+              "qDef": {
+                "qFieldDefs": [
+                  "REGION"
+                ],
+                "qFieldLabels": [
+                  "Region"
+                ]
+              }
+            }
+          },
+          "qChildren": []
+        },
+        {
+          "qProperty": {
+            "qInfo": {
+              "qId": "lb-seg",
+              "qType": "listbox"
+            },
+            "title": "Segment",
+            "qListObjectDef": {
+              "qDef": {
+                "qFieldDefs": [
+                  "SEGMENT"
+                ],
+                "qFieldLabels": [
+                  "Segment"
+                ]
+              }
+            }
+          },
+          "qChildren": []
+        }
+      ]
+    },
+    {
+      "qProperty": {
+        "qInfo": {
+          "qId": "k-sales",
+          "qType": "kpi"
+        },
+        "qMetaDef": {
+          "title": "Sales"
+        },
+        "visualization": "kpi",
+        "qHyperCubeDef": {
+          "qDimensions": [],
+          "qMeasures": [
+            {
+              "qLibraryId": "m-sales"
+            }
+          ]
+        }
+      },
+      "qChildren": []
+    },
+    {
+      "qProperty": {
+        "qInfo": {
+          "qId": "k-ly",
+          "qType": "kpi"
+        },
+        "qMetaDef": {
+          "title": "Sales LY"
+        },
+        "visualization": "kpi",
+        "qHyperCubeDef": {
+          "qDimensions": [],
+          "qMeasures": [
+            {
+              "qLibraryId": "m-sales-ly"
+            }
+          ]
+        }
+      },
+      "qChildren": []
+    },
+    {
+      "qProperty": {
+        "qInfo": {
+          "qId": "bar-region",
+          "qType": "barchart"
+        },
+        "qMetaDef": {
+          "title": "Sales vs Target by Region"
+        },
+        "visualization": "barchart",
+        "qHyperCubeDef": {
+          "qDimensions": [
+            {
+              "qLibraryId": "d-region"
+            }
+          ],
+          "qMeasures": [
+            {
+              "qLibraryId": "m-sales"
+            },
+            {
+              "qLibraryId": "m-target"
+            }
+          ]
+        },
+        "orientation": "horizontal"
+      },
+      "qChildren": []
+    },
+    {
+      "qProperty": {
+        "qInfo": {
+          "qId": "line-month",
+          "qType": "linechart"
+        },
+        "qMetaDef": {
+          "title": "Monthly Sales"
+        },
+        "visualization": "linechart",
+        "qHyperCubeDef": {
+          "qDimensions": [
+            {
+              "qDef": {
+                "qFieldDefs": [
+                  "ORDER_MONTH"
+                ],
+                "qFieldLabels": [
+                  "Month"
+                ]
+              }
+            }
+          ],
+          "qMeasures": [
+            {
+              "qDef": {
+                "qDef": "Sum(AMOUNT)",
+                "qLabel": "Sales",
+                "qNumFormat": {
+                  "qFmt": "$#,##0"
+                }
+              }
+            },
+            {
+              "qDef": {
+                "qDef": "RangeSum(Above(Sum(AMOUNT), 0, RowNo()))",
+                "qLabel": "Running Sales",
+                "qNumFormat": {
+                  "qFmt": "$#,##0"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "qChildren": []
+    },
+    {
+      "qProperty": {
+        "qInfo": {
+          "qId": "combo-year",
+          "qType": "combochart"
+        },
+        "qMetaDef": {
+          "title": "Sales and Customers by Year"
+        },
+        "visualization": "combochart",
+        "qHyperCubeDef": {
+          "qDimensions": [
+            {
+              "qDef": {
+                "qFieldDefs": [
+                  "ORDER_YEAR"
+                ],
+                "qFieldLabels": [
+                  "Year"
+                ]
+              }
+            }
+          ],
+          "qMeasures": [
+            {
+              "qDef": {
+                "qDef": "Sum(AMOUNT)",
+                "qLabel": "Sales"
+              }
+            },
+            {
+              "qDef": {
+                "qDef": "Count(DISTINCT CUSTOMER_ID)",
+                "qLabel": "Customers"
+              }
+            }
+          ]
+        }
+      },
+      "qChildren": []
+    },
+    {
+      "qProperty": {
+        "qInfo": {
+          "qId": "tbl-cust",
+          "qType": "table"
+        },
+        "qMetaDef": {
+          "title": "Customer Ranking"
+        },
+        "visualization": "table",
+        "qHyperCubeDef": {
+          "qDimensions": [
+            {
+              "qDef": {
+                "qFieldDefs": [
+                  "CUSTOMER_NAME"
+                ],
+                "qFieldLabels": [
+                  "Customer"
+                ]
+              }
+            },
+            {
+              "qDef": {
+                "qFieldDefs": [
+                  "SEGMENT"
+                ],
+                "qFieldLabels": [
+                  "Segment"
+                ]
+              }
+            }
+          ],
+          "qMeasures": [
+            {
+              "qDef": {
+                "qDef": "Sum(AMOUNT)",
+                "qLabel": "Sales"
+              }
+            },
+            {
+              "qDef": {
+                "qDef": "Rank(Sum(AMOUNT))",
+                "qLabel": "Rank"
+              }
+            },
+            {
+              "qDef": {
+                "qDef": "Column(1)/Sum(TOTAL AMOUNT)",
+                "qLabel": "Share"
+              }
+            }
+          ]
+        }
+      },
+      "qChildren": []
+    },
+    {
+      "qProperty": {
+        "qInfo": {
+          "qId": "pv",
+          "qType": "pivot-table"
+        },
+        "qMetaDef": {
+          "title": "Region x Segment"
+        },
+        "visualization": "pivot-table",
+        "qHyperCubeDef": {
+          "qDimensions": [
+            {
+              "qDef": {
+                "qFieldDefs": [
+                  "REGION"
+                ],
+                "qFieldLabels": [
+                  "Region"
+                ]
+              }
+            },
+            {
+              "qDef": {
+                "qFieldDefs": [
+                  "SEGMENT"
+                ],
+                "qFieldLabels": [
+                  "Segment"
+                ]
+              }
+            }
+          ],
+          "qMeasures": [
+            {
+              "qDef": {
+                "qDef": "Sum(AMOUNT)",
+                "qLabel": "Sales"
+              }
+            }
+          ]
+        }
+      },
+      "qChildren": []
+    },
+    {
+      "qProperty": {
+        "qInfo": {
+          "qId": "sc",
+          "qType": "scatterplot"
+        },
+        "qMetaDef": {
+          "title": "Qty vs Sales"
+        },
+        "visualization": "scatterplot",
+        "qHyperCubeDef": {
+          "qDimensions": [
+            {
+              "qDef": {
+                "qFieldDefs": [
+                  "CUSTOMER_NAME"
+                ],
+                "qFieldLabels": [
+                  "Customer"
+                ]
+              }
+            }
+          ],
+          "qMeasures": [
+            {
+              "qDef": {
+                "qDef": "Sum(QTY)",
+                "qLabel": "Qty"
+              }
+            },
+            {
+              "qDef": {
+                "qDef": "Sum(AMOUNT)",
+                "qLabel": "Sales"
+              }
+            }
+          ]
+        }
+      },
+      "qChildren": []
+    },
+    {
+      "qProperty": {
+        "qInfo": {
+          "qId": "bar-bulk",
+          "qType": "barchart"
+        },
+        "qMetaDef": {
+          "title": "Bulk vs Single"
+        },
+        "visualization": "barchart",
+        "qHyperCubeDef": {
+          "qDimensions": [
+            {
+              "qDef": {
+                "qFieldDefs": [
+                  "=If(QTY > 10, 'Bulk', 'Single')"
+                ],
+                "qFieldLabels": [
+                  "Order Type"
+                ]
+              }
+            }
+          ],
+          "qMeasures": [
+            {
+              "qDef": {
+                "qDef": "Count(ORDER_ID)",
+                "qLabel": "Orders"
+              }
+            }
+          ]
+        }
+      },
+      "qChildren": []
+    },
+    {
+      "qProperty": {
+        "qInfo": {
+          "qId": "hist",
+          "qType": "histogram"
+        },
+        "qMetaDef": {
+          "title": "Order Amounts"
+        },
+        "visualization": "histogram",
+        "qHyperCubeDef": {
+          "qDimensions": [],
+          "qMeasures": []
+        }
+      },
+      "qChildren": []
+    }
+  ]
+}

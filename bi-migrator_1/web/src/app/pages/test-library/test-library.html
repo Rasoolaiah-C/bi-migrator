@@ -1,0 +1,131 @@
+<header class="topbar"><div class="crumbs">Workspace / <span class="here">Tests</span></div></header>
+
+<div class="page">
+  <div class="intro">
+    <div class="stack" style="gap: 6px; flex: 1 1 420px">
+      <h1 class="page-title">Test library</h1>
+      <p class="page-lede">Custom tests you write once and reuse. Each one runs in every migration it applies to, and the test agent matches its items to each report. Tests written inside a migration stay with that migration.</p>
+    </div>
+    <button type="button" class="btn btn--lg btn--primary" (click)="add()"><pt-icon icon="plus" [stroke]="2.25" />New test</button>
+  </div>
+
+  <section class="card" aria-labelledby="lib-h">
+    <h2 class="sr-only" id="lib-h">Tests in the library</h2>
+    <div class="filters">
+      <label class="lsearch">
+        <span class="sr-only">Search tests</span>
+        <pt-icon icon="search" class="lsearch__icon" />
+        <input type="search" placeholder="Search tests" [value]="query()" (input)="query.set($any($event.target).value)" />
+      </label>
+      <div role="group" aria-label="Show" class="chips">
+        <button type="button" class="chip" [attr.aria-pressed]="filter() === 'all'" (click)="filter.set('all')">All {{ counts().all }}</button>
+        <button type="button" class="chip" [attr.aria-pressed]="filter() === 'everywhere'" (click)="filter.set('everywhere')">All migrations {{ counts().everywhere }}</button>
+        <button type="button" class="chip" [attr.aria-pressed]="filter() === 'selected'" (click)="filter.set('selected')">Selected migrations {{ counts().selected }}</button>
+        <button type="button" class="chip" [attr.aria-pressed]="filter() === 'failing'" (click)="filter.set('failing')">Failing {{ counts().failing }}</button>
+      </div>
+    </div>
+
+    <ul class="tests" aria-label="Tests">
+      @for (t of rows(); track t.id) {
+        <li class="test" [class.test--off]="!t.enabled">
+          <div class="test__body">
+            <div class="test__title">
+              <span class="kind" [class]="'kind kind--' + t.kind">{{ t.kind }}</span>
+              <span class="strong">{{ t.name }}</span>
+              @if (!t.enabled) { <span class="pill pill--xs tone-idle">Off</span> }
+            </div>
+            <span class="fs-13" style="color: var(--grey-800)">{{ t.check }}</span>
+            <div class="test__meta">
+              @if (t.appliesTo === 'all') {
+                <span class="fs-12 semibold">All {{ t.count }} migrations</span>
+              } @else {
+                <span class="fs-12 semibold">{{ t.count }} migration{{ t.count === 1 ? '' : 's' }}:</span>
+                @for (m of t.applied; track m.id) {
+                  <span class="mig"><pt-route-pair [from]="m.from" [to]="m.to" [size]="20" [label]="false" />{{ m.name }}</span>
+                }
+              }
+              <span class="fs-12 muted">· {{ t.runs }}</span>
+              <span class="mono fs-12 tol">{{ t.tolerance }}</span>
+            </div>
+          </div>
+          <div class="test__side">
+            @if (t.last) {
+              <span class="pill pill--xs" [class]="t.last.fail ? 'pill pill--xs tone-bad' : 'pill pill--xs tone-ok'">{{ t.last.pass }} passed{{ t.last.fail ? ' · ' + t.last.fail + ' failed' : '' }}</span>
+            } @else {
+              <span class="pill pill--xs tone-idle">Not run yet</span>
+            }
+            <div class="test__actions">
+              <button type="button" class="btn btn--sm" [disabled]="!t.enabled" (click)="runTest(t)" [attr.aria-label]="'Run ' + t.name + ' now'"><pt-icon icon="play" [filled]="true" [size]="12" />Run</button>
+              <button type="button" class="btn btn--sm" (click)="edit(t)" [attr.aria-label]="'Edit ' + t.name"><pt-icon icon="pencil" [size]="14" />Edit</button>
+              <button type="button" class="btn btn--sm btn--danger" (click)="remove(t)" [attr.aria-label]="'Remove ' + t.name"><pt-icon icon="trash" [size]="14" /></button>
+              <p-toggleswitch [ngModel]="t.enabled" (ngModelChange)="toggle(t, $event)" [ariaLabel]="'Use ' + t.name" />
+            </div>
+          </div>
+        </li>
+      } @empty {
+        <li class="empty fs-13 muted">@if (query()) { No test matches “{{ query() }}”. } @else { No tests here. }</li>
+      }
+    </ul>
+  </section>
+</div>
+
+<p-dialog [visible]="open()" (visibleChange)="open.set($event)" [modal]="true" [header]="isEdit() ? 'Edit test' : 'New test'"
+  [style]="{ width: '620px' }" [breakpoints]="{ '700px': '94vw' }" [draggable]="false" [dismissableMask]="true">
+  @if (open()) {
+  <form class="form" (ngSubmit)="save()" novalidate>
+    <div class="row2">
+      <div class="field" style="grid-column: span 1">
+        <label for="lf-name">Name</label>
+        <input pInputText id="lf-name" name="name" [(ngModel)]="draft.name" autocomplete="off"
+          [attr.aria-invalid]="!!errors()['name']" [attr.aria-describedby]="errors()['name'] ? 'le-name' : null" />
+        @if (errors()['name']) { <span class="err" id="le-name">{{ errors()['name'] }}</span> }
+      </div>
+      <div class="field">
+        <label for="lf-kind">Kind</label>
+        <p-select inputId="lf-kind" name="kind" [options]="kinds" [(ngModel)]="draft.kind" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="lf-check">What to check</label>
+      <textarea pTextarea id="lf-check" name="check" rows="4" [(ngModel)]="draft.check"
+        placeholder="In your own words, for any report: what to select, then what should match."
+        [attr.aria-invalid]="!!errors()['check']" [attr.aria-describedby]="errors()['check'] ? 'le-check' : 'lh-check'"></textarea>
+      <span class="hint" id="lh-check">Don’t name tool-specific controls; the test agent finds the matching filter or slicer in each report.</span>
+      @if (errors()['check']) { <span class="err" id="le-check">{{ errors()['check'] }}</span> }
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label for="lf-tol">Tolerance</label>
+        <input pInputText id="lf-tol" name="tol" class="mono" [(ngModel)]="draft.tolerance" placeholder="± 0.5%" />
+      </div>
+      <div class="field">
+        <label for="lf-runs">Runs</label>
+        <p-select inputId="lf-runs" name="runs" [options]="runsOptions" [(ngModel)]="draft.runs" />
+      </div>
+    </div>
+
+    <fieldset class="field fieldset">
+      <legend class="label">Applies to</legend>
+      <div class="radios">
+        <label class="radio"><input type="radio" name="scope" value="all" [(ngModel)]="draft.scope" />All migrations, including new ones</label>
+        <label class="radio"><input type="radio" name="scope" value="selected" [(ngModel)]="draft.scope" />Selected migrations</label>
+      </div>
+      @if (draft.scope === 'selected') {
+        <p-multiselect inputId="lf-migrations" name="migrations" [options]="migrationOptions" optionLabel="label" optionValue="value"
+          [(ngModel)]="draft.migrations" placeholder="Pick migrations" display="chip" [showToggleAll]="true" ariaLabel="Migrations this test applies to"
+          [attr.aria-describedby]="errors()['migrations'] ? 'le-migrations' : null" styleClass="w-full" />
+        @if (errors()['migrations']) { <span class="err" id="le-migrations">{{ errors()['migrations'] }}</span> }
+      }
+    </fieldset>
+
+    <div class="form__actions">
+      <button type="button" class="btn btn--md" (click)="open.set(false)">Cancel</button>
+      <button type="submit" class="btn btn--md btn--primary">{{ isEdit() ? 'Save' : 'Add to library' }}</button>
+    </div>
+  </form>
+}
+</p-dialog>
+
+<p-confirmdialog [style]="{ width: '440px' }" [breakpoints]="{ '520px': '94vw' }" />

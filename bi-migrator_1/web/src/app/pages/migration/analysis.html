@@ -1,0 +1,181 @@
+@if (!view()) {
+  <app-source-upload />
+} @else {
+<div class="page page--wide">
+  <section class="card card--pad" aria-labelledby="inv-h">
+    <div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px">
+      <div class="stack" style="flex: 1 1 300px; gap: 2px">
+        <h2 class="card__title" id="inv-h">What the analysis read</h2>
+        <span class="fs-13 muted">{{ total }} items in the {{ fromName() }} app “{{ v.app }}”. Nothing in the app was changed.</span>
+      </div>
+      @if (store.isSample() || store.job()?.sourceObject) {
+        <button type="button" class="btn btn--md" (click)="readAgain()"><pt-icon icon="refresh" />Read again</button>
+      } @else {
+        <button type="button" class="btn btn--md" (click)="removeSource()"><pt-icon icon="trash" />Remove and upload another</button>
+      }
+    </div>
+    @if (v.blocker) {
+      <div class="note note--warn fs-13" role="alert">
+        <span class="strong">Nothing to migrate, so the migration wasn’t started.</span> {{ v.blocker }}
+      </div>
+    }
+    <div class="inv">
+      @for (i of v.inventory; track i.l) {
+        <div class="stat"><span class="stat__v">{{ i.n }}</span><span class="fs-12 muted">{{ i.l }}</span></div>
+      }
+    </div>
+  </section>
+
+  <div class="split split--tight">
+    <section class="card card--pad" style="flex: 3 1 480px" aria-labelledby="cx-h">
+      <div class="stack" style="gap: 2px">
+        <h2 class="card__title" id="cx-h">How hard is this one?</h2>
+        <span class="fs-13 muted">Points come from features that have no one-to-one shape in {{ toName() }}.</span>
+      </div>
+      <div class="score">
+        <span><span class="score__big" style="color: var(--yellow-700)">{{ v.cx.level }}</span></span>
+        <span class="fs-13"><span class="strong">{{ v.cx.score }}</span><span class="muted"> / 100 complexity</span></span>
+        @if (v.cx.hoursSaved) {
+          <span class="fs-13"><span class="strong">~{{ v.cx.hoursSaved }} h</span><span class="muted"> of manual work avoided</span></span>
+        }
+        @if (v.cx.tag) {
+          <span class="pill tone-run">{{ v.cx.tag }}</span>
+        }
+      </div>
+      <div class="stack" style="gap: 8px" role="list" aria-label="What drives the score">
+        @for (d of v.cx.drivers; track d.l) {
+          <div class="driver" role="listitem">
+            <span class="semibold">{{ d.l }}</span>
+            <div class="bar" style="background: var(--yellow-100)"><span [style.width.%]="(d.pts / maxPts) * 100" style="background: var(--yellow-500)"></span></div>
+            <span class="mono fs-12 muted" style="text-align: right">{{ d.pts }}</span>
+          </div>
+        } @empty {
+          <p class="fs-13" style="margin: 0; color: var(--green-700)">Nothing here needs a feature {{ toName() }} lacks.</p>
+        }
+      </div>
+    </section>
+
+    <section class="card card--pad" style="flex: 2 1 320px" aria-labelledby="src-h">
+      <h2 class="card__title" id="src-h">Source</h2>
+      <dl class="kv">
+        @for (f of v.facts; track f.k) {
+          <dt>{{ f.k }}</dt><dd [class.mono]="f.mono" [class.fs-12]="f.mono">{{ f.v }}</dd>
+        }
+      </dl>
+      @if (v.note) {
+        <div class="note note--warn fs-13">{{ v.note }}</div>
+      }
+    </section>
+  </div>
+
+  <section class="card" aria-labelledby="pre-h">
+    <div class="card__head">
+      <div class="stack" style="flex: 1 1 280px; gap: 2px">
+        <h2 class="card__title" id="pre-h">Before the stages run</h2>
+        <span class="fs-13 muted">Degraded means the migration still runs, with less.</span>
+      </div>
+      <span class="pill" [class]="'pill ' + (degraded ? 'tone-warn' : 'tone-ok')">{{ degraded ? degraded + ' degraded' : 'All passed' }}</span>
+    </div>
+    <div class="table-wrap">
+      <table class="table" style="min-width: 720px">
+        <thead><tr><th>Check</th><th>Status</th><th>Detail</th><th>What to do</th></tr></thead>
+        <tbody>
+          @for (c of v.checks; track $index) {
+            <tr>
+              <td class="semibold">{{ c.check }}</td>
+              <td><span class="state" [class]="'state state--' + c.state">{{ checkLabel[c.state] }}</span></td>
+              <td class="muted">{{ c.detail }}</td>
+              <td>{{ c.todo || '—' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="eq-h">
+    <div class="card__head">
+      <div class="stack" style="flex: 1 1 280px; gap: 2px">
+        <h2 class="card__title" id="eq-h">Visuals with no direct {{ toName() }} equivalent</h2>
+        <span class="fs-13 muted">You pick a replacement for each at the Visuals and pages gate, side by side with the original.</span>
+      </div>
+      <span class="pill" [class]="'pill ' + (v.noEquivalent.length ? 'tone-warn' : 'tone-ok')">{{ v.noEquivalent.length }}</span>
+    </div>
+    @for (x of v.noEquivalent; track $index) {
+      <div class="eq">
+        <span class="step-num" style="background: var(--yellow-100); color: #8a3f00; border-radius: 8px">{{ $index + 1 }}</span>
+        <div class="stack" style="gap: 4px; flex: 1; min-width: 0">
+          <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span class="strong">{{ x.name }}</span><span class="tag">{{ x.kind }}</span></div>
+          <span class="fs-13" style="color: var(--grey-800)">{{ x.why }}</span>
+          <span class="fs-13"><span class="semibold">Closest options:</span> {{ x.options }}</span>
+        </div>
+      </div>
+    } @empty {
+      <p class="fs-13 muted" style="margin: 0; padding: 0 20px 16px">Every visual has a {{ toName() }} equivalent.</p>
+    }
+  </section>
+
+  <section class="card" aria-label="Everything the analysis read">
+    <details class="fold">
+      <summary><span class="card__title" style="flex: 1">Tables and fields</span><span class="fs-12 muted">{{ v.tables.length }} tables · {{ fields }} fields</span></summary>
+      <div class="fold__body table-wrap">
+        <table class="table" style="min-width: 560px">
+          <thead><tr><th>Table</th><th>Loaded from</th><th style="text-align: right">Fields</th><th style="text-align: right">Rows</th></tr></thead>
+          <tbody>
+            @for (t of v.tables; track t.name) {
+              <tr>
+                <td class="semibold">{{ t.name }}</td>
+                <td class="mono fs-12">{{ t.source }}</td>
+                <td class="mono fs-12" style="text-align: right">{{ t.fields }}</td>
+                <td class="mono fs-12" style="text-align: right" [style.color]="t.rows === '0' ? 'var(--red-600)' : null">{{ t.rows }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <details class="fold">
+      <summary><span class="card__title" style="flex: 1">Master measures</span><span class="fs-12 muted">{{ v.measures.length }} with their {{ fromName() }} expressions</span></summary>
+      <div class="fold__body table-wrap">
+        <table class="table" style="min-width: 640px">
+          <thead><tr><th>Measure</th><th>Expression</th><th>Features</th></tr></thead>
+          <tbody>
+            @for (ms of v.measures; track ms.id) {
+              <tr>
+                <td class="semibold">{{ ms.name }}</td>
+                <td><code class="code">{{ ms.detail }}</code></td>
+                <td>
+                  <span style="display: inline-flex; gap: 4px; flex-wrap: wrap">
+                    @for (f of ms.flags ?? []; track f) { <span class="flag">{{ f }}</span> }
+                    @if (ms.manual) { <span class="flag flag--manual" [attr.title]="ms.manual">MANUAL</span> }
+                    @if (!ms.flags && !ms.manual) { <span class="fs-12 muted">simple</span> }
+                  </span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <details class="fold">
+      <summary><span class="card__title" style="flex: 1">Variables</span><span class="fs-12 muted">{{ v.variables.length }} the app defines itself</span></summary>
+      <div class="fold__body table-wrap">
+        <table class="table" style="min-width: 480px">
+          <thead><tr><th>Variable</th><th>Definition</th><th>Set in</th></tr></thead>
+          <tbody>
+            @for (x of v.variables; track x.name) {
+              <tr><td class="mono fs-12 semibold">{{ x.name }}</td><td><code class="code">{{ x.def }}</code></td><td class="muted">{{ x.where }}</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <details class="fold">
+      <summary><span class="card__title" style="flex: 1">Load script</span><span class="fs-12 muted">{{ v.scriptLines }} lines</span></summary>
+      <div class="fold__body" style="padding: 0 20px 20px"><pre class="code-dark" tabindex="0" aria-label="Load script">{{ v.script }}</pre></div>
+    </details>
+  </section>
+
+  <p class="fs-13 muted" style="margin: 0">Decide what goes across on the <a routerLink="../scope">Scope</a> tab.</p>
+</div>
+}

@@ -1,0 +1,20 @@
+- join_from_view: order_lines
+  join_to_view: shipments
+  join_type: always_left
+  on_sql: ${order_lines.order_id} = ${shipments.order_id} AND ${order_lines.line_no} = ${shipments.line_no}
+  relationship_type: one_to_one
+- join_from_view: order_lines
+  join_to_view: regions
+  join_type: always_inner
+  on_sql: ${order_lines.region_code} = ${regions.code}
+  relationship_type: many_to_one
+- join_from_view: order_lines
+  join_to_view: targets
+  join_type: always_left
+  on_sql: ${order_lines.region_code} = ${targets.region_code}
+  relationship_type: many_to_many
+- join_from_view: order_lines
+  join_to_view: calendar
+  join_type: always_left
+  on_sql: ${order_lines.ship_date} BETWEEN ${calendar.day} AND ${calendar.day}
+  relationship_type: many_to_one

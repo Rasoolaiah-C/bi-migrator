@@ -1,0 +1,77 @@
+<p-confirmDialog />
+@switch (store.loadState()) {
+  @case ('loading') {
+    <div class="page"><p class="muted" role="status">Loading the migration…</p></div>
+  }
+  @case ('missing') {
+    <header class="topbar"><div class="crumbs"><a routerLink="/">Migrations</a> / <span class="here">Not found</span></div></header>
+    <div class="page">
+      <h1 class="page-title">Migration not found</h1>
+      <p class="page-lede">There’s no migration <span class="mono">{{ id() }}</span> in this workspace.</p>
+      <a class="btn btn--md btn--primary" routerLink="/migrations/new" style="align-self: flex-start">New migration</a>
+    </div>
+  }
+  @case ('offline') {
+    <header class="topbar"><div class="crumbs"><a routerLink="/">Migrations</a> / <span class="here mono">{{ id() }}</span></div></header>
+    <div class="page">
+      <h1 class="page-title">The backend isn’t running</h1>
+      <p class="page-lede">Migrations are kept by the BI Migrator backend. Start it to open this one; until then only the Sales Analysis sample is available.</p>
+      <a class="btn btn--md" [routerLink]="['/migrations', sampleId, 'pipeline']" style="align-self: flex-start">Open the sample</a>
+    </div>
+  }
+  @default {
+    <header class="mhead">
+      <div class="crumbs">
+        <a [routerLink]="m().projectLink">{{ m().project }}</a> /
+        @if (tab() === 'pipeline') {
+          <span class="here">{{ m().name }}</span>
+        } @else {
+          <a routerLink="pipeline">{{ m().name }}</a> / <span class="here">{{ tabLabel() }}</span>
+        }
+      </div>
+
+      <div class="mhead__row">
+        <pt-route-pair [from]="m().from" [to]="m().to" [size]="40" />
+        <div class="stack" style="flex: 1 1 260px">
+          <h1 class="mhead__title">{{ m().name }}</h1>
+          <span class="fs-13 muted">{{ route() }} · <span class="mono fs-12">{{ m().id }}</span> · {{ m().runMode }} · last activity {{ m().when }}</span>
+        </div>
+        <span class="pill pill--lg" [class]="'pill pill--lg tone-' + store.status().tone" role="status">{{ store.status().label }}</span>
+        <button type="button" class="btn" (click)="action()">
+          @if (tab() === 'tests') { <pt-icon icon="play" [filled]="true" [size]="14" /> } @else { <pt-icon icon="download" /> }
+          {{ actionLabel() }}
+        </button>
+        @if (canDelete()) {
+          <button type="button" class="btn" (click)="restartMigration()" aria-label="Restart this migration from the beginning" title="Restart from the beginning"><pt-icon icon="refresh" />Restart</button>
+          <button type="button" class="btn btn--danger" (click)="deleteMigration()" aria-label="Delete this migration"><pt-icon icon="trash" /></button>
+        }
+      </div>
+
+      <nav class="tabs" aria-label="Migration sections">
+        @for (t of tabs(); track t.id) {
+          <a class="tab" [routerLink]="t.id" routerLinkActive="tab--on" ariaCurrentWhenActive="page">
+            @if (t.done) { <pt-icon icon="check" [size]="14" [stroke]="2.5" style="color: var(--green-500)" /> }
+            {{ t.label }}
+            @if (t.count) { <span class="count" style="color: var(--grey-800); background: var(--grey-100)">{{ t.count }}</span> }
+            @if (t.warn) { <span class="count tone-warn">{{ t.warn }}</span> }
+            @if (t.bad) { <span class="count tone-bad">{{ t.bad }}</span> }
+            @if (t.done) { <span class="sr-only">(done)</span> }
+          </a>
+        }
+      </nav>
+    </header>
+
+    @if (notYet(); as n) {
+      <div class="page page--wide">
+        <section class="card card--pad stack" style="gap: 6px; max-width: 720px">
+          <h2 class="card__title">{{ tabLabel() }} isn’t available for this migration yet</h2>
+          <p class="fs-14" style="margin: 0">{{ n.what }}</p>
+          <p class="fs-13 muted" style="margin: 0">It needs {{ n.needs }}, which isn’t built yet. The Sales Analysis sample shows what it will look like.</p>
+          <a class="btn btn--md" style="align-self: flex-start; margin-top: 8px" [routerLink]="['/migrations', sampleId, tab()]">See it in the sample</a>
+        </section>
+      </div>
+    } @else {
+      <router-outlet />
+    }
+  }
+}

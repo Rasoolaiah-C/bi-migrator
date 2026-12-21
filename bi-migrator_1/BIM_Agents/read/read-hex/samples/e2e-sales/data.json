@@ -1,0 +1,12 @@
+{
+  "orders": [
+    {"id": 1, "region": "East", "channel": "web", "amount": 120.5, "created_at": "2024-01-05 10:00:00"},
+    {"id": 2, "region": "East", "channel": "web", "amount": 40, "created_at": "2024-01-20 12:30:00"},
+    {"id": 3, "region": "West", "channel": "store", "amount": 250, "created_at": "2024-02-11 09:00:00"},
+    {"id": 4, "region": "East", "channel": "store", "amount": 75, "created_at": "2024-02-28 23:59:00"},
+    {"id": 5, "region": "East", "channel": "phone", "amount": null, "created_at": "2024-03-01 08:00:00"},
+    {"id": 6, "region": null, "channel": "web", "amount": 60, "created_at": "2025-01-15 15:00:00"},
+    {"id": 7, "region": "North", "channel": "store", "amount": 5, "created_at": "2025-03-03 11:11:00"},
+    {"id": 8, "region": "West", "channel": null, "amount": 310, "created_at": null}
+  ]
+}

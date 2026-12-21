@@ -1,0 +1,671 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<!-- Synthetic complex workbook (invented names, no customer data) for the Tableau converters:
+     a 2020.2+ object-graph model of four tables (one via custom SQL) with a role-playing date,
+     a second datasource for a blend, four parameters (list / range / date / free),
+     row-level, aggregate, LOD (FIXED / INCLUDE / EXCLUDE), table-calc and parameter-driven calcs,
+     a group, a bin, untranslatable calcs (RAWSQL / SCRIPT / REGEXP), member aliases, 16 worksheets
+     covering every mark type with categorical / quantitative / relative-date / Top-N filters, a
+     computed sort, a dual axis, Measure Names / Values, a dashboard with nested layout containers,
+     filter cards, parameter controls, a legend, text and a floating image zone, a second
+     dashboard, a story and a filter action. -->
+<workbook locale='en_US' original-version='18.1' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+  </document-format-change-manifest>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column caption='Measure Choice' datatype='string' name='[Parameter 1]' param-domain-type='list' role='measure' type='nominal' value='&quot;Sales&quot;'>
+        <calculation class='tableau' formula='&quot;Sales&quot;' />
+        <members>
+          <member alias='Sales' value='&quot;Sales&quot;' />
+          <member alias='Profit' value='&quot;Profit&quot;' />
+          <member alias='Quantity' value='&quot;Quantity&quot;' />
+        </members>
+      </column>
+      <column caption='Sales Threshold' datatype='real' name='[Parameter 2]' param-domain-type='range' role='measure' type='quantitative' value='5000'>
+        <calculation class='tableau' formula='5000' />
+        <range granularity='500' max='50000' min='0' />
+      </column>
+      <column caption='As Of Date' datatype='date' name='[Parameter 3]' param-domain-type='any' role='measure' type='quantitative' value='#2024-12-31#'>
+        <calculation class='tableau' formula='#2024-12-31#' />
+      </column>
+      <column caption='Top N' datatype='integer' name='[Parameter 4]' param-domain-type='range' role='measure' type='quantitative' value='10'>
+        <calculation class='tableau' formula='10' />
+        <range granularity='1' max='50' min='3' />
+      </column>
+    </datasource>
+    <datasource caption='Retail' inline='true' name='federated.cr01' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='wh' name='snowflake.cr01'>
+            <connection class='snowflake' dbname='RETAIL' schema='CORE' server='acct.example.snowflakecomputing.com' warehouse='WH_M' />
+          </named-connection>
+        </named-connections>
+        <relation type='collection'>
+          <relation connection='snowflake.cr01' name='ORDERS' table='[CORE].[ORDERS]' type='table' />
+          <relation connection='snowflake.cr01' name='CUSTOMERS' table='[CORE].[CUSTOMERS]' type='table' />
+          <relation connection='snowflake.cr01' name='PRODUCTS' table='[CORE].[PRODUCTS]' type='table' />
+          <relation connection='snowflake.cr01' name='DATES' type='text'>SELECT CAL_DATE, FISCAL_YEAR, FISCAL_QUARTER, IS_HOLIDAY FROM CORE.CALENDAR WHERE CAL_DATE &gt;= '2020-01-01'</relation>
+          <relation connection='snowflake.cr01' name='DATES1' type='text'>SELECT CAL_DATE, FISCAL_YEAR, FISCAL_QUARTER, IS_HOLIDAY FROM CORE.CALENDAR WHERE CAL_DATE &gt;= '2020-01-01'</relation>
+        </relation>
+        <cols>
+          <map key='[ORDER_ID]' value='[ORDERS].[ORDER_ID]' />
+          <map key='[ORDER_DATE]' value='[ORDERS].[ORDER_DATE]' />
+          <map key='[SHIP_DATE]' value='[ORDERS].[SHIP_DATE]' />
+          <map key='[SHIP_MODE]' value='[ORDERS].[SHIP_MODE]' />
+          <map key='[CUSTOMER_ID]' value='[ORDERS].[CUSTOMER_ID]' />
+          <map key='[PRODUCT_ID]' value='[ORDERS].[PRODUCT_ID]' />
+          <map key='[QUANTITY]' value='[ORDERS].[QUANTITY]' />
+          <map key='[DISCOUNT]' value='[ORDERS].[DISCOUNT]' />
+          <map key='[SALES]' value='[ORDERS].[SALES]' />
+          <map key='[PROFIT]' value='[ORDERS].[PROFIT]' />
+          <map key='[CUSTOMER_ID (CUSTOMERS)]' value='[CUSTOMERS].[CUSTOMER_ID]' />
+          <map key='[CUSTOMER_NAME]' value='[CUSTOMERS].[CUSTOMER_NAME]' />
+          <map key='[SEGMENT]' value='[CUSTOMERS].[SEGMENT]' />
+          <map key='[REGION]' value='[CUSTOMERS].[REGION]' />
+          <map key='[STATE]' value='[CUSTOMERS].[STATE]' />
+          <map key='[CITY]' value='[CUSTOMERS].[CITY]' />
+          <map key='[PRODUCT_ID (PRODUCTS)]' value='[PRODUCTS].[PRODUCT_ID]' />
+          <map key='[PRODUCT_NAME]' value='[PRODUCTS].[PRODUCT_NAME]' />
+          <map key='[CATEGORY]' value='[PRODUCTS].[CATEGORY]' />
+          <map key='[SUBCATEGORY]' value='[PRODUCTS].[SUBCATEGORY]' />
+          <map key='[LIST_PRICE]' value='[PRODUCTS].[LIST_PRICE]' />
+          <map key='[CAL_DATE]' value='[DATES].[CAL_DATE]' />
+          <map key='[FISCAL_YEAR]' value='[DATES].[FISCAL_YEAR]' />
+          <map key='[FISCAL_QUARTER]' value='[DATES].[FISCAL_QUARTER]' />
+          <map key='[IS_HOLIDAY]' value='[DATES].[IS_HOLIDAY]' />
+          <map key='[CAL_DATE (DATES1)]' value='[DATES1].[CAL_DATE]' />
+          <map key='[FISCAL_YEAR (DATES1)]' value='[DATES1].[FISCAL_YEAR]' />
+          <map key='[FISCAL_QUARTER (DATES1)]' value='[DATES1].[FISCAL_QUARTER]' />
+          <map key='[IS_HOLIDAY (DATES1)]' value='[DATES1].[IS_HOLIDAY]' />
+        </cols>
+        <metadata-records>
+          <metadata-record class='column'><remote-name>ORDER_ID</remote-name><local-name>[ORDER_ID]</local-name><parent-name>[ORDERS]</parent-name><local-type>integer</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>ORDER_DATE</remote-name><local-name>[ORDER_DATE]</local-name><parent-name>[ORDERS]</parent-name><local-type>date</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>SHIP_DATE</remote-name><local-name>[SHIP_DATE]</local-name><parent-name>[ORDERS]</parent-name><local-type>date</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>SHIP_MODE</remote-name><local-name>[SHIP_MODE]</local-name><parent-name>[ORDERS]</parent-name><local-type>string</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>CUSTOMER_ID</remote-name><local-name>[CUSTOMER_ID]</local-name><parent-name>[ORDERS]</parent-name><local-type>integer</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>PRODUCT_ID</remote-name><local-name>[PRODUCT_ID]</local-name><parent-name>[ORDERS]</parent-name><local-type>integer</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>QUANTITY</remote-name><local-name>[QUANTITY]</local-name><parent-name>[ORDERS]</parent-name><local-type>integer</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>DISCOUNT</remote-name><local-name>[DISCOUNT]</local-name><parent-name>[ORDERS]</parent-name><local-type>real</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>SALES</remote-name><local-name>[SALES]</local-name><parent-name>[ORDERS]</parent-name><local-type>real</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>PROFIT</remote-name><local-name>[PROFIT]</local-name><parent-name>[ORDERS]</parent-name><local-type>real</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>CUSTOMER_ID</remote-name><local-name>[CUSTOMER_ID (CUSTOMERS)]</local-name><parent-name>[CUSTOMERS]</parent-name><local-type>integer</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>CUSTOMER_NAME</remote-name><local-name>[CUSTOMER_NAME]</local-name><parent-name>[CUSTOMERS]</parent-name><local-type>string</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>SEGMENT</remote-name><local-name>[SEGMENT]</local-name><parent-name>[CUSTOMERS]</parent-name><local-type>string</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>REGION</remote-name><local-name>[REGION]</local-name><parent-name>[CUSTOMERS]</parent-name><local-type>string</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>STATE</remote-name><local-name>[STATE]</local-name><parent-name>[CUSTOMERS]</parent-name><local-type>string</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>CITY</remote-name><local-name>[CITY]</local-name><parent-name>[CUSTOMERS]</parent-name><local-type>string</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>PRODUCT_ID</remote-name><local-name>[PRODUCT_ID (PRODUCTS)]</local-name><parent-name>[PRODUCTS]</parent-name><local-type>integer</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>PRODUCT_NAME</remote-name><local-name>[PRODUCT_NAME]</local-name><parent-name>[PRODUCTS]</parent-name><local-type>string</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>CATEGORY</remote-name><local-name>[CATEGORY]</local-name><parent-name>[PRODUCTS]</parent-name><local-type>string</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>SUBCATEGORY</remote-name><local-name>[SUBCATEGORY]</local-name><parent-name>[PRODUCTS]</parent-name><local-type>string</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>LIST_PRICE</remote-name><local-name>[LIST_PRICE]</local-name><parent-name>[PRODUCTS]</parent-name><local-type>real</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>CAL_DATE</remote-name><local-name>[CAL_DATE]</local-name><parent-name>[DATES]</parent-name><local-type>date</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>FISCAL_YEAR</remote-name><local-name>[FISCAL_YEAR]</local-name><parent-name>[DATES]</parent-name><local-type>integer</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>FISCAL_QUARTER</remote-name><local-name>[FISCAL_QUARTER]</local-name><parent-name>[DATES]</parent-name><local-type>string</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>IS_HOLIDAY</remote-name><local-name>[IS_HOLIDAY]</local-name><parent-name>[DATES]</parent-name><local-type>boolean</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>CAL_DATE</remote-name><local-name>[CAL_DATE (DATES1)]</local-name><parent-name>[DATES1]</parent-name><local-type>date</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>FISCAL_YEAR</remote-name><local-name>[FISCAL_YEAR (DATES1)]</local-name><parent-name>[DATES1]</parent-name><local-type>integer</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>FISCAL_QUARTER</remote-name><local-name>[FISCAL_QUARTER (DATES1)]</local-name><parent-name>[DATES1]</parent-name><local-type>string</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>IS_HOLIDAY</remote-name><local-name>[IS_HOLIDAY (DATES1)]</local-name><parent-name>[DATES1]</parent-name><local-type>boolean</local-type></metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Order Date' datatype='date' name='[ORDER_DATE]' role='dimension' type='ordinal' />
+      <column caption='Ship Date' datatype='date' name='[SHIP_DATE]' role='dimension' type='ordinal' />
+      <column caption='Ship Mode' datatype='string' name='[SHIP_MODE]' role='dimension' type='nominal'>
+        <aliases>
+          <alias key='&quot;SC&quot;' value='Second Class' />
+          <alias key='&quot;FC&quot;' value='First Class' />
+          <alias key='&quot;SD&quot;' value='Same Day' />
+        </aliases>
+      </column>
+      <column caption='Sales' datatype='real' default-format='C1033%' name='[SALES]' role='measure' type='quantitative' />
+      <column caption='Profit' datatype='real' default-format='C1033%' name='[PROFIT]' role='measure' type='quantitative' />
+      <column caption='Quantity' datatype='integer' name='[QUANTITY]' role='measure' type='quantitative' />
+      <column caption='Discount' datatype='real' default-format='p0.0%' name='[DISCOUNT]' role='measure' type='quantitative' />
+      <column caption='List Price' datatype='real' name='[LIST_PRICE]' role='measure' type='quantitative' />
+      <column caption='Customer Name' datatype='string' name='[CUSTOMER_NAME]' role='dimension' type='nominal' />
+      <column caption='Segment' datatype='string' name='[SEGMENT]' role='dimension' type='nominal' />
+      <column caption='Region' datatype='string' name='[REGION]' role='dimension' type='nominal' />
+      <column caption='State' datatype='string' name='[STATE]' role='dimension' semantic-role='[State].[Name]' type='nominal' />
+      <column caption='City' datatype='string' name='[CITY]' role='dimension' semantic-role='[City].[Name]' type='nominal' />
+      <column caption='Category' datatype='string' name='[CATEGORY]' role='dimension' type='nominal' />
+      <column caption='Subcategory' datatype='string' name='[SUBCATEGORY]' role='dimension' type='nominal' />
+      <column caption='Product Name' datatype='string' name='[PRODUCT_NAME]' role='dimension' type='nominal' />
+      <column caption='Customer Id' datatype='integer' name='[CUSTOMER_ID]' role='dimension' type='ordinal' />
+      <column caption='Order Id' datatype='integer' name='[ORDER_ID]' role='dimension' type='ordinal' />
+      <column caption='Fiscal Year' datatype='integer' name='[FISCAL_YEAR]' role='dimension' type='ordinal' />
+      <column caption='Fiscal Quarter' datatype='string' name='[FISCAL_QUARTER]' role='dimension' type='nominal' />
+      <column caption='Is Holiday' datatype='boolean' name='[IS_HOLIDAY]' role='dimension' type='nominal' />
+      <column caption='Ship Fiscal Year' datatype='integer' name='[FISCAL_YEAR (DATES1)]' role='dimension' type='ordinal' />
+      <!-- row-level calcs -->
+      <column caption='Days to Ship' datatype='integer' name='[Calculation_201]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='DATEDIFF(&apos;day&apos;, [ORDER_DATE], [SHIP_DATE])' />
+      </column>
+      <column caption='Order Month' datatype='date' name='[Calculation_202]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='DATETRUNC(&apos;month&apos;, [ORDER_DATE])' />
+      </column>
+      <column caption='Is Discounted' datatype='boolean' name='[Calculation_203]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='[DISCOUNT] &gt; 0' />
+      </column>
+      <column caption='Price Band' datatype='string' name='[Calculation_204]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF [LIST_PRICE] &gt;= 500 THEN &quot;Premium&quot; ELSEIF [LIST_PRICE] &gt;= 100 THEN &quot;Standard&quot; ELSE &quot;Budget&quot; END' />
+      </column>
+      <column caption='Ship Mode Label' datatype='string' name='[Calculation_205]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='CASE [SHIP_MODE] WHEN &quot;SD&quot; THEN &quot;Same Day&quot; WHEN &quot;FC&quot; THEN &quot;First Class&quot; ELSE &quot;Standard&quot; END' />
+      </column>
+      <column caption='Customer Code' datatype='string' name='[Calculation_206]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='UPPER(LEFT([SEGMENT], 3)) + &quot;-&quot; + STR([CUSTOMER_ID]) + &quot;-&quot; + REPLACE([REGION], &quot; &quot;, &quot;_&quot;)' />
+      </column>
+      <column caption='Net Sales' datatype='real' name='[Calculation_207]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='ZN([SALES]) * (1 - IFNULL([DISCOUNT], 0))' />
+      </column>
+      <column caption='Order Year' datatype='integer' name='[Calculation_208]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='DATEPART(&apos;year&apos;, [ORDER_DATE])' />
+      </column>
+      <column caption='Is Urgent' datatype='boolean' name='[Calculation_209]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IIF([Calculation_201] &lt;= 2 AND NOT ISNULL([SHIP_DATE]), TRUE, FALSE)' />
+      </column>
+      <column caption='Product Family' datatype='string' name='[Calculation_210]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF CONTAINS([PRODUCT_NAME], &quot;Pro&quot;) THEN SPLIT([PRODUCT_NAME], &quot; &quot;, 1) ELSE [CATEGORY] END' />
+      </column>
+      <column caption='Days Since As Of' datatype='integer' name='[Calculation_211]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='DATEDIFF(&apos;day&apos;, [ORDER_DATE], [Parameters].[Parameter 3])' />
+      </column>
+      <!-- aggregate calcs -->
+      <column caption='Profit Ratio' datatype='real' default-format='p0.0%' name='[Calculation_301]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM([PROFIT]) / SUM([SALES])' />
+      </column>
+      <column caption='Avg Discount' datatype='real' name='[Calculation_302]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='AVG([DISCOUNT])' />
+      </column>
+      <column caption='Customers' datatype='integer' name='[Calculation_303]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='COUNTD([CUSTOMER_ID])' />
+      </column>
+      <column caption='Sales per Order' datatype='real' name='[Calculation_304]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM([SALES]) / COUNTD([ORDER_ID])' />
+      </column>
+      <column caption='Big Order Sales' datatype='real' name='[Calculation_305]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM(IIF([SALES] &gt; 1000, [SALES], 0))' />
+      </column>
+      <column caption='Selected Measure' datatype='real' name='[Calculation_306]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='CASE [Parameters].[Parameter 1] WHEN &quot;Sales&quot; THEN SUM([SALES]) WHEN &quot;Profit&quot; THEN SUM([PROFIT]) ELSE SUM([QUANTITY]) END' />
+      </column>
+      <column caption='Above Threshold' datatype='boolean' name='[Calculation_307]' role='measure' type='nominal'>
+        <calculation class='tableau' formula='SUM([SALES]) &gt; [Parameters].[Parameter 2]' />
+      </column>
+      <column caption='Net Margin' datatype='real' name='[Calculation_308]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM([Calculation_207]) - SUM([QUANTITY] * [LIST_PRICE] * 0.55)' />
+      </column>
+      <column caption='Latest Order' datatype='date' name='[Calculation_309]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='MAX([ORDER_DATE])' />
+      </column>
+      <!-- LOD calcs -->
+      <column caption='Customer LTV' datatype='real' name='[Calculation_401]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='{FIXED [CUSTOMER_ID] : SUM([SALES])}' />
+      </column>
+      <column caption='Avg Product Discount' datatype='real' name='[Calculation_402]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='{INCLUDE [PRODUCT_ID] : AVG([DISCOUNT])}' />
+      </column>
+      <column caption='Category Sales' datatype='real' name='[Calculation_403]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='{EXCLUDE [SUBCATEGORY] : SUM([SALES])}' />
+      </column>
+      <column caption='Regional Customers' datatype='integer' name='[Calculation_404]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='{FIXED [REGION] : COUNTD([CUSTOMER_ID])}' />
+      </column>
+      <column caption='First Order Date' datatype='date' name='[Calculation_405]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='{FIXED [CUSTOMER_ID] : MIN([ORDER_DATE])}' />
+      </column>
+      <column caption='Customer Tenure Band' datatype='string' name='[Calculation_406]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF DATEDIFF(&apos;year&apos;, [Calculation_405], [Parameters].[Parameter 3]) &gt;= 3 THEN &quot;Loyal&quot; ELSE &quot;New&quot; END' />
+      </column>
+      <!-- table calcs -->
+      <column caption='Running Sales' datatype='real' name='[Calculation_501]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='RUNNING_SUM(SUM([SALES]))' />
+      </column>
+      <column caption='Sales 3M Avg' datatype='real' name='[Calculation_502]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='WINDOW_AVG(SUM([SALES]), -2, 0)' />
+      </column>
+      <column caption='Sales Rank' datatype='integer' name='[Calculation_503]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='RANK_DENSE(SUM([SALES]))' />
+      </column>
+      <column caption='Prior Period Sales' datatype='real' name='[Calculation_504]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='LOOKUP(SUM([SALES]), -1)' />
+      </column>
+      <column caption='Share of Total' datatype='real' default-format='p0.0%' name='[Calculation_505]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM([SALES]) / TOTAL(SUM([SALES]))' />
+      </column>
+      <column caption='Row Index' datatype='integer' name='[Calculation_506]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='INDEX()' />
+      </column>
+      <column caption='WoW Change' datatype='real' name='[Calculation_507]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='(ZN(SUM([SALES])) - LOOKUP(ZN(SUM([SALES])), -1)) / ABS(LOOKUP(ZN(SUM([SALES])), -1))' />
+      </column>
+      <!-- untranslatable on purpose -->
+      <column caption='Raw SQL Sales' datatype='real' name='[Calculation_601]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='RAWSQL_REAL(&quot;SUM(%1)&quot;, [SALES])' />
+      </column>
+      <column caption='Script Score' datatype='real' name='[Calculation_602]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SCRIPT_REAL(&quot;return x&quot;, SUM([SALES]))' />
+      </column>
+      <column caption='Name Matches' datatype='boolean' name='[Calculation_603]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='REGEXP_MATCH([CUSTOMER_NAME], &apos;^[A-C]&apos;)' />
+      </column>
+      <!-- group and bin -->
+      <column caption='Region (group)' datatype='string' name='[Region (group)]' role='dimension' type='nominal'>
+        <calculation class='categorical-bin' column='[REGION]' new-bin='true'>
+          <bin value='&quot;Coastal&quot;'>
+            <value>&quot;East&quot;</value>
+            <value>&quot;West&quot;</value>
+          </bin>
+          <bin others='true' value='&quot;Inland&quot;' />
+        </calculation>
+      </column>
+      <column caption='Sales (bin)' datatype='real' name='[Sales (bin)]' role='dimension' type='quantitative'>
+        <calculation class='bin' decimals='0' formula='[SALES]' peg='0' size='250' />
+      </column>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <object-graph>
+        <objects>
+          <object caption='Orders' id='ORDERS_0A1B2C3D4E5F60718293A4B5C6D7E8F9'>
+            <properties context=''><relation connection='snowflake.cr01' name='ORDERS' table='[CORE].[ORDERS]' type='table' /></properties>
+          </object>
+          <object caption='Customers' id='CUSTOMERS_11111111111111111111111111111111'>
+            <properties context=''><relation connection='snowflake.cr01' name='CUSTOMERS' table='[CORE].[CUSTOMERS]' type='table' /></properties>
+          </object>
+          <object caption='Products' id='PRODUCTS_22222222222222222222222222222222'>
+            <properties context=''><relation connection='snowflake.cr01' name='PRODUCTS' table='[CORE].[PRODUCTS]' type='table' /></properties>
+          </object>
+          <object caption='Order Calendar' id='DATES_33333333333333333333333333333333'>
+            <properties context=''><relation connection='snowflake.cr01' name='DATES' type='text'>SELECT CAL_DATE, FISCAL_YEAR, FISCAL_QUARTER, IS_HOLIDAY FROM CORE.CALENDAR WHERE CAL_DATE &gt;= '2020-01-01'</relation></properties>
+          </object>
+          <object caption='Ship Calendar' id='DATES_44444444444444444444444444444444'>
+            <properties context=''><relation connection='snowflake.cr01' name='DATES1' type='text'>SELECT CAL_DATE, FISCAL_YEAR, FISCAL_QUARTER, IS_HOLIDAY FROM CORE.CALENDAR WHERE CAL_DATE &gt;= '2020-01-01'</relation></properties>
+          </object>
+        </objects>
+        <relationships>
+          <relationship>
+            <expression op='='><expression op='[CUSTOMER_ID]' /><expression op='[CUSTOMER_ID (CUSTOMERS)]' /></expression>
+            <first-end-point object-id='ORDERS_0A1B2C3D4E5F60718293A4B5C6D7E8F9' />
+            <second-end-point object-id='CUSTOMERS_11111111111111111111111111111111' unique-key='true' />
+          </relationship>
+          <relationship>
+            <expression op='='><expression op='[PRODUCT_ID]' /><expression op='[PRODUCT_ID (PRODUCTS)]' /></expression>
+            <first-end-point object-id='ORDERS_0A1B2C3D4E5F60718293A4B5C6D7E8F9' />
+            <second-end-point object-id='PRODUCTS_22222222222222222222222222222222' unique-key='true' />
+          </relationship>
+          <relationship>
+            <expression op='='><expression op='[ORDER_DATE]' /><expression op='[CAL_DATE]' /></expression>
+            <first-end-point object-id='ORDERS_0A1B2C3D4E5F60718293A4B5C6D7E8F9' />
+            <second-end-point object-id='DATES_33333333333333333333333333333333' unique-key='true' />
+          </relationship>
+          <relationship>
+            <expression op='='><expression op='[SHIP_DATE]' /><expression op='[CAL_DATE (DATES1)]' /></expression>
+            <first-end-point object-id='ORDERS_0A1B2C3D4E5F60718293A4B5C6D7E8F9' />
+            <second-end-point object-id='DATES_44444444444444444444444444444444' unique-key='true' />
+          </relationship>
+        </relationships>
+      </object-graph>
+    </datasource>
+    <datasource caption='Targets' inline='true' name='federated.tg01' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='wh' name='snowflake.tg01'>
+            <connection class='snowflake' dbname='RETAIL' schema='PLAN' server='acct.example.snowflakecomputing.com' warehouse='WH_M' />
+          </named-connection>
+        </named-connections>
+        <relation connection='snowflake.tg01' name='TARGETS' table='[PLAN].[TARGETS]' type='table' />
+        <metadata-records>
+          <metadata-record class='column'><remote-name>REGION</remote-name><local-name>[REGION]</local-name><parent-name>[TARGETS]</parent-name><local-type>string</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>TARGET_YEAR</remote-name><local-name>[TARGET_YEAR]</local-name><parent-name>[TARGETS]</parent-name><local-type>integer</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>TARGET_SALES</remote-name><local-name>[TARGET_SALES]</local-name><parent-name>[TARGETS]</parent-name><local-type>real</local-type></metadata-record>
+        </metadata-records>
+      </connection>
+      <column caption='Region' datatype='string' name='[REGION]' role='dimension' type='nominal' />
+      <column caption='Target Year' datatype='integer' name='[TARGET_YEAR]' role='dimension' type='ordinal' />
+      <column caption='Target Sales' datatype='real' name='[TARGET_SALES]' role='measure' type='quantitative' />
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Sales by Region'>
+      <table>
+        <view>
+          <datasources><datasource caption='Retail' name='federated.cr01' /></datasources>
+          <filter class='categorical' column='[federated.cr01].[none:SEGMENT:nk]'>
+            <groupfilter function='union' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+              <groupfilter function='member' level='[none:SEGMENT:nk]' member='&quot;Consumer&quot;' />
+              <groupfilter function='member' level='[none:SEGMENT:nk]' member='&quot;Corporate&quot;' />
+            </groupfilter>
+          </filter>
+          <filter class='categorical' column='[federated.cr01].[none:SHIP_MODE:nk]'>
+            <groupfilter function='except' user:ui-domain='database' user:ui-enumeration='exclusive' user:ui-marker='enumerate'>
+              <groupfilter function='level-members' level='[none:SHIP_MODE:nk]' />
+              <groupfilter function='member' level='[none:SHIP_MODE:nk]' member='&quot;SD&quot;' />
+            </groupfilter>
+          </filter>
+        </view>
+        <sort class='computed' column='[federated.cr01].[none:REGION:nk]' direction='DESC' using='[federated.cr01].[sum:SALES:qk]' />
+        <panes><pane><mark class='Bar' />
+          <encodings><color column='[federated.cr01].[none:CATEGORY:nk]' /></encodings>
+        </pane></panes>
+        <rows>[federated.cr01].[none:REGION:nk]</rows>
+        <cols>[federated.cr01].[sum:SALES:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Monthly Sales and Profit'>
+      <table>
+        <view>
+          <datasources><datasource caption='Retail' name='federated.cr01' /></datasources>
+          <filter class='relative-date' column='[federated.cr01].[none:ORDER_DATE:qk]' first-period='-2' include-future='false' last-period='0' period-type='year' />
+        </view>
+        <panes>
+          <pane id='1' selection-relaxation-option='selection-relaxation-allow'><mark class='Line' /></pane>
+          <pane id='2' selection-relaxation-option='selection-relaxation-allow'><mark class='Bar' /></pane>
+        </panes>
+        <rows>([federated.cr01].[sum:SALES:qk] + [federated.cr01].[sum:PROFIT:qk])</rows>
+        <cols>[federated.cr01].[tmn:ORDER_DATE:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Running Sales'>
+      <table>
+        <view>
+          <datasources><datasource caption='Retail' name='federated.cr01' /></datasources>
+          <datasource-dependencies datasource='federated.cr01'>
+            <column-instance column='[Calculation_501]' derivation='User' name='[usr:Calculation_501:qk]' pivot='key' type='quantitative'>
+              <table-calc ordering-field='[federated.cr01].[tmn:ORDER_DATE:qk]' ordering-type='Field' />
+            </column-instance>
+          </datasource-dependencies>
+        </view>
+        <panes><pane><mark class='Line' /><encodings><color column='[federated.cr01].[none:REGION:nk]' /></encodings></pane></panes>
+        <rows>[federated.cr01].[usr:Calculation_501:qk]</rows>
+        <cols>[federated.cr01].[tmn:ORDER_DATE:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Top Subcategories'>
+      <table>
+        <view>
+          <datasources><datasource caption='Retail' name='federated.cr01' /></datasources>
+          <filter class='categorical' column='[federated.cr01].[none:SUBCATEGORY:nk]'>
+            <groupfilter count='[Parameters].[Parameter 4]' direction='DESC' end='top' expression='SUM([SALES])' function='end' user:ui-marker='top' />
+          </filter>
+          <filter class='quantitative' column='[federated.cr01].[sum:SALES:qk]' included-values='in-range'>
+            <min>1000</min>
+          </filter>
+        </view>
+        <sort class='computed' column='[federated.cr01].[none:SUBCATEGORY:nk]' direction='DESC' using='[federated.cr01].[sum:SALES:qk]' />
+        <panes><pane><mark class='Bar' /><encodings><color column='[federated.cr01].[usr:Calculation_301:qk]' /></encodings></pane></panes>
+        <rows>[federated.cr01].[none:SUBCATEGORY:nk]</rows>
+        <cols>[federated.cr01].[sum:SALES:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Segment Share'>
+      <table>
+        <view><datasources><datasource caption='Retail' name='federated.cr01' /></datasources></view>
+        <panes><pane><mark class='Pie' />
+          <encodings>
+            <color column='[federated.cr01].[none:SEGMENT:nk]' />
+            <wedge-size column='[federated.cr01].[usr:Calculation_306:qk]' />
+          </encodings>
+        </pane></panes>
+        <rows />
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name='Discount vs Profit'>
+      <table>
+        <view>
+          <datasources><datasource caption='Retail' name='federated.cr01' /></datasources>
+          <filter class='categorical' column='[federated.cr01].[none:Calculation_203:nk]'>
+            <groupfilter function='member' level='[none:Calculation_203:nk]' member='true' />
+          </filter>
+        </view>
+        <panes><pane><mark class='Circle' />
+          <encodings>
+            <lod column='[federated.cr01].[none:CUSTOMER_ID:ok]' />
+            <size column='[federated.cr01].[sum:QUANTITY:qk]' />
+            <color column='[federated.cr01].[none:SEGMENT:nk]' />
+          </encodings>
+        </pane></panes>
+        <rows>[federated.cr01].[sum:PROFIT:qk]</rows>
+        <cols>[federated.cr01].[avg:DISCOUNT:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Sales Heatmap'>
+      <table>
+        <view><datasources><datasource caption='Retail' name='federated.cr01' /></datasources></view>
+        <panes><pane><mark class='Square' />
+          <encodings>
+            <color column='[federated.cr01].[sum:SALES:qk]' />
+            <text column='[federated.cr01].[sum:SALES:qk]' />
+          </encodings>
+        </pane></panes>
+        <rows>[federated.cr01].[none:SUBCATEGORY:nk]</rows>
+        <cols>[federated.cr01].[none:REGION:nk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Category Treemap'>
+      <table>
+        <view><datasources><datasource caption='Retail' name='federated.cr01' /></datasources></view>
+        <panes><pane><mark class='Square' />
+          <encodings>
+            <size column='[federated.cr01].[sum:SALES:qk]' />
+            <color column='[federated.cr01].[usr:Calculation_301:qk]' />
+            <lod column='[federated.cr01].[none:CATEGORY:nk]' />
+            <lod column='[federated.cr01].[none:SUBCATEGORY:nk]' />
+            <text column='[federated.cr01].[none:SUBCATEGORY:nk]' />
+          </encodings>
+        </pane></panes>
+        <rows />
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name='State Map'>
+      <table>
+        <view><datasources><datasource caption='Retail' name='federated.cr01' /></datasources></view>
+        <panes><pane><mark class='Multipolygon' />
+          <encodings>
+            <geometry column='[federated.cr01].[none:STATE:nk]' />
+            <color column='[federated.cr01].[sum:PROFIT:qk]' />
+          </encodings>
+        </pane></panes>
+        <rows>[federated.cr01].[none:Latitude (generated):qk]</rows>
+        <cols>[federated.cr01].[none:Longitude (generated):qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Sales Histogram'>
+      <table>
+        <view><datasources><datasource caption='Retail' name='federated.cr01' /></datasources></view>
+        <panes><pane><mark class='Bar' /></pane></panes>
+        <rows>[federated.cr01].[cnt:ORDER_ID:qk]</rows>
+        <cols>[federated.cr01].[none:Sales (bin):qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='KPI Tiles'>
+      <table>
+        <view>
+          <datasources><datasource caption='Retail' name='federated.cr01' /></datasources>
+          <filter class='categorical' column='[federated.cr01].[:Measure Names]'>
+            <groupfilter function='union'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.cr01].[sum:SALES:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.cr01].[sum:PROFIT:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.cr01].[usr:Calculation_301:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.cr01].[usr:Calculation_303:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.cr01].[usr:Calculation_304:qk]&quot;' />
+            </groupfilter>
+          </filter>
+        </view>
+        <panes><pane><mark class='Text' />
+          <encodings><text column='[federated.cr01].[Multiple Values]' /></encodings>
+        </pane></panes>
+        <rows />
+        <cols>[federated.cr01].[:Measure Names]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Customer Table'>
+      <table>
+        <view>
+          <datasources><datasource caption='Retail' name='federated.cr01' /></datasources>
+          <filter class='quantitative' column='[federated.cr01].[sum:SALES:qk]' included-values='in-range'>
+            <min>500</min>
+            <max>250000</max>
+          </filter>
+          <filter class='categorical' column='[federated.cr01].[none:Calculation_406:nk]'>
+            <groupfilter function='member' level='[none:Calculation_406:nk]' member='&quot;Loyal&quot;' />
+          </filter>
+        </view>
+        <panes><pane><mark class='Text' />
+          <encodings>
+            <text column='[federated.cr01].[sum:SALES:qk]' />
+            <text column='[federated.cr01].[usr:Calculation_401:qk]' />
+            <text column='[federated.cr01].[usr:Calculation_309:qk]' />
+          </encodings>
+        </pane></panes>
+        <rows>([federated.cr01].[none:CUSTOMER_NAME:nk] / [federated.cr01].[none:Calculation_206:nk] / [federated.cr01].[none:Region (group):nk])</rows>
+        <cols>[federated.cr01].[yr:ORDER_DATE:ok]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Weekly WoW'>
+      <table>
+        <view>
+          <datasources><datasource caption='Retail' name='federated.cr01' /></datasources>
+          <datasource-dependencies datasource='federated.cr01'>
+            <column-instance column='[Calculation_507]' derivation='User' name='[usr:Calculation_507:qk]' pivot='key' type='quantitative'>
+              <table-calc ordering-field='[federated.cr01].[twk:ORDER_DATE:qk]' ordering-type='Field' />
+            </column-instance>
+            <column-instance column='[Calculation_503]' derivation='User' name='[usr:Calculation_503:qk]' pivot='key' type='quantitative'>
+              <table-calc ordering-field='[federated.cr01].[none:REGION:nk]' ordering-type='Field' />
+            </column-instance>
+          </datasource-dependencies>
+        </view>
+        <panes><pane><mark class='Text' />
+          <encodings>
+            <text column='[federated.cr01].[usr:Calculation_507:qk]' />
+            <text column='[federated.cr01].[usr:Calculation_503:qk]' />
+            <text column='[federated.cr01].[usr:Calculation_505:qk]' />
+          </encodings>
+        </pane></panes>
+        <rows>[federated.cr01].[none:REGION:nk]</rows>
+        <cols>[federated.cr01].[twk:ORDER_DATE:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Target vs Actual'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Retail' name='federated.cr01' />
+            <datasource caption='Targets' name='federated.tg01' />
+          </datasources>
+        </view>
+        <panes><pane><mark class='Bar' /></pane></panes>
+        <rows>([federated.cr01].[sum:SALES:qk] / [federated.tg01].[sum:TARGET_SALES:qk])</rows>
+        <cols>[federated.cr01].[none:REGION:nk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Price Band Mix'>
+      <table>
+        <view><datasources><datasource caption='Retail' name='federated.cr01' /></datasources></view>
+        <panes><pane><mark class='Bar' /><encodings><color column='[federated.cr01].[none:Calculation_204:nk]' /></encodings></pane></panes>
+        <rows>[federated.cr01].[sum:QUANTITY:qk]</rows>
+        <cols>([federated.cr01].[none:Region (group):nk] / [federated.cr01].[none:Calculation_205:nk])</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Ship Fiscal Year'>
+      <table>
+        <view><datasources><datasource caption='Retail' name='federated.cr01' /></datasources></view>
+        <panes><pane><mark class='Area' /></pane></panes>
+        <rows>[federated.cr01].[sum:Calculation_207:qk]</rows>
+        <cols>([federated.cr01].[none:FISCAL_YEAR (DATES1):ok] / [federated.cr01].[none:FISCAL_QUARTER:nk])</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Scratch Gaps'>
+      <table>
+        <view><datasources><datasource caption='Retail' name='federated.cr01' /></datasources></view>
+        <panes><pane><mark class='Text' /><encodings><text column='[federated.cr01].[usr:Calculation_601:qk]' /><text column='[federated.cr01].[usr:Calculation_602:qk]' /></encodings></pane></panes>
+        <rows>[federated.cr01].[none:Calculation_603:nk]</rows>
+        <cols />
+      </table>
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='Executive Overview'>
+      <size maxheight='900' maxwidth='1400' minheight='900' minwidth='1400' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='100000' id='2' param='vert' type-v2='layout-flow' w='100000' x='0' y='0'>
+            <zone h='7000' id='3' type-v2='text' w='100000' x='0' y='0'>
+              <formatted-text><run bold='true' fontsize='18'>Executive Overview</run><run> — sales, profit and customers</run></formatted-text>
+            </zone>
+            <zone h='8000' id='4' param='horz' type-v2='layout-flow' w='100000' x='0' y='7000'>
+              <zone h='8000' id='5' mode='dropdown' name='Sales by Region' param='[federated.cr01].[none:REGION:nk]' type-v2='filter' w='20000' x='0' y='7000' />
+              <zone h='8000' id='6' mode='checkdropdown' name='Sales by Region' param='[federated.cr01].[none:CATEGORY:nk]' type-v2='filter' w='20000' x='20000' y='7000' />
+              <zone h='8000' id='7' mode='slider' name='Top Subcategories' param='[federated.cr01].[sum:SALES:qk]' type-v2='filter' w='20000' x='40000' y='7000' />
+              <zone h='8000' id='8' mode='compact' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='20000' x='60000' y='7000' />
+              <zone h='8000' id='9' mode='slider' param='[Parameters].[Parameter 2]' type-v2='paramctrl' w='20000' x='80000' y='7000' />
+            </zone>
+            <zone h='12000' id='10' name='KPI Tiles' w='100000' x='0' y='15000' />
+            <zone h='37000' id='11' param='horz' type-v2='layout-flow' w='100000' x='0' y='27000'>
+              <zone h='37000' id='12' name='Sales by Region' w='34000' x='0' y='27000' />
+              <zone h='37000' id='13' name='Monthly Sales and Profit' w='33000' x='34000' y='27000' />
+              <zone h='37000' id='14' name='Segment Share' w='33000' x='67000' y='27000' />
+            </zone>
+            <zone h='36000' id='15' param='horz' type-v2='layout-flow' w='100000' x='0' y='64000'>
+              <zone h='36000' id='16' name='Top Subcategories' w='30000' x='0' y='64000' />
+              <zone h='36000' id='17' name='Sales Heatmap' w='30000' x='30000' y='64000' />
+              <zone h='36000' id='18' name='Category Treemap' w='30000' x='60000' y='64000' />
+              <zone h='36000' id='19' name='Sales by Region' pane-specification-id='0' param='[federated.cr01].[none:CATEGORY:nk]' type-v2='color' w='10000' x='90000' y='64000' />
+            </zone>
+          </zone>
+        </zone>
+        <zone h='8000' id='20' is-floating='true' type-v2='web' w='10000' x='88000' y='1000'>
+          <web-url>https://example.invalid/logo.png</web-url>
+        </zone>
+      </zones>
+    </dashboard>
+    <dashboard name='Customer Detail'>
+      <size maxheight='1000' maxwidth='1400' minheight='1000' minwidth='1400' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='50000' id='2' name='State Map' w='50000' x='0' y='0' />
+          <zone h='50000' id='3' name='Discount vs Profit' w='50000' x='50000' y='0' />
+          <zone h='50000' id='4' name='Customer Table' w='60000' x='0' y='50000' />
+          <zone h='25000' id='5' name='Weekly WoW' w='40000' x='60000' y='50000' />
+          <zone h='25000' id='6' name='Target vs Actual' w='40000' x='60000' y='75000' />
+        </zone>
+      </zones>
+    </dashboard>
+    <dashboard name='Retail Story' type='storyboard'>
+      <size maxheight='800' maxwidth='1200' minheight='800' minwidth='1200' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='100000' id='2' type-v2='flipboard' w='100000' x='0' y='0'>
+            <flipboard active-id='1'>
+              <story-points>
+                <story-point captured-sheet='Executive Overview' id='1' />
+                <story-point captured-sheet='Customer Detail' id='2' />
+              </story-points>
+            </flipboard>
+          </zone>
+        </zone>
+      </zones>
+    </dashboard>
+  </dashboards>
+  <actions>
+    <action caption='Filter on Region' name='[Action1]'>
+      <activation auto-clear='true' type='on-select' />
+      <source dashboard='Executive Overview' type='sheet' worksheet='Sales by Region' />
+      <command command='tsc:filter'>
+        <param name='target' value='Customer Detail' />
+        <param name='exclude' value='false' />
+      </command>
+    </action>
+  </actions>
+  <windows>
+    <window class='worksheet' hidden='true' name='Scratch Gaps' />
+    <window class='worksheet' hidden='true' name='Sales Histogram' />
+  </windows>
+</workbook>

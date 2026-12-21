@@ -1,0 +1,123 @@
+<header class="topbar"><div class="crumbs">Workspace / <span class="here">Projects</span></div></header>
+
+<div class="page">
+  <div class="intro">
+    <div class="stack" style="gap: 6px; flex: 1 1 420px">
+      <h1 class="page-title">Projects</h1>
+      <p class="page-lede">Groups of reports migrated together, with shared defaults for how they run and where they publish.</p>
+    </div>
+    <button type="button" class="btn btn--lg btn--primary" (click)="openNew()"><pt-icon icon="plus" [stroke]="2.25" />New project</button>
+  </div>
+
+  <section class="card" aria-label="Find a project">
+    <div class="toolbar" style="border-bottom: 0">
+      <label class="searchbox">
+        <span class="sr-only">Search projects and reports</span>
+        <pt-icon icon="search" />
+        <input type="search" placeholder="Search projects and reports" [value]="query()" (input)="query.set($any($event.target).value)" />
+      </label>
+      <div role="group" aria-label="Filter projects" class="chips">
+        @for (f of filters(); track f.id) {
+          <button type="button" class="chip" [attr.aria-pressed]="filter() === f.id" (click)="filter.set(f.id)">{{ f.label }} {{ f.n }}</button>
+        }
+      </div>
+      <label class="sort">
+        <span class="muted">Sort by</span>
+        <select [value]="sort()" (change)="sort.set($any($event.target).value)">
+          <option value="activity">Last activity</option>
+          <option value="name">Name</option>
+          <option value="progress">Most migrated</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <div class="grid" aria-live="polite">
+    @for (p of list(); track p.id) {
+      <a class="card proj" [routerLink]="['/projects', p.id]">
+        <div class="proj__top">
+          <div class="stack" style="flex: 1; min-width: 0; gap: 2px">
+            <span class="proj__name">{{ p.name }}</span>
+            <span class="mono muted" style="font-size: 11px">{{ p.id }}</span>
+          </div>
+          <span class="pill" [class]="'pill tone-' + p.tone">{{ p.status }}</span>
+        </div>
+        @if (p.description) { <span class="proj__desc">{{ p.description }}</span> }
+        <span class="fs-12" style="color: var(--grey-800)">{{ p.routes }}</span>
+        <div class="stack" style="gap: 6px">
+          <div class="meter" role="img" [attr.aria-label]="p.meterLabel">
+            <div class="meter__ok" [style.flex-grow]="p.ok"></div>
+            <div class="meter__not" [style.flex-grow]="p.not"></div>
+            <div [style.flex-grow]="p.todo || (p.ok + p.not ? 0 : 1)"></div>
+          </div>
+          <span class="fs-12 muted">{{ p.meterLabel }}</span>
+        </div>
+        <div class="proj__stats fs-12">
+          <span class="stack"><span>{{ p.published }}/{{ p.reports.length }}</span><span class="muted">Reports published</span></span>
+          <span class="stack"><span>{{ p.openChanges || '—' }}</span><span class="muted">Changes open</span></span>
+          <span class="stack"><span>{{ p.tests }}</span><span class="muted">Tests passing</span></span>
+        </div>
+      </a>
+    } @empty {
+      <p class="fs-13 muted">No projects match.</p>
+    }
+  </div>
+</div>
+
+<p-dialog [visible]="open()" (visibleChange)="open.set($event)" [modal]="true" header="New project" [style]="{ width: '680px' }"
+  [breakpoints]="{ '640px': '94vw' }" [draggable]="false" [dismissableMask]="true">
+  @if (open()) {
+  <form class="form" (ngSubmit)="create()" novalidate>
+    <div class="field">
+      <label for="np-name">Name</label>
+      <input pInputText id="np-name" name="name" [(ngModel)]="draft.name" autocomplete="off"
+        [attr.aria-invalid]="!!errors()['name']" [attr.aria-describedby]="errors()['name'] ? 'npe-name' : null" />
+      @if (errors()['name']) { <span class="err" id="npe-name">{{ errors()['name'] }}</span> }
+    </div>
+    <div class="field">
+      <label for="np-desc">Description <span class="muted" style="font-weight: 400">(optional)</span></label>
+      <textarea pTextarea id="np-desc" name="desc" rows="2" [(ngModel)]="draft.description"></textarea>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label for="np-mode">How migrations run</label>
+        <p-select inputId="np-mode" name="mode" [options]="runModes" [(ngModel)]="draft.runMode" />
+      </div>
+      <div class="field">
+        <label for="np-target">Publish to</label>
+        <p-select inputId="np-target" name="target" [options]="targets()" [(ngModel)]="draft.target" />
+      </div>
+    </div>
+    <span class="hint">These are defaults for new migrations in the project; each migration can change them.</span>
+
+    <fieldset class="reports">
+      <legend class="label">Reports to migrate <span class="muted" style="font-weight: 400">(optional)</span></legend>
+      <div class="row2">
+        <div class="field">
+          <label for="np-from">From</label>
+          <p-select inputId="np-from" name="from" [options]="sourceOptions" optionLabel="label" optionValue="value" [ngModel]="srcTool()" (ngModelChange)="setSource($event)" />
+        </div>
+        <div class="field">
+          <label for="np-to">To</label>
+          <p-select inputId="np-to" name="to" [options]="targetOptions()" optionLabel="label" optionValue="value" [ngModel]="tgtTool()" (ngModelChange)="tgtTool.set($event)" />
+        </div>
+      </div>
+      <div class="field">
+        <label for="np-conn">Source connection</label>
+        <p-select inputId="np-conn" name="conn" [options]="connOptions()" optionLabel="label" optionValue="value" [ngModel]="connId()" (ngModelChange)="connId.set($event)"
+          [placeholder]="'No ' + toolName(srcTool()) + ' connection yet'" />
+        @if (!connOptions().length) { <span class="hint">Add one on the Connections page, then come back.</span> }
+      </div>
+      @if (connId()) {
+        <pt-report-picker [connectionId]="connId()" [connectionName]="connName()" [(selected)]="picked" />
+        <label class="start-now"><input type="checkbox" name="startNow" [(ngModel)]="startNow" /> Start them now (otherwise they wait in the project, ready to start)</label>
+      }
+    </fieldset>
+
+    <div class="form__actions">
+      <button type="button" class="btn btn--md" (click)="open.set(false)">Cancel</button>
+      <button type="submit" class="btn btn--md btn--primary" [disabled]="creating()">{{ creating() ? 'Creating…' : picked().length ? 'Create project with ' + picked().length + ' report' + (picked().length === 1 ? '' : 's') : 'Create project' }}</button>
+    </div>
+  </form>
+}
+</p-dialog>

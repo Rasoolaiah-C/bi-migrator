@@ -1,0 +1,50 @@
+{
+  "skill": "read-thoughtspot",
+  "file_count": 37,
+  "copied_from": {
+    "plugins/thoughtspot-to-powerbi/skills/thoughtspot-to-powerbi": [
+      "samples/complex-retail/complex_retail_liveboard.tml",
+      "samples/complex-retail/complex_retail_model.tml",
+      "samples/e2e-sales/data.json",
+      "samples/e2e-sales/liveboard.tml",
+      "samples/e2e-sales/model.tml",
+      "samples/e2e-sales/sources.json",
+      "samples/e2e-sales/tables.tml",
+      "samples/retail-analytics-liveboard.tml",
+      "samples/retail-analytics-model.tml",
+      "scripts/lib/ts-api.mjs"
+    ],
+    "plugins/thoughtspot-to-sigma/skills/thoughtspot-assessment": [
+      "assessment/PRIVACY.md",
+      "assessment/README.md",
+      "assessment/SKILL.md",
+      "assessment/refs/environment.md",
+      "assessment/refs/output-shapes.md",
+      "assessment/refs/readout-template.md",
+      "assessment/refs/token-model.json",
+      "assessment/scripts/bootstrap.ps1",
+      "assessment/scripts/bootstrap.sh",
+      "assessment/scripts/browser-login.sh",
+      "assessment/scripts/doctor.ps1",
+      "assessment/scripts/doctor.sh",
+      "assessment/scripts/dup-dashboards.py",
+      "assessment/scripts/get-token.sh",
+      "assessment/scripts/get_token.py",
+      "assessment/scripts/lib/browser-login-platform.sh",
+      "assessment/scripts/refresh-token.sh",
+      "assessment/scripts/render-readout-html.rb",
+      "assessment/scripts/render_html.py",
+      "assessment/scripts/scan.py",
+      "assessment/scripts/ts_lib.py"
+    ],
+    "plugins/thoughtspot-to-sigma/skills/thoughtspot-to-sigma": [
+      "samples/complex-retail-liveboard.tml",
+      "samples/complex-retail-model.tml",
+      "scripts/thoughtspot-render-source.py",
+      "scripts/ts_discover.py",
+      "scripts/ts_lib.py",
+      "scripts/ts_screenshot.py"
+    ]
+  },
+  "skipped_variants": {}
+}

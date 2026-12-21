@@ -1,0 +1,20 @@
+{
+  "id": 202,
+  "definition": {
+    "title": "Revenue by Price Band",
+    "charts": { "main": { "chartType": "badge_donut" } },
+    "subscriptions": {
+      "main": {
+        "columns": [
+          { "column": "Price Band", "mapping": "ITEM" },
+          { "column": "Net Revenue", "mapping": "VALUE" }
+        ],
+        "groupBy": [{ "column": "Price Band" }],
+        "filters": []
+      }
+    },
+    "formulas": [
+      { "name": "Price Band", "formula": "IF(IFNULL(`discount`, 0) > 0.1, 'Discounted', 'Full price') -- band by discount" }
+    ]
+  }
+}

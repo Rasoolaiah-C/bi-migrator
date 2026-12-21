@@ -1,0 +1,16 @@
+{
+ "schema_version": 1,
+ "database": "SHOP",
+ "schema": "PUBLIC",
+ "tables": {
+  "table:orders": {
+   "table": "ORDERS"
+  },
+  "table:stores": {
+   "table": "STORES"
+  },
+  "table:tags": {
+   "sql": "SELECT region AS \"REGION\", tag AS \"TAG\" FROM public.region_tags"
+  }
+ }
+}

@@ -1,0 +1,14 @@
+schema: main
+table_name: users
+dimensions:
+  id:
+    primary_key: true
+    sql: '"ID"'
+  region:
+    sql: '"REGION"'
+  segment:
+    sql: COALESCE("SEGMENT", 'Unknown')
+measures:
+  user_count:
+    aggregate_type: count
+    label: User Count

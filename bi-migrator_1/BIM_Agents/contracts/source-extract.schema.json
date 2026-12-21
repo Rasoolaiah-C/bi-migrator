@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "source-extract.schema.json",
+  "title": "Source extract (Read -> BI Summarizer)",
+  "type": "object",
+  "required": ["extract_version", "source", "connections", "tables", "relationships", "calculations", "unsupported"],
+  "properties": {
+    "extract_version": { "const": "1.0" },
+    "source": {
+      "type": "object",
+      "required": ["tool", "object_type", "object_name", "extracted_at"],
+      "properties": {
+        "tool": { "enum": ["tableau", "powerbi", "qlik", "thoughtspot", "quicksight", "looker", "cognos", "microstrategy", "sisense", "gooddata", "domo", "hex", "mode", "metabase", "streamlit", "spotfire", "omni"] },
+        "object_type": { "type": "string" },
+        "object_id": { "type": "string" },
+        "object_name": { "type": "string" },
+        "server": { "type": "string" },
+        "extracted_at": { "type": "string", "format": "date-time" },
+        "reader": { "type": "string" }
+      }
+    },
+    "connections": {
+      "type": "array",
+      "items": { "type": "object", "required": ["id", "type"], "properties": {
+        "id": { "type": "string" }, "type": { "type": "string" }, "database": { "type": "string" },
+        "schema": { "type": "string" }, "note": { "type": "string" } } }
+    },
+    "tables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "columns"],
+        "properties": {
+          "id": { "type": "string" }, "name": { "type": "string" }, "connection": { "type": "string" },
+          "physical": { "type": "object", "properties": {
+            "database": { "type": "string" }, "schema": { "type": "string" }, "table": { "type": "string" }, "sql": { "type": "string" } } },
+          "columns": { "type": "array", "items": { "type": "object", "required": ["name"], "properties": {
+            "name": { "type": "string" }, "source_name": { "type": "string" }, "type": { "type": "string" },
+            "hidden": { "type": "boolean" }, "format": { "type": "string" }, "description": { "type": "string" } } } }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": { "type": "object", "required": ["from", "to"], "properties": {
+        "from": { "oneOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }] },
+        "to": { "oneOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }] },
+        "cardinality": { "type": "string" }, "join_type": { "type": "string" }, "active": { "type": "boolean" }, "native": {} } }
+    },
+    "calculations": {
+      "type": "array",
+      "items": { "type": "object", "required": ["id", "name", "kind", "expression", "language"], "properties": {
+        "id": { "type": "string" }, "name": { "type": "string" }, "table": { "type": "string" },
+        "kind": { "enum": ["measure", "row", "table", "group", "bin", "set", "alias", "other"] },
+        "expression": { "type": "string" }, "language": { "type": "string" }, "format": { "type": "string" },
+        "folder": { "type": "string" }, "description": { "type": "string" },
+        "depends_on": { "type": "array", "items": { "type": "string" } } } }
+    },
+    "parameters": { "type": "array", "items": { "type": "object", "required": ["id", "name"] } },
+    "filters": { "type": "array", "items": { "type": "object", "required": ["id", "scope"], "properties": {
+      "scope": { "enum": ["datasource", "global", "page", "visual"] } } } },
+    "pages": {
+      "type": "array",
+      "items": { "type": "object", "required": ["id", "name", "visuals"], "properties": {
+        "visuals": { "type": "array", "items": { "type": "object", "required": ["id", "native_type"], "properties": {
+          "id": { "type": "string" }, "title": { "type": "string" }, "native_type": { "type": "string" },
+          "bindings": { "type": "object" }, "filters": { "type": "array" }, "sort": {}, "format": {},
+          "position": { "type": "object", "properties": {
+            "x": { "type": "number" }, "y": { "type": "number" }, "w": { "type": "number" }, "h": { "type": "number" }, "units": { "type": "string" } } },
+          "native": {} } } } } }
+    },
+    "interactions": { "type": "array" },
+    "security": { "type": "array" },
+    "theme": { "type": "object" },
+    "data_samples": { "type": "object", "additionalProperties": { "type": "string" } },
+    "unsupported": { "type": "array", "items": { "type": "object", "required": ["item", "reason"] } },
+    "notes": { "type": "string" }
+  }
+}

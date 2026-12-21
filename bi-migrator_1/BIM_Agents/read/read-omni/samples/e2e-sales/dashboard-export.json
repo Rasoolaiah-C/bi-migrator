@@ -1,0 +1,21 @@
+{
+  "document": { "name": "E2E Sales", "identifier": "e2e" },
+  "dashboard": {
+    "queryPresentations": [
+      { "id": "1", "name": "Total", "query": { "table": "orders", "fields": ["orders.total_amount"], "filters": {} }, "visConfig": { "chartType": "kpi" } },
+      { "id": "2", "name": "By Region", "query": { "table": "orders", "fields": ["users.region", "orders.total_amount", "orders.count"], "filters": {} }, "visConfig": { "chartType": "column" } },
+      { "id": "3", "name": "Channels", "query": { "table": "orders", "fields": ["orders.channel", "orders.unique_users", "orders.per_order", "orders.completed", "orders.units"], "filters": { "orders.status": { "not": "cancelled" } } }, "visConfig": { "chartType": "table" } },
+      { "id": "4", "name": "Monthly", "query": { "table": "orders", "fields": ["orders.created_at[month]", "orders.total_amount", "orders.avg_amount"], "filters": {} }, "visConfig": { "chartType": "line" } },
+      { "id": "5", "name": "Segments", "query": { "table": "orders", "fields": ["users.segment", "users.user_count", "orders.count"], "filters": {} }, "visConfig": { "chartType": "table" } },
+      { "id": "6", "name": "Big x Status", "query": { "table": "orders", "fields": ["orders.is_big", "orders.status", "orders.total_amount"], "pivots": ["orders.status"], "filters": { "orders.amount": { "greater_than_or_equal_to": 10 } } }, "visConfig": { "chartType": "table" } }
+    ],
+    "metadata": {
+      "layouts": { "lg": [
+        { "i": "1", "x": 0, "y": 0, "w": 6, "h": 4 }, { "i": "2", "x": 6, "y": 0, "w": 18, "h": 8 },
+        { "i": "3", "x": 0, "y": 8, "w": 12, "h": 8 }, { "i": "4", "x": 12, "y": 8, "w": 12, "h": 8 },
+        { "i": "5", "x": 0, "y": 16, "w": 12, "h": 8 }, { "i": "6", "x": 12, "y": 16, "w": 12, "h": 8 } ] },
+      "tileFilterMap": { "1": { "region": "users.region" }, "3": { "region": "users.region" } }
+    }
+  },
+  "filterConfig": { "region": { "type": "string", "label": "Region", "field": "users.region" } }
+}

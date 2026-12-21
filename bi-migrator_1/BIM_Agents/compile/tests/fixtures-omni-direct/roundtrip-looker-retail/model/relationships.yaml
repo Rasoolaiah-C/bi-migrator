@@ -1,0 +1,30 @@
+- join_from_view: order_fact
+  join_to_view: customer_dim
+  join_type: always_left
+  on_sql: '${order_fact.customer_key} = ${customer_dim.customer_key}'
+  relationship_type: many_to_one
+- join_from_view: order_fact
+  join_to_view: product_dim
+  join_type: always_left
+  on_sql: '${order_fact.product_key} = ${product_dim.product_key}'
+  relationship_type: many_to_one
+- join_from_view: order_fact
+  join_to_view: order_date
+  join_type: always_left
+  on_sql: '${order_fact.order_date_key} = ${order_date.date_key}'
+  relationship_type: many_to_one
+- join_from_view: order_fact
+  join_to_view: ship_date
+  join_type: always_left
+  on_sql: '${order_fact.ship_date_key} = ${ship_date.date_key}'
+  relationship_type: many_to_one
+- join_from_view: returns
+  join_to_view: order_fact
+  join_type: always_left
+  on_sql: '${returns.order_id} = ${order_fact.order_id}'
+  relationship_type: many_to_one
+- join_from_view: order_fact
+  join_to_view: customer_lifetime
+  join_type: always_left
+  on_sql: '${order_fact.customer_key} = ${customer_lifetime.customer_key}'
+  relationship_type: many_to_one

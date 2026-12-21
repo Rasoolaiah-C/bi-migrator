@@ -1,0 +1,2115 @@
+{
+ "$schema": "spotfire-manifest.schema.json",
+ "manifest_type": "spotfire_neutral_manifest",
+ "manifest_version": "1.0",
+ "authority": {
+  "authoritative": true,
+  "api_surface": "Spotfire.Dxp.Application",
+  "dxp_raw_used": false
+ },
+ "export": {
+  "exporter": {
+   "name": "sigma-spotfire-manifest-exporter",
+   "version": "1.0.0"
+  },
+  "generated_at_utc": "2026-10-13T12:00:00Z",
+  "spotfire_version": "14.6.0",
+  "api_version": "14.6.0.0",
+  "execution_context": "analyst",
+  "redaction": {
+   "policy": "connection_secrets_and_sensitive_properties_removed",
+   "script_bodies_included": false,
+   "row_data_included": false
+  },
+  "warnings": []
+ },
+ "source": {
+  "source_id": "dxp:complex-retail",
+  "name": "Complex Retail",
+  "document_id": "dxp-sales",
+  "artifact_hash": {
+   "algorithm": "sha256",
+   "scope": "dxp_file_bytes",
+   "status": "available",
+   "value": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+   "reason": null
+  },
+  "unsupported": [],
+  "export_errors": []
+ },
+ "model": {
+  "tables": [
+   {
+    "source_id": "table:sales",
+    "name": "Sales",
+    "source": {
+     "kind": "imported",
+     "provider": "Snowflake",
+     "server": "warehouse.example",
+     "database": "ANALYTICS"
+    },
+    "columns": [
+     {
+      "source_id": "column:sales.order-id",
+      "name": "Order ID",
+      "data_type": "string",
+      "spotfire_data_type": "String",
+      "external_name": "ORDER_ID",
+      "calculated": false,
+      "expression": null,
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:sales.order-date",
+      "name": "Order Date",
+      "data_type": "datetime",
+      "spotfire_data_type": "DateTime",
+      "external_name": "ORDER_DATE",
+      "calculated": false,
+      "expression": null,
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:sales.ship-date",
+      "name": "Ship Date",
+      "data_type": "datetime",
+      "spotfire_data_type": "DateTime",
+      "external_name": "SHIP_DATE",
+      "calculated": false,
+      "expression": null,
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:sales.customer-id",
+      "name": "Customer ID",
+      "data_type": "string",
+      "spotfire_data_type": "String",
+      "external_name": "CUSTOMER_ID",
+      "calculated": false,
+      "expression": null,
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:sales.product-id",
+      "name": "Product ID",
+      "data_type": "string",
+      "spotfire_data_type": "String",
+      "external_name": "PRODUCT_ID",
+      "calculated": false,
+      "expression": null,
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:sales.region",
+      "name": "Region",
+      "data_type": "string",
+      "spotfire_data_type": "String",
+      "external_name": "REGION",
+      "calculated": false,
+      "expression": null,
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:sales.channel",
+      "name": "Channel",
+      "data_type": "string",
+      "spotfire_data_type": "String",
+      "external_name": "CHANNEL",
+      "calculated": false,
+      "expression": null,
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:sales.status",
+      "name": "Status",
+      "data_type": "string",
+      "spotfire_data_type": "String",
+      "external_name": "STATUS",
+      "calculated": false,
+      "expression": null,
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:sales.revenue",
+      "name": "Revenue",
+      "data_type": "real",
+      "spotfire_data_type": "Real",
+      "external_name": "REVENUE",
+      "calculated": false,
+      "expression": null,
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:sales.cost",
+      "name": "Cost",
+      "data_type": "real",
+      "spotfire_data_type": "Real",
+      "external_name": "COST",
+      "calculated": false,
+      "expression": null,
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:sales.quantity",
+      "name": "Quantity",
+      "data_type": "integer",
+      "spotfire_data_type": "Integer",
+      "external_name": "QUANTITY",
+      "calculated": false,
+      "expression": null,
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:sales.state",
+      "name": "State",
+      "data_type": "string",
+      "spotfire_data_type": "String",
+      "external_name": "STATE",
+      "calculated": false,
+      "expression": null,
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:sales.lat",
+      "name": "Latitude",
+      "data_type": "real",
+      "spotfire_data_type": "Real",
+      "external_name": "LATITUDE",
+      "calculated": false,
+      "expression": null,
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:sales.lon",
+      "name": "Longitude",
+      "data_type": "real",
+      "spotfire_data_type": "Real",
+      "external_name": "LONGITUDE",
+      "calculated": false,
+      "expression": null,
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:sales.profit",
+      "name": "Profit",
+      "data_type": "real",
+      "spotfire_data_type": "Real",
+      "external_name": null,
+      "calculated": true,
+      "expression": "[Revenue] - [Cost]",
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:sales.margin",
+      "name": "Margin %",
+      "data_type": "real",
+      "spotfire_data_type": "Real",
+      "external_name": null,
+      "calculated": true,
+      "expression": "If([Revenue] > 0, ([Revenue] - [Cost]) / [Revenue], 0)",
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:sales.order-year",
+      "name": "Order Year",
+      "data_type": "integer",
+      "spotfire_data_type": "Integer",
+      "external_name": null,
+      "calculated": true,
+      "expression": "Year([Order Date])",
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:sales.order-month",
+      "name": "Order Month",
+      "data_type": "datetime",
+      "spotfire_data_type": "DateTime",
+      "external_name": null,
+      "calculated": true,
+      "expression": "DateTrunc(\"month\", [Order Date])",
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:sales.days-to-ship",
+      "name": "Days To Ship",
+      "data_type": "integer",
+      "spotfire_data_type": "Integer",
+      "external_name": null,
+      "calculated": true,
+      "expression": "DateDiff('day', [Order Date], [Ship Date])",
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:sales.size-band",
+      "name": "Size Band",
+      "data_type": "string",
+      "spotfire_data_type": "String",
+      "external_name": null,
+      "calculated": true,
+      "expression": "case when [Revenue] >= 1000 then \"Large\" when [Revenue] >= 100 then \"Medium\" else \"Small\" end",
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:sales.is-weekend",
+      "name": "Is Weekend",
+      "data_type": "boolean",
+      "spotfire_data_type": "Boolean",
+      "external_name": null,
+      "calculated": true,
+      "expression": "DayOfWeek([Order Date]) >= 6",
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:sales.region-share",
+      "name": "Region Share",
+      "data_type": "real",
+      "spotfire_data_type": "Real",
+      "external_name": null,
+      "calculated": true,
+      "expression": "Sum([Revenue]) OVER ([Region]) / Sum([Revenue]) OVER (All([Axis.Rows]))",
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:sales.rank",
+      "name": "Revenue Rank",
+      "data_type": "integer",
+      "spotfire_data_type": "Integer",
+      "external_name": null,
+      "calculated": true,
+      "expression": "Rank(Sum([Revenue]), \"desc\", [Region])",
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:sales.running",
+      "name": "Running Revenue",
+      "data_type": "real",
+      "spotfire_data_type": "Real",
+      "external_name": null,
+      "calculated": true,
+      "expression": "Sum([Revenue]) OVER (AllPrevious([Axis.X]))",
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:sales.big",
+      "name": "Is Big",
+      "data_type": "boolean",
+      "spotfire_data_type": "Boolean",
+      "external_name": null,
+      "calculated": true,
+      "expression": "[Revenue] >= ${BigThreshold}",
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:sales.label",
+      "name": "Order Label",
+      "data_type": "string",
+      "spotfire_data_type": "String",
+      "external_name": null,
+      "calculated": true,
+      "expression": "Concatenate([Order ID], \" / \", String([Quantity]))",
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:sales.cust-upper",
+      "name": "Customer Upper",
+      "data_type": "string",
+      "spotfire_data_type": "String",
+      "external_name": null,
+      "calculated": true,
+      "expression": "Upper(Trim([Customer ID]))",
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:sales.prev-rev",
+      "name": "Prev Revenue",
+      "data_type": "real",
+      "spotfire_data_type": "Real",
+      "external_name": null,
+      "calculated": true,
+      "expression": "Sum([Revenue]) OVER (Previous([Axis.X]))",
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:sales.edit",
+      "name": "Levenshtein",
+      "data_type": "integer",
+      "spotfire_data_type": "Integer",
+      "external_name": null,
+      "calculated": true,
+      "expression": "EditDistance([Order ID], [Customer ID])",
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     }
+    ],
+    "source_operations": [
+     {
+      "source_id": "source-operation:sales.select",
+      "name": "Select source",
+      "operation_type": "DataSourceOperation",
+      "expression": null,
+      "details": {
+       "provider": "Snowflake"
+      },
+      "unsupported": [],
+      "export_errors": []
+     }
+    ],
+    "unsupported": [],
+    "export_errors": []
+   },
+   {
+    "source_id": "table:customers",
+    "name": "Customers",
+    "source": {
+     "kind": "imported",
+     "provider": "Snowflake",
+     "server": "warehouse.example",
+     "database": "ANALYTICS"
+    },
+    "columns": [
+     {
+      "source_id": "column:customers.customer-id",
+      "name": "Customer ID",
+      "data_type": "string",
+      "spotfire_data_type": "String",
+      "external_name": "CUSTOMER_ID",
+      "calculated": false,
+      "expression": null,
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:customers.name",
+      "name": "Customer Name",
+      "data_type": "string",
+      "spotfire_data_type": "String",
+      "external_name": "CUSTOMER_NAME",
+      "calculated": false,
+      "expression": null,
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:customers.segment",
+      "name": "Segment",
+      "data_type": "string",
+      "spotfire_data_type": "String",
+      "external_name": "SEGMENT",
+      "calculated": false,
+      "expression": null,
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:customers.signup",
+      "name": "Signup Date",
+      "data_type": "date",
+      "spotfire_data_type": "Date",
+      "external_name": "SIGNUP_DATE",
+      "calculated": false,
+      "expression": null,
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:customers.tenure",
+      "name": "Tenure Years",
+      "data_type": "integer",
+      "spotfire_data_type": "Integer",
+      "external_name": null,
+      "calculated": true,
+      "expression": "DateDiff('year', [Signup Date], Today())",
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     }
+    ],
+    "source_operations": [
+     {
+      "source_id": "source-operation:customers.select",
+      "name": "Select source",
+      "operation_type": "DataSourceOperation",
+      "expression": null,
+      "details": {
+       "provider": "Snowflake"
+      },
+      "unsupported": [],
+      "export_errors": []
+     }
+    ],
+    "unsupported": [],
+    "export_errors": []
+   },
+   {
+    "source_id": "table:products",
+    "name": "Products",
+    "source": {
+     "kind": "imported",
+     "provider": "Snowflake",
+     "server": "warehouse.example",
+     "database": "ANALYTICS"
+    },
+    "columns": [
+     {
+      "source_id": "column:products.product-id",
+      "name": "Product ID",
+      "data_type": "string",
+      "spotfire_data_type": "String",
+      "external_name": "PRODUCT_ID",
+      "calculated": false,
+      "expression": null,
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:products.name",
+      "name": "Product Name",
+      "data_type": "string",
+      "spotfire_data_type": "String",
+      "external_name": "PRODUCT_NAME",
+      "calculated": false,
+      "expression": null,
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:products.category",
+      "name": "Category",
+      "data_type": "string",
+      "spotfire_data_type": "String",
+      "external_name": "CATEGORY",
+      "calculated": false,
+      "expression": null,
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:products.price",
+      "name": "List Price",
+      "data_type": "real",
+      "spotfire_data_type": "Real",
+      "external_name": "LIST_PRICE",
+      "calculated": false,
+      "expression": null,
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     }
+    ],
+    "source_operations": [
+     {
+      "source_id": "source-operation:products.select",
+      "name": "Select source",
+      "operation_type": "DataSourceOperation",
+      "expression": null,
+      "details": {
+       "provider": "Snowflake"
+      },
+      "unsupported": [],
+      "export_errors": []
+     }
+    ],
+    "unsupported": [],
+    "export_errors": []
+   },
+   {
+    "source_id": "table:targets",
+    "name": "Targets",
+    "source": {
+     "kind": "imported",
+     "provider": "Snowflake",
+     "server": "warehouse.example",
+     "database": "ANALYTICS"
+    },
+    "columns": [
+     {
+      "source_id": "column:targets.region",
+      "name": "Region",
+      "data_type": "string",
+      "spotfire_data_type": "String",
+      "external_name": "REGION",
+      "calculated": false,
+      "expression": null,
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:targets.year",
+      "name": "Year",
+      "data_type": "integer",
+      "spotfire_data_type": "Integer",
+      "external_name": "YEAR",
+      "calculated": false,
+      "expression": null,
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:targets.target",
+      "name": "Target Revenue",
+      "data_type": "real",
+      "spotfire_data_type": "Real",
+      "external_name": "TARGET_REVENUE",
+      "calculated": false,
+      "expression": null,
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     }
+    ],
+    "source_operations": [
+     {
+      "source_id": "source-operation:targets.select",
+      "name": "Select source",
+      "operation_type": "DataSourceOperation",
+      "expression": null,
+      "details": {
+       "provider": "Snowflake"
+      },
+      "unsupported": [],
+      "export_errors": []
+     }
+    ],
+    "unsupported": [],
+    "export_errors": []
+   },
+   {
+    "source_id": "table:pivoted",
+    "name": "Pivoted Sales",
+    "source": {
+     "kind": "transformed",
+     "provider": "Snowflake",
+     "server": "warehouse.example",
+     "database": "ANALYTICS"
+    },
+    "columns": [
+     {
+      "source_id": "column:pivoted.region",
+      "name": "Region",
+      "data_type": "string",
+      "spotfire_data_type": "String",
+      "external_name": "REGION",
+      "calculated": false,
+      "expression": null,
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:pivoted.rev-2024",
+      "name": "Revenue 2024",
+      "data_type": "real",
+      "spotfire_data_type": "Real",
+      "external_name": "REVENUE_2024",
+      "calculated": false,
+      "expression": null,
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "column:pivoted.rev-2025",
+      "name": "Revenue 2025",
+      "data_type": "real",
+      "spotfire_data_type": "Real",
+      "external_name": "REVENUE_2025",
+      "calculated": false,
+      "expression": null,
+      "properties": {},
+      "unsupported": [],
+      "export_errors": []
+     }
+    ],
+    "source_operations": [
+     {
+      "source_id": "source-operation:pivoted.select",
+      "name": "Select source",
+      "operation_type": "DataSourceOperation",
+      "expression": null,
+      "details": {
+       "provider": "Snowflake"
+      },
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "source-operation:pivoted.pivot",
+      "name": "Pivot",
+      "operation_type": "PivotTransformation",
+      "expression": null,
+      "details": {
+       "identity": [
+        "Region"
+       ],
+       "category": "Order Year",
+       "value": "Sum([Revenue])"
+      },
+      "unsupported": [],
+      "export_errors": []
+     }
+    ],
+    "unsupported": [],
+    "export_errors": []
+   }
+  ],
+  "relations": [
+   {
+    "source_id": "relation:sales-customers",
+    "name": "Sales to Customers",
+    "relation_type": "ManyToOne",
+    "left": {
+     "table_id": "table:sales",
+     "column_ids": [
+      "column:sales.customer-id"
+     ]
+    },
+    "right": {
+     "table_id": "table:customers",
+     "column_ids": [
+      "column:customers.customer-id"
+     ]
+    },
+    "unsupported": [],
+    "export_errors": []
+   },
+   {
+    "source_id": "relation:sales-products",
+    "name": "Sales to Products",
+    "relation_type": "ManyToOne",
+    "left": {
+     "table_id": "table:sales",
+     "column_ids": [
+      "column:sales.product-id"
+     ]
+    },
+    "right": {
+     "table_id": "table:products",
+     "column_ids": [
+      "column:products.product-id"
+     ]
+    },
+    "unsupported": [],
+    "export_errors": []
+   },
+   {
+    "source_id": "relation:sales-targets",
+    "name": "Sales to Targets",
+    "relation_type": "ManyToOne",
+    "left": {
+     "table_id": "table:sales",
+     "column_ids": [
+      "column:sales.region",
+      "column:sales.order-year"
+     ]
+    },
+    "right": {
+     "table_id": "table:targets",
+     "column_ids": [
+      "column:targets.region",
+      "column:targets.year"
+     ]
+    },
+    "unsupported": [],
+    "export_errors": []
+   },
+   {
+    "source_id": "relation:sales-sales",
+    "name": "Sales self",
+    "relation_type": "OneToOne",
+    "left": {
+     "table_id": "table:sales",
+     "column_ids": [
+      "column:sales.order-id"
+     ]
+    },
+    "right": {
+     "table_id": "table:sales",
+     "column_ids": [
+      "column:sales.order-id"
+     ]
+    },
+    "unsupported": [],
+    "export_errors": []
+   }
+  ]
+ },
+ "presentation": {
+  "pages": [
+   {
+    "source_id": "page:overview",
+    "name": "Overview",
+    "description": "Worst case",
+    "visuals": [
+     {
+      "source_id": "visual:kpi-rev",
+      "name": "Revenue",
+      "visual_type": "KPI",
+      "description": null,
+      "data_table_id": "table:sales",
+      "axes": [
+       {
+        "source_id": "axis:kpi-rev.values",
+        "name": "Values",
+        "axis_type": "Values",
+        "expression": "Sum([Revenue])",
+        "columns": [
+         "Revenue"
+        ],
+        "aggregation": "Sum",
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       },
+       {
+        "source_id": "axis:kpi-rev.comparison",
+        "name": "Comparison",
+        "axis_type": "Comparison",
+        "expression": "Sum([Revenue]) OVER (PreviousPeriod([Axis.X]))",
+        "columns": [
+         "Revenue"
+        ],
+        "aggregation": "Sum",
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       }
+      ],
+      "filters": [],
+      "layout": {
+       "status": "available",
+       "unit": "normalized",
+       "x": 0,
+       "y": 0,
+       "width": 0.25,
+       "height": 0.15
+      },
+      "mod_id": null,
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "visual:kpi-margin",
+      "name": "Margin",
+      "visual_type": "KPI",
+      "description": null,
+      "data_table_id": "table:sales",
+      "axes": [
+       {
+        "source_id": "axis:kpi-margin.values",
+        "name": "Values",
+        "axis_type": "Values",
+        "expression": "Sum([Profit]) / Sum([Revenue])",
+        "columns": [
+         "Profit",
+         "Revenue"
+        ],
+        "aggregation": null,
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       }
+      ],
+      "filters": [],
+      "layout": {
+       "status": "available",
+       "unit": "normalized",
+       "x": 0.25,
+       "y": 0,
+       "width": 0.25,
+       "height": 0.15
+      },
+      "mod_id": null,
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "visual:kpi-orders",
+      "name": "Orders",
+      "visual_type": "KPI",
+      "description": null,
+      "data_table_id": "table:sales",
+      "axes": [
+       {
+        "source_id": "axis:kpi-orders.values",
+        "name": "Values",
+        "axis_type": "Values",
+        "expression": "UniqueCount([Order ID])",
+        "columns": [
+         "Order ID"
+        ],
+        "aggregation": "UniqueCount",
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       }
+      ],
+      "filters": [],
+      "layout": {
+       "status": "available",
+       "unit": "normalized",
+       "x": 0.5,
+       "y": 0,
+       "width": 0.25,
+       "height": 0.15
+      },
+      "mod_id": null,
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "visual:kpi-target",
+      "name": "Target attainment",
+      "visual_type": "KPI",
+      "description": null,
+      "data_table_id": "table:sales",
+      "axes": [
+       {
+        "source_id": "axis:kpi-target.values",
+        "name": "Values",
+        "axis_type": "Values",
+        "expression": "Sum([Revenue]) / Sum([Targets].[Target Revenue])",
+        "columns": [
+         "Revenue",
+         "Target Revenue"
+        ],
+        "aggregation": null,
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       }
+      ],
+      "filters": [],
+      "layout": {
+       "status": "available",
+       "unit": "normalized",
+       "x": 0.75,
+       "y": 0,
+       "width": 0.25,
+       "height": 0.15
+      },
+      "mod_id": null,
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "visual:bar-region",
+      "name": "Revenue by Region and Channel",
+      "visual_type": "Bar Chart",
+      "description": null,
+      "data_table_id": "table:sales",
+      "axes": [
+       {
+        "source_id": "axis:bar-region.x",
+        "name": "X",
+        "axis_type": "Category",
+        "expression": "<[Region]>",
+        "columns": [
+         "Region"
+        ],
+        "aggregation": null,
+        "sort": {
+         "direction": "desc",
+         "by": "value"
+        },
+        "unsupported": [],
+        "export_errors": []
+       },
+       {
+        "source_id": "axis:bar-region.y",
+        "name": "Y",
+        "axis_type": "Values",
+        "expression": "Sum([Revenue])",
+        "columns": [
+         "Revenue"
+        ],
+        "aggregation": "Sum",
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       },
+       {
+        "source_id": "axis:bar-region.color",
+        "name": "Color",
+        "axis_type": "Color",
+        "expression": "<[Channel]>",
+        "columns": [
+         "Channel"
+        ],
+        "aggregation": null,
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       }
+      ],
+      "filters": [],
+      "layout": {
+       "status": "available",
+       "unit": "normalized",
+       "x": 0,
+       "y": 0.15,
+       "width": 0.5,
+       "height": 0.3
+      },
+      "mod_id": null,
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "visual:line-month",
+      "name": "Revenue and Margin by Month",
+      "visual_type": "Line Chart",
+      "description": null,
+      "data_table_id": "table:sales",
+      "axes": [
+       {
+        "source_id": "axis:line-month.x",
+        "name": "X",
+        "axis_type": "Category",
+        "expression": "<BinByDateTime([Order Date],\"Year.Month\",1)>",
+        "columns": [
+         "Order Date"
+        ],
+        "aggregation": null,
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       },
+       {
+        "source_id": "axis:line-month.y",
+        "name": "Y",
+        "axis_type": "Values",
+        "expression": "Sum([Revenue]), Sum([Profit]) / Sum([Revenue])",
+        "columns": [
+         "Revenue",
+         "Profit"
+        ],
+        "aggregation": null,
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       },
+       {
+        "source_id": "axis:line-month.color",
+        "name": "Color",
+        "axis_type": "Color",
+        "expression": "<[Axis.Default.Names]>",
+        "columns": [],
+        "aggregation": null,
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       }
+      ],
+      "filters": [],
+      "layout": {
+       "status": "available",
+       "unit": "normalized",
+       "x": 0.5,
+       "y": 0.15,
+       "width": 0.5,
+       "height": 0.3
+      },
+      "mod_id": null,
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "visual:combo",
+      "name": "Revenue vs Target",
+      "visual_type": "Combination Chart",
+      "description": null,
+      "data_table_id": "table:sales",
+      "axes": [
+       {
+        "source_id": "axis:combo.x",
+        "name": "X",
+        "axis_type": "Category",
+        "expression": "<[Region]>",
+        "columns": [
+         "Region"
+        ],
+        "aggregation": null,
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       },
+       {
+        "source_id": "axis:combo.y",
+        "name": "Y",
+        "axis_type": "Values",
+        "expression": "Sum([Revenue]), Sum([Cost])",
+        "columns": [
+         "Revenue",
+         "Cost"
+        ],
+        "aggregation": null,
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       }
+      ],
+      "filters": [],
+      "layout": {
+       "status": "available",
+       "unit": "normalized",
+       "x": 0,
+       "y": 0.45,
+       "width": 0.33,
+       "height": 0.25
+      },
+      "mod_id": null,
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "visual:pie-channel",
+      "name": "Orders by Channel",
+      "visual_type": "Pie Chart",
+      "description": null,
+      "data_table_id": "table:sales",
+      "axes": [
+       {
+        "source_id": "axis:pie-channel.color",
+        "name": "Color",
+        "axis_type": "Color",
+        "expression": "<[Channel]>",
+        "columns": [
+         "Channel"
+        ],
+        "aggregation": null,
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       },
+       {
+        "source_id": "axis:pie-channel.size",
+        "name": "Size",
+        "axis_type": "Values",
+        "expression": "UniqueCount([Order ID])",
+        "columns": [
+         "Order ID"
+        ],
+        "aggregation": "UniqueCount",
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       }
+      ],
+      "filters": [],
+      "layout": {
+       "status": "available",
+       "unit": "normalized",
+       "x": 0.33,
+       "y": 0.45,
+       "width": 0.33,
+       "height": 0.25
+      },
+      "mod_id": null,
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "visual:donut-size",
+      "name": "Revenue by Size Band",
+      "visual_type": "Donut Chart",
+      "description": null,
+      "data_table_id": "table:sales",
+      "axes": [
+       {
+        "source_id": "axis:donut-size.color",
+        "name": "Color",
+        "axis_type": "Color",
+        "expression": "<[Size Band]>",
+        "columns": [
+         "Size Band"
+        ],
+        "aggregation": null,
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       },
+       {
+        "source_id": "axis:donut-size.size",
+        "name": "Size",
+        "axis_type": "Values",
+        "expression": "Sum([Revenue])",
+        "columns": [
+         "Revenue"
+        ],
+        "aggregation": "Sum",
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       }
+      ],
+      "filters": [],
+      "layout": {
+       "status": "available",
+       "unit": "normalized",
+       "x": 0.66,
+       "y": 0.45,
+       "width": 0.34,
+       "height": 0.25
+      },
+      "mod_id": null,
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "visual:area-status",
+      "name": "Orders by Month and Status",
+      "visual_type": "Area Chart",
+      "description": null,
+      "data_table_id": "table:sales",
+      "axes": [
+       {
+        "source_id": "axis:area-status.x",
+        "name": "X",
+        "axis_type": "Category",
+        "expression": "<BinByDateTime([Order Date],\"Year.Month\",1)>",
+        "columns": [
+         "Order Date"
+        ],
+        "aggregation": null,
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       },
+       {
+        "source_id": "axis:area-status.y",
+        "name": "Y",
+        "axis_type": "Values",
+        "expression": "Count()",
+        "columns": [],
+        "aggregation": "Count",
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       },
+       {
+        "source_id": "axis:area-status.color",
+        "name": "Color",
+        "axis_type": "Color",
+        "expression": "<[Status]>",
+        "columns": [
+         "Status"
+        ],
+        "aggregation": null,
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       }
+      ],
+      "filters": [
+       {
+        "source_id": "filter:area-status.status",
+        "name": "Status",
+        "filter_type": "list",
+        "expression": "[Status] <> \"TEST\"",
+        "column": "Status",
+        "table": "table:sales",
+        "selection_mode": "Exclude",
+        "state_summary": {},
+        "values": [
+         "TEST"
+        ],
+        "unsupported": [],
+        "export_errors": []
+       }
+      ],
+      "layout": {
+       "status": "available",
+       "unit": "normalized",
+       "x": 0,
+       "y": 0.7,
+       "width": 0.5,
+       "height": 0.3
+      },
+      "mod_id": null,
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "visual:text-intro",
+      "name": "Intro",
+      "visual_type": "Text Area",
+      "description": null,
+      "data_table_id": null,
+      "axes": [],
+      "filters": [],
+      "layout": {
+       "status": "available",
+       "unit": "normalized",
+       "x": 0.5,
+       "y": 0.7,
+       "width": 0.5,
+       "height": 0.1
+      },
+      "mod_id": null,
+      "unsupported": [],
+      "export_errors": []
+     }
+    ],
+    "filters": [
+     {
+      "source_id": "filter:order-date",
+      "name": "Order Date",
+      "filter_type": "date-range",
+      "expression": null,
+      "column": "Order Date",
+      "table": "table:sales",
+      "selection_mode": "Include",
+      "state_summary": {
+       "from": "2025-01-01",
+       "to": "2025-12-31"
+      },
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "filter:region",
+      "name": "Region",
+      "filter_type": "list",
+      "expression": null,
+      "column": "Region",
+      "table": "table:sales",
+      "selection_mode": "Include",
+      "state_summary": {
+       "includeAllValues": false
+      },
+      "values": [
+       "West",
+       "East"
+      ],
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "filter:revenue-range",
+      "name": "Revenue",
+      "filter_type": "range",
+      "expression": null,
+      "column": "Revenue",
+      "table": "table:sales",
+      "selection_mode": "Include",
+      "state_summary": {
+       "min": 0,
+       "max": 5000
+      },
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "filter:segment",
+      "name": "Segment",
+      "filter_type": "checkbox",
+      "expression": null,
+      "column": "Segment",
+      "table": "table:customers",
+      "selection_mode": "Include",
+      "state_summary": {},
+      "values": [
+       "Consumer",
+       "Corporate"
+      ],
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "filter:search",
+      "name": "Product search",
+      "filter_type": "text",
+      "expression": null,
+      "column": "Product Name",
+      "table": "table:products",
+      "selection_mode": "Include",
+      "state_summary": {
+       "text": "*phone*"
+      },
+      "unsupported": [],
+      "export_errors": []
+     }
+    ],
+    "unsupported": [],
+    "export_errors": []
+   },
+   {
+    "source_id": "page:detail",
+    "name": "Detail",
+    "description": null,
+    "visuals": [
+     {
+      "source_id": "visual:scatter",
+      "name": "Price vs Revenue",
+      "visual_type": "Scatter Plot",
+      "description": null,
+      "data_table_id": "table:sales",
+      "axes": [
+       {
+        "source_id": "axis:scatter.x",
+        "name": "X",
+        "axis_type": "Category",
+        "expression": "Avg([Products].[List Price])",
+        "columns": [
+         "List Price"
+        ],
+        "aggregation": "Avg",
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       },
+       {
+        "source_id": "axis:scatter.y",
+        "name": "Y",
+        "axis_type": "Values",
+        "expression": "Sum([Revenue])",
+        "columns": [
+         "Revenue"
+        ],
+        "aggregation": "Sum",
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       },
+       {
+        "source_id": "axis:scatter.marker-by",
+        "name": "Marker by",
+        "axis_type": "MarkerBy",
+        "expression": "<[Product ID]>",
+        "columns": [
+         "Product ID"
+        ],
+        "aggregation": null,
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       },
+       {
+        "source_id": "axis:scatter.size",
+        "name": "Size",
+        "axis_type": "Size",
+        "expression": "UniqueCount([Order ID])",
+        "columns": [
+         "Order ID"
+        ],
+        "aggregation": "UniqueCount",
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       },
+       {
+        "source_id": "axis:scatter.color",
+        "name": "Color",
+        "axis_type": "Color",
+        "expression": "<[Products].[Category]>",
+        "columns": [
+         "Category"
+        ],
+        "aggregation": null,
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       }
+      ],
+      "filters": [],
+      "layout": {
+       "status": "available",
+       "unit": "normalized",
+       "x": 0,
+       "y": 0,
+       "width": 0.5,
+       "height": 0.3
+      },
+      "mod_id": null,
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "visual:table-top",
+      "name": "Top products",
+      "visual_type": "Table",
+      "description": null,
+      "data_table_id": "table:sales",
+      "axes": [
+       {
+        "source_id": "axis:table-top.columns",
+        "name": "Columns",
+        "axis_type": "Columns",
+        "expression": "[Products].[Product Name], [Products].[Category], [Revenue], [Quantity], [Margin %], [Revenue Rank]",
+        "columns": [
+         "Product Name",
+         "Category",
+         "Revenue",
+         "Quantity",
+         "Margin %",
+         "Revenue Rank"
+        ],
+        "aggregation": null,
+        "sort": {
+         "direction": "desc",
+         "by": "Revenue"
+        },
+        "unsupported": [],
+        "export_errors": []
+       }
+      ],
+      "filters": [],
+      "layout": {
+       "status": "available",
+       "unit": "normalized",
+       "x": 0.5,
+       "y": 0,
+       "width": 0.5,
+       "height": 0.3
+      },
+      "mod_id": null,
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "visual:cross",
+      "name": "Revenue by Region and Quarter",
+      "visual_type": "Cross Table",
+      "description": null,
+      "data_table_id": "table:sales",
+      "axes": [
+       {
+        "source_id": "axis:cross.rows",
+        "name": "Rows",
+        "axis_type": "Rows",
+        "expression": "<[Region] NEST [Products].[Category]>",
+        "columns": [
+         "Region",
+         "Category"
+        ],
+        "aggregation": null,
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       },
+       {
+        "source_id": "axis:cross.columns",
+        "name": "Columns",
+        "axis_type": "Columns",
+        "expression": "<BinByDateTime([Order Date],\"Year.Quarter\",1)>",
+        "columns": [
+         "Order Date"
+        ],
+        "aggregation": null,
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       },
+       {
+        "source_id": "axis:cross.cell-values",
+        "name": "Cell values",
+        "axis_type": "Values",
+        "expression": "Sum([Revenue]), UniqueCount([Order ID])",
+        "columns": [
+         "Revenue",
+         "Order ID"
+        ],
+        "aggregation": null,
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       }
+      ],
+      "filters": [],
+      "layout": {
+       "status": "available",
+       "unit": "normalized",
+       "x": 0,
+       "y": 0.3,
+       "width": 0.5,
+       "height": 0.3
+      },
+      "mod_id": null,
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "visual:map-state",
+      "name": "Revenue by State",
+      "visual_type": "Map Chart",
+      "description": null,
+      "data_table_id": "table:sales",
+      "axes": [
+       {
+        "source_id": "axis:map-state.geography",
+        "name": "Geography",
+        "axis_type": "Geography",
+        "expression": "<[State]>",
+        "columns": [
+         "State"
+        ],
+        "aggregation": null,
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       },
+       {
+        "source_id": "axis:map-state.color",
+        "name": "Color",
+        "axis_type": "Color",
+        "expression": "Sum([Revenue])",
+        "columns": [
+         "Revenue"
+        ],
+        "aggregation": "Sum",
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       }
+      ],
+      "filters": [],
+      "layout": {
+       "status": "available",
+       "unit": "normalized",
+       "x": 0.5,
+       "y": 0.3,
+       "width": 0.25,
+       "height": 0.3
+      },
+      "mod_id": null,
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "visual:map-points",
+      "name": "Store points",
+      "visual_type": "Map Chart",
+      "description": null,
+      "data_table_id": "table:sales",
+      "axes": [
+       {
+        "source_id": "axis:map-points.x",
+        "name": "X",
+        "axis_type": "Longitude",
+        "expression": "[Longitude]",
+        "columns": [
+         "Longitude"
+        ],
+        "aggregation": null,
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       },
+       {
+        "source_id": "axis:map-points.y",
+        "name": "Y",
+        "axis_type": "Latitude",
+        "expression": "[Latitude]",
+        "columns": [
+         "Latitude"
+        ],
+        "aggregation": null,
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       },
+       {
+        "source_id": "axis:map-points.size",
+        "name": "Size",
+        "axis_type": "Size",
+        "expression": "Sum([Revenue])",
+        "columns": [
+         "Revenue"
+        ],
+        "aggregation": "Sum",
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       }
+      ],
+      "filters": [],
+      "layout": {
+       "status": "available",
+       "unit": "normalized",
+       "x": 0.75,
+       "y": 0.3,
+       "width": 0.25,
+       "height": 0.3
+      },
+      "mod_id": null,
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "visual:treemap",
+      "name": "Revenue by Category",
+      "visual_type": "Treemap",
+      "description": null,
+      "data_table_id": "table:sales",
+      "axes": [
+       {
+        "source_id": "axis:treemap.hierarchy",
+        "name": "Hierarchy",
+        "axis_type": "Hierarchy",
+        "expression": "<[Products].[Category] NEST [Products].[Product Name]>",
+        "columns": [
+         "Category",
+         "Product Name"
+        ],
+        "aggregation": null,
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       },
+       {
+        "source_id": "axis:treemap.size",
+        "name": "Size",
+        "axis_type": "Values",
+        "expression": "Sum([Revenue])",
+        "columns": [
+         "Revenue"
+        ],
+        "aggregation": "Sum",
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       }
+      ],
+      "filters": [],
+      "layout": {
+       "status": "available",
+       "unit": "normalized",
+       "x": 0,
+       "y": 0.6,
+       "width": 0.33,
+       "height": 0.2
+      },
+      "mod_id": null,
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "visual:waterfall",
+      "name": "Margin bridge",
+      "visual_type": "Waterfall Chart",
+      "description": null,
+      "data_table_id": "table:sales",
+      "axes": [
+       {
+        "source_id": "axis:waterfall.x",
+        "name": "X",
+        "axis_type": "Category",
+        "expression": "<[Region]>",
+        "columns": [
+         "Region"
+        ],
+        "aggregation": null,
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       },
+       {
+        "source_id": "axis:waterfall.y",
+        "name": "Y",
+        "axis_type": "Values",
+        "expression": "Sum([Profit])",
+        "columns": [
+         "Profit"
+        ],
+        "aggregation": "Sum",
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       }
+      ],
+      "filters": [],
+      "layout": {
+       "status": "available",
+       "unit": "normalized",
+       "x": 0.33,
+       "y": 0.6,
+       "width": 0.33,
+       "height": 0.2
+      },
+      "mod_id": null,
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "visual:box",
+      "name": "Revenue distribution",
+      "visual_type": "Box Plot",
+      "description": null,
+      "data_table_id": "table:sales",
+      "axes": [
+       {
+        "source_id": "axis:box.x",
+        "name": "X",
+        "axis_type": "Category",
+        "expression": "<[Region]>",
+        "columns": [
+         "Region"
+        ],
+        "aggregation": null,
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       },
+       {
+        "source_id": "axis:box.y",
+        "name": "Y",
+        "axis_type": "Values",
+        "expression": "[Revenue]",
+        "columns": [
+         "Revenue"
+        ],
+        "aggregation": null,
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       }
+      ],
+      "filters": [],
+      "layout": {
+       "status": "available",
+       "unit": "normalized",
+       "x": 0.66,
+       "y": 0.6,
+       "width": 0.34,
+       "height": 0.2
+      },
+      "mod_id": null,
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "visual:heat",
+      "name": "Orders heatmap",
+      "visual_type": "Heat Map",
+      "description": null,
+      "data_table_id": "table:sales",
+      "axes": [
+       {
+        "source_id": "axis:heat.x",
+        "name": "X",
+        "axis_type": "Category",
+        "expression": "<[Channel]>",
+        "columns": [
+         "Channel"
+        ],
+        "aggregation": null,
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       },
+       {
+        "source_id": "axis:heat.y",
+        "name": "Y",
+        "axis_type": "Category",
+        "expression": "<[Region]>",
+        "columns": [
+         "Region"
+        ],
+        "aggregation": null,
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       },
+       {
+        "source_id": "axis:heat.color",
+        "name": "Color",
+        "axis_type": "Color",
+        "expression": "Count()",
+        "columns": [],
+        "aggregation": "Count",
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       }
+      ],
+      "filters": [],
+      "layout": {
+       "status": "available",
+       "unit": "normalized",
+       "x": 0,
+       "y": 0.8,
+       "width": 0.5,
+       "height": 0.2
+      },
+      "mod_id": null,
+      "unsupported": [],
+      "export_errors": []
+     },
+     {
+      "source_id": "visual:mod-sankey",
+      "name": "Flow",
+      "visual_type": "Spotfire Mod",
+      "description": null,
+      "data_table_id": "table:sales",
+      "axes": [
+       {
+        "source_id": "axis:mod-sankey.links",
+        "name": "Links",
+        "axis_type": "Values",
+        "expression": "Sum([Revenue])",
+        "columns": [
+         "Revenue"
+        ],
+        "aggregation": "Sum",
+        "sort": null,
+        "unsupported": [],
+        "export_errors": []
+       }
+      ],
+      "filters": [],
+      "layout": {
+       "status": "available",
+       "unit": "normalized",
+       "x": 0.5,
+       "y": 0.8,
+       "width": 0.5,
+       "height": 0.2
+      },
+      "mod_id": "mod:sankey",
+      "unsupported": [],
+      "export_errors": []
+     }
+    ],
+    "filters": [],
+    "unsupported": [],
+    "export_errors": []
+   }
+  ],
+  "filtering_schemes": [
+   {
+    "source_id": "filtering-scheme:default",
+    "name": "Default",
+    "filters": [
+     {
+      "source_id": "filter:region",
+      "name": "Region",
+      "filter_type": "list",
+      "expression": null,
+      "column": "Region",
+      "table": "table:sales",
+      "selection_mode": "Include",
+      "state_summary": {
+       "includeAllValues": false
+      },
+      "values": [
+       "West",
+       "East"
+      ],
+      "unsupported": [],
+      "export_errors": []
+     }
+    ],
+    "unsupported": [],
+    "export_errors": []
+   },
+   {
+    "source_id": "filtering-scheme:exec",
+    "name": "Exec",
+    "filters": [
+     {
+      "source_id": "filter:status-exec",
+      "name": "Status",
+      "filter_type": "list",
+      "expression": null,
+      "column": "Status",
+      "table": "table:sales",
+      "selection_mode": "Exclude",
+      "state_summary": {},
+      "values": [
+       "CANCELLED"
+      ],
+      "unsupported": [],
+      "export_errors": []
+     }
+    ],
+    "unsupported": [],
+    "export_errors": []
+   }
+  ]
+ },
+ "document_properties": [
+  {
+   "source_id": "docprop:BigThreshold",
+   "name": "BigThreshold",
+   "value_type": "Real",
+   "value": "500",
+   "values": [
+    "500"
+   ],
+   "redacted": false,
+   "unsupported": [],
+   "export_errors": []
+  },
+  {
+   "source_id": "docprop:Currency",
+   "name": "Currency",
+   "value_type": "String",
+   "value": "USD",
+   "values": [
+    "USD",
+    "EUR"
+   ],
+   "redacted": false,
+   "unsupported": [],
+   "export_errors": []
+  }
+ ],
+ "automation": {
+  "scripts": [
+   {
+    "source_id": "script:refresh",
+    "name": "Refresh all",
+    "language": "IronPython",
+    "body": null,
+    "redacted": true,
+    "unsupported": [],
+    "export_errors": []
+   }
+  ],
+  "data_functions": [
+   {
+    "source_id": "datafunction:forecast",
+    "name": "Forecast",
+    "engine": "TERR",
+    "inputs": [
+     "Revenue"
+    ],
+    "outputs": [
+     "Forecast"
+    ],
+    "unsupported": [],
+    "export_errors": []
+   }
+  ],
+  "mods": [
+   {
+    "source_id": "mod:sankey",
+    "name": "Sankey",
+    "version": "1.0",
+    "unsupported": [],
+    "export_errors": []
+   }
+  ]
+ },
+ "bookmarks": [
+  {
+   "source_id": "bookmark:west",
+   "name": "West only",
+   "description": null,
+   "unsupported": [],
+   "export_errors": []
+  }
+ ],
+ "security": {
+  "requires_manual_review": true,
+  "signals": [
+   {
+    "source_id": "security-signal:row-level-security",
+    "name": "row level security",
+    "kind": "row_level_security",
+    "status": "present",
+    "detail": "Information link with user-based filtering on REGION",
+    "evidence": [
+     "information-link:sales-by-user"
+    ],
+    "unsupported": [],
+    "export_errors": []
+   },
+   {
+    "source_id": "security-signal:column-level-security",
+    "name": "column level security",
+    "kind": "column_level_security",
+    "status": "unknown",
+    "detail": "Customer review required",
+    "evidence": [],
+    "unsupported": [],
+    "export_errors": []
+   },
+   {
+    "source_id": "security-signal:library-acl",
+    "name": "library acl",
+    "kind": "library_acl",
+    "status": "unknown",
+    "detail": "Separate evidence required",
+    "evidence": [],
+    "unsupported": [],
+    "export_errors": []
+   }
+  ]
+ },
+ "unsupported": [],
+ "export_errors": [
+  {
+   "code": "bookmark_state_partial",
+   "message": "One bookmark state property was unavailable",
+   "property": "Bookmark.State",
+   "recoverable": true
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+{
+ "orders": [
+  {
+   "ORDER_ID": "o1",
+   "CUSTOMER_KEY": 1,
+   "CHANNEL": "web",
+   "NET_REVENUE": 120.5,
+   "ORDER_DATE": "2024-01-05"
+  },
+  {
+   "ORDER_ID": "o2",
+   "CUSTOMER_KEY": 1,
+   "CHANNEL": "web",
+   "NET_REVENUE": 40,
+   "ORDER_DATE": "2024-01-20"
+  },
+  {
+   "ORDER_ID": "o3",
+   "CUSTOMER_KEY": 2,
+   "CHANNEL": "store",
+   "NET_REVENUE": 250,
+   "ORDER_DATE": "2024-02-11"
+  },
+  {
+   "ORDER_ID": "o4",
+   "CUSTOMER_KEY": 3,
+   "CHANNEL": "store",
+   "NET_REVENUE": 75,
+   "ORDER_DATE": "2024-02-28"
+  },
+  {
+   "ORDER_ID": "o5",
+   "CUSTOMER_KEY": 3,
+   "CHANNEL": "phone",
+   "NET_REVENUE": null,
+   "ORDER_DATE": "2024-03-01"
+  },
+  {
+   "ORDER_ID": "o6",
+   "CUSTOMER_KEY": 99,
+   "CHANNEL": "web",
+   "NET_REVENUE": 60,
+   "ORDER_DATE": "2025-01-15"
+  },
+  {
+   "ORDER_ID": "o7",
+   "CUSTOMER_KEY": 4,
+   "CHANNEL": "store",
+   "NET_REVENUE": 5,
+   "ORDER_DATE": "2025-03-03"
+  },
+  {
+   "ORDER_ID": "o8",
+   "CUSTOMER_KEY": 2,
+   "CHANNEL": null,
+   "NET_REVENUE": 310,
+   "ORDER_DATE": null
+  }
+ ],
+ "customers": [
+  {
+   "CUSTOMER_KEY": 1,
+   "REGION": "East"
+  },
+  {
+   "CUSTOMER_KEY": 2,
+   "REGION": "West"
+  },
+  {
+   "CUSTOMER_KEY": 3,
+   "REGION": "East"
+  },
+  {
+   "CUSTOMER_KEY": 4,
+   "REGION": "North"
+  },
+  {
+   "CUSTOMER_KEY": 5,
+   "REGION": "South"
+  }
+ ]
+}

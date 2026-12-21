@@ -1,0 +1,102 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<!-- Synthetic fixture (invented names, no customer data) for tableau-to-powerbi: the 2020.2+ logical
+     model exactly as Tableau Desktop saves it — <object-graph> is a direct child of <datasource>
+     (after </connection>), not inside <connection> — with a role-playing dimension: the same physical
+     DATES table used twice (Ship Date / Due Date), the second copy's columns suffixed by Tableau. -->
+<workbook original-version='18.1' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+  </document-format-change-manifest>
+  <datasources>
+    <datasource caption='Shipments' inline='true' name='federated.rp01' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='wh' name='snowflake.rp01'>
+            <connection class='snowflake' dbname='LOGI' schema='CORE' server='acct.example.snowflakecomputing.com' warehouse='WH_S' />
+          </named-connection>
+        </named-connections>
+        <relation type='collection'>
+          <relation connection='snowflake.rp01' name='SHIPMENTS' table='[CORE].[SHIPMENTS]' type='table' />
+          <relation connection='snowflake.rp01' name='DATES' table='[CORE].[DATES]' type='table' />
+          <relation connection='snowflake.rp01' name='DATES1' table='[CORE].[DATES]' type='table' />
+          <relation connection='snowflake.rp01' name='CARRIERS' table='[CORE].[CARRIERS]' type='table' />
+        </relation>
+        <cols>
+          <map key='[SHIPMENT_ID]' value='[SHIPMENTS].[SHIPMENT_ID]' />
+          <map key='[SHIP_DATE_KEY]' value='[SHIPMENTS].[SHIP_DATE_KEY]' />
+          <map key='[DUE_DATE_KEY]' value='[SHIPMENTS].[DUE_DATE_KEY]' />
+          <map key='[CARRIER_ID]' value='[SHIPMENTS].[CARRIER_ID]' />
+          <map key='[WEIGHT]' value='[SHIPMENTS].[WEIGHT]' />
+          <map key='[DATE_KEY]' value='[DATES].[DATE_KEY]' />
+          <map key='[CAL_DATE]' value='[DATES].[CAL_DATE]' />
+          <map key='[DATE_KEY (DATES1)]' value='[DATES1].[DATE_KEY]' />
+          <map key='[CAL_DATE (DATES1)]' value='[DATES1].[CAL_DATE]' />
+          <map key='[CARRIER_ID (CARRIERS)]' value='[CARRIERS].[CARRIER_ID]' />
+          <map key='[CARRIER_NAME]' value='[CARRIERS].[CARRIER_NAME]' />
+        </cols>
+        <metadata-records>
+          <metadata-record class='column'><remote-name>SHIPMENT_ID</remote-name><local-name>[SHIPMENT_ID]</local-name><parent-name>[SHIPMENTS]</parent-name><local-type>integer</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>SHIP_DATE_KEY</remote-name><local-name>[SHIP_DATE_KEY]</local-name><parent-name>[SHIPMENTS]</parent-name><local-type>integer</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>DUE_DATE_KEY</remote-name><local-name>[DUE_DATE_KEY]</local-name><parent-name>[SHIPMENTS]</parent-name><local-type>integer</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>CARRIER_ID</remote-name><local-name>[CARRIER_ID]</local-name><parent-name>[SHIPMENTS]</parent-name><local-type>integer</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>WEIGHT</remote-name><local-name>[WEIGHT]</local-name><parent-name>[SHIPMENTS]</parent-name><local-type>real</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>DATE_KEY</remote-name><local-name>[DATE_KEY]</local-name><parent-name>[DATES]</parent-name><local-type>integer</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>CAL_DATE</remote-name><local-name>[CAL_DATE]</local-name><parent-name>[DATES]</parent-name><local-type>date</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>DATE_KEY</remote-name><local-name>[DATE_KEY (DATES1)]</local-name><parent-name>[DATES1]</parent-name><local-type>integer</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>CAL_DATE</remote-name><local-name>[CAL_DATE (DATES1)]</local-name><parent-name>[DATES1]</parent-name><local-type>date</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>CARRIER_ID</remote-name><local-name>[CARRIER_ID (CARRIERS)]</local-name><parent-name>[CARRIERS]</parent-name><local-type>integer</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>CARRIER_NAME</remote-name><local-name>[CARRIER_NAME]</local-name><parent-name>[CARRIERS]</parent-name><local-type>string</local-type></metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Weight' datatype='real' name='[WEIGHT]' role='measure' type='quantitative' />
+      <column caption='Carrier Name' datatype='string' name='[CARRIER_NAME]' role='dimension' type='nominal' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <object-graph>
+        <objects>
+          <object caption='SHIPMENTS' id='SHIPMENTS_0A1B2C3D4E5F60718293A4B5C6D7E8F9'>
+            <properties context=''><relation connection='snowflake.rp01' name='SHIPMENTS' table='[CORE].[SHIPMENTS]' type='table' /></properties>
+          </object>
+          <object caption='Ship Date' id='DATES_11111111111111111111111111111111'>
+            <properties context=''><relation connection='snowflake.rp01' name='DATES' table='[CORE].[DATES]' type='table' /></properties>
+          </object>
+          <object caption='Due Date' id='DATES_22222222222222222222222222222222'>
+            <properties context=''><relation connection='snowflake.rp01' name='DATES1' table='[CORE].[DATES]' type='table' /></properties>
+          </object>
+          <object caption='CARRIERS' id='CARRIERS_33333333333333333333333333333333'>
+            <properties context=''><relation connection='snowflake.rp01' name='CARRIERS' table='[CORE].[CARRIERS]' type='table' /></properties>
+          </object>
+        </objects>
+        <relationships>
+          <relationship>
+            <expression op='='><expression op='[SHIP_DATE_KEY]' /><expression op='[DATE_KEY]' /></expression>
+            <first-end-point object-id='SHIPMENTS_0A1B2C3D4E5F60718293A4B5C6D7E8F9' />
+            <second-end-point object-id='DATES_11111111111111111111111111111111' unique-key='true' />
+          </relationship>
+          <relationship>
+            <expression op='='><expression op='[DUE_DATE_KEY]' /><expression op='[DATE_KEY (DATES1)]' /></expression>
+            <first-end-point object-id='SHIPMENTS_0A1B2C3D4E5F60718293A4B5C6D7E8F9' />
+            <second-end-point object-id='DATES_22222222222222222222222222222222' unique-key='true' />
+          </relationship>
+          <relationship>
+            <expression op='='><expression op='[CARRIER_ID]' /><expression op='[CARRIER_ID (CARRIERS)]' /></expression>
+            <first-end-point object-id='SHIPMENTS_0A1B2C3D4E5F60718293A4B5C6D7E8F9' />
+            <second-end-point object-id='CARRIERS_33333333333333333333333333333333' unique-key='true' />
+          </relationship>
+        </relationships>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Weight by Carrier'>
+      <table>
+        <view><datasources><datasource caption='Shipments' name='federated.rp01' /></datasources></view>
+        <panes><pane><mark class='Bar' /></pane></panes>
+        <rows>[federated.rp01].[none:CARRIER_NAME:nk]</rows>
+        <cols>[federated.rp01].[sum:WEIGHT:qk]</cols>
+      </table>
+    </worksheet>
+  </worksheets>
+</workbook>

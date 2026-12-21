@@ -1,0 +1,35 @@
+{
+  "skill": "read-microstrategy",
+  "file_count": 22,
+  "copied_from": {
+    "plugins/microstrategy-to-powerbi/skills/microstrategy-to-powerbi": [
+      "samples/bundle.json",
+      "samples/datamodel_definition.json",
+      "samples/e2e-sales/bundle.json",
+      "samples/e2e-sales/data.json",
+      "samples/e2e-sales/sources.json",
+      "samples/expected_parity.json",
+      "scripts/lib/mstr-api.mjs"
+    ],
+    "plugins/microstrategy-to-sigma/skills/microstrategy-assessment": [
+      "assessment/PRIVACY.md",
+      "assessment/SKILL.md",
+      "assessment/scripts/assess.py",
+      "assessment/scripts/dup-dashboards.py"
+    ],
+    "plugins/microstrategy-to-sigma/skills/microstrategy-to-sigma": [
+      "refs/mstr-rest-api.md",
+      "samples/BUILD_SPEC.md",
+      "samples/ae_winners.json",
+      "samples/build_schema.py",
+      "samples/bundle-charts.json",
+      "samples/bundle-workbench.json",
+      "samples/dossier_definition.json",
+      "scripts/extract-cube.py",
+      "scripts/extract_datamodel.py",
+      "scripts/microstrategy-render-source.py",
+      "scripts/mstr.py"
+    ]
+  },
+  "skipped_variants": {}
+}

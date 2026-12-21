@@ -1,0 +1,40 @@
+// Synthetic fixture (invented names, no customer data) for qlik-to-powerbi.
+SET vCurrency = '$';
+SET vMinYear = 2022;
+LIB CONNECT TO 'Warehouse';
+
+RegionMap:
+MAPPING LOAD * INLINE [
+REGION_CODE, REGION_NAME
+E, East
+W, West
+];
+
+Orders:
+LOAD
+  ORDER_ID,
+  CUSTOMER_ID,
+  ORDER_DATE,
+  Month(ORDER_DATE) AS ORDER_MONTH,
+  Year(ORDER_DATE) AS ORDER_YEAR,
+  ApplyMap('RegionMap', REGION_CODE, 'Other') AS REGION,
+  AMOUNT,
+  QTY,
+  If(AMOUNT >= 1000, 'Large', 'Standard') AS ORDER_SIZE;
+SQL SELECT ORDER_ID, CUSTOMER_ID, ORDER_DATE, REGION_CODE, AMOUNT, QTY FROM SALES.PUBLIC.ORDERS;
+
+Customers:
+LOAD CUSTOMER_ID, CUSTOMER_NAME, SEGMENT;
+SQL SELECT c.CUSTOMER_ID, c.CUSTOMER_NAME, s.SEGMENT
+FROM SALES.PUBLIC.CUSTOMERS c JOIN SALES.PUBLIC.SEGMENTS s ON c.SEG_ID = s.SEG_ID;
+
+Targets:
+LOAD * INLINE [
+REGION, TARGET
+East, 50000
+West, 40000
+Other, 10000
+];
+
+ArchiveOrders:
+LOAD * FROM [lib://Archive/orders_2019.qvd] (qvd);

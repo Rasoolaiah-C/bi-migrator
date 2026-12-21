@@ -1,0 +1,454 @@
+{
+ "Status": 200,
+ "RequestId": "req-2",
+ "DataSet": {
+  "Arn": "arn:aws:quicksight:us-east-1:123456789012:dataset/orders-enriched",
+  "DataSetId": "orders-enriched",
+  "Name": "Orders Enriched",
+  "ImportMode": "DIRECT_QUERY",
+  "PhysicalTableMap": {
+   "pOrders": {
+    "RelationalTable": {
+     "DataSourceArn": "arn:aws:quicksight:us-east-1:123456789012:datasource/snowflake-demo",
+     "Catalog": "DEMO_DB",
+     "Schema": "DEMO",
+     "Name": "ORDER_FACT",
+     "InputColumns": [
+      {
+       "Name": "ORDER_ID",
+       "Type": "STRING"
+      },
+      {
+       "Name": "ORDER_LINE",
+       "Type": "INTEGER"
+      },
+      {
+       "Name": "ORDER_DATE",
+       "Type": "DATETIME"
+      },
+      {
+       "Name": "SHIP_DATE",
+       "Type": "DATETIME"
+      },
+      {
+       "Name": "ORDER_CHANNEL",
+       "Type": "STRING"
+      },
+      {
+       "Name": "ORDER_STATUS",
+       "Type": "STRING"
+      },
+      {
+       "Name": "CUSTOMER_KEY",
+       "Type": "INTEGER"
+      },
+      {
+       "Name": "PRODUCT_KEY",
+       "Type": "INTEGER"
+      },
+      {
+       "Name": "STORE_KEY",
+       "Type": "INTEGER"
+      },
+      {
+       "Name": "NET_REVENUE",
+       "Type": "DECIMAL"
+      },
+      {
+       "Name": "NET_PROFIT",
+       "Type": "DECIMAL"
+      },
+      {
+       "Name": "QUANTITY_ORDERED",
+       "Type": "INTEGER"
+      },
+      {
+       "Name": "DISCOUNT_PCT",
+       "Type": "DECIMAL"
+      },
+      {
+       "Name": "OWNER_EMAIL",
+       "Type": "STRING"
+      }
+     ]
+    }
+   },
+   "pCust": {
+    "RelationalTable": {
+     "DataSourceArn": "arn:aws:quicksight:us-east-1:123456789012:datasource/snowflake-demo",
+     "Catalog": "DEMO_DB",
+     "Schema": "DEMO",
+     "Name": "CUSTOMER_DIM",
+     "InputColumns": [
+      {
+       "Name": "CUSTOMER_KEY",
+       "Type": "INTEGER"
+      },
+      {
+       "Name": "CUSTOMER_NAME",
+       "Type": "STRING"
+      },
+      {
+       "Name": "REGION",
+       "Type": "STRING"
+      },
+      {
+       "Name": "STATE",
+       "Type": "STRING"
+      },
+      {
+       "Name": "SEGMENT",
+       "Type": "STRING"
+      },
+      {
+       "Name": "SIGNUP_TEXT",
+       "Type": "STRING"
+      }
+     ]
+    }
+   },
+   "pProd": {
+    "RelationalTable": {
+     "DataSourceArn": "arn:aws:quicksight:us-east-1:123456789012:datasource/snowflake-demo",
+     "Catalog": "DEMO_DB",
+     "Schema": "DEMO",
+     "Name": "PRODUCT_DIM",
+     "InputColumns": [
+      {
+       "Name": "PRODUCT_KEY",
+       "Type": "INTEGER"
+      },
+      {
+       "Name": "PRODUCT_NAME",
+       "Type": "STRING"
+      },
+      {
+       "Name": "CATEGORY",
+       "Type": "STRING"
+      },
+      {
+       "Name": "SUB_CATEGORY",
+       "Type": "STRING"
+      },
+      {
+       "Name": "LIST_PRICE",
+       "Type": "DECIMAL"
+      }
+     ]
+    }
+   },
+   "pStore": {
+    "RelationalTable": {
+     "DataSourceArn": "arn:aws:quicksight:us-east-1:123456789012:datasource/snowflake-demo",
+     "Catalog": "DEMO_DB",
+     "Schema": "DEMO",
+     "Name": "STORE_DIM",
+     "InputColumns": [
+      {
+       "Name": "STORE_KEY",
+       "Type": "INTEGER"
+      },
+      {
+       "Name": "STORE_NAME",
+       "Type": "STRING"
+      },
+      {
+       "Name": "STORE_LATITUDE",
+       "Type": "DECIMAL"
+      },
+      {
+       "Name": "STORE_LONGITUDE",
+       "Type": "DECIMAL"
+      }
+     ]
+    }
+   }
+  },
+  "LogicalTableMap": {
+   "lOrders": {
+    "Alias": "orders",
+    "Source": {
+     "PhysicalTableId": "pOrders"
+    },
+    "DataTransforms": [
+     {
+      "CastColumnTypeOperation": {
+       "ColumnName": "ORDER_DATE",
+       "NewColumnType": "DATETIME",
+       "Format": "yyyy-MM-dd"
+      }
+     },
+     {
+      "CreateColumnsOperation": {
+       "Columns": [
+        {
+         "ColumnName": "Gross Margin",
+         "ColumnId": "cGM",
+         "Expression": "{NET_PROFIT} / nullIf({NET_REVENUE}, 0)"
+        },
+        {
+         "ColumnName": "Order Size",
+         "ColumnId": "cOS",
+         "Expression": "ifelse({NET_REVENUE} >= 500, 'Large', {NET_REVENUE} >= 100, 'Medium', 'Small')"
+        },
+        {
+         "ColumnName": "Order Month Start",
+         "ColumnId": "cOM",
+         "Expression": "truncDate('MM', {ORDER_DATE})"
+        }
+       ]
+      }
+     },
+     {
+      "FilterOperation": {
+       "ConditionExpression": "{ORDER_STATUS} <> 'TEST'"
+      }
+     },
+     {
+      "RenameColumnOperation": {
+       "ColumnName": "QUANTITY_ORDERED",
+       "NewColumnName": "QUANTITY_ORDERED"
+      }
+     },
+     {
+      "TagColumnOperation": {
+       "ColumnName": "OWNER_EMAIL",
+       "Tags": [
+        {
+         "ColumnDescription": {
+          "Text": "owner"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "lCust": {
+    "Alias": "customers",
+    "Source": {
+     "PhysicalTableId": "pCust"
+    },
+    "DataTransforms": [
+     {
+      "TagColumnOperation": {
+       "ColumnName": "STATE",
+       "Tags": [
+        {
+         "ColumnGeographicRole": "STATE"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "lProd": {
+    "Alias": "products",
+    "Source": {
+     "PhysicalTableId": "pProd"
+    }
+   },
+   "lStore": {
+    "Alias": "stores",
+    "Source": {
+     "PhysicalTableId": "pStore"
+    },
+    "DataTransforms": [
+     {
+      "TagColumnOperation": {
+       "ColumnName": "STORE_LATITUDE",
+       "Tags": [
+        {
+         "ColumnGeographicRole": "LATITUDE"
+        }
+       ]
+      }
+     },
+     {
+      "TagColumnOperation": {
+       "ColumnName": "STORE_LONGITUDE",
+       "Tags": [
+        {
+         "ColumnGeographicRole": "LONGITUDE"
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "lJoin1": {
+    "Alias": "orders_customers",
+    "Source": {
+     "JoinInstruction": {
+      "LeftOperand": "lOrders",
+      "RightOperand": "lCust",
+      "Type": "LEFT",
+      "OnClause": "{lOrders.CUSTOMER_KEY} = {lCust.CUSTOMER_KEY}"
+     }
+    }
+   },
+   "lJoin2": {
+    "Alias": "orders_customers_products",
+    "Source": {
+     "JoinInstruction": {
+      "LeftOperand": "lJoin1",
+      "RightOperand": "lProd",
+      "Type": "INNER",
+      "OnClause": "{lJoin1.PRODUCT_KEY} = {lProd.PRODUCT_KEY}"
+     }
+    }
+   },
+   "lJoin3": {
+    "Alias": "orders_enriched",
+    "Source": {
+     "JoinInstruction": {
+      "LeftOperand": "lJoin2",
+      "RightOperand": "lStore",
+      "Type": "LEFT",
+      "OnClause": "{lJoin2.STORE_KEY} = {lStore.STORE_KEY}"
+     }
+    }
+   }
+  },
+  "OutputColumns": [
+   {
+    "Name": "ORDER_ID",
+    "Type": "STRING"
+   },
+   {
+    "Name": "ORDER_LINE",
+    "Type": "INTEGER"
+   },
+   {
+    "Name": "ORDER_DATE",
+    "Type": "DATETIME"
+   },
+   {
+    "Name": "SHIP_DATE",
+    "Type": "DATETIME"
+   },
+   {
+    "Name": "ORDER_CHANNEL",
+    "Type": "STRING"
+   },
+   {
+    "Name": "ORDER_STATUS",
+    "Type": "STRING"
+   },
+   {
+    "Name": "CUSTOMER_KEY",
+    "Type": "INTEGER"
+   },
+   {
+    "Name": "PRODUCT_KEY",
+    "Type": "INTEGER"
+   },
+   {
+    "Name": "STORE_KEY",
+    "Type": "INTEGER"
+   },
+   {
+    "Name": "NET_REVENUE",
+    "Type": "DECIMAL"
+   },
+   {
+    "Name": "NET_PROFIT",
+    "Type": "DECIMAL"
+   },
+   {
+    "Name": "QUANTITY_ORDERED",
+    "Type": "INTEGER"
+   },
+   {
+    "Name": "DISCOUNT_PCT",
+    "Type": "DECIMAL"
+   },
+   {
+    "Name": "OWNER_EMAIL",
+    "Type": "STRING"
+   },
+   {
+    "Name": "CUSTOMER_NAME",
+    "Type": "STRING"
+   },
+   {
+    "Name": "REGION",
+    "Type": "STRING"
+   },
+   {
+    "Name": "STATE",
+    "Type": "STRING"
+   },
+   {
+    "Name": "SEGMENT",
+    "Type": "STRING"
+   },
+   {
+    "Name": "SIGNUP_TEXT",
+    "Type": "STRING"
+   },
+   {
+    "Name": "PRODUCT_NAME",
+    "Type": "STRING"
+   },
+   {
+    "Name": "CATEGORY",
+    "Type": "STRING"
+   },
+   {
+    "Name": "SUB_CATEGORY",
+    "Type": "STRING"
+   },
+   {
+    "Name": "LIST_PRICE",
+    "Type": "DECIMAL"
+   },
+   {
+    "Name": "STORE_NAME",
+    "Type": "STRING"
+   },
+   {
+    "Name": "STORE_LATITUDE",
+    "Type": "DECIMAL"
+   },
+   {
+    "Name": "STORE_LONGITUDE",
+    "Type": "DECIMAL"
+   },
+   {
+    "Name": "Gross Margin",
+    "Type": "DECIMAL"
+   },
+   {
+    "Name": "Order Size",
+    "Type": "STRING"
+   },
+   {
+    "Name": "Order Month Start",
+    "Type": "DATETIME"
+   }
+  ],
+  "RowLevelPermissionDataSet": {
+   "Namespace": "default",
+   "Arn": "arn:aws:quicksight:us-east-1:123456789012:dataset/rls-rules",
+   "PermissionPolicy": "GRANT_ACCESS",
+   "FormatVersion": "VERSION_2",
+   "Status": "ENABLED"
+  },
+  "ColumnLevelPermissionRules": [
+   {
+    "Principals": [
+     "arn:aws:quicksight:us-east-1:123456789012:group/default/finance"
+    ],
+    "ColumnNames": [
+     "NET_PROFIT",
+     "Gross Margin"
+    ]
+   }
+  ],
+  "DataSetUsageConfiguration": {
+   "DisableUseAsDirectQuerySource": false,
+   "DisableUseAsImportedSource": false
+  }
+ }
+}

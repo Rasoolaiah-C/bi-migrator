@@ -1,0 +1,20 @@
+# Generated in any of the project copies: never commit (rebuilt by pip, npm, the Angular build or Python)
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+node_modules/
+.angular/
+dist/
+*.log
+
+# Local Claude Code settings of this folder (its launch.json points at one person's machine)
+/.claude/
+
+# Editors and system files
+.idea/
+.vscode/*
+.DS_Store
+Thumbs.db

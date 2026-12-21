@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bi-summary.schema.json",
+  "title": "BI Summary (plain-English hub between Read and Write)",
+  "type": "object",
+  "required": ["summary_version", "source", "purpose", "data_sources", "tables", "relationships", "calculated_fields", "metrics", "pages", "parity_checks", "gaps"],
+  "$defs": {
+    "ref": { "type": "string", "description": "Table.Column, metric:Name or field:Name" },
+    "confidence": { "enum": ["exact", "interpreted", "unresolved"] },
+    "traced": {
+      "type": "object",
+      "properties": {
+        "source_ref": { "type": "string" },
+        "source_expression": { "type": ["string", "null"] },
+        "source_language": { "type": ["string", "null"] },
+        "notes": { "type": "string" }
+      }
+    },
+    "grain": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["view", "fixed", "include", "exclude"] },
+        "dimensions": { "type": "array", "items": { "$ref": "#/$defs/ref" } },
+        "ignore_filters_on": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "window": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["running_total", "rank", "dense_rank", "percent_of_total", "moving_average", "difference", "percent_difference", "lookup", "first", "last", "cumulative_count"] },
+        "partition_by": { "type": "array", "items": { "$ref": "#/$defs/ref" } },
+        "order_by": { "type": "array", "items": { "$ref": "#/$defs/ref" } },
+        "direction": { "enum": ["asc", "desc"] },
+        "frame": { "type": "object", "properties": { "preceding": { "type": ["integer", "null"] }, "following": { "type": ["integer", "null"] } } },
+        "offset": { "type": "integer" }
+      }
+    },
+    "time_intelligence": {
+      "type": "object",
+      "required": ["type", "date"],
+      "properties": {
+        "type": { "enum": ["prior_year", "prior_period", "ytd", "qtd", "mtd", "rolling"] },
+        "date": { "$ref": "#/$defs/ref" },
+        "n": { "type": "integer" },
+        "unit": { "enum": ["day", "week", "month", "quarter", "year"] }
+      }
+    },
+    "position": {
+      "type": "object",
+      "required": ["col", "row", "width", "height"],
+      "properties": {
+        "col": { "type": "integer", "minimum": 0, "maximum": 11 },
+        "row": { "type": "integer", "minimum": 0 },
+        "width": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "height": { "type": "integer", "minimum": 1 }
+      }
+    }
+  },
+  "properties": {
+    "summary_version": { "const": "1.0" },
+    "source": {
+      "type": "object",
+      "required": ["tool", "object_name"],
+      "properties": { "tool": { "type": "string" }, "object_type": { "type": "string" }, "object_name": { "type": "string" }, "extract": { "type": "string" } }
+    },
+    "purpose": { "type": "object", "required": ["english"], "properties": { "english": { "type": "string" }, "audience": { "type": "string" } } },
+    "data_sources": {
+      "type": "array",
+      "items": { "type": "object", "required": ["id", "type"], "properties": {
+        "id": { "type": "string" }, "type": { "type": "string" }, "database": { "type": "string" }, "schema": { "type": "string" }, "english": { "type": "string" } } }
+    },
+    "tables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "english", "physical", "columns"],
+        "properties": {
+          "id": { "type": "string" }, "name": { "type": "string" }, "english": { "type": "string" }, "grain": { "type": "string" },
+          "data_source": { "type": "string" },
+          "physical": { "type": "object", "properties": {
+            "database": { "type": "string" }, "schema": { "type": "string" }, "table": { "type": "string" }, "sql": { "type": "string" } } },
+          "columns": { "type": "array", "items": { "type": "object", "required": ["name", "type"], "properties": {
+            "name": { "type": "string" }, "physical_name": { "type": "string" },
+            "type": { "enum": ["text", "number", "integer", "date", "timestamp", "boolean"] },
+            "role": { "enum": ["dimension", "key", "date", "measure_base"] },
+            "english": { "type": "string" }, "hidden": { "type": "boolean" }, "format": { "type": "string" } } } },
+          "source_ref": { "type": "string" }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": { "type": "object", "required": ["from", "to", "cardinality"], "properties": {
+        "from": { "oneOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }] },
+        "to": { "oneOf": [{ "type": "string" }, { "type": "array", "items": { "type": "string" } }] },
+        "cardinality": { "enum": ["many_to_one", "one_to_one", "many_to_many"] },
+        "join": { "enum": ["left", "inner", "full"] }, "active": { "type": "boolean" }, "english": { "type": "string" } } }
+    },
+    "calculated_fields": {
+      "type": "array",
+      "items": { "allOf": [{ "$ref": "#/$defs/traced" }, { "type": "object", "required": ["id", "name", "table", "type", "english", "formula", "confidence"], "properties": {
+        "id": { "type": "string" }, "name": { "type": "string" }, "table": { "type": "string" }, "type": { "type": "string" },
+        "english": { "type": "string" }, "formula": { "type": ["string", "null"] }, "format": { "type": "string" },
+        "confidence": { "$ref": "#/$defs/confidence" } } }] }
+    },
+    "metrics": {
+      "type": "array",
+      "items": { "allOf": [{ "$ref": "#/$defs/traced" }, { "type": "object", "required": ["id", "name", "english", "formula", "confidence"], "properties": {
+        "id": { "type": "string" }, "name": { "type": "string" }, "english": { "type": "string" },
+        "formula": { "type": ["string", "null"] }, "home_table": { "type": "string" }, "format": { "type": "string" },
+        "grain": { "$ref": "#/$defs/grain" },
+        "filters": { "type": "array", "items": { "type": "string" } },
+        "window": { "$ref": "#/$defs/window" },
+        "time_intelligence": { "$ref": "#/$defs/time_intelligence" },
+        "confidence": { "$ref": "#/$defs/confidence" } } }] }
+    },
+    "parameters": {
+      "type": "array",
+      "items": { "type": "object", "required": ["id", "name", "type"], "properties": {
+        "id": { "type": "string" }, "name": { "type": "string" }, "english": { "type": "string" }, "type": { "type": "string" }, "default": {},
+        "allowed": { "type": "object", "properties": { "kind": { "enum": ["list", "range", "any"] }, "values": { "type": "array" },
+          "min": { "type": "number" }, "max": { "type": "number" }, "step": { "type": "number" } } },
+        "used_by": { "type": "array", "items": { "type": "string" } } } }
+    },
+    "filters": {
+      "type": "array",
+      "items": { "type": "object", "required": ["id", "scope", "field", "english"], "properties": {
+        "id": { "type": "string" }, "scope": { "enum": ["global", "page", "visual"] },
+        "applies_to": { "type": "array", "items": { "type": "string" } }, "field": { "$ref": "#/$defs/ref" },
+        "english": { "type": "string" }, "condition": { "type": ["string", "null"] },
+        "control": { "type": "object", "properties": {
+          "kind": { "enum": ["dropdown", "multi_select", "single_select", "range", "date_range", "relative_date", "search", "toggle", "none"] },
+          "default": {} } },
+        "source_ref": { "type": "string" } } }
+    },
+    "pages": {
+      "type": "array",
+      "items": { "type": "object", "required": ["id", "name", "visuals"], "properties": {
+        "id": { "type": "string" }, "name": { "type": "string" }, "english": { "type": "string" },
+        "visuals": { "type": "array", "items": { "type": "object", "required": ["id", "kind", "english", "fields"], "properties": {
+          "id": { "type": "string" }, "title": { "type": "string" },
+          "kind": { "enum": ["table", "pivot", "kpi", "bar", "column", "stacked_bar", "stacked_column", "line", "area", "combo", "pie", "donut", "scatter", "bubble", "map_point", "map_filled", "heatmap", "treemap", "funnel", "gauge", "histogram", "box", "waterfall", "text", "image", "button", "filter_control"] },
+          "english": { "type": "string" },
+          "fields": { "type": "object", "additionalProperties": { "type": "array", "items": { "$ref": "#/$defs/ref" } } },
+          "sort": { "type": "array", "items": { "type": "object", "properties": { "by": { "$ref": "#/$defs/ref" }, "direction": { "enum": ["asc", "desc"] } } } },
+          "top_n": { "type": "object", "properties": { "n": { "type": "integer" }, "by": { "$ref": "#/$defs/ref" }, "field": { "$ref": "#/$defs/ref" } } },
+          "filters": { "type": "array", "items": { "type": "string" } },
+          "format": { "type": "object" },
+          "text": { "type": "string" },
+          "position": { "$ref": "#/$defs/position" },
+          "source_ref": { "type": "string" } } } } } }
+    },
+    "interactions": {
+      "type": "array",
+      "items": { "type": "object", "required": ["kind", "from", "english"], "properties": {
+        "kind": { "enum": ["cross_filter", "drill_down", "drill_through", "navigate", "highlight", "url"] },
+        "from": { "type": "string" }, "to": { "type": "string" }, "english": { "type": "string" } } }
+    },
+    "security": {
+      "type": "array",
+      "items": { "type": "object", "required": ["kind", "english", "rule"], "properties": {
+        "kind": { "const": "row_level" }, "english": { "type": "string" }, "rule": { "type": ["string", "null"] },
+        "applies_to": { "type": "array", "items": { "type": "string" } } } }
+    },
+    "theme": { "type": "object", "properties": { "palette": { "type": "array", "items": { "type": "string" } }, "font": { "type": "string" }, "notes": { "type": "string" } } },
+    "parity_checks": {
+      "type": "array",
+      "items": { "type": "object", "required": ["id", "english", "metric"], "properties": {
+        "id": { "type": "string" }, "english": { "type": "string" }, "metric": { "type": "string" },
+        "by": { "type": "array", "items": { "$ref": "#/$defs/ref" } },
+        "filters": { "type": "array", "items": { "type": "string" } },
+        "expected": { "type": "array", "items": { "type": "object" } },
+        "source_ref": { "type": "string" } } }
+    },
+    "gaps": {
+      "type": "array",
+      "items": { "type": "object", "required": ["item", "english", "severity"], "properties": {
+        "item": { "type": "string" }, "english": { "type": "string" },
+        "severity": { "enum": ["blocker", "degraded", "cosmetic"] }, "suggestion": { "type": "string" } } }
+    },
+    "open_questions": {
+      "type": "array",
+      "items": { "type": "object", "required": ["question"], "properties": {
+        "question": { "type": "string" }, "blocking": { "type": "boolean" }, "answer": { "type": ["string", "null"] } } }
+    }
+  }
+}

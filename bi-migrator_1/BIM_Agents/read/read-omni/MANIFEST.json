@@ -1,0 +1,44 @@
+{
+  "skill": "read-omni",
+  "file_count": 31,
+  "copied_from": {
+    "plugins/omni-to-powerbi/skills/omni-to-powerbi": [
+      "samples/complex-retail/dashboard-export.json",
+      "samples/complex-retail/model.yaml",
+      "samples/complex-retail/orders.topic",
+      "samples/complex-retail/public/orders.view",
+      "samples/complex-retail/public/products.view",
+      "samples/complex-retail/public/returns.view",
+      "samples/complex-retail/public/users.view",
+      "samples/complex-retail/relationships.yaml",
+      "samples/e2e-sales/dashboard-export.json",
+      "samples/e2e-sales/data.json",
+      "samples/e2e-sales/main/orders.view",
+      "samples/e2e-sales/main/users.view",
+      "samples/e2e-sales/orders.topic",
+      "samples/e2e-sales/relationships.yaml",
+      "samples/e2e-sales/sources.json",
+      "samples/orders-overview/dashboard-export.json",
+      "samples/orders-overview/model.yaml",
+      "samples/orders-overview/orders.topic",
+      "samples/orders-overview/public/orders.view",
+      "samples/orders-overview/public/scratch.query.view",
+      "samples/orders-overview/public/users.view",
+      "samples/orders-overview/relationships.yaml",
+      "scripts/lib/omni-api.mjs"
+    ],
+    "plugins/omni-to-sigma/skills/omni-assessment": [
+      "assessment/SKILL.md",
+      "assessment/scripts/dup-dashboards.py",
+      "assessment/scripts/omni-inventory.rb",
+      "scripts/lib/omni_model.rb"
+    ],
+    "plugins/omni-to-sigma/skills/omni-to-sigma": [
+      "refs/omni-source-contract.md",
+      "scripts/lib/omni_export.rb",
+      "scripts/lib/omni_rest.rb",
+      "scripts/omni-discover.rb"
+    ]
+  },
+  "skipped_variants": {}
+}

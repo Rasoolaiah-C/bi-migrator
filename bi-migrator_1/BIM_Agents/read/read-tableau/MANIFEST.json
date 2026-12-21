@@ -1,0 +1,103 @@
+{
+  "skill": "read-tableau",
+  "file_count": 73,
+  "copied_from": {
+    "plugins/tableau-to-powerbi/skills/tableau-to-powerbi": [
+      "samples/complex-retail.twb",
+      "samples/group-fields.twb",
+      "samples/join-object-graph.twb",
+      "samples/retail-joins.twb",
+      "samples/role-playing-objectgraph.twb",
+      "samples/weekly-behavior-monitor.twb",
+      "scripts/lib/powerbi/zip.mjs",
+      "scripts/lib/tableau-rest.mjs",
+      "scripts/lib/twb.mjs",
+      "scripts/lib/xml.mjs"
+    ],
+    "plugins/tableau-to-quicksight/skills/tableau-to-quicksight": [
+      "samples/sqlite-sales.twb",
+      "scripts/lib/powerbi/daxfmt.mjs",
+      "scripts/lib/tcalc-parse.mjs"
+    ],
+    "plugins/tableau-to-sigma/skills/tableau-assessment": [
+      "assessment/PRIVACY.md",
+      "assessment/README.md",
+      "assessment/SKILL.md",
+      "assessment/refs/admin-insights-fields.md",
+      "assessment/refs/output-shapes.md",
+      "assessment/refs/readout-template.md",
+      "assessment/refs/token-model.json",
+      "assessment/scripts/aggregate-complexity.rb",
+      "assessment/scripts/analyze-datasources.rb",
+      "assessment/scripts/analyze-users.rb",
+      "assessment/scripts/analyze-views.rb",
+      "assessment/scripts/build-shortlist.rb",
+      "assessment/scripts/consolidation-candidates.rb",
+      "assessment/scripts/fetch-all-twbs.rb",
+      "assessment/scripts/fetch-metadata-graph.rb",
+      "assessment/scripts/get-tableau-token.sh",
+      "assessment/scripts/inventory-rest.rb",
+      "assessment/scripts/migration-plan.rb",
+      "assessment/scripts/probe-admin-insights.rb",
+      "assessment/scripts/render-readout-html.rb",
+      "assessment/scripts/render-readout.rb",
+      "assessment/scripts/setup-tableau.sh",
+      "assessment/scripts/test-predicted-parity.rb",
+      "scripts/lib/py_resolve.rb",
+      "scripts/lib/ruby_compat.rb"
+    ],
+    "plugins/tableau-to-sigma/skills/tableau-to-sigma": [
+      "refs/extract-landing.md",
+      "refs/tableau-rest.md",
+      "scripts/extract-calc-fields.rb",
+      "scripts/extract-custom-sql.rb",
+      "scripts/extract-custom-views.py",
+      "scripts/fetch-view-data.rb",
+      "scripts/get-tableau-token.py",
+      "scripts/get-tableau-token.sh",
+      "scripts/hydrate-custom-sql.rb",
+      "scripts/import-tableau-mcp.rb",
+      "scripts/land-extracts.py",
+      "scripts/lib/cli_encoding.rb",
+      "scripts/lib/fcp_normalize.rb",
+      "scripts/lib/mcp_source.rb",
+      "scripts/lib/migration_process.rb",
+      "scripts/lib/tableau_rest.py",
+      "scripts/lib/tableau_rest.rb",
+      "scripts/lib/twb_xml.rb",
+      "scripts/lib/workdir_guard.py",
+      "scripts/lib/workdir_guard.rb",
+      "scripts/lib/zip_extract.rb",
+      "scripts/parse-twb-layout.py",
+      "scripts/parse-twb-layout.rb",
+      "scripts/published_datasource.py",
+      "scripts/resolve-published-ds.rb",
+      "scripts/setup-tableau.py",
+      "scripts/setup-tableau.rb",
+      "scripts/tableau-discover.py",
+      "scripts/tableau-discover.rb",
+      "scripts/tableau_source.py"
+    ],
+    "plugins/tableau-to-sigma/skills/tableau-vds-to-cdw": [
+      "extract-to-warehouse/tableau-vds-to-cdw/SKILL.md",
+      "extract-to-warehouse/tableau-vds-to-cdw/refs/collision-provenance.md",
+      "extract-to-warehouse/tableau-vds-to-cdw/scripts/test_vds_landing_lib.py",
+      "extract-to-warehouse/tableau-vds-to-cdw/scripts/vds_landing_lib.py"
+    ],
+    "plugins/tableau-to-streamlit/skills/tableau-to-streamlit": [
+      "scripts/lib/streamlit/sqlgen.mjs"
+    ]
+  },
+  "skipped_variants": {
+    "samples/complex-retail.twb": [
+      "plugins/tableau-to-quicksight/skills/tableau-to-quicksight"
+    ],
+    "scripts/lib/tcalc-parse.mjs": [
+      "plugins/tableau-to-streamlit/skills/tableau-to-streamlit"
+    ],
+    "scripts/lib/twb.mjs": [
+      "plugins/tableau-to-quicksight/skills/tableau-to-quicksight",
+      "plugins/tableau-to-streamlit/skills/tableau-to-streamlit"
+    ]
+  }
+}

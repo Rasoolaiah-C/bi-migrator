@@ -1,0 +1,164 @@
+/// Order lines, one row per order line
+table Sales
+	lineageTag: 00000000-0000-0000-0000-000000000001
+
+	measure 'Total Sales' = SUM(Sales[Amount])
+		formatString: \$#,0.00
+		displayFolder: KPIs
+		lineageTag: 00000000-0000-0000-0000-000000000101
+
+	measure 'Total Cost' = SUM(Sales[Cost])
+		formatString: \$#,0
+		displayFolder: KPIs
+		isHidden
+
+	measure 'Gross Margin' = SUMX(Sales, Sales[Amount] - Sales[Cost])
+		formatString: \$#,0.00
+		displayFolder: KPIs
+
+	measure 'Margin %' = DIVIDE([Gross Margin], [Total Sales])
+		formatString: 0.0%
+		displayFolder: KPIs
+
+	measure 'Order Count' = DISTINCTCOUNT(Sales[OrderId])
+		formatString: #,0
+
+	measure 'Avg Order Value' =
+			VAR orders = DISTINCTCOUNT(Sales[OrderId])
+			RETURN
+				DIVIDE([Total Sales], orders)
+		formatString: \$#,0.00
+
+	measure 'Sales LY' = CALCULATE([Total Sales], SAMEPERIODLASTYEAR('Calendar'[Date]))
+		formatString: \$#,0
+		displayFolder: Time
+
+	measure 'Sales YoY %' = DIVIDE([Total Sales] - [Sales LY], [Sales LY])
+		formatString: 0.0%
+		displayFolder: Time
+
+	measure 'Sales YTD' = TOTALYTD([Total Sales], 'Calendar'[Date])
+		formatString: \$#,0
+		displayFolder: Time
+
+	measure 'Sales MTD' = CALCULATE([Total Sales], DATESMTD('Calendar'[Date]))
+		displayFolder: Time
+
+	measure 'Sales by Ship Date' = CALCULATE([Total Sales], USERELATIONSHIP(Sales[ShipDate], 'Calendar'[Date]))
+		formatString: \$#,0
+		displayFolder: Time
+
+	measure 'Share of Total' = DIVIDE([Total Sales], CALCULATE([Total Sales], ALL(Sales)))
+		formatString: 0.0%
+
+	measure 'Share of Selected' = DIVIDE([Total Sales], CALCULATE([Total Sales], ALLSELECTED(Customer[Region])))
+		formatString: 0.0%
+
+	measure 'Region Rank' = RANKX(ALL(Customer[Region]), [Total Sales], , DESC, Dense)
+		formatString: 0
+
+	measure 'Online Sales' = CALCULATE([Total Sales], Sales[Channel] = "Online")
+		formatString: \$#,0
+
+	measure 'Big Orders' = CALCULATE(COUNTROWS(Sales), FILTER(Sales, Sales[Amount] >= [Big Order Threshold Value]))
+
+	measure 'Top 3 Products Sales' = SUMX(TOPN(3, ALL(Product[Product]), [Total Sales]), [Total Sales])
+		formatString: \$#,0
+
+	measure 'Sales Status' = SWITCH(TRUE(), [Sales YoY %] > 0.1, "Growing", [Sales YoY %] < -0.1, "Shrinking", "Flat")
+
+	measure 'Sales Label' = FORMAT([Total Sales], "#,0.0,,M") & " (" & FORMAT([Margin %], "0%") & ")"
+
+	measure 'Customers with Orders' = CALCULATE(DISTINCTCOUNT(Customer[CustomerKey]), Sales)
+		formatString: #,0
+
+	column OrderId
+		dataType: string
+		sourceColumn: OrderId
+		summarizeBy: none
+		lineageTag: 00000000-0000-0000-0000-000000000201
+
+	column OrderDate
+		dataType: dateTime
+		formatString: Short Date
+		sourceColumn: OrderDate
+		summarizeBy: none
+
+	column ShipDate
+		dataType: dateTime
+		formatString: Short Date
+		sourceColumn: ShipDate
+		summarizeBy: none
+
+	column CustomerKey
+		dataType: string
+		isHidden
+		sourceColumn: CustomerKey
+		summarizeBy: none
+
+	column ProductKey
+		dataType: int64
+		isHidden
+		sourceColumn: ProductKey
+		summarizeBy: none
+
+	column Channel
+		dataType: string
+		sourceColumn: Channel
+		summarizeBy: none
+
+	column Amount
+		dataType: double
+		formatString: \$#,0.00
+		sourceColumn: Amount
+		summarizeBy: sum
+
+	column Cost
+		dataType: double
+		sourceColumn: Cost
+		summarizeBy: sum
+
+	column Quantity
+		dataType: int64
+		sourceColumn: Quantity
+		summarizeBy: sum
+
+	column Discount
+		dataType: double
+		formatString: 0%
+		sourceColumn: Discount
+		summarizeBy: average
+
+	column 'Order Size' =
+			IF(Sales[Amount] >= 500, "Large",
+				IF(Sales[Amount] >= 100, "Medium", "Small"))
+		dataType: string
+		summarizeBy: none
+
+	column 'Days to Ship' = DATEDIFF(Sales[OrderDate], Sales[ShipDate], DAY)
+		dataType: int64
+		summarizeBy: average
+
+	column 'Net Amount' = Sales[Amount] * (1 - Sales[Discount])
+		dataType: double
+		formatString: \$#,0.00
+		summarizeBy: sum
+
+	column 'Customer Region' = RELATED(Customer[Region])
+		dataType: string
+		summarizeBy: none
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases(SfServer, "WH_M"),
+				    Db = Source{[Name = "RETAIL", Kind = "Database"]}[Data],
+				    Sch = Db{[Name = "CORE", Kind = "Schema"]}[Data],
+				    Tbl = Sch{[Name = "ORDER_LINES", Kind = "Table"]}[Data],
+				    Renamed = Table.RenameColumns(Tbl, {{"ORDER_ID", "OrderId"}, {"ORDER_DATE", "OrderDate"}, {"SHIP_DATE", "ShipDate"}, {"CUSTOMER_KEY", "CustomerKey"}, {"PRODUCT_KEY", "ProductKey"}, {"CHANNEL", "Channel"}, {"AMOUNT", "Amount"}, {"COST", "Cost"}, {"QUANTITY", "Quantity"}, {"DISCOUNT", "Discount"}}),
+				    Filtered = Table.SelectRows(Renamed, each [Amount] > 0)
+				in
+				    Filtered
+
+	annotation PBI_ResultType = Table

@@ -1,0 +1,25 @@
+schema: public
+table_name: products
+
+dimensions:
+  id:
+    primary_key: true
+    sql: '"ID"'
+  name:
+    label: Product Name
+    sql: '"NAME"'
+  category:
+    sql: '"CATEGORY"'
+  sub_category:
+    sql: '"SUB_CATEGORY"'
+  list_price:
+    sql: '"LIST_PRICE"'
+  price_band:
+    sql: CASE WHEN ${products.list_price} >= 500 THEN 'Premium' WHEN ${products.list_price} >= 100 THEN 'Mid' ELSE 'Value' END
+
+measures:
+  count:
+    aggregate_type: count
+  avg_list_price:
+    sql: ${products.list_price}
+    aggregate_type: average

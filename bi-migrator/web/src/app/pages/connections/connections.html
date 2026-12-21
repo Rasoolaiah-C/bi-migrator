@@ -1,0 +1,150 @@
+<header class="topbar"><div class="crumbs">Workspace / <span class="here">Connections</span></div></header>
+
+<div class="page">
+  <div class="intro">
+    <div class="stack" style="gap: 6px; flex: 1 1 420px">
+      <h1 class="page-title">Connections</h1>
+      <p class="page-lede">The BI tools and databases this computer signs in to. Sign-ins are encrypted on this computer and never shown again.</p>
+    </div>
+    <button type="button" class="btn btn--lg btn--primary" (click)="openAdd()"><pt-icon icon="plus" [stroke]="2.25" />Add a connection</button>
+  </div>
+
+  <div class="split split--tight">
+    <section class="card" style="flex: 3 1 560px" aria-labelledby="cn-h">
+      <h2 class="sr-only" id="cn-h">Connections</h2>
+      <div class="toolbar">
+        <label class="searchbox">
+          <span class="sr-only">Search connections</span>
+          <pt-icon icon="search" />
+          <input type="search" placeholder="Search connections" [value]="query()" (input)="query.set($any($event.target).value)" />
+        </label>
+        <div role="group" aria-label="Show" class="chips">
+          <button type="button" class="chip" [attr.aria-pressed]="filter() === 'all'" (click)="filter.set('all')">All {{ store.items().length }}</button>
+          <button type="button" class="chip" [attr.aria-pressed]="filter() === 'bi'" (click)="filter.set('bi')">BI tools {{ store.counts().bi }}</button>
+          <button type="button" class="chip" [attr.aria-pressed]="filter() === 'db'" (click)="filter.set('db')">Databases {{ store.counts().db }}</button>
+          <button type="button" class="chip" [attr.aria-pressed]="filter() === 'fail'" (click)="filter.set('fail')">Need attention {{ store.counts().fail }}</button>
+        </div>
+      </div>
+      <ul class="conns" aria-label="Connections">
+        @for (c of list(); track c.id) {
+          <li>
+            <button type="button" class="conn" [attr.aria-current]="selected()?.id === c.id ? 'true' : null" (click)="selectedId.set(c.id)">
+              @if (c.tool) { <pt-tool-tile [tool]="c.tool" [size]="32" /> } @else { <span class="dbtile"><pt-icon icon="database" /></span> }
+              <span class="conn__main">
+                <span class="semibold">{{ c.name }}</span>
+                <span class="fs-12 muted conn__host">{{ typeName(c) }} · <span class="mono">{{ c.host }}</span></span>
+              </span>
+              <span class="conn__side">
+                <span class="state" [class]="'state state--' + (c.state === 'ok' ? 'pass' : c.state === 'fail' ? 'fail' : 'warn')">{{ c.stateText }}</span>
+                <span class="fs-12 muted">{{ c.usedBy ? 'Used by ' + c.usedBy : 'Not used yet' }}</span>
+              </span>
+            </button>
+          </li>
+        } @empty {
+          <li class="fs-13 muted" style="padding: 20px">No connections match.</li>
+        }
+      </ul>
+    </section>
+
+    @if (selected(); as c) {
+      <aside class="card card--pad detail" aria-labelledby="cd-h" aria-live="polite">
+        <div class="detail__head">
+          @if (c.tool) { <pt-tool-tile [tool]="c.tool" [size]="40" /> } @else { <span class="dbtile dbtile--lg"><pt-icon icon="database" [size]="18" /></span> }
+          <div class="stack" style="min-width: 0; flex: 1">
+            <span class="eyebrow">{{ c.kind === 'bi' ? 'BI tool' : 'Database' }} · {{ typeName(c) }}</span>
+            <h2 class="card__title" id="cd-h">{{ c.name }}</h2>
+          </div>
+        </div>
+        <div class="detail__actions">
+          <button type="button" class="btn btn--md btn--brand-outline" [disabled]="checking() === c.id" (click)="check(c)"><pt-icon icon="refresh" />{{ checking() === c.id ? 'Checking…' : c.state === 'untested' ? 'Check it' : 'Check again' }}</button>
+          <button type="button" class="btn btn--md" (click)="edit(c)"><pt-icon icon="pencil" />Edit</button>
+          <button type="button" class="btn btn--md btn--danger" (click)="remove(c)"><pt-icon icon="trash" />Remove</button>
+        </div>
+        <dl class="kv">
+          <dt>{{ c.tool ? authFor[c.tool].host : 'Server and database' }}</dt><dd class="mono fs-12">{{ c.host }}</dd>
+          <dt>Signs in with</dt><dd>{{ c.auth }}</dd>
+          <dt>Saved sign-in</dt><dd>{{ c.secretSet ? 'Set · encrypted on this computer' : needsSecret(c.auth) ? 'Missing' : 'None needed' }}</dd>
+          @if (c.found) { <dt>Found</dt><dd>{{ c.found }}</dd> }
+          <dt>Used by</dt><dd>{{ c.usedBy }} migration{{ c.usedBy === 1 ? '' : 's' }}</dd>
+          <dt>Last checked</dt><dd>{{ c.checked }}</dd>
+          @if (c.note) { <dt>Note</dt><dd>{{ c.note }}</dd> }
+        </dl>
+        <div class="stack" style="gap: 8px">
+          <span class="eyebrow">Checks</span>
+          @for (k of c.checks; track k.name) {
+            <div class="chk">
+              <span class="state" [class]="'state state--' + (k.state === 'ok' ? 'pass' : k.state === 'fail' ? 'fail' : 'warn')">{{ k.state === 'ok' ? 'Passed' : k.state === 'fail' ? 'Failed' : 'Not checked' }}</span>
+              <span class="fs-13"><span class="semibold">{{ k.name }}.</span>&ngsp;<span class="muted">{{ k.detail }}</span></span>
+            </div>
+          } @empty {
+            <span class="fs-13 muted">Not checked yet.@if (c.auth === 'Microsoft sign-in') { Checking gives you a code to sign in with your Microsoft account.}</span>
+          }
+        </div>
+      </aside>
+    }
+  </div>
+</div>
+
+<p-dialog [visible]="open()" (visibleChange)="onVisible($event)" [modal]="true" [header]="isEdit() ? 'Edit connection' : 'Add a connection'"
+  [style]="{ width: '580px' }" [breakpoints]="{ '640px': '94vw' }" [draggable]="false" [dismissableMask]="true">
+  @if (open()) {
+  <form class="form" (ngSubmit)="save()" novalidate autocomplete="off">
+    @if (!isEdit()) {
+      <fieldset class="field fieldset">
+        <legend class="label">What are you connecting?</legend>
+        <div class="radios">
+          <label class="radio"><input type="radio" name="kind" value="bi" [(ngModel)]="draft.kind" (ngModelChange)="onTypeChange()" />A BI tool</label>
+          <label class="radio"><input type="radio" name="kind" value="db" [(ngModel)]="draft.kind" (ngModelChange)="onTypeChange()" />A database</label>
+        </div>
+      </fieldset>
+    }
+    <div class="row2">
+      <div class="field">
+        @if (draft.kind === 'bi') {
+          <label for="cf-tool">Tool</label>
+          <p-select inputId="cf-tool" name="tool" [options]="toolOptions" optionLabel="label" optionValue="value" [(ngModel)]="draft.tool" (ngModelChange)="onTypeChange()" [disabled]="isEdit()" />
+        } @else {
+          <label for="cf-db">Database</label>
+          <p-select inputId="cf-db" name="db" [options]="dbTypes" [(ngModel)]="draft.dbType" (ngModelChange)="onTypeChange()" [disabled]="isEdit()" />
+        }
+      </div>
+      <div class="field">
+        <label for="cf-name">Name</label>
+        <input pInputText id="cf-name" name="name" [(ngModel)]="draft.name" [attr.aria-invalid]="!!errors()['name']" [attr.aria-describedby]="errors()['name'] ? 'ce-name' : null" />
+        @if (errors()['name']) { <span class="err" id="ce-name">{{ errors()['name'] }}</span> }
+      </div>
+    </div>
+    <div class="field">
+      <label for="cf-host">{{ hostLabel() }}</label>
+      <input pInputText id="cf-host" name="host" class="mono" [(ngModel)]="draft.host" [placeholder]="hostPlaceholder()" spellcheck="false"
+        [attr.aria-invalid]="!!errors()['host']" [attr.aria-describedby]="errors()['host'] ? 'ce-host' : null" />
+      @if (errors()['host']) { <span class="err" id="ce-host">{{ errors()['host'] }}</span> }
+    </div>
+    <div class="field">
+      <label for="cf-auth">Signs in with</label>
+      <p-select inputId="cf-auth" name="auth" [options]="authOptions()" [(ngModel)]="draft.auth" />
+    </div>
+    @if (needsSecret(draft.auth)) {
+      <div class="field">
+        <label for="cf-secret">{{ draft.auth }}</label>
+        <p-password inputId="cf-secret" name="secret" [(ngModel)]="draft.secret" [feedback]="false" [toggleMask]="true" autocomplete="new-password"
+          inputStyleClass="w-full" styleClass="w-full" [attr.aria-describedby]="errors()['secret'] ? 'ce-secret' : 'ch-secret'" />
+        <span class="hint" id="ch-secret">@if (pairHint(draft.auth); as h) {Enter it as <span class="mono">{{ h }}</span>. }Encrypted on this computer and never shown again.@if (isEdit()) { Leave empty to keep the saved one.}</span>
+        @if (errors()['secret']) { <span class="err" id="ce-secret">{{ errors()['secret'] }}</span> }
+      </div>
+    } @else {
+      <span class="hint">No secret to enter here: {{ draft.auth === 'Microsoft sign-in' ? 'checking the connection gives you a code to sign in with your Microsoft account.' : 'this computer signs in for you.' }}</span>
+    }
+    <div class="field">
+      <label for="cf-note">Note <span class="muted" style="font-weight: 400">(optional)</span></label>
+      <input pInputText id="cf-note" name="note" [(ngModel)]="draft.note" />
+    </div>
+    <div class="form__actions">
+      <button type="button" class="btn btn--md" (click)="onVisible(false)">Cancel</button>
+      <button type="submit" class="btn btn--md btn--primary">{{ isEdit() ? 'Save' : 'Add connection' }}</button>
+    </div>
+  </form>
+}
+</p-dialog>
+
+<p-confirmdialog [style]="{ width: '460px' }" [breakpoints]="{ '520px': '94vw' }" />

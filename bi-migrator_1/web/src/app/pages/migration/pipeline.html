@@ -1,0 +1,351 @@
+<div class="page page--full">
+  <ol class="card strip" aria-label="Pipeline stages">
+    @for (s of store.stages(); track s.name) {
+      <li>
+        <button type="button" class="stage" [class]="'stage stage--' + s.state" [class.stage--viewed]="store.viewed() === s.index"
+          [disabled]="!canOpen(s.index)" (click)="open(s.index)"
+          [attr.aria-current]="s.state === 'gate' || s.state === 'running' || s.state === 'rejected' ? 'step' : null"
+          [attr.aria-pressed]="store.viewed() === s.index" [attr.aria-label]="'Stage ' + (s.index + 1) + ', ' + s.name + ': ' + s.note"
+          [attr.title]="canOpen(s.index) ? 'Show this stage' : 'Hasn’t run yet'">
+          <span class="stage__top">
+            <span class="stage__dot">
+              @if (s.state === 'done') { <pt-icon icon="check" [size]="12" [stroke]="3" /><span class="sr-only">Done:</span> } @else { {{ s.index + 1 }} }
+            </span>
+            <span class="stage__line"></span>
+          </span>
+          <span class="stage__name">{{ s.name }}</span>
+          <span class="stage__note">{{ s.note }}</span>
+        </button>
+      </li>
+    }
+  </ol>
+
+  <ng-template #gateTpl>
+    <div class="gate">
+      <div class="stack" style="flex: 1 1 280px; gap: 2px">
+        <span class="eyebrow">{{ gate().eyebrow }}</span>
+        <h2 class="gate__title">{{ gate().title }}</h2>
+        @if (liveText() && !pastView()) {
+          <span class="live" role="status" aria-live="polite">
+            <span class="live__spin" aria-hidden="true"></span>
+            <span class="live__text">{{ liveText() }}…</span>
+            @if (liveElapsed()) { <span class="live__time">{{ liveElapsed() }}</span> }
+          </span>
+        } @else {
+          <span class="fs-13 muted">{{ gate().sub }}</span>
+        }
+      </div>
+      <div class="gate__actions">
+        @if (pastView()) {
+          <button type="button" class="btn btn--lg" (click)="store.viewIndex.set(null)">Back to {{ store.currentStage().name }}</button>
+          <button type="button" class="btn btn--lg btn--primary" [disabled]="!canRerunFrom()" (click)="askingNote.set(!askingNote())"
+            [attr.title]="canRerunFrom() ? null : 'Wait for the running stage, or stop it first'"><pt-icon icon="refresh" />Re-run from here</button>
+        } @else {
+          @switch (store.phase()) {
+            @case ('draft') {
+              <button type="button" class="btn btn--lg btn--primary" [disabled]="store.busy()" (click)="store.start()"><pt-icon icon="play" [filled]="true" [size]="14" />Start</button>
+            }
+            @case ('gate') {
+              <button type="button" class="btn btn--lg" [disabled]="store.busy()" (click)="rerun()"><pt-icon icon="refresh" />Re-run stage</button>
+              <button type="button" class="btn btn--lg btn--danger" [disabled]="store.busy()" (click)="reject()">Reject</button>
+              <button type="button" class="btn btn--lg btn--primary" [disabled]="store.busy()" (click)="store.approve()">Approve and continue</button>
+            }
+            @case ('running') {
+              <button type="button" class="btn btn--lg" disabled><span class="spinner" aria-hidden="true"></span>{{ store.job()?.state === 'queued' ? 'Queued…' : 'Running…' }}</button>
+              @if (store.live()) {
+                <button type="button" class="btn btn--lg btn--danger" [disabled]="store.busy()" (click)="store.stop()">Stop</button>
+              }
+            }
+            @case ('rejected') {
+              <button type="button" class="btn btn--lg btn--primary" [disabled]="store.busy()" (click)="rerun()"><pt-icon icon="refresh" />Re-run stage</button>
+            }
+            @case ('failed') {
+              @if (parityNotRun()) {
+                <a class="btn btn--lg" routerLink="/customize">Open Customize</a>
+                <button type="button" class="btn btn--lg btn--primary" [disabled]="store.busy()" (click)="rerun()"><pt-icon icon="refresh" />Re-run stage</button>
+              } @else if (gateBlocked()) {
+                <a class="btn btn--lg btn--primary" routerLink="../changes">Review and sign off<pt-icon icon="arrow-right" /></a>
+                <button type="button" class="btn btn--lg" [disabled]="store.busy()" (click)="rerun()"><pt-icon icon="refresh" />Re-run stage</button>
+              } @else {
+                <button type="button" class="btn btn--lg btn--primary" [disabled]="store.busy()" (click)="rerun()"><pt-icon icon="refresh" />Re-run stage</button>
+              }
+            }
+            @case ('finished') {
+              @if (store.isSample()) {
+                <a class="btn btn--lg btn--primary" routerLink="../report">Open the report<pt-icon icon="arrow-right" /></a>
+              } @else {
+                <a class="btn btn--lg btn--primary" routerLink="../report">Open the report<pt-icon icon="arrow-right" /></a>
+              }
+            }
+          }
+        }
+      </div>
+    </div>
+
+    @if (pastView() && askingNote()) {
+      <form class="rerun-from" (submit)="$event.preventDefault(); rerunFrom()">
+        <label for="pp-from-note" class="label">What should the agent do differently? <span class="muted" style="font-weight: 400">(optional)</span></label>
+        <textarea pTextarea id="pp-from-note" rows="2" name="fromNote" [ngModel]="rerunNote()" (ngModelChange)="rerunNote.set($event)"
+          placeholder="e.g. Keep calendar years; call the measure Net Sales"></textarea>
+        <div class="rerun-from__actions">
+          <span class="fs-12 muted" style="flex: 1">{{ viewedStage().name }} runs again, then the stages after it, with their gates.</span>
+          <button type="button" class="btn btn--md" (click)="askingNote.set(false)">Cancel</button>
+          <button type="submit" class="btn btn--md btn--primary">Re-run from {{ viewedStage().name }}</button>
+        </div>
+      </form>
+    }
+
+    @if (!pastView() && (store.phase() === 'gate' || store.phase() === 'rejected' || store.phase() === 'failed')) {
+      <div class="note-row">
+        <label for="pp-note" class="sr-only">Note for the agent</label>
+        <input id="pp-note" class="note-row__input" type="text" placeholder="Note for the agent with Reject or Re-run (optional)" [ngModel]="note()" (ngModelChange)="note.set($event)" name="note" />
+      </div>
+    }
+
+  </ng-template>
+
+  @if (threadMode()) {
+    <section class="card thread" aria-label="This migration, as a conversation">
+      <div class="thread__log" #threadBox role="log" aria-live="polite">
+        @if (intro(); as t) {
+          <div class="msg msg--bot"><span class="msg__who" aria-hidden="true"><pt-icon icon="zap" [size]="14" /></span><div class="msg__body">{{ t }}</div></div>
+        }
+        @for (it of items(); track it.key) {
+          @switch (it.kind) {
+            @case ('stage') {
+              <div class="step" [class]="'step step--' + it.run!.status">
+                <span class="step__icon" aria-hidden="true">
+                  @switch (it.run!.status) {
+                    @case ('running') { <span class="spinner"></span> }
+                    @case ('passed') { <pt-icon icon="check" [size]="14" [stroke]="3" /> }
+                    @case ('approved') { <pt-icon icon="check" [size]="14" [stroke]="3" /> }
+                    @case ('failed') { <pt-icon icon="x" [size]="14" [stroke]="3" /> }
+                    @default { <pt-icon icon="info" [size]="14" /> }
+                  }
+                </span>
+                <div class="step__main">
+                  <div class="step__head">
+                    <span class="strong">{{ it.run!.stage }}</span>
+                    <span class="fs-12 muted">{{ statusLabel(it.run!.status) }}{{ it.run!.attempt > 1 ? ' · attempt ' + it.run!.attempt : '' }}{{ runMeta(it.run!) }}</span>
+                  </div>
+                  @if (it.run!.status === 'running') {
+                    @if (liveText()) { <span class="live live--sm"><span class="live__text">{{ liveText() }}…</span>@if (liveElapsed()) { <span class="live__time">{{ liveElapsed() }}</span> }</span> }
+                  } @else if (it.run!.summary) {
+                    <div class="step__text">{{ it.run!.summary }}</div>
+                  }
+                  @if (it.latest && it.run!.status !== 'running') {
+                    <button type="button" class="linkish fs-12" (click)="toggleDetails(it.run!.stage)" [attr.aria-expanded]="details().has(it.run!.stage)">
+                      {{ details().has(it.run!.stage) ? 'Hide details' : (it.run!.stage === 'Pre-check' ? 'What was checked' : 'What converted, and what didn’t') }}</button>
+                    @if (details().has(it.run!.stage)) {
+                      <div class="step__details">
+                        @if (it.run!.stage === 'Pre-check') { <app-stage-checks [stage]="it.run!.stage" /> } @else { <app-stage-results [stage]="it.run!.stage" /> }
+                      </div>
+                    }
+                  }
+                </div>
+              </div>
+            }
+            @case ('questions') { <app-thread-questions /> }
+            @case ('desktop') { <app-desktop-card /> }
+            @case ('chat') {
+              <div class="msg" [class.msg--me]="it.msg!.from === 'user'" [class.msg--bot]="it.msg!.from !== 'user'">
+                @if (it.msg!.from !== 'user') { <span class="msg__who" aria-hidden="true"><pt-icon icon="message" [size]="14" /></span> }
+                <div class="msg__body"><span class="sr-only">{{ it.msg!.from === 'user' ? 'You:' : 'Assistant:' }}</span>{{ it.msg!.text }}</div>
+              </div>
+            }
+          }
+        }
+        @if (store.answering()) {
+          <div class="msg msg--bot"><span class="msg__who" aria-hidden="true"><pt-icon icon="message" [size]="14" /></span><div class="msg__body muted">Thinking…</div></div>
+        }
+        <div class="now">
+          <ng-container *ngTemplateOutlet="gateTpl" />
+        </div>
+      </div>
+      <form class="thread__input" (submit)="$event.preventDefault(); send()">
+        <label for="pp-thread-ask" class="sr-only">Message</label>
+        <textarea pTextarea id="pp-thread-ask" rows="1" placeholder="Ask about this migration, or ask for a change" [ngModel]="draft()" (ngModelChange)="draft.set($event)" name="ask" (keydown)="onKey($event)"></textarea>
+        <button type="submit" class="btn btn--md btn--primary" [disabled]="!draft().trim() || store.answering()">Send</button>
+      </form>
+    </section>
+  } @else {
+  <section class="card card--pad" aria-live="polite">
+    <ng-container *ngTemplateOutlet="gateTpl" />
+    @if (isModelStage() && store.live()) {
+      <p class="fs-12 muted" style="margin: 0">The figures below are the design’s sample results. The dry-run agent doesn’t produce any.</p>
+    }
+    @if (result(); as r) {
+      @if (r.stats.length) {
+        <div class="grid-auto" style="--min: 140px">
+          @for (k of r.stats; track k.l) {
+            <div class="stat"><span class="stat__v">{{ k.v }}</span><span class="fs-12 muted">{{ k.l }}</span></div>
+          }
+        </div>
+      }
+      <span class="fs-12 muted">Attempt {{ r.run.attempt }}@if (r.dryRun) { · dry-run agent }@if (r.how) { · {{ r.how }} }@if (r.run.feedback) { · with your notes }</span>
+    }
+    @if (isModelStage() && !pastView()) {
+      <div class="grid-auto" style="--min: 140px">
+        @for (k of stats; track k.l) {
+          <div class="stat">
+            <span class="stat__v" [class]="'stat__v stat__v--' + k.tone">{{ k.v }}</span>
+            <span class="fs-12 muted">{{ k.l }}</span>
+          </div>
+        }
+      </div>
+    }
+  </section>
+  @if (store.live() && !store.isSample()) {
+    <app-desktop-card />
+    <app-questions-card />
+    @if (viewedStage().name === 'Pre-check') {
+      <app-stage-checks [stage]="viewedStage().name" />
+    } @else {
+      <app-stage-results [stage]="viewedStage().name" />
+    }
+  }
+  }
+
+  <section class="card term" aria-labelledby="term-h">
+    <div class="term__head">
+      <span class="term__title" id="term-h"><pt-icon icon="terminal" [size]="16" />Agent activity</span>
+      @if (liveText()) {
+        <span class="live live--sm" aria-hidden="true"><span class="live__spin"></span><span class="live__text">{{ liveText() }}…</span></span>
+      }
+      <span class="fs-12 muted" style="flex: 1">{{ logLines().length }} line{{ logLines().length === 1 ? '' : 's' }}{{ logAll() ? ' · all stages' : ' · ' + viewedStage().name }}</span>
+      @if (logOpen()) {
+        <button type="button" class="btn btn--sm" (click)="toggleLogAll()">{{ logAll() ? 'This stage only' : 'All stages' }}</button>
+      }
+      <button type="button" class="btn btn--sm" (click)="toggleLog()" [attr.aria-expanded]="logOpen()" aria-controls="term-body">{{ logOpen() ? 'Hide' : 'Show' }}</button>
+    </div>
+    @if (logOpen()) {
+      <div class="term__body" id="term-body" #logBox role="log" aria-label="What the agent and the checks are doing">
+        @for (l of logLines(); track l.id) {
+          <div class="term__line" [class]="'term__line term__line--' + l.kind">
+            <span class="term__time">{{ time(l.at) }}</span>
+            <span class="term__tag">{{ l.kind === 'gate' ? 'check' : l.kind }}</span>
+            @if (logAll()) { <span class="term__stage">{{ l.stage }}</span> }
+            <span class="term__text">{{ l.text }}</span>
+          </div>
+        } @empty {
+          <div class="term__line term__line--system"><span class="term__text">{{ store.live() ? 'Nothing yet. What the agent does appears here while a stage runs.' : 'The sample has no live output. Start a real migration to see the agent work here.' }}</span></div>
+        }
+      </div>
+    }
+  </section>
+
+  @if (result()?.issues?.length && !threadMode()) {
+    <section class="card" aria-labelledby="iss-h">
+      <div class="card__head">
+        <h2 class="card__title" id="iss-h" style="flex: 1">Issues the agent found</h2>
+        <span class="pill tone-warn">{{ result()!.issues.length }}</span>
+      </div>
+      @for (r of result()!.issues; track $index; let i = $index) {
+        <div class="rej">
+          <span class="rej__n">{{ i + 1 }}</span>
+          <div class="stack" style="flex: 1; min-width: 0; gap: 4px">
+            <span class="strong">{{ r.item }}</span>
+            <span style="color: var(--grey-800)">{{ r.problem }}</span>
+          </div>
+        </div>
+      }
+    </section>
+  }
+
+  @if (isModelStage() && !pastView()) {
+    <section class="card" aria-labelledby="rej-h">
+      <div class="card__head">
+        <h2 class="card__title" id="rej-h" style="flex: 1">What the {{ toName() }} instance rejected</h2>
+        <span class="pill tone-bad">{{ rejected.length }} to fix</span>
+      </div>
+      @for (r of rejected; track r.name; let i = $index) {
+        <div class="rej">
+          <span class="rej__n">{{ i + 1 }}</span>
+          <div class="stack" style="flex: 1; min-width: 0; gap: 6px">
+            <div class="rej__name"><span class="strong">{{ r.name }}</span><span class="tag">{{ r.kind }}</span></div>
+            <span style="color: var(--grey-800)">{{ r.problem }} <span class="mono fs-12">{{ r.code }}</span> {{ r.problemAfter }}</span>
+            <span class="do-this"><span class="strong">Do this:</span> {{ r.doThis }}</span>
+          </div>
+        </div>
+      }
+    </section>
+  }
+
+  @if (store.isSample()) {
+  <section class="card" aria-labelledby="fx-h">
+    <div class="card__head">
+      <h2 class="card__title" id="fx-h" style="flex: 1 1 240px">Formula translations</h2>
+      <span class="fs-13 muted">Qlik expression → DAX, checked against the app</span>
+    </div>
+    <div class="table-wrap">
+      <table class="table" style="min-width: 760px">
+        <thead><tr><th>Measure</th><th>In {{ fromName() }}</th><th>In {{ toName() }}</th><th>Result</th></tr></thead>
+        <tbody>
+          @for (f of formulas; track f.name) {
+            <tr>
+              <td><div class="semibold">{{ f.name }}</div><div class="fs-12 muted">{{ f.note }}</div></td>
+              <td><code class="code">{{ f.src }}</code></td>
+              <td><code class="code code--target">{{ f.dst }}</code></td>
+              <td><span class="pill" [class]="'pill fx-' + f.tone">{{ f.status }}</span></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+  }
+</div>
+
+<!-- Ask for changes: a chat that opens on demand (the sample; live migrations chat in the thread). -->
+@if (!threadMode()) {
+@if (!chatOpen()) {
+  <button type="button" class="chat-fab" (click)="chatOpen.set(true)" aria-label="Ask for changes">
+    <pt-icon icon="message" [size]="20" /><span>Ask for changes</span>
+    @if (unread()) { <span class="chat-fab__badge" aria-label="new replies">{{ unread() }}</span> }
+  </button>
+} @else {
+  <aside class="chat-panel card" aria-label="Ask for changes" role="dialog">
+    <div class="chat__head">
+      <span class="chat__avatar"><pt-icon icon="message" /></span>
+      <span class="stack" style="flex: 1; min-width: 0">
+        <span class="strong">Ask for changes</span>
+        <span class="fs-12 muted">About {{ viewedStage().name }} · requests go to the agent when you re-run</span>
+      </span>
+      <button type="button" class="btn btn--sm" (click)="chatOpen.set(false)" aria-label="Close the chat"><pt-icon icon="x" [size]="14" /></button>
+    </div>
+    <div class="chat__log" role="log" aria-label="Conversation">
+      @for (msg of store.chat(); track msg.id) {
+        <div class="bubble" [class.bubble--me]="msg.from === 'user'">
+          <span class="sr-only">{{ msg.from === 'user' ? 'You:' : 'Assistant:' }}</span>
+          @if (msg.meta) { <span class="bubble__meta">{{ msg.meta }}</span> }
+          <span>{{ msg.text }}</span>
+          @if (msg.plan) {
+            <code class="plan mono">{{ msg.plan }}</code>
+            @switch (msg.planState) {
+              @case ('open') {
+                <span class="plan__actions">
+                  <button type="button" class="btn btn--sm btn--primary" [disabled]="store.phase() === 'running' || store.phase() === 'finished'" (click)="store.resolvePlan(msg.id, 'applied')">Re-run with this</button>
+                  <button type="button" class="btn btn--sm" (click)="store.resolvePlan(msg.id, 'discarded')">Discard</button>
+                </span>
+              }
+              @case ('applied') { <span class="fs-12" style="color: var(--green-600)">Applied in a re-run.</span> }
+              @case ('discarded') { <span class="fs-12 muted">Discarded.</span> }
+            }
+          }
+        </div>
+      } @empty {
+        <p class="fs-13 muted" style="margin: 0">Ask what a stage did (“Which measures couldn’t be translated?”) or ask for a change (“Call it Net Sales”). The assistant answers from this migration’s files; changes are applied when you re-run the stage.</p>
+      }
+      @if (store.answering()) { <div class="bubble"><span class="muted">Thinking…</span></div> }
+    </div>
+    <form class="chat__form" (submit)="$event.preventDefault(); send()">
+      <label for="pp-ask" class="sr-only">Message</label>
+      <textarea pTextarea id="pp-ask" rows="2" placeholder="Ask, or describe a change" [ngModel]="draft()" (ngModelChange)="draft.set($event)" name="ask" (keydown)="onKey($event)"></textarea>
+      <div class="chat__send">
+        <span class="fs-12 muted" style="flex: 1">Ctrl + Enter to send</span>
+        <button type="submit" class="btn btn--md btn--primary" [disabled]="!draft().trim() || store.answering()">Send</button>
+      </div>
+    </form>
+  </aside>
+}
+}

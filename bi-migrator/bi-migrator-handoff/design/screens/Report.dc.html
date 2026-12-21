@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BI Migrator — Sales Analysis report</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/paltech-ds/colors_and_type.css">
+<script src="ds/paltech-ds/_ds_bundle.js"></script>
+<script src="ds/pt-palette/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#3a3ac8}a:hover{color:#2b2b9a}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; align-items: stretch; background: var(--bg-app); font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif; color: var(--fg-1); font-size: 14px; line-height: 20px">
+<dc-import name="Rail" active="changes" hint-size="248px,100%" style="flex: 1 1 248px; display: flex"></dc-import>
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<header style="display: flex; flex-direction: column; gap: 14px; padding: 16px 32px 0; background: var(--bg-surface); border-bottom: 1px solid var(--grey-200)">
+<div style="font-size: 13px; color: var(--grey-700)"><a href="Main.dc.html" style="color: var(--grey-700); text-decoration: none">FY25 Sales Migration</a> / <a href="Pipeline.dc.html" style="color: var(--grey-700); text-decoration: none">Sales Analysis</a> / <span style="color: var(--fg-1); font-weight: 600">Report</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+<div style="flex: 1 1 260px; display: flex; flex-direction: column">
+<h1 style="margin: 0; font-size: 24px; line-height: 30px; letter-spacing: -0.01em; font-weight: 700">Sales Analysis</h1>
+<span style="font-size: 13px; color: var(--grey-700)">Qlik Sense → Power BI · published to Finance (Prod) · 3 pages, 27 visuals</span>
+</div>
+<span style="font-size: 12px; font-weight: 600; border-radius: 9999px; padding: 4px 12px; background: var(--green-100); color: var(--green-700)">Published</span>
+<button type="button" style="height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--grey-200); background: #fff; font: inherit; font-weight: 600; font-size: 13px; color: var(--fg-1)">Download migration notes</button>
+</div>
+<nav aria-label="Migration sections" style="display: flex; gap: 4px; flex-wrap: wrap">
+<a href="Pipeline.dc.html" style="padding: 10px 14px; font-weight: 500; color: var(--grey-700); text-decoration: none; border-bottom: 2px solid transparent; display: inline-flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1f845a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Connect</a>
+<a href="Pipeline.dc.html" style="padding: 10px 14px; font-weight: 500; color: var(--grey-700); text-decoration: none; border-bottom: 2px solid transparent; display: inline-flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1f845a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Analysis <span style="font-size: 12px; font-weight: 700; color: var(--grey-800); background: var(--grey-100); border-radius: 9999px; padding: 1px 7px">138</span></a>
+<a href="Pipeline.dc.html" style="padding: 10px 14px; font-weight: 500; color: var(--grey-700); text-decoration: none; border-bottom: 2px solid transparent; display: inline-flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1f845a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Scope <span style="font-size: 12px; font-weight: 700; color: var(--grey-800); background: var(--grey-100); border-radius: 9999px; padding: 1px 7px">48</span></a>
+<a href="Pipeline.dc.html" style="padding: 10px 14px; font-weight: 500; color: var(--grey-700); text-decoration: none; border-bottom: 2px solid transparent">Pipeline</a>
+<a href="Report.dc.html" aria-current="page" style="padding: 10px 14px; font-weight: 700; color: var(--brand); text-decoration: none; border-bottom: 2px solid var(--brand)">Report</a>
+<a href="#changes" style="padding: 10px 14px; font-weight: 500; color: var(--grey-700); text-decoration: none; border-bottom: 2px solid transparent">Changes required <span style="font-size: 12px; font-weight: 700; color: #8a3f00; background: var(--yellow-100); border-radius: 9999px; padding: 1px 7px">4</span></a>
+<a href="Tests.dc.html" style="padding: 10px 14px; font-weight: 500; color: var(--grey-700); text-decoration: none; border-bottom: 2px solid transparent">Tests</a>
+<a href="Pipeline.dc.html" style="padding: 10px 14px; font-weight: 500; color: var(--grey-700); text-decoration: none; border-bottom: 2px solid transparent">Activity</a>
+</nav>
+</header>
+
+<div style="width: 100%; max-width: 1280px; box-sizing: border-box; margin: 0 auto; padding: 24px 32px 48px; display: flex; flex-direction: column; gap: 20px">
+
+<section style="background: #fff; border: 1px solid var(--grey-100); border-radius: 16px; box-shadow: var(--shadow-card); padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px">
+<div style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 2px">
+<h2 style="margin: 0; font-size: 16px; line-height: 20px; font-weight: 700">What made it across</h2>
+<span style="font-size: 13px; color: var(--grey-700)">Every source object is listed with what happened to it.</span>
+</div>
+<span style="font-size: 30px; line-height: 34px; font-weight: 700">88%<span style="font-size: 14px; font-weight: 500; color: var(--grey-700)"> · 42 of 48 items migrated</span></span>
+</div>
+<div role="img" aria-label="42 migrated, 6 not migrated" style="display: flex; gap: 3px; height: 12px; border-radius: 9999px; overflow: hidden">
+<div style="flex-grow: 42; background: var(--green-500)"></div>
+<div style="flex-grow: 6; background: var(--yellow-500)"></div>
+</div>
+<div style="display: flex; gap: 18px; flex-wrap: wrap; font-size: 12px; color: var(--grey-800)">
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: var(--green-500)"></span>Migrated</span>
+<span style="display: inline-flex; align-items: center; gap: 6px"><span style="width: 10px; height: 10px; border-radius: 3px; background: var(--yellow-500)"></span>Placeholder, rebuild by hand</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px">
+<sc-for list="{{kinds}}" as="k" hint-placeholder-count="6">
+<div style="padding: 12px 14px; border-radius: 12px; background: var(--grey-50); border: 1px solid var(--grey-100); display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12px; font-weight: 600; color: var(--grey-700)">{{k.l}}</span>
+<span style="font-size: 18px; line-height: 24px; font-weight: 700">{{k.v}}</span>
+<span style="font-size: 12px; color: {{k.fg}}">{{k.note}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<section id="changes" style="flex: 1 1 520px; min-width: 0; background: #fff; border: 1px solid var(--grey-100); border-radius: 16px; box-shadow: var(--shadow-card); display: flex; flex-direction: column">
+<div style="padding: 18px 20px; border-bottom: 1px solid var(--grey-100); display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; align-items: center; gap: 10px"><h2 style="margin: 0; font-size: 16px; line-height: 20px; font-weight: 700; flex: 1">Changes required</h2><span style="font-size: 13px; font-weight: 600; color: var(--grey-700)">3 of 7 done</span></div>
+<span style="font-size: 13px; color: var(--grey-700)">What still needs a person. Tick them off as you go; some tick themselves.</span>
+</div>
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<div style="padding: 14px 20px 6px; display: flex; align-items: center; gap: 8px">
+<span style="font-family: 'Plus Jakarta Sans', 'Figtree', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; color: var(--grey-700)">{{g.title}}</span>
+<span style="font-size: 12px; color: var(--grey-700)">{{g.count}}</span>
+</div>
+<sc-for list="{{g.items}}" as="c" hint-placeholder-count="2">
+<div style="display: flex; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--grey-100)">
+<input type="checkbox" id="{{c.id}}" checked="{{c.done}}" disabled="{{c.auto}}" style="width: 18px; height: 18px; margin: 1px 0 0; accent-color: #5353ef; flex: none">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<label for="{{c.id}}" style="font-weight: 600; text-decoration: {{c.strike}}; color: {{c.titleFg}}">{{c.title}}</label>
+<span style="font-size: 13px; color: var(--grey-700)">{{c.detail}}</span>
+<sc-if value="{{c.hasCode}}" hint-placeholder-val="{{ false }}">
+<code style="align-self: flex-start; font-family: 'JetBrains Mono', monospace; font-size: 12px; background: var(--grey-50); border: 1px solid var(--grey-100); border-radius: 6px; padding: 4px 6px; white-space: pre-wrap">{{c.code}}</code>
+</sc-if>
+</div>
+<span style="flex: none; align-self: flex-start; font-size: 11px; font-weight: 600; color: var(--grey-700); border: 1px solid var(--grey-200); border-radius: 6px; padding: 0 6px">{{c.tag}}</span>
+</div>
+</sc-for>
+</sc-for>
+</section>
+
+<section id="tests" style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div style="background: #fff; border: 1px solid var(--grey-100); border-radius: 16px; box-shadow: var(--shadow-card); display: flex; flex-direction: column">
+<div style="padding: 18px 20px; border-bottom: 1px solid var(--grey-100); display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 2px"><h2 style="margin: 0; font-size: 16px; line-height: 20px; font-weight: 700">Check the numbers</h2><span style="font-size: 13px; color: var(--grey-700)">Same query in Qlik Sense and in Power BI</span></div>
+<span style="font-size: 12px; font-weight: 600; border-radius: 9999px; padding: 3px 10px; background: var(--yellow-100); color: #8a3f00">3/6 match</span>
+<button type="button" style="height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--brand); background: #fff; color: var(--brand); font: inherit; font-weight: 600; font-size: 13px">Run again</button>
+</div>
+<sc-for list="{{tests}}" as="t" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--grey-100)">
+<span style="flex: none; width: 128px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; border-radius: 6px; padding: 2px 6px; text-align: center; background: {{t.bg}}; color: {{t.fg}}">{{t.status}}</span>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 600; font-size: 13px">{{t.name}}</span><span style="font-size: 12px; color: var(--grey-700)">{{t.detail}}</span></span>
+</div>
+</sc-for>
+</div>
+
+<div style="background: #fff; border: 1px solid var(--grey-100); border-radius: 16px; box-shadow: var(--shadow-card); padding: 18px 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-direction: column; gap: 2px"><h2 style="margin: 0; font-size: 16px; line-height: 20px; font-weight: 700">Does it look the same?</h2><span style="font-size: 13px; color: var(--grey-700)">Rendered pages compared with the source, 2 refine rounds</span></div>
+<sc-for list="{{pages}}" as="p" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 13px"><span style="flex: 1; font-weight: 600">{{p.name}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 600; color: {{p.fg}}">{{p.pct}}%</span></div>
+<div style="height: 8px; border-radius: 9999px; background: var(--grey-100); overflow: hidden"><div style="height: 8px; border-radius: 9999px; background: {{p.bar}}; width: {{p.w}}"></div></div>
+<span style="font-size: 12px; color: var(--grey-700)">{{p.note}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1420}}'>
+class Component extends DCLogic {
+  renderVals() {
+    let i = 0;
+    const item = (title, detail, tag, done, auto, code) => ({
+      id: 'chg-' + (++i), title, detail, tag, done, auto, code: code || '', hasCode: !!code,
+      strike: done ? 'line-through' : 'none', titleFg: done ? '#646464' : '#323232'
+    });
+    const T = { PASS: ['#d9f3e2', '#10533a'], FAIL: ['#ffe3e0', '#7a1a14'], UNMATCHED: ['#fef3c7', '#8a3f00'], NODATA: ['#f2f2f2', '#4a4a4a'] };
+    const test = (status, name, detail, k) => ({ status, name, detail, bg: T[k][0], fg: T[k][1] });
+    const page = (name, pct, note) => ({ name, pct, note, w: pct + '%', bar: pct >= 95 ? '#1f845a' : '#f59f00', fg: pct >= 95 ? '#176c49' : '#b45309' });
+    return {
+      kinds: [
+        { l: 'Tables', v: '7 of 7', note: 'Rebuilt from the load script', fg: '#176c49' },
+        { l: 'Measures', v: '8 of 9', note: '1 placeholder', fg: '#b45309' },
+        { l: 'Relationships', v: '7 of 7', note: 'From associative keys', fg: '#176c49' },
+        { l: 'Visuals', v: '25 of 27', note: '2 placeholders', fg: '#b45309' },
+        { l: 'Pages', v: '3 of 3', note: 'Sheets became pages', fg: '#176c49' },
+        { l: 'Security', v: '0 of 1', note: 'Section access → RLS', fg: '#b45309' }
+      ],
+      groups: [
+        { title: 'REBUILD', count: '3 open', items: [
+          item('Rebuild “YTD Sales”', 'Set analysis with a dollar-sign expansion over the max year. The placeholder returns blank and keeps the original formula in its description.', 'Measure', false, false, 'Sum({<Year={$(=Max(Year))}>} Sales)'),
+          item('Rebuild the map of orders', 'The point layer is keyed on City names. Power BI maps need latitude and longitude or a geocoded field.', 'Visual', false, false),
+          item('Rebuild section access as RLS roles', 'Section access has no equivalent in the model. Recreate it as row-level security roles on Region.', 'Security', false, false)
+        ] },
+        { title: 'DOUBLE-CHECK', count: '1 open', items: [
+          item('“Sales vs Target” filters differently', 'Qlik associates Targets on Region; Power BI filters it through a relationship. Selections on fields only in Targets behave differently.', 'Behaviour', false, false),
+          item('Keep “Sales by Month” as one visual', 'Kept with 400+ categories on one axis, as in the source.', 'Visual', true, false)
+        ] },
+        { title: 'SET UP', count: 'done', items: [
+          item('Publish the report', 'Ticks itself once it is published.', 'Auto', true, true),
+          item('Set the data source credentials in the Power BI service', 'Semantic model settings → Data source credentials. Use a gateway for on-premises data, then refresh.', 'Service', true, false)
+        ] }
+      ],
+      tests: [
+        test('PASS', 'Total Sales by Region', '4 rows match', 'PASS'),
+        test('PASS', 'Margin % by Category', '3 rows match', 'PASS'),
+        test('PASS', 'Orders by Month', '48 rows match', 'PASS'),
+        test('FAIL', 'YTD Sales', 'The placeholder returns blank', 'FAIL'),
+        test('UNMATCHED_COLUMNS', 'Customers by Segment', 'Segment is named Customer Segment in the source', 'UNMATCHED'),
+        test('NO_TARGET_DATA', 'Returns rate by Region', 'Returns loaded no rows', 'NODATA')
+      ],
+      pages: [
+        page('Sales summary', 96, 'Sort order and number formats fixed in round 1'),
+        page('Order details', 98, 'Column order matched in round 2'),
+        page('Regional view', 89, 'The map is a placeholder and stays different')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

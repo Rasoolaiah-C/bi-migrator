@@ -1,0 +1,183 @@
+[
+  {
+    "qInfo": {
+      "qId": "m-sales",
+      "qType": "measure"
+    },
+    "qMeasure": {
+      "qDef": "Sum(AMOUNT)",
+      "qLabel": "Sales",
+      "qNumFormat": {
+        "qFmt": "$#,##0"
+      }
+    },
+    "qMetaDef": {
+      "title": "Sales"
+    }
+  },
+  {
+    "qInfo": {
+      "qId": "m-sales-ly",
+      "qType": "measure"
+    },
+    "qMeasure": {
+      "qDef": "Sum({<ORDER_YEAR={$(=Max(ORDER_YEAR)-1)}>} AMOUNT)",
+      "qLabel": "Sales LY",
+      "qNumFormat": {
+        "qFmt": "$#,##0"
+      }
+    },
+    "qMetaDef": {
+      "title": "Sales LY"
+    }
+  },
+  {
+    "qInfo": {
+      "qId": "m-east",
+      "qType": "measure"
+    },
+    "qMeasure": {
+      "qDef": "Sum({<REGION={'East'}>} AMOUNT)",
+      "qLabel": "Sales East"
+    },
+    "qMetaDef": {
+      "title": "Sales East"
+    }
+  },
+  {
+    "qInfo": {
+      "qId": "m-excl",
+      "qType": "measure"
+    },
+    "qMeasure": {
+      "qDef": "Sum({<REGION-={'Other'}>} AMOUNT)",
+      "qLabel": "Sales excl Other"
+    },
+    "qMetaDef": {
+      "title": "Sales excl Other"
+    }
+  },
+  {
+    "qInfo": {
+      "qId": "m-share",
+      "qType": "measure"
+    },
+    "qMeasure": {
+      "qDef": "Sum(AMOUNT)/Sum(TOTAL AMOUNT)",
+      "qLabel": "Share of Total",
+      "qNumFormat": {
+        "qFmt": "0.0%"
+      }
+    },
+    "qMetaDef": {
+      "title": "Share of Total"
+    }
+  },
+  {
+    "qInfo": {
+      "qId": "m-avgcust",
+      "qType": "measure"
+    },
+    "qMeasure": {
+      "qDef": "Avg(Aggr(Sum(AMOUNT), CUSTOMER_ID))",
+      "qLabel": "Avg Customer Sales"
+    },
+    "qMetaDef": {
+      "title": "Avg Customer Sales"
+    }
+  },
+  {
+    "qInfo": {
+      "qId": "m-cust",
+      "qType": "measure"
+    },
+    "qMeasure": {
+      "qDef": "Count(DISTINCT CUSTOMER_ID)",
+      "qLabel": "Customers"
+    },
+    "qMetaDef": {
+      "title": "Customers"
+    }
+  },
+  {
+    "qInfo": {
+      "qId": "m-big",
+      "qType": "measure"
+    },
+    "qMeasure": {
+      "qDef": "Count({<AMOUNT={\">=1000\"}>} DISTINCT ORDER_ID)",
+      "qLabel": "Big Orders"
+    },
+    "qMetaDef": {
+      "title": "Big Orders"
+    }
+  },
+  {
+    "qInfo": {
+      "qId": "m-target",
+      "qType": "measure"
+    },
+    "qMeasure": {
+      "qDef": "Sum(TARGET)",
+      "qLabel": "Target"
+    },
+    "qMetaDef": {
+      "title": "Target"
+    }
+  },
+  {
+    "qInfo": {
+      "qId": "m-att",
+      "qType": "measure"
+    },
+    "qMeasure": {
+      "qDef": "Sum(AMOUNT) / Sum(TARGET)",
+      "qLabel": "Attainment",
+      "qNumFormat": {
+        "qFmt": "0%"
+      }
+    },
+    "qMetaDef": {
+      "title": "Attainment"
+    }
+  },
+  {
+    "qInfo": {
+      "qId": "m-recent",
+      "qType": "measure"
+    },
+    "qMeasure": {
+      "qDef": "Sum({1<ORDER_YEAR={\">=$(vMinYear)\"}>} AMOUNT)",
+      "qLabel": "Recent Sales"
+    },
+    "qMetaDef": {
+      "title": "Recent Sales"
+    }
+  },
+  {
+    "qInfo": {
+      "qId": "m-p",
+      "qType": "measure"
+    },
+    "qMeasure": {
+      "qDef": "Sum({<REGION=P(SEGMENT)>} AMOUNT)",
+      "qLabel": "Sales Possible Segments"
+    },
+    "qMetaDef": {
+      "title": "Sales Possible Segments"
+    }
+  },
+  {
+    "qInfo": {
+      "qId": "m-mode",
+      "qType": "measure"
+    },
+    "qMeasure": {
+      "qDef": "Mode(SEGMENT)",
+      "qLabel": "Top Segment"
+    },
+    "qMetaDef": {
+      "title": "Top Segment"
+    }
+  }
+]

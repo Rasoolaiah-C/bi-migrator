@@ -1,0 +1,10 @@
+{
+  "skill": "write-omni",
+  "file_count": 1,
+  "copied_from": {
+    "plugins/powerbi-to-omni/skills/powerbi-to-omni": [
+      "scripts/lib/omni-api.mjs"
+    ]
+  },
+  "skipped_variants": {}
+}

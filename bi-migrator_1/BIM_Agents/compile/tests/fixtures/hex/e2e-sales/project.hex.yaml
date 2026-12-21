@@ -1,0 +1,91 @@
+schemaVersion: 3
+meta:
+  projectId: e2e-project
+  title: E2E Sales
+cells:
+  - cellType: INPUT
+    cellId: in1
+    cellLabel: min_amount
+    config:
+      name: min_amount
+      defaultValue: 10
+  - cellType: SQL
+    cellId: sql1
+    cellLabel: orders_df
+    config:
+      source: |-
+        SELECT o.region AS "Region", o.channel AS "Channel", o.amount AS "Amount", o.id AS "Order ID"
+        FROM orders o
+        WHERE o.amount >= {{ min_amount }};
+      dataConnectionId: wh
+      resultVariableName: orders_df
+  - cellType: SQL
+    cellId: sql2
+    cellLabel: by_region
+    config:
+      source: SELECT "Region", SUM("Amount") AS "Total", COUNT(*) AS "Orders" FROM orders_df GROUP BY "Region"
+      dataFrameCell: true
+      resultVariableName: by_region
+  - cellType: CODE
+    cellId: py1
+    cellLabel: py
+    config:
+      source: df = orders_df.head()
+  - cellType: METRIC
+    cellId: m1
+    config:
+      title: Total Amount
+      valueVariableName: orders_df
+      valueColumn: Amount
+      valueAggregate: Sum
+  - cellType: EXPLORE
+    cellId: e1
+    cellLabel: Amount by Region
+    config:
+      dataframe: orders_df
+      spec:
+        fields:
+          - { value: Amount, channel: cross-axis, dataType: FLOAT, fieldType: COLUMN, aggregation: Sum }
+          - { value: _HEX_COUNT_STAR_ARG_, channel: cross-axis, fieldType: MEASURE }
+          - { value: Region, channel: base-axis, dataType: VARCHAR, fieldType: COLUMN }
+          - { value: Channel, channel: color, dataType: VARCHAR, fieldType: COLUMN }
+        visualizationType: chart
+        chartConfig:
+          series:
+            - { id: s1, type: bar, barGrouped: true }
+  - cellType: EXPLORE
+    cellId: e2
+    cellLabel: Region Pivot
+    config:
+      dataframe: orders_df
+      spec:
+        fields:
+          - { value: Region, channel: row, dataType: VARCHAR, fieldType: COLUMN }
+          - { value: Channel, channel: column, dataType: VARCHAR, fieldType: COLUMN }
+          - { value: Amount, channel: value, dataType: FLOAT, fieldType: COLUMN, aggregation: Max }
+          - { value: Order ID, channel: value, dataType: FLOAT, fieldType: COLUMN, aggregation: Count }
+        visualizationType: pivot
+  - cellType: EXPLORE
+    cellId: e3
+    cellLabel: Region Totals
+    config:
+      dataframe: by_region
+      spec:
+        fields:
+          - { value: Region, channel: base-axis, dataType: VARCHAR, fieldType: COLUMN }
+          - { value: Total, channel: cross-axis, dataType: FLOAT, fieldType: COLUMN, aggregation: Sum }
+          - { value: Orders, channel: cross-axis, dataType: FLOAT, fieldType: COLUMN, aggregation: Avg }
+        visualizationType: chart
+        chartConfig:
+          series:
+            - { id: s1, type: line }
+appLayout:
+  tabs:
+    - name: Main
+      rows:
+        - columns:
+            - { start: 0, end: 40, elements: [ { type: CELL, cellId: m1, height: 120 } ] }
+            - { start: 40, end: 120, elements: [ { type: CELL, cellId: e1, height: 300 } ] }
+        - columns:
+            - { start: 0, end: 60, elements: [ { type: CELL, cellId: e2, height: 300 } ] }
+            - { start: 60, end: 120, elements: [ { type: CELL, cellId: e3, height: 300 } ] }

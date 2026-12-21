@@ -1,0 +1,23 @@
+{
+  "skill": "write-powerbi",
+  "file_count": 12,
+  "copied_from": {
+    "plugins/qlik-to-powerbi/skills/qlik-to-powerbi": [
+      "scripts/desktop-check.mjs"
+    ],
+    "shared/lib/powerbi": [
+      "scripts/lib/powerbi/args.mjs",
+      "scripts/lib/powerbi/daxfmt.mjs",
+      "scripts/lib/powerbi/desktop.mjs",
+      "scripts/lib/powerbi/fabric.mjs",
+      "scripts/lib/powerbi/kit.mjs",
+      "scripts/lib/powerbi/mquery.mjs",
+      "scripts/lib/powerbi/parity.mjs",
+      "scripts/lib/powerbi/pbip.mjs",
+      "scripts/lib/powerbi/sqlexpr.mjs",
+      "scripts/lib/powerbi/sqlreport.mjs",
+      "scripts/lib/powerbi/zip.mjs"
+    ]
+  },
+  "skipped_variants": {}
+}

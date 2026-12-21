@@ -1,0 +1,220 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<!-- Synthetic fixture (invented names, no customer data) for tableau-to-powerbi:
+     legacy physical join (ORDERS -> CUSTOMERS, ORDERS -> PRODUCTS) with metadata-records,
+     a custom-SQL relation, a list parameter, row-level / aggregate / LOD / table calcs,
+     date-part shelves, a categorical filter, and a dashboard with a filter card, a
+     parameter control and a text zone. -->
+<workbook locale='en_US' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <column caption='Metric Choice' datatype='string' name='[Parameter 1]' param-domain-type='list' role='measure' type='nominal' value='&quot;Revenue&quot;'>
+        <calculation class='tableau' formula='&quot;Revenue&quot;' />
+        <members>
+          <member value='&quot;Revenue&quot;' />
+          <member value='&quot;Units&quot;' />
+        </members>
+      </column>
+      <column caption='Top Threshold' datatype='real' name='[Parameter 2]' param-domain-type='range' role='measure' type='quantitative' value='1000'>
+        <calculation class='tableau' formula='1000' />
+        <range granularity='100' max='5000' min='0' />
+      </column>
+    </datasource>
+    <datasource caption='Retail' inline='true' name='federated.retail01' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='wh' name='snowflake.retail01'>
+            <connection class='snowflake' dbname='RETAIL' schema='CORE' server='acct.example.snowflakecomputing.com' warehouse='WH_S' />
+          </named-connection>
+        </named-connections>
+        <relation join='left' type='join'>
+          <clause type='join'>
+            <expression op='='>
+              <expression op='[ORDERS].[PRODUCT_ID]' />
+              <expression op='[PRODUCTS].[PRODUCT_ID]' />
+            </expression>
+          </clause>
+          <relation join='inner' type='join'>
+            <clause type='join'>
+              <expression op='='>
+                <expression op='[ORDERS].[CUSTOMER_ID]' />
+                <expression op='[CUSTOMERS].[CUSTOMER_ID]' />
+              </expression>
+            </clause>
+            <relation connection='snowflake.retail01' name='ORDERS' table='[CORE].[ORDERS]' type='table' />
+            <relation connection='snowflake.retail01' name='CUSTOMERS' table='[CORE].[CUSTOMERS]' type='table' />
+          </relation>
+          <relation connection='snowflake.retail01' name='PRODUCTS' type='text'>SELECT PRODUCT_ID, CATEGORY, LIST_PRICE FROM CORE.PRODUCTS WHERE ACTIVE = TRUE</relation>
+        </relation>
+        <metadata-records>
+          <metadata-record class='column'><remote-name>ORDER_ID</remote-name><local-name>[ORDER_ID]</local-name><parent-name>[ORDERS]</parent-name><local-type>integer</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>ORDER_DATE</remote-name><local-name>[ORDER_DATE]</local-name><parent-name>[ORDERS]</parent-name><local-type>date</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>CUSTOMER_ID</remote-name><local-name>[CUSTOMER_ID]</local-name><parent-name>[ORDERS]</parent-name><local-type>integer</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>PRODUCT_ID</remote-name><local-name>[PRODUCT_ID]</local-name><parent-name>[ORDERS]</parent-name><local-type>integer</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>REVENUE</remote-name><local-name>[REVENUE]</local-name><parent-name>[ORDERS]</parent-name><local-type>real</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>UNITS</remote-name><local-name>[UNITS]</local-name><parent-name>[ORDERS]</parent-name><local-type>integer</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>CUSTOMER_ID</remote-name><local-name>[CUSTOMER_ID (CUSTOMERS)]</local-name><parent-name>[CUSTOMERS]</parent-name><local-type>integer</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>SEGMENT</remote-name><local-name>[SEGMENT]</local-name><parent-name>[CUSTOMERS]</parent-name><local-type>string</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>REGION</remote-name><local-name>[REGION]</local-name><parent-name>[CUSTOMERS]</parent-name><local-type>string</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>PRODUCT_ID</remote-name><local-name>[PRODUCT_ID (PRODUCTS)]</local-name><parent-name>[PRODUCTS]</parent-name><local-type>integer</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>CATEGORY</remote-name><local-name>[CATEGORY]</local-name><parent-name>[PRODUCTS]</parent-name><local-type>string</local-type></metadata-record>
+          <metadata-record class='column'><remote-name>LIST_PRICE</remote-name><local-name>[LIST_PRICE]</local-name><parent-name>[PRODUCTS]</parent-name><local-type>real</local-type></metadata-record>
+        </metadata-records>
+      </connection>
+      <column caption='Order Date' datatype='date' name='[ORDER_DATE]' role='dimension' type='ordinal' />
+      <column caption='Revenue' datatype='real' default-format='C1033%' name='[REVENUE]' role='measure' type='quantitative' />
+      <column caption='Units' datatype='integer' name='[UNITS]' role='measure' type='quantitative' />
+      <column caption='Segment' datatype='string' name='[SEGMENT]' role='dimension' type='nominal' />
+      <column caption='Region' datatype='string' name='[REGION]' role='dimension' type='nominal' />
+      <column caption='Category' datatype='string' name='[CATEGORY]' role='dimension' type='nominal' />
+      <column caption='Customer Id' datatype='integer' name='[CUSTOMER_ID]' role='dimension' type='ordinal' />
+      <column caption='Order Size' datatype='string' name='[Calculation_101]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF [REVENUE] &gt;= 500 THEN &quot;Large&quot; ELSEIF [REVENUE] &gt;= 100 THEN &quot;Medium&quot; ELSE &quot;Small&quot; END' />
+      </column>
+      <column caption='Margin %' datatype='real' default-format='p0.0%' name='[Calculation_102]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='(SUM([REVENUE]) - SUM([UNITS] * [LIST_PRICE] * 0.6)) / SUM([REVENUE])' />
+      </column>
+      <column caption='First Order Date' datatype='date' name='[Calculation_103]' role='dimension' type='ordinal'>
+        <calculation class='tableau' formula='{FIXED [CUSTOMER_ID] : MIN([ORDER_DATE])}' />
+      </column>
+      <column caption='Selected Metric' datatype='real' name='[Calculation_104]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='CASE [Parameters].[Parameter 1] WHEN &quot;Revenue&quot; THEN SUM([REVENUE]) ELSE SUM([UNITS]) END' />
+      </column>
+      <column caption='Revenue Rank' datatype='integer' name='[Calculation_105]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='RANK(SUM([REVENUE]))' />
+      </column>
+      <column caption='Running Revenue' datatype='real' name='[Calculation_106]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='RUNNING_SUM(SUM([REVENUE]))' />
+      </column>
+      <column caption='Customer Label' datatype='string' name='[Calculation_107]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='UPPER(LEFT([SEGMENT], 3)) + &quot;-&quot; + STR([CUSTOMER_ID])' />
+      </column>
+      <column caption='Avg Order Value' datatype='real' name='[Calculation_108]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='SUM([REVENUE]) / COUNTD([ORDER_ID])' />
+      </column>
+      <column caption='Above Threshold' datatype='boolean' name='[Calculation_109]' role='measure' type='nominal'>
+        <calculation class='tableau' formula='SUM([REVENUE]) &gt; [Parameters].[Parameter 2]' />
+      </column>
+      <column caption='Regex Code' datatype='string' name='[Calculation_110]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='REGEXP_EXTRACT([SEGMENT], &apos;^(\w+)&apos;)' />
+      </column>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Revenue by Region'>
+      <table>
+        <view>
+          <datasources><datasource caption='Retail' name='federated.retail01' /></datasources>
+          <filter class='categorical' column='[federated.retail01].[none:SEGMENT:nk]'>
+            <groupfilter function='union' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+              <groupfilter function='member' level='[none:SEGMENT:nk]' member='&quot;Consumer&quot;' />
+              <groupfilter function='member' level='[none:SEGMENT:nk]' member='&quot;Corporate&quot;' />
+            </groupfilter>
+          </filter>
+        </view>
+        <panes><pane><mark class='Bar' />
+          <encodings><color column='[federated.retail01].[none:CATEGORY:nk]' /></encodings>
+        </pane></panes>
+        <rows>[federated.retail01].[none:REGION:nk]</rows>
+        <cols>[federated.retail01].[sum:REVENUE:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Monthly Trend'>
+      <table>
+        <view><datasources><datasource caption='Retail' name='federated.retail01' /></datasources></view>
+        <panes><pane><mark class='Automatic' /></pane></panes>
+        <rows>[federated.retail01].[sum:REVENUE:qk]</rows>
+        <cols>[federated.retail01].[tmn:ORDER_DATE:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Running Total'>
+      <table>
+        <view><datasources><datasource caption='Retail' name='federated.retail01' /></datasources></view>
+        <panes><pane><mark class='Line' /></pane></panes>
+        <rows>[federated.retail01].[usr:Calculation_106:qk]</rows>
+        <cols>[federated.retail01].[yr:ORDER_DATE:ok]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='Category Leaderboard'>
+      <table>
+        <view>
+          <datasources><datasource caption='Retail' name='federated.retail01' /></datasources>
+          <datasource-dependencies datasource='federated.retail01'>
+            <column-instance column='[Calculation_105]' derivation='User' name='[usr:Calculation_105:qk]' pivot='key' type='quantitative'>
+              <table-calc ordering-field='[federated.retail01].[none:CATEGORY:nk]' ordering-type='Field' />
+            </column-instance>
+          </datasource-dependencies>
+        </view>
+        <panes><pane><mark class='Text' />
+          <encodings>
+            <text column='[federated.retail01].[usr:Calculation_105:qk]' />
+            <text column='[federated.retail01].[usr:Calculation_102:qk]' />
+          </encodings>
+        </pane></panes>
+        <rows>[federated.retail01].[none:CATEGORY:nk]</rows>
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name='Segment Share'>
+      <table>
+        <view><datasources><datasource caption='Retail' name='federated.retail01' /></datasources></view>
+        <panes><pane><mark class='Pie' />
+          <encodings>
+            <color column='[federated.retail01].[none:SEGMENT:nk]' />
+            <wedge-size column='[federated.retail01].[usr:Calculation_104:qk]' />
+          </encodings>
+        </pane></panes>
+        <rows />
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name='Price vs Units'>
+      <table>
+        <view><datasources><datasource caption='Retail' name='federated.retail01' /></datasources></view>
+        <panes><pane><mark class='Circle' />
+          <encodings><lod column='[federated.retail01].[none:CATEGORY:nk]' /></encodings>
+        </pane></panes>
+        <rows>[federated.retail01].[avg:LIST_PRICE:qk]</rows>
+        <cols>[federated.retail01].[sum:UNITS:qk]</cols>
+      </table>
+    </worksheet>
+    <worksheet name='KPI'>
+      <table>
+        <view><datasources><datasource caption='Retail' name='federated.retail01' /></datasources></view>
+        <panes><pane><mark class='Text' />
+          <encodings><text column='[federated.retail01].[usr:Calculation_108:qk]' /></encodings>
+        </pane></panes>
+        <rows />
+        <cols />
+      </table>
+    </worksheet>
+    <worksheet name='Orders Detail'>
+      <table>
+        <view><datasources><datasource caption='Retail' name='federated.retail01' /></datasources></view>
+        <panes><pane><mark class='Text' />
+          <encodings><text column='[federated.retail01].[sum:REVENUE:qk]' /></encodings>
+        </pane></panes>
+        <rows>([federated.retail01].[none:Calculation_101:nk] / [federated.retail01].[none:Calculation_107:nk])</rows>
+        <cols>[federated.retail01].[yr:Calculation_103:ok]</cols>
+      </table>
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name='Retail Overview'>
+      <size maxheight='800' maxwidth='1200' minheight='800' minwidth='1200' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='1' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='8000' id='2' type-v2='text' w='70000' x='0' y='0'>
+            <formatted-text><run>Retail Overview</run></formatted-text>
+          </zone>
+          <zone h='8000' id='3' mode='dropdown' name='Revenue by Region' param='[federated.retail01].[none:REGION:nk]' type-v2='filter' w='15000' x='70000' y='0' />
+          <zone h='8000' id='4' mode='compact' param='[Parameters].[Parameter 1]' type-v2='paramctrl' w='15000' x='85000' y='0' />
+          <zone h='46000' id='5' name='Revenue by Region' w='50000' x='0' y='8000' />
+          <zone h='46000' id='6' name='Monthly Trend' w='50000' x='50000' y='8000' />
+          <zone h='46000' id='7' name='Segment Share' w='50000' x='0' y='54000' />
+          <zone h='46000' id='8' name='KPI' w='50000' x='50000' y='54000' />
+          <zone h='10000' id='9' type-v2='color' w='10000' x='90000' y='90000' />
+        </zone>
+      </zones>
+    </dashboard>
+  </dashboards>
+</workbook>

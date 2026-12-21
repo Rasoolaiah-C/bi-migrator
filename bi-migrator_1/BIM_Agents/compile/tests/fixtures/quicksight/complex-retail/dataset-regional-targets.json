@@ -1,0 +1,63 @@
+{
+ "Status": 200,
+ "RequestId": "req-3",
+ "DataSet": {
+  "Arn": "arn:aws:quicksight:us-east-1:123456789012:dataset/regional-targets",
+  "DataSetId": "regional-targets",
+  "Name": "Regional Targets",
+  "ImportMode": "SPICE",
+  "PhysicalTableMap": {
+   "pT": {
+    "CustomSql": {
+     "DataSourceArn": "arn:aws:quicksight:us-east-1:123456789012:datasource/snowflake-demo",
+     "Name": "regional_targets",
+     "SqlQuery": "select REGION, YEAR, TARGET_REVENUE, PRIOR_YEAR_REVENUE from DEMO_DB.DEMO.REGIONAL_TARGETS where YEAR >= 2024",
+     "Columns": [
+      {
+       "Name": "REGION",
+       "Type": "STRING"
+      },
+      {
+       "Name": "YEAR",
+       "Type": "INTEGER"
+      },
+      {
+       "Name": "TARGET_REVENUE",
+       "Type": "DECIMAL"
+      },
+      {
+       "Name": "PRIOR_YEAR_REVENUE",
+       "Type": "DECIMAL"
+      }
+     ]
+    }
+   }
+  },
+  "LogicalTableMap": {
+   "lT": {
+    "Alias": "regional_targets",
+    "Source": {
+     "PhysicalTableId": "pT"
+    }
+   }
+  },
+  "OutputColumns": [
+   {
+    "Name": "REGION",
+    "Type": "STRING"
+   },
+   {
+    "Name": "YEAR",
+    "Type": "INTEGER"
+   },
+   {
+    "Name": "TARGET_REVENUE",
+    "Type": "DECIMAL"
+   },
+   {
+    "Name": "PRIOR_YEAR_REVENUE",
+    "Type": "DECIMAL"
+   }
+  ]
+ }
+}

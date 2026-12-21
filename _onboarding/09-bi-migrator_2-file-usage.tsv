@@ -1,0 +1,1440 @@
+verdict	path (relative to bi-migrator_2)	why
+keep	.claude/launch.json	development tooling (start script, shared-library check, launch config)
+keep	.gitignore	development tooling (start script, shared-library check, launch config)
+keep	README.md	documentation for people
+keep	docs/architecture.md	documentation for people
+archive	docs/archive/HANDOVER.md	history; nothing reads it, and bi-migrator_1 still has the original
+archive	docs/archive/PROJECT_FINDINGS.md	history; nothing reads it, and bi-migrator_1 still has the original
+archive	docs/archive/PROJECT_REFERENCE.md	history; nothing reads it, and bi-migrator_1 still has the original
+archive	docs/archive/README.md	history; nothing reads it, and bi-migrator_1 still has the original
+archive	docs/archive/design/CLAUDE.md	history; nothing reads it, and bi-migrator_1 still has the original
+archive	docs/archive/design/design/design-systems/paltech-ds/README.md	history; nothing reads it, and bi-migrator_1 still has the original
+archive	docs/archive/design/design/design-systems/paltech-ds/colors_and_type.css	history; nothing reads it, and bi-migrator_1 still has the original
+archive	docs/archive/design/design/design-systems/pt-palette/README.md	history; nothing reads it, and bi-migrator_1 still has the original
+archive	docs/archive/design/design/design-systems/pt-palette/palette-tokens.css	history; nothing reads it, and bi-migrator_1 still has the original
+archive	docs/archive/design/design/screens/Main.dc.html	history; nothing reads it, and bi-migrator_1 still has the original
+archive	docs/archive/design/design/screens/NewMigration.dc.html	history; nothing reads it, and bi-migrator_1 still has the original
+archive	docs/archive/design/design/screens/Pipeline.dc.html	history; nothing reads it, and bi-migrator_1 still has the original
+archive	docs/archive/design/design/screens/Rail.dc.html	history; nothing reads it, and bi-migrator_1 still has the original
+archive	docs/archive/design/design/screens/Report.dc.html	history; nothing reads it, and bi-migrator_1 still has the original
+archive	docs/archive/design/design/screens/Tests.dc.html	history; nothing reads it, and bi-migrator_1 still has the original
+archive	docs/archive/design/design/screens/canvas.json	history; nothing reads it, and bi-migrator_1 still has the original
+archive	docs/archive/design/reference/portage-template.html	history; nothing reads it, and bi-migrator_1 still has the original
+archive	docs/archive/design/reference/q2p-ui-template.html	history; nothing reads it, and bi-migrator_1 still has the original
+archive	docs/archive/mcp-and-tools-plan.md	history; nothing reads it, and bi-migrator_1 still has the original
+archive	docs/archive/reference-notes/BRIEF.md	history; nothing reads it, and bi-migrator_1 still has the original
+archive	docs/archive/reference-notes/sections/03-server-core-api.md	history; nothing reads it, and bi-migrator_1 still has the original
+archive	docs/archive/reference-notes/sections/11-compile-backends-qs-streamlit-omni.md	history; nothing reads it, and bi-migrator_1 still has the original
+archive	docs/archive/reference-notes/sections/14-compile-frontends-direct-a.md	history; nothing reads it, and bi-migrator_1 still has the original
+archive	docs/archive/reference-notes/sections/15-compile-frontends-direct-b.md	history; nothing reads it, and bi-migrator_1 still has the original
+archive	docs/archive/reference-notes/sections/16-compile-frontends-direct-c.md	history; nothing reads it, and bi-migrator_1 still has the original
+archive	docs/archive/reference-notes/tree.txt	history; nothing reads it, and bi-migrator_1 still has the original
+archive	docs/archive/reference/dep_scan.py	history; nothing reads it, and bi-migrator_1 still has the original
+archive	docs/archive/reference/dep_scan.txt	history; nothing reads it, and bi-migrator_1 still has the original
+archive	docs/archive/reference/dups.txt	history; nothing reads it, and bi-migrator_1 still has the original
+archive	docs/archive/reference/entrypoints.txt	history; nothing reads it, and bi-migrator_1 still has the original
+archive	docs/archive/reference/inv.py	history; nothing reads it, and bi-migrator_1 still has the original
+archive	docs/archive/reference/inventory.txt	history; nothing reads it, and bi-migrator_1 still has the original
+archive	docs/archive/reference/mkprogress.py	history; nothing reads it, and bi-migrator_1 still has the original
+archive	docs/archive/reference/parts/03_files_001.md	history; nothing reads it, and bi-migrator_1 still has the original
+archive	docs/archive/reference/progress.md	history; nothing reads it, and bi-migrator_1 still has the original
+keep	docs/development.md	documentation for people
+keep	docs/migration-flow.md	documentation for people
+keep	engine/README.md	documentation for people
+keep	engine/compile.mjs	used by the running app (server, web or converter)
+keep	engine/lib/powerbi/args.mjs	used by the running app (server, web or converter)
+keep	engine/lib/powerbi/calctable.mjs	used by the running app (server, web or converter)
+keep	engine/lib/powerbi/daxfmt.mjs	used by the running app (server, web or converter)
+keep	engine/lib/powerbi/daxparse.mjs	used by the running app (server, web or converter)
+keep	engine/lib/powerbi/fabric.mjs	used by the running app (server, web or converter)
+keep	engine/lib/powerbi/kit.mjs	used by the running app (server, web or converter)
+keep	engine/lib/powerbi/mparse.mjs	used by the running app (server, web or converter)
+keep	engine/lib/powerbi/mquery.mjs	used by the running app (server, web or converter)
+keep	engine/lib/powerbi/parity.mjs	used by the running app (server, web or converter)
+keep	engine/lib/powerbi/pbi-read.mjs	used by the running app (server, web or converter)
+keep	engine/lib/powerbi/pbip.mjs	used by the running app (server, web or converter)
+keep	engine/lib/powerbi/sqlexpr.mjs	used by the running app (server, web or converter)
+keep	engine/lib/powerbi/sqlreport.mjs	used by the running app (server, web or converter)
+keep	engine/lib/powerbi/tmdl.mjs	used by the running app (server, web or converter)
+keep	engine/lib/powerbi/yaml.mjs	used by the running app (server, web or converter)
+keep	engine/lib/powerbi/zip.mjs	used by the running app (server, web or converter)
+keep	engine/read/cognos/direct/core.mjs	used by the running app (server, web or converter)
+keep	engine/read/cognos/direct/expr.mjs	used by the running app (server, web or converter)
+keep	engine/read/cognos/direct/index.mjs	used by the running app (server, web or converter)
+keep	engine/read/cognos/direct/lower.mjs	used by the running app (server, web or converter)
+keep	engine/read/cognos/direct/model.mjs	used by the running app (server, web or converter)
+keep	engine/read/cognos/direct/report.mjs	used by the running app (server, web or converter)
+keep	engine/read/cognos/direct/xml.mjs	used by the running app (server, web or converter)
+keep	engine/read/cognos/direct/zip.mjs	used by the running app (server, web or converter)
+keep	engine/read/domo/direct/beast.mjs	used by the running app (server, web or converter)
+keep	engine/read/domo/direct/index.mjs	used by the running app (server, web or converter)
+keep	engine/read/domo/via-powerbi/index.mjs	used by the running app (server, web or converter)
+keep	engine/read/domo/via-powerbi/vendor/domo.mjs	used by the running app (server, web or converter)
+keep	engine/read/gooddata/direct/index.mjs	used by the running app (server, web or converter)
+keep	engine/read/gooddata/direct/lower.mjs	used by the running app (server, web or converter)
+keep	engine/read/gooddata/direct/maql.mjs	used by the running app (server, web or converter)
+keep	engine/read/gooddata/via-powerbi/index.mjs	used by the running app (server, web or converter)
+keep	engine/read/gooddata/via-powerbi/vendor/gooddata.mjs	used by the running app (server, web or converter)
+keep	engine/read/hex/direct/index.mjs	used by the running app (server, web or converter)
+keep	engine/read/hex/via-powerbi/index.mjs	used by the running app (server, web or converter)
+keep	engine/read/hex/via-powerbi/vendor/hex.mjs	used by the running app (server, web or converter)
+keep	engine/read/looker/direct/index.mjs	used by the running app (server, web or converter)
+keep	engine/read/looker/direct/sql.mjs	used by the running app (server, web or converter)
+keep	engine/read/looker/via-powerbi/index.mjs	used by the running app (server, web or converter)
+keep	engine/read/looker/via-powerbi/vendor/looker.mjs	used by the running app (server, web or converter)
+keep	engine/read/metabase/direct/index.mjs	used by the running app (server, web or converter)
+keep	engine/read/metabase/direct/mbql.mjs	used by the running app (server, web or converter)
+keep	engine/read/metabase/direct/native.mjs	used by the running app (server, web or converter)
+keep	engine/read/metabase/via-powerbi/index.mjs	used by the running app (server, web or converter)
+keep	engine/read/metabase/via-powerbi/vendor/metabase.mjs	used by the running app (server, web or converter)
+keep	engine/read/microstrategy/direct/expr.mjs	used by the running app (server, web or converter)
+keep	engine/read/microstrategy/direct/index.mjs	used by the running app (server, web or converter)
+keep	engine/read/microstrategy/direct/lower.mjs	used by the running app (server, web or converter)
+keep	engine/read/microstrategy/direct/qualify.mjs	used by the running app (server, web or converter)
+keep	engine/read/microstrategy/via-powerbi/index.mjs	used by the running app (server, web or converter)
+keep	engine/read/microstrategy/via-powerbi/vendor/mstr.mjs	used by the running app (server, web or converter)
+keep	engine/read/mode/direct/common.mjs	used by the running app (server, web or converter)
+keep	engine/read/mode/direct/index.mjs	used by the running app (server, web or converter)
+keep	engine/read/mode/direct/template.mjs	used by the running app (server, web or converter)
+keep	engine/read/mode/via-powerbi/index.mjs	used by the running app (server, web or converter)
+keep	engine/read/mode/via-powerbi/vendor/mode.mjs	used by the running app (server, web or converter)
+keep	engine/read/omni/direct/index.mjs	used by the running app (server, web or converter)
+keep	engine/read/omni/direct/load.mjs	used by the running app (server, web or converter)
+keep	engine/read/omni/direct/sql.mjs	used by the running app (server, web or converter)
+keep	engine/read/omni/via-powerbi/index.mjs	used by the running app (server, web or converter)
+keep	engine/read/omni/via-powerbi/vendor/omni.mjs	used by the running app (server, web or converter)
+keep	engine/read/powerbi/direct/index.mjs	used by the running app (server, web or converter)
+keep	engine/read/qlik/direct/index.mjs	used by the running app (server, web or converter)
+keep	engine/read/qlik/direct/lower.mjs	used by the running app (server, web or converter)
+keep	engine/read/qlik/direct/structure.mjs	used by the running app (server, web or converter)
+keep	engine/read/qlik/direct/vendor/qexpr.mjs	used by the running app (server, web or converter)
+keep	engine/read/qlik/direct/vendor/qmodel.mjs	used by the running app (server, web or converter)
+keep	engine/read/qlik/direct/vendor/qvs.mjs	used by the running app (server, web or converter)
+keep	engine/read/quicksight/direct/index.mjs	used by the running app (server, web or converter)
+keep	engine/read/quicksight/direct/lower.mjs	used by the running app (server, web or converter)
+keep	engine/read/quicksight/direct/model.mjs	used by the running app (server, web or converter)
+keep	engine/read/quicksight/via-powerbi/index.mjs	used by the running app (server, web or converter)
+keep	engine/read/quicksight/via-powerbi/vendor/qsexpr.mjs	used by the running app (server, web or converter)
+keep	engine/read/quicksight/via-powerbi/vendor/quicksight.mjs	used by the running app (server, web or converter)
+keep	engine/read/sisense/direct/index.mjs	used by the running app (server, web or converter)
+keep	engine/read/sisense/direct/jaql.mjs	used by the running app (server, web or converter)
+keep	engine/read/sisense/direct/model.mjs	used by the running app (server, web or converter)
+keep	engine/read/sisense/via-powerbi/index.mjs	used by the running app (server, web or converter)
+keep	engine/read/sisense/via-powerbi/vendor/sisense.mjs	used by the running app (server, web or converter)
+keep	engine/read/spotfire/direct/expr.mjs	used by the running app (server, web or converter)
+keep	engine/read/spotfire/direct/index.mjs	used by the running app (server, web or converter)
+keep	engine/read/spotfire/direct/lower.mjs	used by the running app (server, web or converter)
+keep	engine/read/spotfire/via-powerbi/index.mjs	used by the running app (server, web or converter)
+keep	engine/read/spotfire/via-powerbi/vendor/spotfire.mjs	used by the running app (server, web or converter)
+keep	engine/read/streamlit/direct/index.mjs	used by the running app (server, web or converter)
+keep	engine/read/streamlit/direct/lower.mjs	used by the running app (server, web or converter)
+keep	engine/read/streamlit/direct/py.mjs	used by the running app (server, web or converter)
+keep	engine/read/streamlit/via-powerbi/index.mjs	used by the running app (server, web or converter)
+keep	engine/read/streamlit/via-powerbi/vendor/streamlit.mjs	used by the running app (server, web or converter)
+keep	engine/read/tableau/direct/calc.mjs	used by the running app (server, web or converter)
+keep	engine/read/tableau/direct/index.mjs	used by the running app (server, web or converter)
+keep	engine/read/tableau/direct/lower.mjs	used by the running app (server, web or converter)
+keep	engine/read/tableau/direct/model.mjs	used by the running app (server, web or converter)
+keep	engine/read/tableau/via-powerbi/index.mjs	used by the running app (server, web or converter)
+keep	engine/read/tableau/via-powerbi/vendor/convert.mjs	used by the running app (server, web or converter)
+keep	engine/read/tableau/via-powerbi/vendor/dax.mjs	used by the running app (server, web or converter)
+keep	engine/read/tableau/via-powerbi/vendor/model.mjs	used by the running app (server, web or converter)
+keep	engine/read/tableau/via-powerbi/vendor/report.mjs	used by the running app (server, web or converter)
+keep	engine/read/thoughtspot/direct/formula.mjs	used by the running app (server, web or converter)
+keep	engine/read/thoughtspot/direct/index.mjs	used by the running app (server, web or converter)
+keep	engine/read/thoughtspot/direct/search.mjs	used by the running app (server, web or converter)
+keep	engine/read/thoughtspot/via-powerbi/index.mjs	used by the running app (server, web or converter)
+keep	engine/read/thoughtspot/via-powerbi/vendor/thoughtspot.mjs	used by the running app (server, web or converter)
+keep	engine/read/thoughtspot/via-powerbi/vendor/tsformula.mjs	used by the running app (server, web or converter)
+keep	engine/read/via-powerbi-runner.mjs	used by the running app (server, web or converter)
+keep	engine/summary/daxlower.mjs	used by the running app (server, web or converter)
+keep	engine/summary/extract.mjs	used by the running app (server, web or converter)
+keep	engine/summary/fallback.mjs	used by the running app (server, web or converter)
+keep	engine/summary/neutral.mjs	used by the running app (server, web or converter)
+keep	engine/summary/pbimodel.mjs	used by the running app (server, web or converter)
+keep	engine/summary/render.mjs	used by the running app (server, web or converter)
+keep	engine/summary/sqlparams.mjs	used by the running app (server, web or converter)
+keep	engine/summary/validate.mjs	used by the running app (server, web or converter)
+keep	engine/tests/_fixture_summaries.mjs	used by the test suites
+keep	engine/tests/compile.test.mjs	used by the test suites
+keep	engine/tests/helpers.mjs	used by the test suites
+keep	engine/tests/read-cognos-direct.test.mjs	used by the test suites
+keep	engine/tests/read-domo-direct.test.mjs	used by the test suites
+keep	engine/tests/read-domo-via-powerbi.test.mjs	used by the test suites
+keep	engine/tests/read-gooddata-direct.test.mjs	used by the test suites
+keep	engine/tests/read-gooddata-via-powerbi.test.mjs	used by the test suites
+keep	engine/tests/read-hex-direct.test.mjs	used by the test suites
+keep	engine/tests/read-hex-via-powerbi.test.mjs	used by the test suites
+keep	engine/tests/read-looker-direct.test.mjs	used by the test suites
+keep	engine/tests/read-metabase-direct.test.mjs	used by the test suites
+keep	engine/tests/read-metabase-via-powerbi.test.mjs	used by the test suites
+keep	engine/tests/read-microstrategy-direct.test.mjs	used by the test suites
+keep	engine/tests/read-microstrategy-via-powerbi.test.mjs	used by the test suites
+keep	engine/tests/read-mode-direct.test.mjs	used by the test suites
+keep	engine/tests/read-mode-via-powerbi.test.mjs	used by the test suites
+keep	engine/tests/read-omni-direct.test.mjs	used by the test suites
+keep	engine/tests/read-omni-via-powerbi.test.mjs	used by the test suites
+keep	engine/tests/read-powerbi-models.test.mjs	used by the test suites
+keep	engine/tests/read-quicksight-direct.test.mjs	used by the test suites
+keep	engine/tests/read-quicksight-via-powerbi.test.mjs	used by the test suites
+keep	engine/tests/read-sisense-direct.test.mjs	used by the test suites
+keep	engine/tests/read-sisense-via-powerbi.test.mjs	used by the test suites
+keep	engine/tests/read-spotfire-direct.test.mjs	used by the test suites
+keep	engine/tests/read-spotfire-via-powerbi.test.mjs	used by the test suites
+keep	engine/tests/read-streamlit-direct.test.mjs	used by the test suites
+keep	engine/tests/read-streamlit-via-powerbi.test.mjs	used by the test suites
+keep	engine/tests/read-tableau-direct.test.mjs	used by the test suites
+keep	engine/tests/read-tableau-via-powerbi.test.mjs	used by the test suites
+keep	engine/tests/read-thoughtspot-direct.test.mjs	used by the test suites
+keep	engine/tests/read-thoughtspot-via-powerbi.test.mjs	used by the test suites
+keep	engine/tests/summary-sqlparams.test.mjs	used by the test suites
+keep	engine/tests/test-data.mjs	used by the test suites
+keep	engine/tests/write-omni.test.mjs	used by the test suites
+keep	engine/tests/write-quicksight.test.mjs	used by the test suites
+keep	engine/tests/write-streamlit.test.mjs	used by the test suites
+keep	engine/tests/write-tableau.test.mjs	used by the test suites
+keep	engine/write/omni/build.mjs	used by the running app (server, web or converter)
+keep	engine/write/omni/sql.mjs	used by the running app (server, web or converter)
+keep	engine/write/omni/vendor/omni-model.mjs	used by the running app (server, web or converter)
+keep	engine/write/powerbi/build.mjs	used by the running app (server, web or converter)
+keep	engine/write/quicksight/build.mjs	used by the running app (server, web or converter)
+keep	engine/write/streamlit/build.mjs	used by the running app (server, web or converter)
+keep	engine/write/streamlit/sql.mjs	used by the running app (server, web or converter)
+keep	engine/write/streamlit/vendor/ata-convert.mjs	used by the running app (server, web or converter)
+keep	engine/write/tableau/build.mjs	used by the running app (server, web or converter)
+keep	engine/write/tableau/formula.mjs	used by the running app (server, web or converter)
+keep	engine/write/tableau/vendor/calc.mjs	used by the running app (server, web or converter)
+keep	engine/write/tableau/vendor/sheets.mjs	used by the running app (server, web or converter)
+keep	engine/write/tableau/vendor/tds.mjs	used by the running app (server, web or converter)
+keep	server/README.md	documentation for people
+keep	server/bim/__init__.py	used by the running app (server, web or converter)
+keep	server/bim/api/__init__.py	used by the running app (server, web or converter)
+keep	server/bim/api/assistant.py	used by the running app (server, web or converter)
+keep	server/bim/api/data_sources.py	used by the running app (server, web or converter)
+keep	server/bim/api/extensions.py	used by the running app (server, web or converter)
+keep	server/bim/api/jobs.py	used by the running app (server, web or converter)
+keep	server/bim/api/migration_tests.py	used by the running app (server, web or converter)
+keep	server/bim/api/projects.py	used by the running app (server, web or converter)
+keep	server/bim/api/system.py	used by the running app (server, web or converter)
+keep	server/bim/api/views.py	used by the running app (server, web or converter)
+keep	server/bim/assistant.py	used by the running app (server, web or converter)
+keep	server/bim/catalog/__init__.py	used by the running app (server, web or converter)
+keep	server/bim/catalog/platforms.py	used by the running app (server, web or converter)
+keep	server/bim/catalog/seed.json	used by the running app (server, web or converter)
+keep	server/bim/catalog/seed.py	used by the running app (server, web or converter)
+keep	server/bim/core/__init__.py	used by the running app (server, web or converter)
+keep	server/bim/core/cleanup.py	used by the running app (server, web or converter)
+keep	server/bim/core/common.py	used by the running app (server, web or converter)
+keep	server/bim/core/config.py	used by the running app (server, web or converter)
+keep	server/bim/core/crypto.py	used by the running app (server, web or converter)
+keep	server/bim/core/db.py	used by the running app (server, web or converter)
+keep	server/bim/core/ids.py	used by the running app (server, web or converter)
+keep	server/bim/core/models.py	used by the running app (server, web or converter)
+keep	server/bim/core/security.py	used by the running app (server, web or converter)
+keep	server/bim/core/settings.py	used by the running app (server, web or converter)
+keep	server/bim/core/static.py	used by the running app (server, web or converter)
+keep	server/bim/integrations/__init__.py	used by the running app (server, web or converter)
+keep	server/bim/integrations/eula.py	used by the running app (server, web or converter)
+keep	server/bim/integrations/mcp_check.py	used by the running app (server, web or converter)
+keep	server/bim/integrations/signin_env.py	used by the running app (server, web or converter)
+keep	server/bim/integrations/vendor_checks.py	used by the running app (server, web or converter)
+keep	server/bim/main.py	used by the running app (server, web or converter)
+keep	server/bim/pipeline/__init__.py	used by the running app (server, web or converter)
+keep	server/bim/pipeline/agent.py	used by the running app (server, web or converter)
+keep	server/bim/pipeline/chatbot.py	used by the running app (server, web or converter)
+keep	server/bim/pipeline/compiled.py	used by the running app (server, web or converter)
+keep	server/bim/pipeline/connections.py	used by the running app (server, web or converter)
+keep	server/bim/pipeline/datacheck.py	used by the running app (server, web or converter)
+keep	server/bim/pipeline/doctor.py	used by the running app (server, web or converter)
+keep	server/bim/pipeline/migration_tests.py	used by the running app (server, web or converter)
+keep	server/bim/pipeline/needs.py	used by the running app (server, web or converter)
+keep	server/bim/pipeline/orchestrator.py	used by the running app (server, web or converter)
+keep	server/bim/pipeline/precheck.py	used by the running app (server, web or converter)
+keep	server/bim/pipeline/questions.py	used by the running app (server, web or converter)
+keep	server/bim/pipeline/results.py	used by the running app (server, web or converter)
+keep	server/bim/pipeline/sourcedata.py	used by the running app (server, web or converter)
+keep	server/bim/pipeline/stages.py	used by the running app (server, web or converter)
+keep	server/bim/pipeline/summarize.py	used by the running app (server, web or converter)
+keep	server/bim_mcp/__init__.py	used by the running app (server, web or converter)
+keep	server/bim_mcp/__main__.py	used by the running app (server, web or converter)
+keep	server/bim_mcp/app/__init__.py	used by the running app (server, web or converter)
+keep	server/bim_mcp/app/server.py	used by the running app (server, web or converter)
+keep	server/bim_mcp/paths.py	used by the running app (server, web or converter)
+keep	server/bim_mcp/read/__init__.py	used by the running app (server, web or converter)
+keep	server/bim_mcp/read/core.py	used by the running app (server, web or converter)
+keep	server/bim_mcp/read/qlik.py	used by the running app (server, web or converter)
+keep	server/bim_mcp/read/qlik/qvf.mjs	used by the running app (server, web or converter)
+keep	server/bim_mcp/read/qlik/qvf_unbuild.mjs	used by the running app (server, web or converter)
+keep	server/bim_mcp/read/qlik/qvfdata.mjs	used by the running app (server, web or converter)
+keep	server/bim_mcp/read/qlik/read_qlik.mjs	used by the running app (server, web or converter)
+keep	server/bim_mcp/read/qlik_cloud.py	used by the running app (server, web or converter)
+keep	server/bim_mcp/read/qlik_extract.py	used by the running app (server, web or converter)
+keep	server/bim_mcp/read/server.py	used by the running app (server, web or converter)
+keep	server/bim_mcp/read/uploads.py	used by the running app (server, web or converter)
+keep	server/bim_mcp/verify/__init__.py	used by the running app (server, web or converter)
+keep	server/bim_mcp/verify/core.py	used by the running app (server, web or converter)
+keep	server/bim_mcp/verify/pbi/datacheck.mjs	used by the running app (server, web or converter)
+keep	server/bim_mcp/verify/pbi/pbipcheck.mjs	used by the running app (server, web or converter)
+keep	server/bim_mcp/verify/server.py	used by the running app (server, web or converter)
+keep	server/pyproject.toml	used by the running app (server, web or converter)
+keep	server/tests/conftest.py	used by the test suites
+keep	server/tests/test_api.py	used by the test suites
+keep	server/tests/test_compiled.py	used by the test suites
+keep	server/tests/test_compiled_sources.py	used by the test suites
+keep	server/tests/test_compiled_targets.py	used by the test suites
+keep	server/tests/test_connections.py	used by the test suites
+keep	server/tests/test_datacheck.py	used by the test suites
+keep	server/tests/test_pipeline.py	used by the test suites
+keep	server/tests/test_read.py	used by the test suites
+keep	server/tests/test_skills.py	used by the test suites
+keep	server/tests/test_vendor_checks.py	used by the test suites
+keep	server/tests/test_verify.py	used by the test suites
+keep	server/tests/verify_fixtures.py	used by the test suites
+keep	skills/README.md	documentation for people
+keep	skills/agents/bi-read-handoff.md	used by the running app (server, web or converter)
+keep	skills/agents/bi-summarizer-agent.md	used by the running app (server, web or converter)
+keep	skills/agents/bi-write-handoff.md	used by the running app (server, web or converter)
+keep	skills/bi-summarizer/SKILL.md	used by the running app (server, web or converter)
+keep	skills/bi-summarizer/refs/source-constructs.md	used by the running app (server, web or converter)
+keep	skills/bi-summarizer/templates/bi-summary.template.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/capability-matrix.json	used by the running app (server, web or converter)
+keep	skills/contracts/bi-summary.md	used by the running app (server, web or converter)
+keep	skills/contracts/bi-summary.schema.json	used by the running app (server, web or converter)
+keep	skills/contracts/neutral-formula.md	used by the running app (server, web or converter)
+keep	skills/contracts/source-extract.md	used by the running app (server, web or converter)
+keep	skills/contracts/source-extract.schema.json	used by the running app (server, web or converter)
+keep	skills/contracts/write-report.md	used by the running app (server, web or converter)
+keep	skills/read/read-cognos/MANIFEST.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-cognos/SKILL.md	used by the running app (server, web or converter)
+keep	skills/read/read-cognos/assessment/PRIVACY.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-cognos/assessment/README.md	documentation for people, inside a skill
+keep	skills/read/read-cognos/assessment/SKILL.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-cognos/assessment/fixtures/global-sales.report.xml	offline input of an assessment sub-skill (its scripts take the fixtures/ folder)
+keep	skills/read/read-cognos/assessment/fixtures/go-sales-performance.report.xml	offline input of an assessment sub-skill (its scripts take the fixtures/ folder)
+keep	skills/read/read-cognos/assessment/fixtures/great-outdoors.module.json	offline input of an assessment sub-skill (its scripts take the fixtures/ folder)
+keep	skills/read/read-cognos/assessment/fixtures/hospital-admissions.report.xml	offline input of an assessment sub-skill (its scripts take the fixtures/ folder)
+keep	skills/read/read-cognos/assessment/fixtures/hospital.module.json	offline input of an assessment sub-skill (its scripts take the fixtures/ folder)
+keep	skills/read/read-cognos/assessment/fixtures/product-line-revenue.report.xml	offline input of an assessment sub-skill (its scripts take the fixtures/ folder)
+keep	skills/read/read-cognos/assessment/fixtures/prof-services.module.json	offline input of an assessment sub-skill (its scripts take the fixtures/ folder)
+keep	skills/read/read-cognos/assessment/fixtures/sales-overview.report.xml	offline input of an assessment sub-skill (its scripts take the fixtures/ folder)
+keep	skills/read/read-cognos/assessment/fixtures/telco-churn.module.json	offline input of an assessment sub-skill (its scripts take the fixtures/ folder)
+keep	skills/read/read-cognos/assessment/refs/ca-rest.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-cognos/assessment/refs/scoring-rubric.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-cognos/assessment/refs/usage-telemetry.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-cognos/assessment/scripts/discover-cognos.sh	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-cognos/assessment/scripts/dup-dashboards.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-cognos/assessment/scripts/render-report.mjs	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-cognos/assessment/scripts/score-coverage.mjs	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-cognos/converter/cognos-fm.ts	used by the running app (server, web or converter)
+keep	skills/read/read-cognos/converter/cognos-report-sources.ts	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-cognos/scripts/cognos-apikey-session.sh	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-cognos/scripts/cognos-batch-fetch.sh	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-cognos/scripts/cognos-discover.sh	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-cognos/scripts/get-cognos-session.sh	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/MANIFEST.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/SKILL.md	used by the running app (server, web or converter)
+keep	skills/read/read-domo/assessment/PRIVACY.md	documentation for people, inside a skill
+keep	skills/read/read-domo/assessment/README.md	documentation for people, inside a skill
+keep	skills/read/read-domo/assessment/SKILL.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/assessment/fixtures/tier-a/activity-log.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/assessment/fixtures/tier-a/beast-modes.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/assessment/fixtures/tier-a/card-defs.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/assessment/fixtures/tier-a/cards.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/assessment/fixtures/tier-a/dataflows.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/assessment/fixtures/tier-a/datasets.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/assessment/fixtures/tier-a/pages.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/assessment/fixtures/tier-a/pdp.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/assessment/fixtures/tier-a/users.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/assessment/fixtures/tier-b/activity-log.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/assessment/fixtures/tier-b/cards.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/assessment/fixtures/tier-b/dataflows.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/assessment/fixtures/tier-b/datasets.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/assessment/fixtures/tier-b/pages.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/assessment/fixtures/tier-b/pdp.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/assessment/fixtures/tier-b/users.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/assessment/refs/complexity-scoring.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/assessment/refs/governance-datasets.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/assessment/refs/output-shapes.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/assessment/refs/readout-template.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/assessment/run-offline.sh	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/assessment/scripts/discover-domo.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/assessment/scripts/dup-dashboards.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/assessment/scripts/probe-governance.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/assessment/scripts/render-readout.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/assessment/scripts/score-coverage.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/extract-to-warehouse/domo-import-to-snowflake/PRIVACY.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/extract-to-warehouse/domo-import-to-snowflake/README.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/extract-to-warehouse/domo-import-to-snowflake/SKILL.md	used by the running app (server, web or converter)
+keep	skills/read/read-domo/extract-to-warehouse/domo-import-to-snowflake/refs/live-validation.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/extract-to-warehouse/domo-import-to-snowflake/refs/naming-and-sentinel.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/extract-to-warehouse/domo-import-to-snowflake/refs/type-mapping.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/extract-to-warehouse/domo-import-to-snowflake/scripts/domo_import_to_snowflake.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/extract-to-warehouse/domo-import-to-snowflake/scripts/lib/domo_extract.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/extract-to-warehouse/domo-import-to-snowflake/scripts/lib/landing_manifest.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/extract-to-warehouse/domo-import-to-snowflake/scripts/lib/snowflake_ddl.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/extract-to-warehouse/domo-import-to-snowflake/scripts/lib/snowflake_load.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/scripts/domo-capture-visuals.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/scripts/domo-discover.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/scripts/get-domo-token.sh	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/scripts/lib/domo-api.mjs	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/scripts/lib/domo_rest.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/scripts/lib/domo_util.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-domo/scripts/lib/ruby_compat.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-gooddata/MANIFEST.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-gooddata/SKILL.md	used by the running app (server, web or converter)
+keep	skills/read/read-gooddata/assessment/PRIVACY.md	documentation for people, inside a skill
+keep	skills/read/read-gooddata/assessment/SKILL.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-gooddata/assessment/scripts/assess.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-gooddata/assessment/scripts/assess_platform.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-gooddata/refs/gooddata-api.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-gooddata/refs/gooddata-platform-api.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-gooddata/scripts/discover.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-gooddata/scripts/discover_platform.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-gooddata/scripts/maql.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-gooddata/scripts/platform_auth.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-hex/MANIFEST.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-hex/SKILL.md	used by the running app (server, web or converter)
+keep	skills/read/read-hex/assessment/SKILL.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-hex/assessment/scripts/dup-dashboards.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-hex/converter/hex_yaml.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-looker/MANIFEST.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-looker/SKILL.md	used by the running app (server, web or converter)
+keep	skills/read/read-looker/assessment/PRIVACY.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-looker/assessment/README.md	documentation for people, inside a skill
+keep	skills/read/read-looker/assessment/SKILL.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-looker/assessment/refs/complexity-scoring.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-looker/assessment/refs/output-shapes.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-looker/assessment/refs/token-model.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-looker/assessment/scripts/dup-dashboards.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-looker/assessment/scripts/looker-inventory.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-looker/assessment/scripts/looker_api.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-looker/assessment/scripts/render-readout-html.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-looker/scripts/fetch_looker_dashboard.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-looker/scripts/fetch_looker_look.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-looker/scripts/lib/lkml.mjs	used by the running app (server, web or converter)
+keep	skills/read/read-looker/scripts/lib/looker-api.mjs	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-looker/scripts/looker-render-dashboard.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-looker/scripts/looker-render-look.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-looker/scripts/looker_api.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-looker/scripts/parse_lookml_dashboard.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-metabase/MANIFEST.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-metabase/SKILL.md	used by the running app (server, web or converter)
+keep	skills/read/read-metabase/assessment/PRIVACY.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-metabase/assessment/README.md	documentation for people, inside a skill
+keep	skills/read/read-metabase/assessment/SKILL.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-metabase/assessment/fixtures/101.card.json	offline input of an assessment sub-skill (its scripts take the fixtures/ folder)
+keep	skills/read/read-metabase/assessment/fixtures/102.card.json	offline input of an assessment sub-skill (its scripts take the fixtures/ folder)
+keep	skills/read/read-metabase/assessment/fixtures/103.card.json	offline input of an assessment sub-skill (its scripts take the fixtures/ folder)
+keep	skills/read/read-metabase/assessment/fixtures/104.card.json	offline input of an assessment sub-skill (its scripts take the fixtures/ folder)
+keep	skills/read/read-metabase/assessment/fixtures/201.dashboard.json	offline input of an assessment sub-skill (its scripts take the fixtures/ folder)
+keep	skills/read/read-metabase/assessment/fixtures/202.dashboard.json	offline input of an assessment sub-skill (its scripts take the fixtures/ folder)
+keep	skills/read/read-metabase/assessment/refs/mb-rest.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-metabase/assessment/refs/scoring-rubric.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-metabase/assessment/refs/usage-telemetry.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-metabase/assessment/scripts/discover-metabase.sh	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-metabase/assessment/scripts/mb-bulk-split.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-metabase/assessment/scripts/pmbql-normalize.mjs	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-metabase/assessment/scripts/render-report.mjs	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-metabase/assessment/scripts/score-coverage.mjs	used by the AI agent (skill, agent or contract it is told to follow)
+group	skills/read/read-metabase/converter/pmbql-normalize.mjs	third identical copy in read-metabase (also scripts/lib/, assessment/scripts/)
+keep	skills/read/read-metabase/scripts/get-metabase-session.sh	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-metabase/scripts/lib/metabase-api.mjs	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-metabase/scripts/lib/pmbql-normalize.mjs	used by the running app (server, web or converter)
+keep	skills/read/read-metabase/scripts/metabase-discover.sh	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-microstrategy/MANIFEST.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-microstrategy/SKILL.md	used by the running app (server, web or converter)
+keep	skills/read/read-microstrategy/assessment/PRIVACY.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-microstrategy/assessment/SKILL.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-microstrategy/assessment/scripts/assess.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-microstrategy/assessment/scripts/dup-dashboards.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-microstrategy/refs/mstr-rest-api.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-microstrategy/scripts/extract-cube.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-microstrategy/scripts/extract_datamodel.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-microstrategy/scripts/lib/mstr-api.mjs	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-microstrategy/scripts/microstrategy-render-source.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-microstrategy/scripts/mstr.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-mode/MANIFEST.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-mode/SKILL.md	used by the running app (server, web or converter)
+keep	skills/read/read-mode/assessment/SKILL.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-mode/assessment/scripts/dup-dashboards.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-mode/scripts/lib/mode-api.mjs	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-mode/scripts/lib/mode_rest.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-mode/scripts/mode-discover.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-omni/MANIFEST.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-omni/SKILL.md	used by the running app (server, web or converter)
+keep	skills/read/read-omni/assessment/SKILL.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-omni/assessment/scripts/dup-dashboards.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-omni/assessment/scripts/omni-inventory.rb	used by the AI agent (skill, agent or contract it is told to follow)
+review	skills/read/read-omni/refs/omni-source-contract.md	no skill, agent or script links to it (only MANIFEST.json lists it)
+keep	skills/read/read-omni/scripts/lib/omni-api.mjs	used by the running app (server, web or converter)
+keep	skills/read/read-omni/scripts/lib/omni_export.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-omni/scripts/lib/omni_model.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-omni/scripts/lib/omni_rest.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-omni/scripts/omni-discover.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/MANIFEST.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/SKILL.md	used by the running app (server, web or converter)
+keep	skills/read/read-powerbi/assessment/PRIVACY.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/assessment/README.md	documentation for people, inside a skill
+keep	skills/read/read-powerbi/assessment/SKILL.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/assessment/fixtures/sample-readout/README.md	offline input of an assessment sub-skill (its scripts take the fixtures/ folder)
+keep	skills/read/read-powerbi/assessment/fixtures/sample-readout/complexity.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/assessment/fixtures/sample-readout/inventory.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/assessment/fixtures/sample-readout/migration-plan.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/assessment/fixtures/sample-readout/probe-admin-raw.json	offline input of an assessment sub-skill (its scripts take the fixtures/ folder)
+keep	skills/read/read-powerbi/assessment/fixtures/sample-readout/readout.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/assessment/fixtures/sample-readout/shortlist.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/assessment/refs/fabric-fields.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/assessment/refs/output-shapes.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/assessment/refs/readout-template.md	used by the AI agent (skill, agent or contract it is told to follow)
+review	skills/read/read-powerbi/assessment/refs/token-model.json	only read by render-readout-html.rb above
+keep	skills/read/read-powerbi/assessment/scripts/build-shortlist.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/assessment/scripts/dup-dashboards.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/assessment/scripts/fabric-inventory.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/assessment/scripts/migration-plan.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/assessment/scripts/probe-admin.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/assessment/scripts/probe-admin.rb	used by the AI agent (skill, agent or contract it is told to follow)
+review	skills/read/read-powerbi/assessment/scripts/render-readout-html.rb	HTML renderer the Power BI assessment never mentions (its SKILL.md lists only render-readout.rb)
+keep	skills/read/read-powerbi/assessment/scripts/render-readout.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/assessment/scripts/requirements.txt	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/assessment/scripts/score-complexity.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/extract-to-warehouse/powerbi-import-to-snowflake/PRIVACY.md	documentation for people, inside a skill
+keep	skills/read/read-powerbi/extract-to-warehouse/powerbi-import-to-snowflake/README.md	documentation for people, inside a skill
+keep	skills/read/read-powerbi/extract-to-warehouse/powerbi-import-to-snowflake/SKILL.md	used by the running app (server, web or converter)
+keep	skills/read/read-powerbi/extract-to-warehouse/powerbi-import-to-snowflake/fixtures/sample-manifest.json	skill file referenced by its own docs or scripts
+keep	skills/read/read-powerbi/extract-to-warehouse/powerbi-import-to-snowflake/refs/naming-alignment.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/extract-to-warehouse/powerbi-import-to-snowflake/refs/pagination.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/extract-to-warehouse/powerbi-import-to-snowflake/refs/sync-and-grant.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/extract-to-warehouse/powerbi-import-to-snowflake/refs/what-gets-landed.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/extract-to-warehouse/powerbi-import-to-snowflake/scripts/pbi_import_to_snowflake.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/scripts/export-pbi-pages.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/scripts/extract-bookmarks.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/scripts/extract-model-pbix.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/scripts/extract-pbir.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/scripts/extract-report-classic.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/scripts/fabric-auth-check.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/scripts/fabric-extract-batch.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/scripts/fabric-extract.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/scripts/lib/powerbi/calctable.mjs	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/scripts/lib/powerbi/daxfmt.mjs	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/scripts/lib/powerbi/daxparse.mjs	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/scripts/lib/powerbi/mparse.mjs	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/scripts/lib/powerbi/pbi-read.mjs	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/scripts/lib/powerbi/tmdl.mjs	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/scripts/lib/powerbi/zip.mjs	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/scripts/pbi-freshness.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-powerbi/scripts/pbi_fabric.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-qlik/MANIFEST.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-qlik/SKILL.md	used by the running app (server, web or converter)
+keep	skills/read/read-qlik/assessment/PRIVACY.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-qlik/assessment/README.md	documentation for people, inside a skill
+keep	skills/read/read-qlik/assessment/SKILL.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-qlik/assessment/refs/complexity-scoring.md	used by the running app (server, web or converter)
+keep	skills/read/read-qlik/assessment/refs/output-shapes.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-qlik/assessment/refs/readout-template.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-qlik/assessment/refs/token-model.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-qlik/assessment/scripts/dup-dashboards.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-qlik/assessment/scripts/qlik-inventory.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-qlik/assessment/scripts/render-readout-html.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-qlik/scripts/lib/powerbi/args.mjs	used by the running app (server, web or converter)
+keep	skills/read/read-qlik/scripts/lib/qconn.mjs	used by the running app (server, web or converter)
+keep	skills/read/read-qlik/scripts/lib/qdisc.mjs	used by the running app (server, web or converter)
+keep	skills/read/read-qlik/scripts/lib/qvs.mjs	used by the running app (server, web or converter)
+keep	skills/read/read-qlik/scripts/qlik-connections.mjs	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-qlik/scripts/qlik-discover.py	used by the running app (server, web or converter)
+keep	skills/read/read-qlik/scripts/qlik-onprem-shim.py	used by the running app (server, web or converter)
+keep	skills/read/read-qlik/scripts/qlik-prj-discover.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-qlik/scripts/qlik-screenshot.py	used by the running app (server, web or converter)
+keep	skills/read/read-qlik/scripts/qlik-unbuild-discover.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-qlik/scripts/qlik_design_manifest.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-qlik/scripts/qlik_load_expr.py	used by the running app (server, web or converter)
+keep	skills/read/read-qlik/scripts/qlik_load_script.py	used by the running app (server, web or converter)
+keep	skills/read/read-qlik/scripts/qlik_object_props.py	used by the running app (server, web or converter)
+keep	skills/read/read-quicksight/MANIFEST.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-quicksight/SKILL.md	used by the running app (server, web or converter)
+keep	skills/read/read-quicksight/assessment/PRIVACY.md	documentation for people, inside a skill
+keep	skills/read/read-quicksight/assessment/README.md	documentation for people, inside a skill
+keep	skills/read/read-quicksight/assessment/SKILL.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-quicksight/assessment/fixtures/sample-readout/README.md	offline input of an assessment sub-skill (its scripts take the fixtures/ folder)
+keep	skills/read/read-quicksight/assessment/fixtures/sample-readout/complexity.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-quicksight/assessment/fixtures/sample-readout/inventory.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-quicksight/assessment/fixtures/sample-readout/migration-plan.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-quicksight/assessment/fixtures/sample-readout/readout.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-quicksight/assessment/fixtures/sample-readout/shortlist.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-quicksight/assessment/refs/output-shapes.md	documentation for people, inside a skill
+keep	skills/read/read-quicksight/assessment/refs/readout-template.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-quicksight/assessment/scripts/build-shortlist.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-quicksight/assessment/scripts/dup-dashboards.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-quicksight/assessment/scripts/migration-plan.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-quicksight/assessment/scripts/quicksight-inventory.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-quicksight/assessment/scripts/render-readout-html.rb	skill file referenced by its own docs or scripts
+keep	skills/read/read-quicksight/assessment/scripts/render-readout.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-quicksight/assessment/scripts/requirements.txt	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-quicksight/assessment/scripts/score-quicksight-complexity.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-quicksight/scripts/quicksight-discover.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-quicksight/scripts/quicksight-render-source.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-sisense/MANIFEST.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-sisense/SKILL.md	used by the running app (server, web or converter)
+keep	skills/read/read-sisense/assessment/PRIVACY.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-sisense/assessment/SKILL.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-sisense/assessment/scripts/assess.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-sisense/refs/sisense-rest-api.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-sisense/scripts/discover.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-sisense/scripts/lib/sisense-api.mjs	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-sisense/scripts/sisense-auth.sh	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-spotfire/MANIFEST.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-spotfire/SKILL.md	used by the running app (server, web or converter)
+keep	skills/read/read-spotfire/assessment/PRIVACY.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-spotfire/assessment/README.md	documentation for people, inside a skill
+keep	skills/read/read-spotfire/assessment/SKILL.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-spotfire/assessment/fixtures/full/manifest.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-spotfire/assessment/fixtures/metadata-only/library-items.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-spotfire/assessment/refs/complexity-scoring.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-spotfire/assessment/refs/evidence-tiers.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-spotfire/assessment/refs/library-rest-v2.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-spotfire/assessment/run-offline.sh	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-spotfire/assessment/scripts/assess.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-spotfire/assessment/scripts/dup-dashboards.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-spotfire/refs/spotfire-exporter.md	used by the AI agent (skill, agent or contract it is told to follow)
+review	skills/read/read-spotfire/refs/spotfire-source-map.example.json	no skill, agent or script links to it
+review	skills/read/read-spotfire/refs/spotfire-source-map.schema.json	only the example file above points at it
+keep	skills/read/read-spotfire/scripts/export_spotfire_manifest.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-spotfire/scripts/inspect_dxp.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-streamlit/MANIFEST.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-streamlit/SKILL.md	used by the running app (server, web or converter)
+keep	skills/read/read-streamlit/assessment/SKILL.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-streamlit/assessment/refs/migration-readout.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-streamlit/assessment/scripts/assess-streamlit.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-streamlit/converter/analyzer.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-streamlit/converter/model.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/MANIFEST.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/SKILL.md	used by the running app (server, web or converter)
+keep	skills/read/read-tableau/assessment/PRIVACY.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/assessment/README.md	documentation for people, inside a skill
+keep	skills/read/read-tableau/assessment/SKILL.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/assessment/refs/admin-insights-fields.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/assessment/refs/output-shapes.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/assessment/refs/readout-template.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/assessment/refs/token-model.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/assessment/scripts/aggregate-complexity.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/assessment/scripts/analyze-datasources.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/assessment/scripts/analyze-users.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/assessment/scripts/analyze-views.rb	skill file referenced by its own docs or scripts
+keep	skills/read/read-tableau/assessment/scripts/build-shortlist.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/assessment/scripts/consolidation-candidates.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/assessment/scripts/fetch-all-twbs.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/assessment/scripts/fetch-metadata-graph.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/assessment/scripts/get-tableau-token.sh	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/assessment/scripts/inventory-rest.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/assessment/scripts/migration-plan.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/assessment/scripts/probe-admin-insights.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/assessment/scripts/render-readout-html.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/assessment/scripts/render-readout.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/assessment/scripts/setup-tableau.sh	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/assessment/scripts/test-predicted-parity.rb	skill file referenced by its own docs or scripts
+keep	skills/read/read-tableau/extract-to-warehouse/tableau-vds-to-cdw/SKILL.md	used by the running app (server, web or converter)
+keep	skills/read/read-tableau/extract-to-warehouse/tableau-vds-to-cdw/refs/collision-provenance.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/extract-to-warehouse/tableau-vds-to-cdw/scripts/test_vds_landing_lib.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/extract-to-warehouse/tableau-vds-to-cdw/scripts/vds_landing_lib.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/refs/extract-landing.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/refs/tableau-rest.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/scripts/extract-calc-fields.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/scripts/extract-custom-sql.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/scripts/extract-custom-views.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/scripts/fetch-view-data.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/scripts/get-tableau-token.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/scripts/get-tableau-token.sh	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/scripts/hydrate-custom-sql.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/scripts/import-tableau-mcp.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/scripts/land-extracts.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/scripts/lib/cli_encoding.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/scripts/lib/fcp_normalize.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/scripts/lib/mcp_source.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/scripts/lib/migration_process.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/scripts/lib/powerbi/daxfmt.mjs	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/scripts/lib/powerbi/zip.mjs	used by the running app (server, web or converter)
+keep	skills/read/read-tableau/scripts/lib/py_resolve.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/scripts/lib/ruby_compat.rb	used by the AI agent (skill, agent or contract it is told to follow)
+group	skills/read/read-tableau/scripts/lib/streamlit/sqlgen.mjs	identical copy of write-streamlit's sqlgen.mjs inside read-tableau
+keep	skills/read/read-tableau/scripts/lib/tableau-rest.mjs	used by the running app (server, web or converter)
+keep	skills/read/read-tableau/scripts/lib/tableau_rest.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/scripts/lib/tableau_rest.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/scripts/lib/tcalc-parse.mjs	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/scripts/lib/twb.mjs	used by the running app (server, web or converter)
+keep	skills/read/read-tableau/scripts/lib/twb_xml.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/scripts/lib/workdir_guard.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/scripts/lib/workdir_guard.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/scripts/lib/xml.mjs	used by the running app (server, web or converter)
+keep	skills/read/read-tableau/scripts/lib/zip_extract.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/scripts/parse-twb-layout.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/scripts/parse-twb-layout.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/scripts/published_datasource.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/scripts/resolve-published-ds.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/scripts/setup-tableau.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/scripts/setup-tableau.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/scripts/tableau-discover.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/scripts/tableau-discover.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-tableau/scripts/tableau_source.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-thoughtspot/MANIFEST.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-thoughtspot/SKILL.md	used by the running app (server, web or converter)
+keep	skills/read/read-thoughtspot/assessment/PRIVACY.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-thoughtspot/assessment/README.md	documentation for people, inside a skill
+keep	skills/read/read-thoughtspot/assessment/SKILL.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-thoughtspot/assessment/refs/output-shapes.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-thoughtspot/assessment/refs/readout-template.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-thoughtspot/assessment/refs/token-model.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-thoughtspot/assessment/scripts/dup-dashboards.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-thoughtspot/assessment/scripts/render-readout-html.rb	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-thoughtspot/assessment/scripts/render_html.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-thoughtspot/assessment/scripts/scan.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-thoughtspot/assessment/scripts/ts_lib.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-thoughtspot/scripts/lib/ts-api.mjs	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-thoughtspot/scripts/thoughtspot-render-source.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-thoughtspot/scripts/ts_discover.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-thoughtspot/scripts/ts_lib.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/read/read-thoughtspot/scripts/ts_screenshot.py	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/write/write-omni/MANIFEST.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/write/write-omni/SKILL.md	used by the running app (server, web or converter)
+keep	skills/write/write-omni/refs/from-bi-summary.md	used by the running app (server, web or converter)
+keep	skills/write/write-omni/scripts/lib/omni-api.mjs	used by the running app (server, web or converter)
+keep	skills/write/write-powerbi/MANIFEST.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/write/write-powerbi/SKILL.md	used by the running app (server, web or converter)
+keep	skills/write/write-powerbi/refs/from-bi-summary.md	used by the running app (server, web or converter)
+keep	skills/write/write-powerbi/scripts/desktop-check.mjs	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/write/write-powerbi/scripts/lib/powerbi/args.mjs	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/write/write-powerbi/scripts/lib/powerbi/daxfmt.mjs	used by the running app (server, web or converter)
+keep	skills/write/write-powerbi/scripts/lib/powerbi/desktop.mjs	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/write/write-powerbi/scripts/lib/powerbi/fabric.mjs	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/write/write-powerbi/scripts/lib/powerbi/kit.mjs	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/write/write-powerbi/scripts/lib/powerbi/mquery.mjs	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/write/write-powerbi/scripts/lib/powerbi/parity.mjs	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/write/write-powerbi/scripts/lib/powerbi/pbip.mjs	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/write/write-powerbi/scripts/lib/powerbi/sqlexpr.mjs	used by the running app (server, web or converter)
+keep	skills/write/write-powerbi/scripts/lib/powerbi/sqlreport.mjs	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/write/write-powerbi/scripts/lib/powerbi/zip.mjs	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/write/write-quicksight/MANIFEST.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/write/write-quicksight/SKILL.md	used by the running app (server, web or converter)
+keep	skills/write/write-quicksight/refs/from-bi-summary.md	used by the running app (server, web or converter)
+keep	skills/write/write-quicksight/scripts/lib/powerbi/daxfmt.mjs	used by the running app (server, web or converter)
+keep	skills/write/write-quicksight/scripts/lib/quicksight/qsdeploy.mjs	used by the running app (server, web or converter)
+keep	skills/write/write-quicksight/scripts/lib/quicksight/qskit.mjs	used by the running app (server, web or converter)
+keep	skills/write/write-quicksight/scripts/lib/quicksight/qsparity.mjs	used by the running app (server, web or converter)
+keep	skills/write/write-streamlit/MANIFEST.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/write/write-streamlit/SKILL.md	used by the running app (server, web or converter)
+keep	skills/write/write-streamlit/refs/from-bi-summary.md	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/write/write-streamlit/scripts/lib/streamlit/appgen.mjs	used by the running app (server, web or converter)
+keep	skills/write/write-streamlit/scripts/lib/streamlit/parity.mjs	used by the running app (server, web or converter)
+keep	skills/write/write-streamlit/scripts/lib/streamlit/runtime-py.mjs	used by the running app (server, web or converter)
+keep	skills/write/write-streamlit/scripts/lib/streamlit/sqlgen.mjs	used by the running app (server, web or converter)
+keep	skills/write/write-tableau/MANIFEST.json	used by the AI agent (skill, agent or contract it is told to follow)
+keep	skills/write/write-tableau/SKILL.md	used by the running app (server, web or converter)
+keep	skills/write/write-tableau/refs/from-bi-summary.md	used by the running app (server, web or converter)
+keep	skills/write/write-tableau/scripts/lib/tableau-rest.mjs	used by the running app (server, web or converter)
+keep	skills/write/write-tableau/scripts/lib/xmlw.mjs	used by the running app (server, web or converter)
+keep	test-data/README.md	test-data README
+keep	test-data/cognos/direct/acme-warehouse.fm.xml	test input: named in read-cognos-direct.test.mjs
+keep	test-data/cognos/direct/banking-risk-crosstab.report.xml	test input: named in read-cognos-direct.test.mjs
+keep	test-data/cognos/direct/features/features.report.xml	test input: named in read-cognos-direct.test.mjs
+keep	test-data/cognos/direct/features/sample-data-module.module.json	test input: named in read-cognos-direct.test.mjs
+keep	test-data/cognos/direct/go-sales-performance.report.xml	test input: named in read-cognos-direct.test.mjs
+keep	test-data/cognos/direct/go-sales/go-sales-performance.report.xml	test input: named in read-cognos-direct.test.mjs
+keep	test-data/cognos/direct/go-sales/sample-data-module.module.json	test input: named in read-cognos-direct.test.mjs
+keep	test-data/cognos/direct/great-outdoors.module.json	test input: named in read-cognos-direct.test.mjs
+keep	test-data/cognos/direct/great-outdoors/great-outdoors.module.json	test input: named in read-cognos-direct.test.mjs
+keep	test-data/cognos/direct/great-outdoors/sales-overview-charts.report.xml	test input: named in read-cognos-direct.test.mjs
+keep	test-data/cognos/direct/print-layout-blueprint.json	test input: named in read-cognos-direct.test.mjs
+keep	test-data/cognos/direct/print-list.report.xml	test input: named in read-cognos-direct.test.mjs
+keep	test-data/cognos/direct/sales-overview-charts.report.xml	test input: named in read-cognos-direct.test.mjs
+keep	test-data/cognos/direct/sample-data-module.module.json	test input: named in read-cognos-direct.test.mjs
+keep	test-data/cognos/direct/telco-churn.module.json	test input: named in read-cognos-direct.test.mjs
+optional	test-data/cognos/samples/acme-warehouse.fm.xml	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+keep	test-data/domo/converter/beast-mode-matrix/beast-modes.json	test input: converter loop (every reader and writer test)
+keep	test-data/domo/converter/beast-mode-matrix/blocked-beast-modes.json	test input: converter loop (every reader and writer test)
+keep	test-data/domo/converter/beast-mode-matrix/cards.json	test input: converter loop (every reader and writer test)
+keep	test-data/domo/converter/beast-mode-matrix/dataset-map.json	test input: converter loop (every reader and writer test)
+keep	test-data/domo/converter/beast-mode-matrix/datasets.json	test input: converter loop (every reader and writer test)
+keep	test-data/domo/converter/e2e-sales/beast-modes.json	test input: converter loop (every reader and writer test)
+keep	test-data/domo/converter/e2e-sales/cards.json	test input: converter loop (every reader and writer test)
+keep	test-data/domo/converter/e2e-sales/datasets.json	test input: converter loop (every reader and writer test)
+keep	test-data/domo/converter/e2e-sales/pages.json	test input: converter loop (every reader and writer test)
+keep	test-data/domo/converter/e2e-sales/sources.json	test input: converter loop (every reader and writer test)
+keep	test-data/domo/direct/ops-review/beast-modes.json	test input: named in read-domo-direct.test.mjs
+keep	test-data/domo/direct/ops-review/card-201.json	test input: named in read-domo-direct.test.mjs
+keep	test-data/domo/direct/ops-review/card-202.json	test input: named in read-domo-direct.test.mjs
+keep	test-data/domo/direct/ops-review/cards.json	test input: named in read-domo-direct.test.mjs
+keep	test-data/domo/direct/ops-review/page-900.json	test input: named in read-domo-direct.test.mjs
+keep	test-data/domo/direct/ops-review/sources.json	test input: named in read-domo-direct.test.mjs
+optional	test-data/domo/samples/domo-estate/beast-modes.json	example export: no test and nothing in the app reads it
+optional	test-data/domo/samples/domo-estate/cards.json	example export: no test and nothing in the app reads it
+optional	test-data/domo/samples/domo-estate/dm-ids.json	example export: no test and nothing in the app reads it
+optional	test-data/domo/samples/domo-estate/dm-spec.json	example export: no test and nothing in the app reads it
+optional	test-data/domo/samples/domo-estate/pages.json	example export: no test and nothing in the app reads it
+optional	test-data/domo/samples/domo-live-raw/card-definition-v3-beastmode-kpi.json	example export: no test and nothing in the app reads it
+optional	test-data/domo/samples/domo-live-raw/card-definition-v3.json	example export: no test and nothing in the app reads it
+optional	test-data/domo/samples/domo-live-raw/cards-adminsummary.json	example export: no test and nothing in the app reads it
+optional	test-data/domo/samples/domo-live-raw/cards-public.json	example export: no test and nothing in the app reads it
+optional	test-data/domo/samples/domo-live-raw/stacks-page-v4.json	example export: no test and nothing in the app reads it
+optional	test-data/domo/samples/domo-live-raw/stacks-page.json	example export: no test and nothing in the app reads it
+optional	test-data/domo/samples/domo-nogeom/cards.json	example export: no test and nothing in the app reads it
+optional	test-data/domo/samples/domo-nogeom/chart-specs.json	example export: no test and nothing in the app reads it
+optional	test-data/domo/samples/domo-nogeom/pages.json	example export: no test and nothing in the app reads it
+optional	test-data/domo/samples/e2e-sales/beast-modes.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/domo/samples/e2e-sales/cards.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/domo/samples/e2e-sales/data.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/domo/samples/e2e-sales/datasets.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/domo/samples/e2e-sales/pages.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/domo/samples/e2e-sales/sources.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+keep	test-data/gooddata/converter/complex-retail/workspace.json	test input: converter loop (every reader and writer test)
+keep	test-data/gooddata/converter/e2e-sales/sources.json	test input: converter loop (every reader and writer test)
+keep	test-data/gooddata/converter/e2e-sales/workspace.json	test input: converter loop (every reader and writer test)
+keep	test-data/gooddata/converter/test_workspace_orders.json	test input: converter loop (every reader and writer test)
+keep	test-data/gooddata/direct/feature-mix/sources.json	test input: named in read-gooddata-direct.test.mjs
+keep	test-data/gooddata/direct/feature-mix/workspace.json	test input: named in read-gooddata-direct.test.mjs
+optional	test-data/gooddata/samples/e2e-sales/data.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/gooddata/samples/e2e-sales/sources.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/gooddata/samples/e2e-sales/workspace.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/gooddata/samples/expected_flags.json	example export: no test and nothing in the app reads it
+keep	test-data/hex/converter/commerce-dashboard.hex.yaml	test input: converter loop (every reader and writer test)
+keep	test-data/hex/converter/complex-retail/project.hex.yaml	test input: converter loop (every reader and writer test)
+keep	test-data/hex/converter/e2e-sales/project.hex.yaml	test input: converter loop (every reader and writer test)
+keep	test-data/hex/converter/e2e-sales/sources.json	test input: converter loop (every reader and writer test)
+keep	test-data/hex/direct/inputs-and-frames/accounts.csv	test input: named in read-hex-direct.test.mjs
+keep	test-data/hex/direct/inputs-and-frames/project.hex.yaml	test input: named in read-hex-direct.test.mjs
+keep	test-data/hex/direct/inputs-and-frames/sources.json	test input: named in read-hex-direct.test.mjs
+optional	test-data/hex/samples/complex-retail.hex.yaml	example export: no test and nothing in the app reads it
+optional	test-data/hex/samples/complex-retail/project.hex.yaml	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/hex/samples/e2e-sales/data.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/hex/samples/e2e-sales/project.hex.yaml	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/hex/samples/e2e-sales/sources.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+keep	test-data/looker/converter/complex-retail/complex_retail.dashboard.lookml	test input: converter loop (every reader and writer test)
+keep	test-data/looker/converter/complex-retail/complex_retail.model.lkml	test input: converter loop (every reader and writer test)
+keep	test-data/looker/converter/complex-retail/views/customer_dim.view.lkml	test input: converter loop (every reader and writer test)
+keep	test-data/looker/converter/complex-retail/views/customer_lifetime.view.lkml	test input: converter loop (every reader and writer test)
+keep	test-data/looker/converter/complex-retail/views/date_dim.view.lkml	test input: converter loop (every reader and writer test)
+keep	test-data/looker/converter/complex-retail/views/order_fact.view.lkml	test input: converter loop (every reader and writer test)
+keep	test-data/looker/converter/complex-retail/views/product_dim.view.lkml	test input: converter loop (every reader and writer test)
+keep	test-data/looker/converter/complex-retail/views/returns.view.lkml	test input: converter loop (every reader and writer test)
+keep	test-data/looker/converter/sources.json	test input: named in _fixture_summaries.mjs, read-domo-direct.test.mjs, read-domo-via-powerbi.test.mjs
+keep	test-data/looker/direct/e2e-sales/customers.view.lkml	test input: named in read-domo-direct.test.mjs, read-domo-via-powerbi.test.mjs, read-gooddata-direct.test.mjs
+keep	test-data/looker/direct/e2e-sales/data.json	test input: named in read-domo-direct.test.mjs, read-domo-via-powerbi.test.mjs, read-gooddata-direct.test.mjs
+keep	test-data/looker/direct/e2e-sales/e2e.dashboard.lookml	test input: named in read-domo-direct.test.mjs, read-domo-via-powerbi.test.mjs, read-gooddata-direct.test.mjs
+keep	test-data/looker/direct/e2e-sales/e2e.model.lkml	test input: named in read-domo-direct.test.mjs, read-domo-via-powerbi.test.mjs, read-gooddata-direct.test.mjs
+keep	test-data/looker/direct/e2e-sales/orders.view.lkml	test input: named in read-domo-direct.test.mjs, read-domo-via-powerbi.test.mjs, read-gooddata-direct.test.mjs
+keep	test-data/looker/direct/e2e-sales/products.view.lkml	test input: named in read-domo-direct.test.mjs, read-domo-via-powerbi.test.mjs, read-gooddata-direct.test.mjs
+keep	test-data/looker/direct/e2e-sales/sources.json	test input: named in read-domo-direct.test.mjs, read-domo-via-powerbi.test.mjs, read-gooddata-direct.test.mjs
+keep	test-data/looker/direct/readiness-chain-extends/readiness.model.lkml	test input: named in read-looker-direct.test.mjs
+keep	test-data/looker/direct/readiness-chain-extends/readiness.view.lkml	test input: named in read-looker-direct.test.mjs
+keep	test-data/looker/direct/skilltest-course-performance/course_performance.dashboard.lookml	test input: named in read-looker-direct.test.mjs
+keep	test-data/looker/direct/skilltest-course-performance/course_performance.model.lkml	test input: named in read-looker-direct.test.mjs
+keep	test-data/looker/direct/skilltest-course-performance/oracle_expected.json	test input: named in read-looker-direct.test.mjs
+keep	test-data/looker/direct/skilltest-course-performance/views/enrollment_metrics.view.lkml	test input: named in read-looker-direct.test.mjs
+keep	test-data/looker/direct/skilltest-course-performance/views/period_bridge.view.lkml	test input: named in read-looker-direct.test.mjs
+keep	test-data/looker/direct/skilltest-course-performance/warehouse_rows.json	test input: named in read-looker-direct.test.mjs
+keep	test-data/looker/direct/skilltest-derived/demo.model.lkml	test input: named in read-looker-direct.test.mjs
+keep	test-data/looker/direct/skilltest-derived/views/perf_base.view.lkml	test input: named in read-looker-direct.test.mjs
+keep	test-data/looker/direct/skilltest-derived/views/perf_incremental.view.lkml	test input: named in read-looker-direct.test.mjs
+keep	test-data/looker/direct/skilltest-derived/views/perf_nested.view.lkml	test input: named in read-looker-direct.test.mjs
+keep	test-data/looker/direct/skilltest-derived/views/perf_pdt.view.lkml	test input: named in read-looker-direct.test.mjs
+keep	test-data/looker/direct/skilltest-derived/views/perf_plain.view.lkml	test input: named in read-looker-direct.test.mjs
+keep	test-data/looker/direct/skilltest-looks/demo_thelook.model.lkml	test input: named in read-looker-direct.test.mjs
+keep	test-data/looker/direct/skilltest-looks/look_bar.contract.json	test input: named in read-looker-direct.test.mjs
+keep	test-data/looker/direct/skilltest-looks/look_custom_measure.contract.json	test input: named in read-looker-direct.test.mjs
+keep	test-data/looker/direct/skilltest-looks/look_dims_only.contract.json	test input: named in read-looker-direct.test.mjs
+keep	test-data/looker/direct/skilltest-looks/look_grouped_table.contract.json	test input: named in read-looker-direct.test.mjs
+keep	test-data/looker/direct/skilltest-looks/look_measure_only.contract.json	test input: named in read-looker-direct.test.mjs
+keep	test-data/looker/direct/skilltest-looks/look_pivot_table.contract.json	test input: named in read-looker-direct.test.mjs
+keep	test-data/looker/direct/skilltest-looks/views/customer_dim.view.lkml	test input: named in read-looker-direct.test.mjs
+keep	test-data/looker/direct/skilltest-looks/views/date_dim.view.lkml	test input: named in read-looker-direct.test.mjs
+keep	test-data/looker/direct/skilltest-looks/views/order_fact.view.lkml	test input: named in read-looker-direct.test.mjs
+keep	test-data/looker/direct/skilltest-looks/views/product_dim.view.lkml	test input: named in read-looker-direct.test.mjs
+keep	test-data/looker/direct/skilltest-looks/views/promo_dim.view.lkml	test input: named in read-looker-direct.test.mjs
+keep	test-data/looker/direct/skilltest-looks/views/store_dim.view.lkml	test input: named in read-looker-direct.test.mjs
+keep	test-data/looker/direct/skilltest-orders/skilltest_orders.dashboard.lookml	test input: named in read-looker-direct.test.mjs
+keep	test-data/looker/direct/skilltest-orders/skilltest_orders.model.lkml	test input: named in read-looker-direct.test.mjs
+keep	test-data/looker/direct/skilltest-orders/views/customer_dim.view.lkml	test input: named in read-looker-direct.test.mjs
+keep	test-data/looker/direct/skilltest-orders/views/order_fact.view.lkml	test input: named in read-looker-direct.test.mjs
+keep	test-data/looker/direct/sources.json	test input: named in _fixture_summaries.mjs, read-domo-direct.test.mjs, read-domo-via-powerbi.test.mjs
+optional	test-data/looker/samples/skilltest-derived/demo.model.lkml	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/looker/samples/skilltest-derived/views/perf_base.view.lkml	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/looker/samples/skilltest-derived/views/perf_incremental.view.lkml	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/looker/samples/skilltest-derived/views/perf_nested.view.lkml	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/looker/samples/skilltest-derived/views/perf_pdt.view.lkml	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/looker/samples/skilltest-derived/views/perf_plain.view.lkml	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/looker/samples/skilltest-orders-dynamic/skilltest_orders.dashboard.lookml	example export: no test and nothing in the app reads it
+optional	test-data/looker/samples/skilltest-orders-dynamic/skilltest_orders.model.lkml	example export: no test and nothing in the app reads it
+optional	test-data/looker/samples/skilltest-orders-dynamic/views/customer_dim.view.lkml	example export: no test and nothing in the app reads it
+optional	test-data/looker/samples/skilltest-orders-dynamic/views/order_fact.view.lkml	example export: no test and nothing in the app reads it
+optional	test-data/looker/samples/skilltest-orders/skilltest_orders.dashboard.lookml	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/looker/samples/skilltest-orders/skilltest_orders.model.lkml	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/looker/samples/skilltest-orders/views/customer_dim.view.lkml	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/looker/samples/skilltest-orders/views/order_fact.view.lkml	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+keep	test-data/metabase/converter/e2e-sales/export.json	test input: converter loop (every reader and writer test)
+keep	test-data/metabase/converter/e2e-sales/sources.json	test input: converter loop (every reader and writer test)
+keep	test-data/metabase/converter/estate/exec-overview.dashboard.json	test input: converter loop (every reader and writer test)
+keep	test-data/metabase/converter/estate/metadata.json	test input: converter loop (every reader and writer test)
+keep	test-data/metabase/converter/estate/pmbql-expressions.card.json	test input: converter loop (every reader and writer test)
+keep	test-data/metabase/converter/estate/pmbql-params.dashboard.json	test input: converter loop (every reader and writer test)
+keep	test-data/metabase/converter/estate/pmbql-structured.card.json	test input: converter loop (every reader and writer test)
+keep	test-data/metabase/direct/ata-estate/exec-overview.dashboard.json	test input: named in read-metabase-direct.test.mjs
+keep	test-data/metabase/direct/ata-estate/legacy-grid.dashboard.json	test input: named in read-metabase-direct.test.mjs
+keep	test-data/metabase/direct/ata-estate/metadata.json	test input: named in read-metabase-direct.test.mjs
+keep	test-data/metabase/direct/ata-estate/orders-model.card.json	test input: named in read-metabase-direct.test.mjs
+keep	test-data/metabase/direct/ata-estate/pmbql-expressions.card.json	test input: named in read-metabase-direct.test.mjs
+keep	test-data/metabase/direct/ata-estate/pmbql-joins.card.json	test input: named in read-metabase-direct.test.mjs
+keep	test-data/metabase/direct/ata-estate/pmbql-multistage.card.json	test input: named in read-metabase-direct.test.mjs
+keep	test-data/metabase/direct/ata-estate/pmbql-native-tags.card.json	test input: named in read-metabase-direct.test.mjs
+keep	test-data/metabase/direct/ata-estate/pmbql-native.card.json	test input: named in read-metabase-direct.test.mjs
+keep	test-data/metabase/direct/ata-estate/pmbql-params.dashboard.json	test input: named in read-metabase-direct.test.mjs
+keep	test-data/metabase/direct/ata-estate/pmbql-structured.card.json	test input: named in read-metabase-direct.test.mjs
+keep	test-data/metabase/direct/ata-estate/revenue-trend.card.json	test input: named in read-metabase-direct.test.mjs
+keep	test-data/metabase/direct/ata-estate/top-customers-native.card.json	test input: named in read-metabase-direct.test.mjs
+keep	test-data/metabase/direct/retail-hand/cards.json	test input: named in read-metabase-direct.test.mjs
+keep	test-data/metabase/direct/retail-hand/dashboard.json	test input: named in read-metabase-direct.test.mjs
+keep	test-data/metabase/direct/retail-hand/metadata.json	test input: named in read-metabase-direct.test.mjs
+keep	test-data/metabase/direct/retail-hand/sources.json	test input: named in read-metabase-direct.test.mjs
+optional	test-data/metabase/samples/bq-estate.card.json	example export: no test and nothing in the app reads it
+optional	test-data/metabase/samples/complex-ops.dashboard.json	example export: no test and nothing in the app reads it
+optional	test-data/metabase/samples/e2e-sales/data.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/metabase/samples/e2e-sales/export.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/metabase/samples/e2e-sales/sources.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/metabase/samples/exec-overview.dashboard.json	example export: no test and nothing in the app reads it
+optional	test-data/metabase/samples/legacy-grid.dashboard.json	example export: no test and nothing in the app reads it
+optional	test-data/metabase/samples/metadata.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/metabase/samples/orders-model.card.json	example export: no test and nothing in the app reads it
+optional	test-data/metabase/samples/pmbql-expressions.card.json	example export: no test and nothing in the app reads it
+optional	test-data/metabase/samples/pmbql-joins.card.json	example export: no test and nothing in the app reads it
+optional	test-data/metabase/samples/pmbql-multistage.card.json	example export: no test and nothing in the app reads it
+optional	test-data/metabase/samples/pmbql-native-tags.card.json	example export: no test and nothing in the app reads it
+optional	test-data/metabase/samples/pmbql-native.card.json	example export: no test and nothing in the app reads it
+optional	test-data/metabase/samples/pmbql-params.dashboard.json	example export: no test and nothing in the app reads it
+optional	test-data/metabase/samples/pmbql-structured.card.json	example export: no test and nothing in the app reads it
+optional	test-data/metabase/samples/revenue-trend.card.json	example export: no test and nothing in the app reads it
+optional	test-data/metabase/samples/top-customers-native.card.json	example export: no test and nothing in the app reads it
+keep	test-data/microstrategy/converter/bundle.json	test input: converter loop (every reader and writer test)
+keep	test-data/microstrategy/converter/e2e-sales/bundle.json	test input: converter loop (every reader and writer test)
+keep	test-data/microstrategy/converter/e2e-sales/sources.json	test input: converter loop (every reader and writer test)
+keep	test-data/microstrategy/direct/levels-filters/bundle.json	test input: named in read-microstrategy-direct.test.mjs
+keep	test-data/microstrategy/direct/levels-filters/sources.json	test input: named in read-microstrategy-direct.test.mjs
+keep	test-data/microstrategy/direct/reports-only/bundle.json	test input: named in read-microstrategy-direct.test.mjs
+keep	test-data/microstrategy/direct/reports-only/filters.json	test input: named in read-microstrategy-direct.test.mjs
+keep	test-data/microstrategy/direct/reports-only/sources.json	test input: named in read-microstrategy-direct.test.mjs
+optional	test-data/microstrategy/samples/BUILD_SPEC.md	example export: no test and nothing in the app reads it
+optional	test-data/microstrategy/samples/ae_winners.json	example export: no test and nothing in the app reads it
+optional	test-data/microstrategy/samples/build_schema.py	example export: no test and nothing in the app reads it
+optional	test-data/microstrategy/samples/bundle-charts.json	example export: no test and nothing in the app reads it
+optional	test-data/microstrategy/samples/bundle-workbench.json	example export: no test and nothing in the app reads it
+optional	test-data/microstrategy/samples/datamodel_definition.json	example export: no test and nothing in the app reads it
+optional	test-data/microstrategy/samples/dossier_definition.json	example export: no test and nothing in the app reads it
+optional	test-data/microstrategy/samples/e2e-sales/bundle.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/microstrategy/samples/e2e-sales/data.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/microstrategy/samples/e2e-sales/sources.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/microstrategy/samples/expected_parity.json	example export: no test and nothing in the app reads it
+keep	test-data/mode/converter/e2e-sales/report.json	test input: converter loop (every reader and writer test)
+keep	test-data/mode/converter/e2e-sales/sources.json	test input: converter loop (every reader and writer test)
+keep	test-data/mode/converter/report-fixture.json	test input: converter loop (every reader and writer test)
+keep	test-data/mode/converter/report-r1.json	test input: converter loop (every reader and writer test)
+keep	test-data/mode/direct/api-select-star/qa.csv	test input: named in read-mode-direct.test.mjs
+keep	test-data/mode/direct/api-select-star/report.json	test input: named in read-mode-direct.test.mjs
+keep	test-data/mode/direct/api-select-star/sources.json	test input: named in read-mode-direct.test.mjs
+keep	test-data/mode/direct/pipeline-liquid/q2.csv	test input: named in read-mode-direct.test.mjs, summary-sqlparams.test.mjs
+keep	test-data/mode/direct/pipeline-liquid/report.json	test input: named in read-mode-direct.test.mjs, summary-sqlparams.test.mjs
+keep	test-data/mode/direct/pipeline-liquid/sources.json	test input: named in read-mode-direct.test.mjs, summary-sqlparams.test.mjs
+optional	test-data/mode/samples/e2e-sales/data.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/mode/samples/e2e-sales/report.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/mode/samples/e2e-sales/sources.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/mode/samples/query-run-succeeded.json	example export: no test and nothing in the app reads it
+keep	test-data/omni/converter/complex-retail/dashboard-export.json	test input: converter loop (every reader and writer test)
+keep	test-data/omni/converter/complex-retail/model.yaml	test input: converter loop (every reader and writer test)
+keep	test-data/omni/converter/complex-retail/orders.topic	test input: converter loop (every reader and writer test)
+keep	test-data/omni/converter/complex-retail/public/orders.view	test input: converter loop (every reader and writer test)
+keep	test-data/omni/converter/complex-retail/public/products.view	test input: converter loop (every reader and writer test)
+keep	test-data/omni/converter/complex-retail/public/returns.view	test input: converter loop (every reader and writer test)
+keep	test-data/omni/converter/complex-retail/public/users.view	test input: converter loop (every reader and writer test)
+keep	test-data/omni/converter/complex-retail/relationships.yaml	test input: converter loop (every reader and writer test)
+keep	test-data/omni/converter/e2e-sales/dashboard-export.json	test input: converter loop (every reader and writer test)
+keep	test-data/omni/converter/e2e-sales/main/orders.view	test input: converter loop (every reader and writer test)
+keep	test-data/omni/converter/e2e-sales/main/users.view	test input: converter loop (every reader and writer test)
+keep	test-data/omni/converter/e2e-sales/orders.topic	test input: converter loop (every reader and writer test)
+keep	test-data/omni/converter/e2e-sales/relationships.yaml	test input: converter loop (every reader and writer test)
+keep	test-data/omni/converter/e2e-sales/sources.json	test input: converter loop (every reader and writer test)
+keep	test-data/omni/direct/joins-filters/model.yaml	test input: named in read-omni-direct.test.mjs
+keep	test-data/omni/direct/joins-filters/order_lines.topic	test input: named in read-omni-direct.test.mjs
+keep	test-data/omni/direct/joins-filters/relationships.yaml	test input: named in read-omni-direct.test.mjs
+keep	test-data/omni/direct/joins-filters/sales-review.import.json	test input: named in read-omni-direct.test.mjs
+keep	test-data/omni/direct/joins-filters/sales/calendar.view	test input: named in read-omni-direct.test.mjs
+keep	test-data/omni/direct/joins-filters/sales/order_lines.view	test input: named in read-omni-direct.test.mjs
+keep	test-data/omni/direct/joins-filters/sales/regions.view	test input: named in read-omni-direct.test.mjs
+keep	test-data/omni/direct/joins-filters/sales/shipments.view	test input: named in read-omni-direct.test.mjs
+keep	test-data/omni/direct/joins-filters/sales/targets.view	test input: named in read-omni-direct.test.mjs
+keep	test-data/omni/direct/orders-overview/dashboard-export.json	test input: named in read-omni-direct.test.mjs, read-quicksight-direct.test.mjs
+keep	test-data/omni/direct/orders-overview/model.yaml	test input: named in read-omni-direct.test.mjs, read-quicksight-direct.test.mjs
+keep	test-data/omni/direct/orders-overview/orders.topic	test input: named in read-omni-direct.test.mjs, read-quicksight-direct.test.mjs
+keep	test-data/omni/direct/orders-overview/public/orders.view	test input: named in read-omni-direct.test.mjs, read-quicksight-direct.test.mjs
+keep	test-data/omni/direct/orders-overview/public/scratch.query.view	test input: named in read-omni-direct.test.mjs, read-quicksight-direct.test.mjs
+keep	test-data/omni/direct/orders-overview/public/users.view	test input: named in read-omni-direct.test.mjs, read-quicksight-direct.test.mjs
+keep	test-data/omni/direct/orders-overview/relationships.yaml	test input: named in read-omni-direct.test.mjs, read-quicksight-direct.test.mjs
+keep	test-data/omni/direct/roundtrip-looker-retail/dashboards/complex_retail_overview.import.json	test input: named in read-omni-direct.test.mjs
+keep	test-data/omni/direct/roundtrip-looker-retail/dashboards/complex_retail_overview.v2.json	test input: named in read-omni-direct.test.mjs
+keep	test-data/omni/direct/roundtrip-looker-retail/model/customer_dim.topic	test input: named in read-omni-direct.test.mjs
+keep	test-data/omni/direct/roundtrip-looker-retail/model/customer_dim.view	test input: named in read-omni-direct.test.mjs
+keep	test-data/omni/direct/roundtrip-looker-retail/model/customer_lifetime.topic	test input: named in read-omni-direct.test.mjs
+keep	test-data/omni/direct/roundtrip-looker-retail/model/customer_lifetime.view	test input: named in read-omni-direct.test.mjs
+keep	test-data/omni/direct/roundtrip-looker-retail/model/order_date.view	test input: named in read-omni-direct.test.mjs
+keep	test-data/omni/direct/roundtrip-looker-retail/model/order_fact.topic	test input: named in read-omni-direct.test.mjs
+keep	test-data/omni/direct/roundtrip-looker-retail/model/order_fact.view	test input: named in read-omni-direct.test.mjs
+keep	test-data/omni/direct/roundtrip-looker-retail/model/product_dim.topic	test input: named in read-omni-direct.test.mjs
+keep	test-data/omni/direct/roundtrip-looker-retail/model/product_dim.view	test input: named in read-omni-direct.test.mjs
+keep	test-data/omni/direct/roundtrip-looker-retail/model/regional_targets.topic	test input: named in read-omni-direct.test.mjs
+keep	test-data/omni/direct/roundtrip-looker-retail/model/regional_targets.view	test input: named in read-omni-direct.test.mjs
+keep	test-data/omni/direct/roundtrip-looker-retail/model/relationships.yaml	test input: named in read-omni-direct.test.mjs
+keep	test-data/omni/direct/roundtrip-looker-retail/model/returns.topic	test input: named in read-omni-direct.test.mjs
+keep	test-data/omni/direct/roundtrip-looker-retail/model/returns.view	test input: named in read-omni-direct.test.mjs
+keep	test-data/omni/direct/roundtrip-looker-retail/model/ship_date.view	test input: named in read-omni-direct.test.mjs
+optional	test-data/omni/samples/e2e-sales/dashboard-export.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/omni/samples/e2e-sales/data.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/omni/samples/e2e-sales/main/orders.view	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/omni/samples/e2e-sales/main/users.view	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/omni/samples/e2e-sales/orders.topic	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/omni/samples/e2e-sales/relationships.yaml	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/omni/samples/e2e-sales/sources.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/StaticResources/SharedResources/BaseThemes/CY24SU10.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition.pbir	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/bookmarks/bm1.bookmark.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/bookmarks/bookmarks.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/pages/detail/page.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/pages/detail/visuals/fn1/visual.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/pages/detail/visuals/m1/visual.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/pages/detail/visuals/mp1/visual.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/pages/detail/visuals/sc1/visual.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/pages/detail/visuals/t1/visual.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/pages/drill/page.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/pages/drill/visuals/d1/visual.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/pages/drill/visuals/d2/visual.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/pages/drill/visuals/d3/visual.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/pages/drill/visuals/d4/visual.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/pages/overview/page.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/pages/overview/visuals/btn1/visual.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/pages/overview/visuals/c1/visual.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/pages/overview/visuals/c2/visual.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/pages/overview/visuals/c3/visual.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/pages/overview/visuals/c4/visual.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/pages/overview/visuals/img1/visual.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/pages/overview/visuals/sl1/visual.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/pages/overview/visuals/sl2/visual.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/pages/overview/visuals/sl3/visual.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/pages/overview/visuals/txt1/visual.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/pages/overview/visuals/v1/visual.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/pages/overview/visuals/v2/visual.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/pages/overview/visuals/v3/visual.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/pages/overview/visuals/v4/visual.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/pages/overview/visuals/v5/visual.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/pages/overview/visuals/v6/visual.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/pages/overview/visuals/v7/visual.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/pages/overview/visuals/v8/visual.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/pages/pages.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/report.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.Report/definition/version.json	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.SemanticModel/definition.pbism	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.SemanticModel/definition/expressions.tmdl	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.SemanticModel/definition/model.tmdl	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.SemanticModel/definition/relationships.tmdl	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.SemanticModel/definition/roles/Online Only.tmdl	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.SemanticModel/definition/roles/West Managers.tmdl	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.SemanticModel/definition/tables/Big Order Threshold.tmdl	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.SemanticModel/definition/tables/Calendar.tmdl	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.SemanticModel/definition/tables/Customer.tmdl	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.SemanticModel/definition/tables/Product.tmdl	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.SemanticModel/definition/tables/Sales.tmdl	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.SemanticModel/definition/tables/Targets.tmdl	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/complex-pbip/Retail.pbip	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/fixture_02_time_intelligence.bim	test input: converter loop (every reader and writer test)
+keep	test-data/powerbi/converter/fixture_03_filter_context.bim	test input: converter loop (every reader and writer test)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/StaticResources/SharedResources/BaseThemes/CY24SU10.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition.pbir	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/bookmarks/bm1.bookmark.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/bookmarks/bookmarks.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/detail/page.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/detail/visuals/fn1/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/detail/visuals/m1/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/detail/visuals/mp1/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/detail/visuals/sc1/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/detail/visuals/t1/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/drill/page.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/drill/visuals/d1/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/drill/visuals/d2/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/drill/visuals/d3/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/drill/visuals/d4/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/overview/page.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/overview/visuals/btn1/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/overview/visuals/c1/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/overview/visuals/c2/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/overview/visuals/c3/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/overview/visuals/c4/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/overview/visuals/img1/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/overview/visuals/sl1/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/overview/visuals/sl2/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/overview/visuals/sl3/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/overview/visuals/txt1/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/overview/visuals/v1/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/overview/visuals/v2/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/overview/visuals/v3/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/overview/visuals/v4/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/overview/visuals/v5/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/overview/visuals/v6/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/overview/visuals/v7/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/overview/visuals/v8/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/pages.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/returns/page.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/returns/visuals/rc1/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/returns/visuals/rc2/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/returns/visuals/rc3/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/returns/visuals/rd1/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/returns/visuals/rg1/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/returns/visuals/rg2/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/returns/visuals/rk1/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/returns/visuals/rm1/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/returns/visuals/rs1/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/returns/visuals/rs2/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/returns/visuals/rs3/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/returns/visuals/rt1/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/returns/visuals/rv1/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/returns/visuals/rv2/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/pages/returns/visuals/rv3/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/report.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.Report/definition/version.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.SemanticModel/definition.pbism	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.SemanticModel/definition/expressions.tmdl	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.SemanticModel/definition/model.tmdl	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.SemanticModel/definition/relationships.tmdl	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.SemanticModel/definition/roles/Online Only.tmdl	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.SemanticModel/definition/roles/West Managers.tmdl	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.SemanticModel/definition/tables/Big Order Threshold.tmdl	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.SemanticModel/definition/tables/Calendar.tmdl	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.SemanticModel/definition/tables/Category.tmdl	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.SemanticModel/definition/tables/Customer.tmdl	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.SemanticModel/definition/tables/Product.tmdl	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.SemanticModel/definition/tables/Returns.tmdl	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.SemanticModel/definition/tables/Sales.tmdl	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.SemanticModel/definition/tables/Targets.tmdl	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/complex-pbip/Retail.pbip	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/conditional_formats/matrix_databars_bcapps.visual.json	example export: no test and nothing in the app reads it
+optional	test-data/powerbi/samples/conditional_formats/tableEx_gradient_databars.visual.json	example export: no test and nothing in the app reads it
+optional	test-data/powerbi/samples/conditional_formats/tableEx_rules_thresholds.visual.json	example export: no test and nothing in the app reads it
+optional	test-data/powerbi/samples/fixture_01_mechanical.bim	example export: no test and nothing in the app reads it
+optional	test-data/powerbi/samples/fixture_02_time_intelligence.bim	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/fixture_03_filter_context.bim	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/fixture_04_iterators_rank_var.bim	example export: no test and nothing in the app reads it
+optional	test-data/powerbi/samples/fixture_05_relationships_hard.bim	example export: no test and nothing in the app reads it
+optional	test-data/powerbi/samples/fixture_06_kitchen_sink.bim	example export: no test and nothing in the app reads it
+optional	test-data/powerbi/samples/fixture_07_comp_distribution.bim	example export: no test and nothing in the app reads it
+optional	test-data/powerbi/samples/fixture_08_safety_absence_patterns.bim	example export: no test and nothing in the app reads it
+optional	test-data/powerbi/samples/fixture_09_nonwarehouse_sources.bim	example export: no test and nothing in the app reads it
+optional	test-data/powerbi/samples/fixture_10_retail_calendar.bim	example export: no test and nothing in the app reads it
+optional	test-data/powerbi/samples/native_query_cor_pl/model.bim	example export: no test and nothing in the app reads it
+optional	test-data/powerbi/samples/sales-pbip/Sales.Report/definition.pbir	example export: no test and nothing in the app reads it
+optional	test-data/powerbi/samples/sales-pbip/Sales.Report/definition/pages/p1/page.json	example export: no test and nothing in the app reads it
+optional	test-data/powerbi/samples/sales-pbip/Sales.Report/definition/pages/p1/visuals/v1/visual.json	example export: no test and nothing in the app reads it
+optional	test-data/powerbi/samples/sales-pbip/Sales.Report/definition/pages/p1/visuals/v2/visual.json	example export: no test and nothing in the app reads it
+optional	test-data/powerbi/samples/sales-pbip/Sales.Report/definition/pages/p1/visuals/v3/visual.json	example export: no test and nothing in the app reads it
+optional	test-data/powerbi/samples/sales-pbip/Sales.Report/definition/pages/p1/visuals/v4/visual.json	example export: no test and nothing in the app reads it
+optional	test-data/powerbi/samples/sales-pbip/Sales.Report/definition/pages/pages.json	example export: no test and nothing in the app reads it
+optional	test-data/powerbi/samples/sales-pbip/Sales.SemanticModel/definition.pbism	example export: no test and nothing in the app reads it
+optional	test-data/powerbi/samples/sales-pbip/Sales.SemanticModel/definition/expressions.tmdl	example export: no test and nothing in the app reads it
+optional	test-data/powerbi/samples/sales-pbip/Sales.SemanticModel/definition/model.tmdl	example export: no test and nothing in the app reads it
+optional	test-data/powerbi/samples/sales-pbip/Sales.SemanticModel/definition/relationships.tmdl	example export: no test and nothing in the app reads it
+optional	test-data/powerbi/samples/sales-pbip/Sales.SemanticModel/definition/roles/West.tmdl	example export: no test and nothing in the app reads it
+optional	test-data/powerbi/samples/sales-pbip/Sales.SemanticModel/definition/tables/Customer.tmdl	example export: no test and nothing in the app reads it
+optional	test-data/powerbi/samples/sales-pbip/Sales.SemanticModel/definition/tables/Sales.tmdl	example export: no test and nothing in the app reads it
+optional	test-data/powerbi/samples/sqlite-pbip/Shop.Report/definition.pbir	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/sqlite-pbip/Shop.Report/definition/pages/p1/page.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/sqlite-pbip/Shop.Report/definition/pages/p1/visuals/kpi/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/sqlite-pbip/Shop.Report/definition/pages/p1/visuals/rank/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/sqlite-pbip/Shop.Report/definition/pages/p1/visuals/reg/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/sqlite-pbip/Shop.Report/definition/pages/p1/visuals/size/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/sqlite-pbip/Shop.Report/definition/pages/p1/visuals/sl1/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/sqlite-pbip/Shop.Report/definition/pages/p1/visuals/sl2/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/sqlite-pbip/Shop.Report/definition/pages/p1/visuals/tab/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/sqlite-pbip/Shop.Report/definition/pages/p1/visuals/trend/visual.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/sqlite-pbip/Shop.Report/definition/pages/pages.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/sqlite-pbip/Shop.SemanticModel/definition.pbism	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/sqlite-pbip/Shop.SemanticModel/model.bim	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/powerbi/samples/validate.py	example export: no test and nothing in the app reads it
+keep	test-data/qlik/samples/README.md	test input: named in write-omni.test.mjs
+keep	test-data/qlik/samples/calendar-sheet-unbuild/app-properties.json	test input: named in compile.test.mjs
+keep	test-data/qlik/samples/calendar-sheet-unbuild/connections.yml	test input: named in compile.test.mjs
+keep	test-data/qlik/samples/calendar-sheet-unbuild/corectl.yml	test input: named in compile.test.mjs
+keep	test-data/qlik/samples/calendar-sheet-unbuild/dimensions.json	test input: named in compile.test.mjs
+keep	test-data/qlik/samples/calendar-sheet-unbuild/measures.json	test input: named in compile.test.mjs
+keep	test-data/qlik/samples/calendar-sheet-unbuild/objects/sheet-overview.json	test input: named in compile.test.mjs
+keep	test-data/qlik/samples/calendar-sheet-unbuild/script.qvs	test input: named in compile.test.mjs
+keep	test-data/qlik/samples/corectl-country-unbuild/app-properties.json	test input: named in compile.test.mjs
+keep	test-data/qlik/samples/corectl-country-unbuild/connections.yml	test input: named in compile.test.mjs
+keep	test-data/qlik/samples/corectl-country-unbuild/corectl.yml	test input: named in compile.test.mjs
+keep	test-data/qlik/samples/corectl-country-unbuild/dimensions.json	test input: named in compile.test.mjs
+keep	test-data/qlik/samples/corectl-country-unbuild/measures.json	test input: named in compile.test.mjs
+keep	test-data/qlik/samples/corectl-country-unbuild/objects/sheet-country-overview.json	test input: named in compile.test.mjs
+keep	test-data/qlik/samples/corectl-country-unbuild/script.qvs	test input: named in compile.test.mjs
+keep	test-data/qlik/samples/crosstab-files-unbuild/app-properties.json	test input: named in compile.test.mjs, test_read.py
+keep	test-data/qlik/samples/crosstab-files-unbuild/connections.yml	test input: named in compile.test.mjs, test_read.py
+keep	test-data/qlik/samples/crosstab-files-unbuild/corectl.yml	test input: named in compile.test.mjs, test_read.py
+keep	test-data/qlik/samples/crosstab-files-unbuild/dimensions.json	test input: named in compile.test.mjs, test_read.py
+keep	test-data/qlik/samples/crosstab-files-unbuild/measures.json	test input: named in compile.test.mjs, test_read.py
+keep	test-data/qlik/samples/crosstab-files-unbuild/objects/sheet.json	test input: named in compile.test.mjs, test_read.py
+keep	test-data/qlik/samples/crosstab-files-unbuild/script.qvs	test input: named in compile.test.mjs, test_read.py
+optional	test-data/qlik/samples/map-layers/map-layout.json	example export: no test and nothing in the app reads it
+optional	test-data/qlik/samples/map-layers/map-properties.json	example export: no test and nothing in the app reads it
+optional	test-data/qlik/samples/qlikview-retail-prj/CH01.xml	example export: no test and nothing in the app reads it
+optional	test-data/qlik/samples/qlikview-retail-prj/CH02.xml	example export: no test and nothing in the app reads it
+optional	test-data/qlik/samples/qlikview-retail-prj/CH03.xml	example export: no test and nothing in the app reads it
+optional	test-data/qlik/samples/qlikview-retail-prj/CH04.xml	example export: no test and nothing in the app reads it
+optional	test-data/qlik/samples/qlikview-retail-prj/LoadScript.txt	example export: no test and nothing in the app reads it
+optional	test-data/qlik/samples/qlikview-retail-prj/QlikViewProject.xml	example export: no test and nothing in the app reads it
+optional	test-data/qlik/samples/qlikview-retail-prj/SH01.xml	example export: no test and nothing in the app reads it
+optional	test-data/qlik/samples/qlikview-retail-prj/TopLayout.xml	example export: no test and nothing in the app reads it
+keep	test-data/qlik/samples/retail-orders/app-meta.json	test input: named in compile.test.mjs, test_read.py, write-tableau.test.mjs
+keep	test-data/qlik/samples/retail-orders/charts.json	test input: named in compile.test.mjs, test_read.py, write-tableau.test.mjs
+keep	test-data/qlik/samples/retail-orders/converter-input.json	test input: named in compile.test.mjs, test_read.py, write-tableau.test.mjs
+keep	test-data/qlik/samples/retail-orders/converter-out.json	test input: named in compile.test.mjs, test_read.py, write-tableau.test.mjs
+keep	test-data/qlik/samples/retail-orders/denorm.json	test input: named in compile.test.mjs, test_read.py, write-tableau.test.mjs
+keep	test-data/qlik/samples/retail-orders/dimensions.json	test input: named in compile.test.mjs, test_read.py, write-tableau.test.mjs
+keep	test-data/qlik/samples/retail-orders/layout.json	test input: named in compile.test.mjs, test_read.py, write-tableau.test.mjs
+keep	test-data/qlik/samples/retail-orders/measures.json	test input: named in compile.test.mjs, test_read.py, write-tableau.test.mjs
+keep	test-data/qlik/samples/retail-orders/script.qvs	test input: named in compile.test.mjs, test_read.py, write-tableau.test.mjs
+keep	test-data/qlik/samples/retail-orders/snapshot.json	test input: named in compile.test.mjs, test_read.py, write-tableau.test.mjs
+keep	test-data/qlik/samples/sales-advanced-unbuild/app-properties.json	test input: named in compile.test.mjs, test_compiled.py, test_read.py
+keep	test-data/qlik/samples/sales-advanced-unbuild/connections.yml	test input: named in compile.test.mjs, test_compiled.py, test_read.py
+keep	test-data/qlik/samples/sales-advanced-unbuild/corectl.yml	test input: named in compile.test.mjs, test_compiled.py, test_read.py
+keep	test-data/qlik/samples/sales-advanced-unbuild/dimensions.json	test input: named in compile.test.mjs, test_compiled.py, test_read.py
+keep	test-data/qlik/samples/sales-advanced-unbuild/measures.json	test input: named in compile.test.mjs, test_compiled.py, test_read.py
+keep	test-data/qlik/samples/sales-advanced-unbuild/objects/sheet-sales.json	test input: named in compile.test.mjs, test_compiled.py, test_read.py
+keep	test-data/qlik/samples/sales-advanced-unbuild/script.qvs	test input: named in compile.test.mjs, test_compiled.py, test_read.py
+keep	test-data/qlik/samples/sales-advanced-unbuild/variables.json	test input: named in compile.test.mjs, test_compiled.py, test_read.py
+keep	test-data/quicksight/converter/complex-retail/analysis.json	test input: converter loop (every reader and writer test)
+keep	test-data/quicksight/converter/complex-retail/dataset-orders-enriched.json	test input: converter loop (every reader and writer test)
+keep	test-data/quicksight/converter/complex-retail/dataset-regional-targets.json	test input: converter loop (every reader and writer test)
+keep	test-data/quicksight/converter/e2e-sales/analysis.json	test input: converter loop (every reader and writer test)
+keep	test-data/quicksight/converter/e2e-sales/dataset.json	test input: converter loop (every reader and writer test)
+keep	test-data/quicksight/converter/e2e-sales/sources.json	test input: converter loop (every reader and writer test)
+keep	test-data/quicksight/direct/joins-params/analysis.json	test input: named in read-quicksight-direct.test.mjs
+keep	test-data/quicksight/direct/joins-params/data-source.json	test input: named in read-quicksight-direct.test.mjs
+keep	test-data/quicksight/direct/joins-params/dataset-quotas.json	test input: named in read-quicksight-direct.test.mjs
+keep	test-data/quicksight/direct/joins-params/dataset-store-sales.json	test input: named in read-quicksight-direct.test.mjs
+keep	test-data/quicksight/direct/orders-overview/analysis.json	test input: named in read-omni-direct.test.mjs, read-quicksight-direct.test.mjs
+keep	test-data/quicksight/direct/orders-overview/dataset-orders-enriched.json	test input: named in read-omni-direct.test.mjs, read-quicksight-direct.test.mjs
+optional	test-data/quicksight/samples/dataset-orders-enriched.json	example export: no test and nothing in the app reads it
+optional	test-data/quicksight/samples/e2e-sales/analysis.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/quicksight/samples/e2e-sales/data.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/quicksight/samples/e2e-sales/dataset.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/quicksight/samples/e2e-sales/sources.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/quicksight/samples/orders-overview-analysis.json	example export: no test and nothing in the app reads it
+keep	test-data/sisense/converter/complex-retail/dashboards.json	test input: converter loop (every reader and writer test)
+keep	test-data/sisense/converter/complex-retail/model_ecommerce.json	test input: converter loop (every reader and writer test)
+keep	test-data/sisense/converter/e2e-sales/dashboards.json	test input: converter loop (every reader and writer test)
+keep	test-data/sisense/converter/e2e-sales/model.json	test input: converter loop (every reader and writer test)
+keep	test-data/sisense/converter/e2e-sales/sources.json	test input: converter loop (every reader and writer test)
+keep	test-data/sisense/direct/live-model/dashboard.dash	test input: named in read-sisense-direct.test.mjs
+keep	test-data/sisense/direct/live-model/model.smodel	test input: named in read-sisense-direct.test.mjs
+keep	test-data/sisense/direct/live-model/sources.json	test input: named in read-sisense-direct.test.mjs
+optional	test-data/sisense/samples/dashboards.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/sisense/samples/e2e-sales/dashboards.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/sisense/samples/e2e-sales/data.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/sisense/samples/e2e-sales/model.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/sisense/samples/e2e-sales/sources.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/sisense/samples/model_ecommerce.json	example export: no test and nothing in the app reads it
+keep	test-data/spotfire/converter/complex-retail/source-map.json	test input: converter loop (every reader and writer test)
+keep	test-data/spotfire/converter/complex-retail/spotfire-manifest.json	test input: converter loop (every reader and writer test)
+keep	test-data/spotfire/converter/e2e-sales/source-map.json	test input: converter loop (every reader and writer test)
+keep	test-data/spotfire/converter/e2e-sales/sources.json	test input: converter loop (every reader and writer test)
+keep	test-data/spotfire/converter/e2e-sales/spotfire-manifest.json	test input: converter loop (every reader and writer test)
+keep	test-data/spotfire/direct/over-features/source-map.json	test input: named in read-spotfire-direct.test.mjs
+keep	test-data/spotfire/direct/over-features/sources.json	test input: named in read-spotfire-direct.test.mjs
+keep	test-data/spotfire/direct/over-features/spotfire-manifest.json	test input: named in read-spotfire-direct.test.mjs
+optional	test-data/spotfire/samples/e2e-sales/data.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/spotfire/samples/e2e-sales/source-map.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/spotfire/samples/e2e-sales/sources.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/spotfire/samples/e2e-sales/spotfire-manifest.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/spotfire/samples/source-map.json	example export: no test and nothing in the app reads it
+optional	test-data/spotfire/samples/spotfire-manifest.json	example export: no test and nothing in the app reads it
+keep	test-data/streamlit/backend/sqlite-pbip/Shop.Report/definition.pbir	test input: named in write-streamlit.test.mjs
+keep	test-data/streamlit/backend/sqlite-pbip/Shop.Report/definition/pages/p1/page.json	test input: named in write-streamlit.test.mjs
+keep	test-data/streamlit/backend/sqlite-pbip/Shop.Report/definition/pages/p1/visuals/kpi/visual.json	test input: named in write-streamlit.test.mjs
+keep	test-data/streamlit/backend/sqlite-pbip/Shop.Report/definition/pages/p1/visuals/rank/visual.json	test input: named in write-streamlit.test.mjs
+keep	test-data/streamlit/backend/sqlite-pbip/Shop.Report/definition/pages/p1/visuals/reg/visual.json	test input: named in write-streamlit.test.mjs
+keep	test-data/streamlit/backend/sqlite-pbip/Shop.Report/definition/pages/p1/visuals/size/visual.json	test input: named in write-streamlit.test.mjs
+keep	test-data/streamlit/backend/sqlite-pbip/Shop.Report/definition/pages/p1/visuals/sl1/visual.json	test input: named in write-streamlit.test.mjs
+keep	test-data/streamlit/backend/sqlite-pbip/Shop.Report/definition/pages/p1/visuals/sl2/visual.json	test input: named in write-streamlit.test.mjs
+keep	test-data/streamlit/backend/sqlite-pbip/Shop.Report/definition/pages/p1/visuals/tab/visual.json	test input: named in write-streamlit.test.mjs
+keep	test-data/streamlit/backend/sqlite-pbip/Shop.Report/definition/pages/p1/visuals/trend/visual.json	test input: named in write-streamlit.test.mjs
+keep	test-data/streamlit/backend/sqlite-pbip/Shop.Report/definition/pages/pages.json	test input: named in write-streamlit.test.mjs
+keep	test-data/streamlit/backend/sqlite-pbip/Shop.SemanticModel/definition.pbism	test input: named in write-streamlit.test.mjs
+keep	test-data/streamlit/backend/sqlite-pbip/Shop.SemanticModel/model.bim	test input: named in write-streamlit.test.mjs
+keep	test-data/streamlit/converter/complex-retail/pages/2_Returns.py	test input: converter loop (every reader and writer test)
+keep	test-data/streamlit/converter/complex-retail/sql/orders.sql	test input: converter loop (every reader and writer test)
+keep	test-data/streamlit/converter/complex-retail/streamlit_app.py	test input: converter loop (every reader and writer test)
+keep	test-data/streamlit/converter/e2e-app/sources.json	test input: converter loop (every reader and writer test)
+keep	test-data/streamlit/converter/e2e-app/streamlit_app.py	test input: converter loop (every reader and writer test)
+keep	test-data/streamlit/direct/patterns/app.py	test input: named in read-streamlit-direct.test.mjs
+keep	test-data/streamlit/direct/patterns/pages/1_Details.py	test input: named in read-streamlit-direct.test.mjs
+keep	test-data/streamlit/direct/retail-fulfillment-control-tower/.streamlit/config.toml	test input: named in read-streamlit-direct.test.mjs
+keep	test-data/streamlit/direct/retail-fulfillment-control-tower/app_pages/exceptions.py	test input: named in read-streamlit-direct.test.mjs
+keep	test-data/streamlit/direct/retail-fulfillment-control-tower/app_pages/executive.py	test input: named in read-streamlit-direct.test.mjs
+keep	test-data/streamlit/direct/retail-fulfillment-control-tower/app_pages/fulfillment.py	test input: named in read-streamlit-direct.test.mjs
+keep	test-data/streamlit/direct/retail-fulfillment-control-tower/app_pages/returns.py	test input: named in read-streamlit-direct.test.mjs
+keep	test-data/streamlit/direct/retail-fulfillment-control-tower/lib/data.py	test input: named in read-streamlit-direct.test.mjs
+keep	test-data/streamlit/direct/retail-fulfillment-control-tower/lib/filters.py	test input: named in read-streamlit-direct.test.mjs
+keep	test-data/streamlit/direct/retail-fulfillment-control-tower/lib/metrics.py	test input: named in read-streamlit-direct.test.mjs
+keep	test-data/streamlit/direct/retail-fulfillment-control-tower/pyproject.toml	test input: named in read-streamlit-direct.test.mjs
+keep	test-data/streamlit/direct/retail-fulfillment-control-tower/snowflake.yml	test input: named in read-streamlit-direct.test.mjs
+keep	test-data/streamlit/direct/retail-fulfillment-control-tower/sql/orders.sql	test input: named in read-streamlit-direct.test.mjs
+keep	test-data/streamlit/direct/retail-fulfillment-control-tower/streamlit_app.py	test input: named in read-streamlit-direct.test.mjs
+keep	test-data/streamlit/direct/simple-retail/.streamlit/config.toml	test input: named in read-streamlit-direct.test.mjs
+keep	test-data/streamlit/direct/simple-retail/pyproject.toml	test input: named in read-streamlit-direct.test.mjs
+keep	test-data/streamlit/direct/simple-retail/snowflake.yml	test input: named in read-streamlit-direct.test.mjs
+keep	test-data/streamlit/direct/simple-retail/streamlit_app.py	test input: named in read-streamlit-direct.test.mjs
+optional	test-data/streamlit/samples/e2e-app/data.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/streamlit/samples/e2e-app/sources.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/streamlit/samples/e2e-app/streamlit_app.py	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/streamlit/samples/retail-fulfillment-control-tower/.streamlit/config.toml	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/streamlit/samples/retail-fulfillment-control-tower/EXPECTED.md	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/streamlit/samples/retail-fulfillment-control-tower/INTERACTION-VALIDATION.md	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/streamlit/samples/retail-fulfillment-control-tower/app_pages/exceptions.py	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/streamlit/samples/retail-fulfillment-control-tower/app_pages/executive.py	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/streamlit/samples/retail-fulfillment-control-tower/app_pages/fulfillment.py	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/streamlit/samples/retail-fulfillment-control-tower/app_pages/returns.py	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/streamlit/samples/retail-fulfillment-control-tower/lib/data.py	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/streamlit/samples/retail-fulfillment-control-tower/lib/filters.py	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/streamlit/samples/retail-fulfillment-control-tower/lib/metrics.py	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/streamlit/samples/retail-fulfillment-control-tower/pyproject.toml	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/streamlit/samples/retail-fulfillment-control-tower/snowflake.yml	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/streamlit/samples/retail-fulfillment-control-tower/source-validation.sql	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/streamlit/samples/retail-fulfillment-control-tower/sql/orders.sql	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/streamlit/samples/retail-fulfillment-control-tower/streamlit_app.py	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+keep	test-data/tableau/converter/group-fields.twb	test input: converter loop (every reader and writer test)
+keep	test-data/tableau/converter/retail-joins.twb	test input: converter loop (every reader and writer test)
+keep	test-data/tableau/converter/weekly-behavior-monitor.twb	test input: converter loop (every reader and writer test)
+keep	test-data/tableau/direct/complex-retail.twb	test input: frontend-tableau-direct reads the whole folder
+keep	test-data/tableau/direct/direct-features.twb	test input: frontend-tableau-direct reads the whole folder
+keep	test-data/tableau/direct/join-object-graph.twb	test input: frontend-tableau-direct reads the whole folder
+keep	test-data/tableau/direct/role-playing-objectgraph.twb	test input: frontend-tableau-direct reads the whole folder
+optional	test-data/tableau/samples/sqlite-sales.twb	example export: no test and nothing in the app reads it
+keep	test-data/thoughtspot/converter/complex-retail/complex_retail_liveboard.tml	test input: converter loop (every reader and writer test)
+keep	test-data/thoughtspot/converter/complex-retail/complex_retail_model.tml	test input: converter loop (every reader and writer test)
+keep	test-data/thoughtspot/converter/e2e-sales/liveboard.tml	test input: converter loop (every reader and writer test)
+keep	test-data/thoughtspot/converter/e2e-sales/model.tml	test input: converter loop (every reader and writer test)
+keep	test-data/thoughtspot/converter/e2e-sales/sources.json	test input: converter loop (every reader and writer test)
+keep	test-data/thoughtspot/converter/e2e-sales/tables.tml	test input: converter loop (every reader and writer test)
+keep	test-data/thoughtspot/direct/retail-analytics/retail-analytics-liveboard.tml	test input: named in read-thoughtspot-direct.test.mjs
+keep	test-data/thoughtspot/direct/retail-analytics/retail-analytics-model.tml	test input: named in read-thoughtspot-direct.test.mjs
+keep	test-data/thoughtspot/direct/worksheet-answer/answer.tml	test input: named in read-thoughtspot-direct.test.mjs
+keep	test-data/thoughtspot/direct/worksheet-answer/sources.json	test input: named in read-thoughtspot-direct.test.mjs
+keep	test-data/thoughtspot/direct/worksheet-answer/tables.tml	test input: named in read-thoughtspot-direct.test.mjs
+keep	test-data/thoughtspot/direct/worksheet-answer/worksheet.tml	test input: named in read-thoughtspot-direct.test.mjs
+optional	test-data/thoughtspot/samples/complex-retail-liveboard.tml	example export: no test and nothing in the app reads it
+optional	test-data/thoughtspot/samples/complex-retail-model.tml	example export: no test and nothing in the app reads it
+optional	test-data/thoughtspot/samples/complex-retail/complex_retail_liveboard.tml	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/thoughtspot/samples/complex-retail/complex_retail_model.tml	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/thoughtspot/samples/e2e-sales/data.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/thoughtspot/samples/e2e-sales/liveboard.tml	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/thoughtspot/samples/e2e-sales/model.tml	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/thoughtspot/samples/e2e-sales/sources.json	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/thoughtspot/samples/e2e-sales/tables.tml	example export: no test and nothing in the app reads it (a test case with the same name is in converter/ or direct/)
+optional	test-data/thoughtspot/samples/retail-analytics-liveboard.tml	example export: no test and nothing in the app reads it
+optional	test-data/thoughtspot/samples/retail-analytics-model.tml	example export: no test and nothing in the app reads it
+keep	tools/README.md	documentation for people
+keep	tools/check_shared_libs.py	development tooling (start script, shared-library check, launch config)
+keep	tools/dev.ps1	development tooling (start script, shared-library check, launch config)
+keep	web/.editorconfig	web tooling (npm lock file, editor and formatter settings)
+keep	web/.prettierrc	web tooling (npm lock file, editor and formatter settings)
+keep	web/README.md	documentation for people
+keep	web/angular.json	used by the running app (server, web or converter)
+keep	web/package-lock.json	web tooling (npm lock file, editor and formatter settings)
+keep	web/package.json	used by the running app (server, web or converter)
+keep	web/proxy.conf.json	used by the running app (server, web or converter)
+keep	web/public/favicon.ico	used by the running app (server, web or converter)
+keep	web/src/app/app.config.ts	used by the running app (server, web or converter)
+keep	web/src/app/app.routes.ts	used by the running app (server, web or converter)
+keep	web/src/app/app.ts	used by the running app (server, web or converter)
+keep	web/src/app/core/activity.store.ts	used by the running app (server, web or converter)
+keep	web/src/app/core/api.service.ts	used by the running app (server, web or converter)
+keep	web/src/app/core/connections.store.ts	used by the running app (server, web or converter)
+keep	web/src/app/core/customize.store.ts	used by the running app (server, web or converter)
+keep	web/src/app/core/live-status.ts	used by the running app (server, web or converter)
+keep	web/src/app/core/migration.store.ts	used by the running app (server, web or converter)
+keep	web/src/app/core/notify.service.ts	used by the running app (server, web or converter)
+keep	web/src/app/core/one-shot-param.ts	used by the running app (server, web or converter)
+keep	web/src/app/core/projects.store.ts	used by the running app (server, web or converter)
+keep	web/src/app/core/sample-data.ts	used by the running app (server, web or converter)
+keep	web/src/app/core/settings.store.ts	used by the running app (server, web or converter)
+keep	web/src/app/core/source-data.ts	used by the running app (server, web or converter)
+keep	web/src/app/core/source-uploads.ts	used by the running app (server, web or converter)
+keep	web/src/app/core/test-library.store.ts	used by the running app (server, web or converter)
+keep	web/src/app/core/tools.ts	used by the running app (server, web or converter)
+keep	web/src/app/pages/activity/activity.ts	used by the running app (server, web or converter)
+keep	web/src/app/pages/assistant/assistant.css	used by the running app (server, web or converter)
+keep	web/src/app/pages/assistant/assistant.html	used by the running app (server, web or converter)
+keep	web/src/app/pages/assistant/assistant.ts	used by the running app (server, web or converter)
+keep	web/src/app/pages/connections/connections.css	used by the running app (server, web or converter)
+keep	web/src/app/pages/connections/connections.html	used by the running app (server, web or converter)
+keep	web/src/app/pages/connections/connections.ts	used by the running app (server, web or converter)
+keep	web/src/app/pages/customize/customize.css	used by the running app (server, web or converter)
+keep	web/src/app/pages/customize/customize.html	used by the running app (server, web or converter)
+keep	web/src/app/pages/customize/customize.ts	used by the running app (server, web or converter)
+keep	web/src/app/pages/migration/analysis.html	used by the running app (server, web or converter)
+keep	web/src/app/pages/migration/analysis.ts	used by the running app (server, web or converter)
+keep	web/src/app/pages/migration/changes.ts	used by the running app (server, web or converter)
+keep	web/src/app/pages/migration/connect.html	used by the running app (server, web or converter)
+keep	web/src/app/pages/migration/connect.ts	used by the running app (server, web or converter)
+keep	web/src/app/pages/migration/desktop-card.ts	used by the running app (server, web or converter)
+keep	web/src/app/pages/migration/gap-review.ts	used by the running app (server, web or converter)
+keep	web/src/app/pages/migration/migration-shell.css	used by the running app (server, web or converter)
+keep	web/src/app/pages/migration/migration-shell.html	used by the running app (server, web or converter)
+keep	web/src/app/pages/migration/migration-shell.ts	used by the running app (server, web or converter)
+keep	web/src/app/pages/migration/pipeline.css	used by the running app (server, web or converter)
+keep	web/src/app/pages/migration/pipeline.html	used by the running app (server, web or converter)
+keep	web/src/app/pages/migration/pipeline.ts	used by the running app (server, web or converter)
+keep	web/src/app/pages/migration/questions-card.ts	used by the running app (server, web or converter)
+keep	web/src/app/pages/migration/report.html	used by the running app (server, web or converter)
+keep	web/src/app/pages/migration/report.ts	used by the running app (server, web or converter)
+keep	web/src/app/pages/migration/scope.css	used by the running app (server, web or converter)
+keep	web/src/app/pages/migration/scope.html	used by the running app (server, web or converter)
+keep	web/src/app/pages/migration/scope.ts	used by the running app (server, web or converter)
+keep	web/src/app/pages/migration/source-upload.ts	used by the running app (server, web or converter)
+keep	web/src/app/pages/migration/stage-checks.ts	used by the running app (server, web or converter)
+keep	web/src/app/pages/migration/stage-results.ts	used by the running app (server, web or converter)
+keep	web/src/app/pages/migration/tests-live.ts	used by the running app (server, web or converter)
+keep	web/src/app/pages/migration/tests.css	used by the running app (server, web or converter)
+keep	web/src/app/pages/migration/tests.html	used by the running app (server, web or converter)
+keep	web/src/app/pages/migration/tests.ts	used by the running app (server, web or converter)
+keep	web/src/app/pages/migration/thread-questions.ts	used by the running app (server, web or converter)
+keep	web/src/app/pages/new-migration/new-migration.css	used by the running app (server, web or converter)
+keep	web/src/app/pages/new-migration/new-migration.html	used by the running app (server, web or converter)
+keep	web/src/app/pages/new-migration/new-migration.ts	used by the running app (server, web or converter)
+keep	web/src/app/pages/overview/overview.css	used by the running app (server, web or converter)
+keep	web/src/app/pages/overview/overview.html	used by the running app (server, web or converter)
+keep	web/src/app/pages/overview/overview.ts	used by the running app (server, web or converter)
+keep	web/src/app/pages/projects/project-detail.html	used by the running app (server, web or converter)
+keep	web/src/app/pages/projects/project-detail.ts	used by the running app (server, web or converter)
+keep	web/src/app/pages/projects/projects.html	used by the running app (server, web or converter)
+keep	web/src/app/pages/projects/projects.ts	used by the running app (server, web or converter)
+keep	web/src/app/pages/settings/settings.css	used by the running app (server, web or converter)
+keep	web/src/app/pages/settings/settings.html	used by the running app (server, web or converter)
+keep	web/src/app/pages/settings/settings.ts	used by the running app (server, web or converter)
+keep	web/src/app/pages/test-library/test-library.css	used by the running app (server, web or converter)
+keep	web/src/app/pages/test-library/test-library.html	used by the running app (server, web or converter)
+keep	web/src/app/pages/test-library/test-library.ts	used by the running app (server, web or converter)
+keep	web/src/app/ui/activity-feed.css	used by the running app (server, web or converter)
+keep	web/src/app/ui/activity-feed.html	used by the running app (server, web or converter)
+keep	web/src/app/ui/activity-feed.ts	used by the running app (server, web or converter)
+keep	web/src/app/ui/changes-list.ts	used by the running app (server, web or converter)
+keep	web/src/app/ui/icon.ts	used by the running app (server, web or converter)
+keep	web/src/app/ui/markdown.ts	used by the running app (server, web or converter)
+keep	web/src/app/ui/rail.css	used by the running app (server, web or converter)
+keep	web/src/app/ui/rail.html	used by the running app (server, web or converter)
+keep	web/src/app/ui/rail.ts	used by the running app (server, web or converter)
+keep	web/src/app/ui/report-picker.ts	used by the running app (server, web or converter)
+keep	web/src/app/ui/tool-tile.ts	used by the running app (server, web or converter)
+keep	web/src/index.html	used by the running app (server, web or converter)
+keep	web/src/main.ts	used by the running app (server, web or converter)
+keep	web/src/styles.css	used by the running app (server, web or converter)
+keep	web/src/styles/paltech-tokens.css	used by the running app (server, web or converter)
+keep	web/tsconfig.app.json	used by the running app (server, web or converter)
+keep	web/tsconfig.json	used by the running app (server, web or converter)

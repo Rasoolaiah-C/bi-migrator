@@ -1,0 +1,11 @@
+{
+  "skill": "write-tableau",
+  "file_count": 2,
+  "copied_from": {
+    "plugins/powerbi-to-tableau/skills/powerbi-to-tableau": [
+      "scripts/lib/tableau-rest.mjs",
+      "scripts/lib/xmlw.mjs"
+    ]
+  },
+  "skipped_variants": {}
+}

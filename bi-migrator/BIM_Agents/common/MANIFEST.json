@@ -1,0 +1,23 @@
+{
+  "skill": "common",
+  "file_count": 12,
+  "copied_from": {
+    "shared/lib": [
+      "scripts/lib/node_gates.py",
+      "scripts/lib/node_gates.rb"
+    ],
+    "shared/scripts/node-gates": [
+      "scripts/assert-doctor-ran.py",
+      "scripts/assert-doctor-ran.rb",
+      "scripts/assert-gaps-reviewed.py",
+      "scripts/assert-gaps-reviewed.rb",
+      "scripts/assert-outputs.py",
+      "scripts/assert-outputs.rb",
+      "scripts/assert-parity.py",
+      "scripts/assert-parity.rb",
+      "scripts/doctor.py",
+      "scripts/doctor.rb"
+    ]
+  },
+  "skipped_variants": {}
+}

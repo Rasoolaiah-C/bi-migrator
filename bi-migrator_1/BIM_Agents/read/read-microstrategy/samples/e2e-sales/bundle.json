@@ -1,0 +1,574 @@
+{
+ "dossier": {
+  "id": "D1",
+  "name": "E2E Sales",
+  "datasets": [
+   {
+    "id": "R1",
+    "name": "Regional",
+    "rows": [
+     {
+      "id": "A2",
+      "name": "Region",
+      "type": "attribute"
+     },
+     {
+      "id": "A3",
+      "name": "Category",
+      "type": "attribute"
+     }
+    ],
+    "columns": [
+     {
+      "type": "templateMetrics",
+      "elements": [
+       {
+        "id": "M1",
+        "name": "Revenue Total",
+        "type": "metric"
+       },
+       {
+        "id": "M3",
+        "name": "Orders",
+        "type": "metric"
+       },
+       {
+        "id": "M4",
+        "name": "Revenue per Order",
+        "type": "metric"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "R2",
+    "name": "Stores",
+    "rows": [
+     {
+      "id": "A1",
+      "name": "Store",
+      "type": "attribute"
+     }
+    ],
+    "columns": [
+     {
+      "id": "A5",
+      "name": "Channel",
+      "type": "attribute"
+     },
+     {
+      "type": "templateMetrics",
+      "elements": [
+       {
+        "id": "M2",
+        "name": "Units",
+        "type": "metric"
+       },
+       {
+        "id": "M5",
+        "name": "Avg Revenue",
+        "type": "metric"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "chapters": [
+   {
+    "key": "C1",
+    "name": "Regional",
+    "filters": [
+     {
+      "key": "F1",
+      "name": "Region",
+      "source": {
+       "id": "A2",
+       "name": "Region"
+      }
+     }
+    ],
+    "pages": [
+     {
+      "key": "P1",
+      "name": "Page 1",
+      "visualizations": [
+       {
+        "key": "V1",
+        "name": "Visualization 1",
+        "visualizationType": "grid"
+       },
+       {
+        "key": "V2",
+        "name": "Revenue Bars",
+        "visualizationType": "vertical_bar"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "C2",
+    "name": "Stores",
+    "pages": [
+     {
+      "key": "P2",
+      "name": "Page 1",
+      "visualizations": [
+       {
+        "key": "V3",
+        "name": "Visualization 1",
+        "visualizationType": "grid"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "reports": {},
+ "attributes": {
+  "A1": {
+   "information": {
+    "objectId": "A1",
+    "name": "Store",
+    "subType": "attribute"
+   },
+   "attributeLookupTable": {
+    "name": "STORE_DIM",
+    "subType": "logical_table"
+   },
+   "forms": [
+    {
+     "category": "ID",
+     "expressions": [
+      {
+       "expression": {
+        "text": "STORE_KEY"
+       },
+       "tables": [
+        {
+         "name": "STORE_DIM",
+         "subType": "logical_table"
+        }
+       ]
+      },
+      {
+       "expression": {
+        "text": "ORDER_STORE_KEY"
+       },
+       "tables": [
+        {
+         "name": "ORDER_FACT",
+         "subType": "logical_table"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "category": "DESC",
+     "expressions": [
+      {
+       "expression": {
+        "text": "STORE_NAME"
+       },
+       "tables": [
+        {
+         "name": "STORE_DIM",
+         "subType": "logical_table"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "A2": {
+   "information": {
+    "objectId": "A2",
+    "name": "Region",
+    "subType": "attribute"
+   },
+   "attributeLookupTable": {
+    "name": "STORE_DIM",
+    "subType": "logical_table"
+   },
+   "forms": [
+    {
+     "category": "ID",
+     "expressions": [
+      {
+       "expression": {
+        "text": "REGION"
+       },
+       "tables": [
+        {
+         "name": "STORE_DIM",
+         "subType": "logical_table"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "A3": {
+   "information": {
+    "objectId": "A3",
+    "name": "Category",
+    "subType": "attribute"
+   },
+   "attributeLookupTable": {
+    "name": "PRODUCT_DIM",
+    "subType": "logical_table"
+   },
+   "forms": [
+    {
+     "category": "ID",
+     "expressions": [
+      {
+       "expression": {
+        "text": "CATEGORY"
+       },
+       "tables": [
+        {
+         "name": "PRODUCT_DIM",
+         "subType": "logical_table"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "A4": {
+   "information": {
+    "objectId": "A4",
+    "name": "Product",
+    "subType": "attribute"
+   },
+   "attributeLookupTable": {
+    "name": "PRODUCT_DIM",
+    "subType": "logical_table"
+   },
+   "forms": [
+    {
+     "category": "ID",
+     "expressions": [
+      {
+       "expression": {
+        "text": "PRODUCT_KEY"
+       },
+       "tables": [
+        {
+         "name": "PRODUCT_DIM",
+         "subType": "logical_table"
+        },
+        {
+         "name": "ORDER_FACT",
+         "subType": "logical_table"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "A5": {
+   "information": {
+    "objectId": "A5",
+    "name": "Channel",
+    "subType": "attribute"
+   },
+   "attributeLookupTable": {
+    "name": "ORDER_FACT",
+    "subType": "logical_table"
+   },
+   "forms": [
+    {
+     "category": "ID",
+     "expressions": [
+      {
+       "expression": {
+        "text": "CHANNEL"
+       },
+       "tables": [
+        {
+         "name": "ORDER_FACT",
+         "subType": "logical_table"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "metrics": {
+  "M1": {
+   "information": {
+    "objectId": "M1",
+    "name": "Revenue Total",
+    "subType": "metric"
+   },
+   "expression": {
+    "text": "Sum({Revenue})"
+   }
+  },
+  "M2": {
+   "information": {
+    "objectId": "M2",
+    "name": "Units",
+    "subType": "metric"
+   },
+   "expression": {
+    "text": "Sum({Quantity})"
+   }
+  },
+  "M3": {
+   "information": {
+    "objectId": "M3",
+    "name": "Orders",
+    "subType": "metric"
+   },
+   "expression": {
+    "text": "Count<Distinct=True>({Order Id})"
+   }
+  },
+  "M4": {
+   "information": {
+    "objectId": "M4",
+    "name": "Revenue per Order",
+    "subType": "metric"
+   },
+   "expression": {
+    "text": "{Revenue Total} / {Orders}"
+   }
+  },
+  "M5": {
+   "information": {
+    "objectId": "M5",
+    "name": "Avg Revenue",
+    "subType": "metric"
+   },
+   "expression": {
+    "text": "Avg({Revenue})"
+   }
+  },
+  "M6": {
+   "information": {
+    "objectId": "M6",
+    "name": "Region Share",
+    "subType": "metric"
+   },
+   "expression": {
+    "text": "{Revenue Total} / {~+, Region}"
+   }
+  }
+ },
+ "facts": {
+  "F1": {
+   "information": {
+    "objectId": "F1",
+    "name": "Revenue",
+    "subType": "fact"
+   },
+   "expressions": [
+    {
+     "expression": {
+      "text": "NET_REVENUE"
+     },
+     "tables": [
+      {
+       "name": "ORDER_FACT",
+       "subType": "logical_table"
+      }
+     ]
+    }
+   ]
+  },
+  "F2": {
+   "information": {
+    "objectId": "F2",
+    "name": "Quantity",
+    "subType": "fact"
+   },
+   "expressions": [
+    {
+     "expression": {
+      "text": "QTY"
+     },
+     "tables": [
+      {
+       "name": "ORDER_FACT",
+       "subType": "logical_table"
+      }
+     ]
+    }
+   ]
+  },
+  "F3": {
+   "information": {
+    "objectId": "F3",
+    "name": "Order Id",
+    "subType": "fact"
+   },
+   "expressions": [
+    {
+     "expression": {
+      "text": "ORDER_ID"
+     },
+     "tables": [
+      {
+       "name": "ORDER_FACT",
+       "subType": "logical_table"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tables": {
+  "T1": {
+   "information": {
+    "objectId": "T1",
+    "name": "ORDER_FACT",
+    "subType": "logical_table"
+   },
+   "physicalTable": {
+    "tableName": "ORDER_FACT",
+    "namespace": "main",
+    "columns": [
+     {
+      "information": {
+       "name": "ORDER_ID"
+      },
+      "columnName": "ORDER_ID",
+      "dataType": {
+       "type": "string"
+      }
+     },
+     {
+      "information": {
+       "name": "ORDER_STORE_KEY"
+      },
+      "columnName": "ORDER_STORE_KEY",
+      "dataType": {
+       "type": "integer"
+      }
+     },
+     {
+      "information": {
+       "name": "PRODUCT_KEY"
+      },
+      "columnName": "PRODUCT_KEY",
+      "dataType": {
+       "type": "integer"
+      }
+     },
+     {
+      "information": {
+       "name": "CHANNEL"
+      },
+      "columnName": "CHANNEL",
+      "dataType": {
+       "type": "string"
+      }
+     },
+     {
+      "information": {
+       "name": "NET_REVENUE"
+      },
+      "columnName": "NET_REVENUE",
+      "dataType": {
+       "type": "double"
+      }
+     },
+     {
+      "information": {
+       "name": "QTY"
+      },
+      "columnName": "QTY",
+      "dataType": {
+       "type": "integer"
+      }
+     }
+    ]
+   }
+  },
+  "T2": {
+   "information": {
+    "objectId": "T2",
+    "name": "STORE_DIM",
+    "subType": "logical_table"
+   },
+   "physicalTable": {
+    "tableName": "STORE_DIM",
+    "namespace": "main",
+    "columns": [
+     {
+      "information": {
+       "name": "STORE_KEY"
+      },
+      "columnName": "STORE_KEY",
+      "dataType": {
+       "type": "integer"
+      }
+     },
+     {
+      "information": {
+       "name": "STORE_NAME"
+      },
+      "columnName": "STORE_NAME",
+      "dataType": {
+       "type": "string"
+      }
+     },
+     {
+      "information": {
+       "name": "REGION"
+      },
+      "columnName": "REGION",
+      "dataType": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "T3": {
+   "information": {
+    "objectId": "T3",
+    "name": "PRODUCT_DIM",
+    "subType": "logical_table"
+   },
+   "physicalTable": {
+    "tableName": "PRODUCT_DIM",
+    "namespace": "main",
+    "columns": [
+     {
+      "information": {
+       "name": "PRODUCT_KEY"
+      },
+      "columnName": "PRODUCT_KEY",
+      "dataType": {
+       "type": "integer"
+      }
+     },
+     {
+      "information": {
+       "name": "CATEGORY"
+      },
+      "columnName": "CATEGORY",
+      "dataType": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "relationships": {}
+}

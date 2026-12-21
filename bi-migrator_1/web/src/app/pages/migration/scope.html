@@ -1,0 +1,73 @@
+@if (store.analysisState() !== 'sample' && store.analysisState() !== 'ready') {
+  <app-source-upload />
+} @else {
+<div class="page page--wide">
+  <section class="card card--pad summary" aria-labelledby="sc-h">
+    <div class="summary__top">
+      <div class="stack" style="flex: 1 1 320px; gap: 4px">
+        <h2 class="card__title" id="sc-h" aria-live="polite"><span class="big">{{ store.inScopeCount() }}</span> of {{ total() }} objects in scope · {{ outCount() }} left out</h2>
+        <span class="fs-13 muted">Untick anything the migration should skip. What you leave out never reaches the stages. Objects on a sheet you untick go with it.</span>
+      </div>
+      <button type="button" class="btn btn--md" [disabled]="!store.scopeChanged()" (click)="store.resetScope()"><pt-icon icon="refresh" />Reset</button>
+    </div>
+    <div class="callouts">
+      <div class="note note--warn callout">
+        <span><span class="strong">{{ manualCount() }} objects need manual work</span>, named now rather than three stages later.</span>
+        <button type="button" class="btn btn--sm" (click)="showManual()">Show them</button>
+      </div>
+      @if (store.scopeChanged()) {
+        <div class="note callout">
+          <pt-icon icon="info" style="color: var(--blue-700)" />
+          <span>Scope changed. It applies from the next run of the {{ store.currentStage().name }} stage.</span>
+        </div>
+      }
+    </div>
+  </section>
+
+  <div class="split split--tight">
+    <nav class="card cats" aria-label="Object types">
+      @for (c of cats(); track c.id) {
+        <button type="button" class="cat" [attr.aria-current]="cat() === c.id ? 'true' : null" (click)="pick(c.id)">
+          <span class="semibold" style="flex: 1">{{ c.id }}</span>
+          @if (c.manual) { <span class="count tone-warn" [attr.aria-label]="c.manual + ' need manual work'">{{ c.manual }}</span> }
+          <span class="mono fs-12 muted">{{ c.in }}/{{ c.total }}</span>
+        </button>
+      }
+    </nav>
+
+    <section class="card items" aria-labelledby="items-h">
+      <div class="card__head" style="gap: 8px">
+        <h2 class="card__title" id="items-h" style="flex: 1 1 160px">{{ cat() }}</h2>
+        <button type="button" class="chip" [attr.aria-pressed]="manualOnly()" (click)="manualOnly.set(!manualOnly())">Needs manual work</button>
+        <button type="button" class="btn btn--sm" [disabled]="!visibleIds().length" (click)="store.setScope(visibleIds(), true)">Include all</button>
+        <button type="button" class="btn btn--sm" [disabled]="!visibleIds().length" (click)="store.setScope(visibleIds(), false)">Leave all out</button>
+      </div>
+
+      @for (g of groups(); track g.sheet) {
+        @if (g.sheet) {
+          <div class="sheet">
+            <span class="eyebrow">Sheet · {{ g.sheet }}</span>
+            @if (g.sheetOut) { <span class="fs-12 muted">Left out with its sheet. Include the sheet under Sheets to choose these.</span> }
+          </div>
+        }
+        @for (r of g.list; track r.id) {
+          <div class="row" [class.row--out]="r.out">
+            <input type="checkbox" class="checkbox" [id]="'sc-' + r.id" [checked]="!r.out" [disabled]="r.out === 'sheet'" (change)="store.toggleScope(r.id)" />
+            <div class="stack" style="flex: 1; min-width: 0; gap: 2px">
+              <label [for]="'sc-' + r.id" class="row__name">{{ r.name }}</label>
+              <span class="mono fs-12 muted row__detail">{{ r.detail }}</span>
+              @if (r.manual) { <span class="fs-12 row__manual"><span class="strong">Needs manual work:</span> {{ r.manual }}</span> }
+            </div>
+            <span class="row__flags">
+              @for (f of r.flags ?? []; track f) { <span class="flag">{{ f }}</span> }
+              @if (r.manual) { <span class="flag flag--manual">MANUAL</span> }
+            </span>
+          </div>
+        }
+      } @empty {
+        <p class="fs-13 muted" style="margin: 0; padding: 20px">Nothing here needs manual work. <button type="button" class="linkish" (click)="manualOnly.set(false)">Show everything</button></p>
+      }
+    </section>
+  </div>
+</div>
+}

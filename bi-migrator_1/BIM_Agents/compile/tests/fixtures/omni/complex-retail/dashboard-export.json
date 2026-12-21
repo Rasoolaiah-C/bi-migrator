@@ -1,0 +1,580 @@
+{
+ "exportVersion": "0.1",
+ "document": {
+  "name": "Complex Retail",
+  "identifier": "complex-retail"
+ },
+ "workbookModel": {},
+ "dashboard": {
+  "queryPresentations": [
+   {
+    "id": "1",
+    "name": "Revenue by month",
+    "query": {
+     "table": "orders",
+     "fields": [
+      "orders.created_at[month]",
+      "orders.total_revenue",
+      "orders.total_margin"
+     ],
+     "filters": {},
+     "sorts": [
+      {
+       "column_name": "orders.created_at[month]",
+       "sort_descending": false
+      }
+     ],
+     "limit": 500,
+     "calculations": [],
+     "pivots": [],
+     "join_paths_from_topic_name": "Orders",
+     "modelId": "11111111-1111-1111-1111-111111111111"
+    },
+    "visConfig": {
+     "chartType": "line",
+     "visType": "basic"
+    }
+   },
+   {
+    "id": "2",
+    "name": "Net revenue",
+    "query": {
+     "table": "orders",
+     "fields": [
+      "orders.total_revenue"
+     ],
+     "filters": {},
+     "sorts": [],
+     "limit": 500,
+     "calculations": [],
+     "pivots": [],
+     "join_paths_from_topic_name": "Orders",
+     "modelId": "11111111-1111-1111-1111-111111111111"
+    },
+    "visConfig": {
+     "chartType": "kpi",
+     "visType": "basic"
+    }
+   },
+   {
+    "id": "3",
+    "name": "Orders by region and channel",
+    "query": {
+     "table": "orders",
+     "fields": [
+      "users.region",
+      "orders.channel_group",
+      "orders.order_count_distinct"
+     ],
+     "filters": {},
+     "sorts": [
+      {
+       "column_name": "orders.order_count_distinct",
+       "sort_descending": true
+      }
+     ],
+     "limit": 500,
+     "calculations": [],
+     "pivots": [
+      "orders.channel_group"
+     ],
+     "join_paths_from_topic_name": "Orders",
+     "modelId": "11111111-1111-1111-1111-111111111111"
+    },
+    "visConfig": {
+     "chartType": "columnStacked",
+     "visType": "basic"
+    }
+   },
+   {
+    "id": "4",
+    "name": "Top products",
+    "query": {
+     "table": "orders",
+     "fields": [
+      "products.name",
+      "products.category",
+      "orders.total_revenue",
+      "orders.count",
+      "orders.margin_pct_total"
+     ],
+     "filters": {},
+     "sorts": [
+      {
+       "column_name": "orders.total_revenue",
+       "sort_descending": true
+      }
+     ],
+     "limit": 25,
+     "calculations": [
+      {
+       "field": "calc_share",
+       "label": "Revenue Share",
+       "expression": "${orders.total_revenue} / sum(${orders.total_revenue})"
+      },
+      {
+       "field": "calc_running",
+       "label": "Running Revenue",
+       "expression": "running_total(${orders.total_revenue})"
+      }
+     ],
+     "pivots": [],
+     "join_paths_from_topic_name": "Orders",
+     "modelId": "11111111-1111-1111-1111-111111111111"
+    },
+    "visConfig": {
+     "chartType": "table",
+     "visType": "basic"
+    }
+   },
+   {
+    "id": "5",
+    "name": "Channel mix",
+    "query": {
+     "table": "orders",
+     "fields": [
+      "orders.channel_group",
+      "orders.count"
+     ],
+     "filters": {},
+     "sorts": [],
+     "limit": 500,
+     "calculations": [],
+     "pivots": [],
+     "join_paths_from_topic_name": "Orders",
+     "modelId": "11111111-1111-1111-1111-111111111111"
+    },
+    "visConfig": {
+     "chartType": "pie",
+     "visType": "basic"
+    }
+   },
+   {
+    "id": "6",
+    "name": "Price vs revenue",
+    "query": {
+     "table": "orders",
+     "fields": [
+      "products.name",
+      "products.avg_list_price",
+      "orders.total_revenue",
+      "orders.count"
+     ],
+     "filters": {},
+     "sorts": [],
+     "limit": 500,
+     "calculations": [],
+     "pivots": [],
+     "join_paths_from_topic_name": "Orders",
+     "modelId": "11111111-1111-1111-1111-111111111111"
+    },
+    "visConfig": {
+     "chartType": "pointSizeColor",
+     "visType": "basic"
+    }
+   },
+   {
+    "id": "7",
+    "name": "Revenue by region and quarter",
+    "query": {
+     "table": "orders",
+     "fields": [
+      "users.region",
+      "orders.created_at[quarter]",
+      "orders.total_revenue",
+      "orders.count"
+     ],
+     "filters": {},
+     "sorts": [],
+     "limit": 500,
+     "calculations": [],
+     "pivots": [
+      "orders.created_at[quarter]"
+     ],
+     "join_paths_from_topic_name": "Orders",
+     "modelId": "11111111-1111-1111-1111-111111111111"
+    },
+    "visConfig": {
+     "chartType": "pivot",
+     "visType": "basic"
+    }
+   },
+   {
+    "id": "8",
+    "name": "Orders by weekday",
+    "query": {
+     "table": "orders",
+     "fields": [
+      "orders.created_at[day_of_week_name]",
+      "orders.count"
+     ],
+     "filters": {},
+     "sorts": [],
+     "limit": 500,
+     "calculations": [],
+     "pivots": [],
+     "join_paths_from_topic_name": "Orders",
+     "modelId": "11111111-1111-1111-1111-111111111111"
+    },
+    "visConfig": {
+     "chartType": "bar",
+     "visType": "basic"
+    }
+   },
+   {
+    "id": "9",
+    "name": "Completed revenue by month",
+    "query": {
+     "table": "orders",
+     "fields": [
+      "orders.created_at[month]",
+      "orders.completed_revenue",
+      "orders.big_revenue"
+     ],
+     "filters": {},
+     "sorts": [],
+     "limit": 500,
+     "calculations": [],
+     "pivots": [],
+     "join_paths_from_topic_name": "Orders",
+     "modelId": "11111111-1111-1111-1111-111111111111"
+    },
+    "visConfig": {
+     "chartType": "areaStacked",
+     "visType": "basic"
+    }
+   },
+   {
+    "id": "10",
+    "name": "Returns by reason",
+    "query": {
+     "table": "orders",
+     "fields": [
+      "returns.reason",
+      "returns.count",
+      "returns.total_amount"
+     ],
+     "filters": {
+      "returns.reason": {
+       "not": true,
+       "is": "none"
+      }
+     },
+     "sorts": [],
+     "limit": 500,
+     "calculations": [],
+     "pivots": [],
+     "join_paths_from_topic_name": "Orders",
+     "modelId": "11111111-1111-1111-1111-111111111111"
+    },
+    "visConfig": {
+     "chartType": "bar",
+     "visType": "basic"
+    }
+   },
+   {
+    "id": "11",
+    "name": "Revenue by state",
+    "query": {
+     "table": "orders",
+     "fields": [
+      "users.state",
+      "orders.total_revenue"
+     ],
+     "filters": {},
+     "sorts": [],
+     "limit": 500,
+     "calculations": [],
+     "pivots": [],
+     "join_paths_from_topic_name": "Orders",
+     "modelId": "11111111-1111-1111-1111-111111111111"
+    },
+    "visConfig": {
+     "chartType": "map",
+     "visType": "basic"
+    }
+   },
+   {
+    "id": "12",
+    "name": "Notes",
+    "markdown": "## Retail KPIs\nNet of returns.",
+    "visConfig": {
+     "chartType": "markdown",
+     "visType": "markdown"
+    }
+   },
+   {
+    "id": "13",
+    "name": "Orders heatmap",
+    "query": {
+     "table": "orders",
+     "fields": [
+      "orders.created_at[day_of_week_name]",
+      "orders.created_at[hour_of_day]",
+      "orders.count"
+     ],
+     "filters": {},
+     "sorts": [],
+     "limit": 500,
+     "calculations": [],
+     "pivots": [],
+     "join_paths_from_topic_name": "Orders",
+     "modelId": "11111111-1111-1111-1111-111111111111"
+    },
+    "visConfig": {
+     "chartType": "heatmap",
+     "visType": "basic"
+    }
+   },
+   {
+    "id": "14",
+    "name": "Running revenue",
+    "query": {
+     "table": "orders",
+     "fields": [
+      "orders.created_at[month]",
+      "orders.running_revenue"
+     ],
+     "filters": {},
+     "sorts": [],
+     "limit": 500,
+     "calculations": [],
+     "pivots": [],
+     "join_paths_from_topic_name": "Orders",
+     "modelId": "11111111-1111-1111-1111-111111111111"
+    },
+    "visConfig": {
+     "chartType": "line",
+     "visType": "basic"
+    }
+   }
+  ],
+  "metadata": {
+   "layouts": {
+    "lg": [
+     {
+      "i": "1",
+      "x": 0,
+      "y": 0,
+      "w": 12,
+      "h": 8
+     },
+     {
+      "i": "2",
+      "x": 12,
+      "y": 0,
+      "w": 12,
+      "h": 8
+     },
+     {
+      "i": "3",
+      "x": 0,
+      "y": 8,
+      "w": 12,
+      "h": 8
+     },
+     {
+      "i": "4",
+      "x": 12,
+      "y": 8,
+      "w": 12,
+      "h": 8
+     },
+     {
+      "i": "5",
+      "x": 0,
+      "y": 16,
+      "w": 12,
+      "h": 8
+     },
+     {
+      "i": "6",
+      "x": 12,
+      "y": 16,
+      "w": 12,
+      "h": 8
+     },
+     {
+      "i": "7",
+      "x": 0,
+      "y": 24,
+      "w": 12,
+      "h": 8
+     },
+     {
+      "i": "8",
+      "x": 12,
+      "y": 24,
+      "w": 12,
+      "h": 8
+     },
+     {
+      "i": "9",
+      "x": 0,
+      "y": 32,
+      "w": 12,
+      "h": 8
+     },
+     {
+      "i": "10",
+      "x": 12,
+      "y": 32,
+      "w": 12,
+      "h": 8
+     },
+     {
+      "i": "11",
+      "x": 0,
+      "y": 40,
+      "w": 12,
+      "h": 8
+     },
+     {
+      "i": "12",
+      "x": 12,
+      "y": 40,
+      "w": 12,
+      "h": 8
+     },
+     {
+      "i": "13",
+      "x": 0,
+      "y": 48,
+      "w": 12,
+      "h": 8
+     },
+     {
+      "i": "14",
+      "x": 12,
+      "y": 48,
+      "w": 12,
+      "h": 8
+     }
+    ]
+   },
+   "tileFilterMap": {
+    "1": {
+     "date_filter": "orders.created_at[date]",
+     "region_filter": "users.region",
+     "status_filter": "orders.status",
+     "price_filter": "orders.sale_price"
+    },
+    "2": {
+     "date_filter": "orders.created_at[date]",
+     "region_filter": "users.region",
+     "status_filter": "orders.status",
+     "price_filter": "orders.sale_price"
+    },
+    "3": {
+     "date_filter": "orders.created_at[date]",
+     "region_filter": "users.region",
+     "status_filter": "orders.status",
+     "price_filter": "orders.sale_price"
+    },
+    "4": {
+     "date_filter": "orders.created_at[date]",
+     "region_filter": "users.region",
+     "status_filter": "orders.status",
+     "price_filter": "orders.sale_price"
+    },
+    "5": {
+     "date_filter": "orders.created_at[date]",
+     "region_filter": "users.region",
+     "status_filter": "orders.status",
+     "price_filter": "orders.sale_price"
+    },
+    "6": {
+     "date_filter": "orders.created_at[date]",
+     "region_filter": "users.region",
+     "status_filter": "orders.status",
+     "price_filter": "orders.sale_price"
+    },
+    "7": {
+     "date_filter": "orders.created_at[date]",
+     "region_filter": "users.region",
+     "status_filter": "orders.status",
+     "price_filter": "orders.sale_price"
+    },
+    "8": {
+     "date_filter": "orders.created_at[date]",
+     "region_filter": "users.region",
+     "status_filter": "orders.status",
+     "price_filter": "orders.sale_price"
+    },
+    "9": {
+     "date_filter": "orders.created_at[date]",
+     "region_filter": "users.region",
+     "status_filter": "orders.status",
+     "price_filter": "orders.sale_price"
+    },
+    "10": {
+     "date_filter": "orders.created_at[date]",
+     "region_filter": "users.region",
+     "status_filter": "orders.status",
+     "price_filter": "orders.sale_price"
+    },
+    "11": {
+     "date_filter": "orders.created_at[date]",
+     "region_filter": "users.region",
+     "status_filter": "orders.status",
+     "price_filter": "orders.sale_price"
+    },
+    "13": {
+     "date_filter": "orders.created_at[date]",
+     "region_filter": "users.region",
+     "status_filter": "orders.status",
+     "price_filter": "orders.sale_price"
+    },
+    "14": {
+     "date_filter": "orders.created_at[date]",
+     "region_filter": "users.region",
+     "status_filter": "orders.status",
+     "price_filter": "orders.sale_price"
+    }
+   }
+  }
+ },
+ "filterConfig": {
+  "date_filter": {
+   "type": "date",
+   "label": "Created",
+   "field": "orders.created_at",
+   "default": {
+    "kind": "last",
+    "value": 90,
+    "unit": "day"
+   }
+  },
+  "region_filter": {
+   "type": "string",
+   "label": "Region",
+   "field": "users.region",
+   "default": {
+    "is": [
+     "West",
+     "East"
+    ]
+   }
+  },
+  "status_filter": {
+   "type": "string",
+   "label": "Status",
+   "field": "orders.status",
+   "default": {
+    "not": true,
+    "is": "cancelled"
+   }
+  },
+  "price_filter": {
+   "type": "number",
+   "label": "Sale price",
+   "field": "orders.sale_price",
+   "default": {
+    "between": [
+     0,
+     5000
+    ]
+   }
+  }
+ }
+}

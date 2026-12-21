@@ -1,0 +1,51 @@
+schema: main
+table_name: orders
+dimensions:
+  id:
+    primary_key: true
+    sql: '"ID"'
+  user_id:
+    sql: '"USER_ID"'
+  status:
+    sql: '"STATUS"'
+  channel:
+    sql: UPPER("CHANNEL")
+  amount:
+    sql: '"AMOUNT"'
+  created_at:
+    label: Created At
+    sql: '"CREATED_AT"'
+  is_big:
+    label: Is Big
+    sql: CASE WHEN ${orders.amount} > 100 THEN 'Yes' ELSE 'No' END
+measures:
+  count:
+    aggregate_type: count
+    label: Order Count
+  total_amount:
+    label: Total Amount
+    sql: ${orders.amount}
+    aggregate_type: sum
+    format: usdcurrency_2
+  avg_amount:
+    label: Avg Amount
+    sql: ${orders.amount}
+    aggregate_type: average
+  unique_users:
+    label: Unique Users
+    sql: ${orders.user_id}
+    aggregate_type: count_distinct
+  units:
+    label: Units
+    sql: '"QUANTITY" * 1'
+    aggregate_type: sum
+  completed:
+    label: Completed Amount
+    sql: ${orders.amount}
+    aggregate_type: sum
+    filters:
+      status:
+        is: complete
+  per_order:
+    label: Per Order
+    sql: ${orders.total_amount} / nullif(${orders.count}, 0)
