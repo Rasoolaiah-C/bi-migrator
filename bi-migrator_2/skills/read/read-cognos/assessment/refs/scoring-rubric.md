@@ -84,7 +84,7 @@ and `IDlog.xml` / `log.xml` are edit history.
 
 ## Calibrating against the bundled samples
 
-Running against `fixtures/` (plus `../samples/` for `sample-data-module`) should flag, at minimum:
+Running against `fixtures/` (plus `sample-data-module.module.json`, which no longer ships with this skill: it is in the BI Migrator project at `test-data/cognos/direct/`) should flag, at minimum:
 - **go-sales-performance** — the swap-measure runtime macro (multiple `#…prompt(…,'token')…#`).
 - **sales-overview**, **hospital-admissions** — `rank()` + `treemap`.
 - **global-sales** — `network` viz; **product-line-revenue** — `wordcloud` + `packedBubble`.
