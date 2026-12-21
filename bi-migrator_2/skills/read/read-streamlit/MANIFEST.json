@@ -1,0 +1,17 @@
+{
+  "skill": "read-streamlit",
+  "file_count": 6,
+  "copied_from": {
+    "plugins/streamlit-to-sigma/skills/streamlit-assessment": [
+      "assessment/SKILL.md",
+      "assessment/refs/migration-readout.md",
+      "assessment/scripts/assess-streamlit.py",
+      "assessment/scripts/dup-dashboards.py"
+    ],
+    "plugins/streamlit-to-sigma/skills/streamlit-to-sigma": [
+      "converter/analyzer.py",
+      "converter/model.py"
+    ]
+  },
+  "skipped_variants": {}
+}

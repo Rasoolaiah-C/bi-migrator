@@ -1,0 +1,66 @@
+[
+  {
+    "id": 7, "name": "E2E", "engine": "postgres",
+    "tables": [
+      { "id": 1, "name": "orders", "schema": "main", "display_name": "Orders", "fields": [
+        { "id": 11, "table_id": 1, "name": "id", "display_name": "ID", "base_type": "type/Integer", "semantic_type": "type/PK" },
+        { "id": 12, "table_id": 1, "name": "customer_id", "display_name": "Customer ID", "base_type": "type/Integer", "semantic_type": "type/FK", "fk_target_field_id": 21 },
+        { "id": 13, "table_id": 1, "name": "amount", "display_name": "Amount", "base_type": "type/Float" },
+        { "id": 14, "table_id": 1, "name": "status", "display_name": "Status", "base_type": "type/Text" },
+        { "id": 15, "table_id": 1, "name": "created_at", "display_name": "Created At", "base_type": "type/DateTime" }
+      ] },
+      { "id": 2, "name": "customers", "schema": "main", "display_name": "Customers", "fields": [
+        { "id": 21, "table_id": 2, "name": "id", "display_name": "ID", "base_type": "type/Integer", "semantic_type": "type/PK" },
+        { "id": 22, "table_id": 2, "name": "region", "display_name": "Region", "base_type": "type/Text" },
+        { "id": 23, "table_id": 2, "name": "credit", "display_name": "Credit", "base_type": "type/Float" }
+      ] }
+    ]
+  },
+  {
+    "id": 50, "name": "E2E Sales",
+    "parameters": [ { "id": "p1", "name": "Region", "slug": "region", "type": "string/=", "default": null } ],
+    "dashcards": [
+      { "id": 1, "card_id": 101, "row": 0, "col": 0, "size_x": 6, "size_y": 3, "parameter_mappings": [ { "parameter_id": "p1", "card_id": 101, "target": ["dimension", ["field", 22, { "source-field": 12 }]] } ] },
+      { "id": 2, "card_id": 102, "row": 0, "col": 6, "size_x": 18, "size_y": 6, "parameter_mappings": [ { "parameter_id": "p1", "card_id": 102, "target": ["dimension", ["field", 22, { "source-field": 12 }]] } ] },
+      { "id": 3, "card_id": 103, "row": 6, "col": 0, "size_x": 12, "size_y": 6 },
+      { "id": 4, "card_id": 104, "row": 6, "col": 12, "size_x": 12, "size_y": 6 },
+      { "id": 5, "card_id": 105, "row": 12, "col": 0, "size_x": 12, "size_y": 6 },
+      { "id": 6, "card_id": 106, "row": 12, "col": 12, "size_x": 12, "size_y": 6 }
+    ]
+  },
+  { "id": 101, "name": "Total Amount", "display": "scalar", "database_id": 7,
+    "dataset_query": { "type": "query", "database": 7, "query": { "source-table": 1, "aggregation": [["sum", ["field", 13, null]]] } },
+    "result_metadata": [ { "name": "sum", "display_name": "Sum of Amount", "base_type": "type/Float", "field_ref": ["aggregation", 0] } ] },
+  { "id": 102, "name": "By Region", "display": "bar", "database_id": 7,
+    "dataset_query": { "type": "query", "database": 7, "query": { "source-table": 1, "breakout": [["field", 22, { "source-field": 12 }]], "aggregation": [["count"], ["sum", ["field", 13, null]], ["sum", ["field", 23, { "source-field": 12 }]]] } },
+    "result_metadata": [
+      { "name": "region", "display_name": "Customer → Region", "field_ref": ["field", 22, { "source-field": 12 }] },
+      { "name": "count", "display_name": "Count", "field_ref": ["aggregation", 0] },
+      { "name": "sum", "display_name": "Sum of Amount", "field_ref": ["aggregation", 1] },
+      { "name": "sum_2", "display_name": "Sum of Customer → Credit", "field_ref": ["aggregation", 2] } ] },
+  { "id": 103, "name": "By Status", "display": "table", "database_id": 7,
+    "dataset_query": { "lib/type": "mbql/query", "database": 7, "stages": [ { "lib/type": "mbql.stage/mbql", "source-table": 1,
+      "breakout": [["field", { "lib/uuid": "b1" }, 14]],
+      "aggregation": [["distinct", { "lib/uuid": "a1" }, ["field", { "lib/uuid": "a2" }, 12]], ["count-where", { "lib/uuid": "a3", "name": "big", "display-name": "Big Orders" }, [">", { "lib/uuid": "a4" }, ["field", { "lib/uuid": "a5" }, 13], 100]]],
+      "filters": [["!=", { "lib/uuid": "f1" }, ["field", { "lib/uuid": "f2" }, 14], "cancelled"]] } ] },
+    "result_metadata": [
+      { "name": "status", "display_name": "Status", "field_ref": ["field", 14, null] },
+      { "name": "count", "display_name": "Distinct values of Customer ID", "field_ref": ["aggregation", 0] },
+      { "name": "big", "display_name": "Big Orders", "field_ref": ["aggregation", 1] } ] },
+  { "id": 104, "name": "Monthly", "display": "line", "database_id": 7,
+    "dataset_query": { "type": "query", "database": 7, "query": { "source-table": 1, "breakout": [["field", 15, { "temporal-unit": "month" }]], "aggregation": [["avg", ["field", 13, null]], ["sum", ["expression", "Double"]]], "expressions": { "Double": ["*", ["field", 13, null], 2] } } },
+    "result_metadata": [
+      { "name": "created_at", "display_name": "Created At: Month", "field_ref": ["field", 15, { "temporal-unit": "month" }] },
+      { "name": "avg", "display_name": "Average of Amount", "field_ref": ["aggregation", 0] },
+      { "name": "sum", "display_name": "Sum of Double", "field_ref": ["aggregation", 1] } ] },
+  { "id": 105, "name": "Region Revenue (SQL)", "display": "bar", "database_id": 7,
+    "dataset_query": { "type": "native", "database": 7, "native": { "query": "SELECT c.region AS region, SUM(o.amount) AS revenue FROM orders o LEFT JOIN customers c ON c.id = o.customer_id WHERE o.amount >= {{min_amount}} [[AND c.region = {{region}}]] GROUP BY c.region", "template-tags": { "min_amount": { "name": "min_amount", "type": "number", "default": 10 }, "region": { "name": "region", "type": "text" } } } },
+    "result_metadata": [ { "name": "region", "display_name": "region", "base_type": "type/Text" }, { "name": "revenue", "display_name": "revenue", "base_type": "type/Float" } ],
+    "visualization_settings": { "graph.dimensions": ["region"], "graph.metrics": ["revenue"] } },
+  { "id": 106, "name": "Status x Region", "display": "pivot", "database_id": 7,
+    "dataset_query": { "type": "query", "database": 7, "query": { "source-table": 1, "breakout": [["field", 14, null], ["field", 22, { "source-field": 12 }]], "aggregation": [["max", ["field", 13, null]]], "filter": ["not-null", ["field", 13, null]] } },
+    "result_metadata": [
+      { "name": "status", "display_name": "Status", "field_ref": ["field", 14, null] },
+      { "name": "region", "display_name": "Customer → Region", "field_ref": ["field", 22, { "source-field": 12 }] },
+      { "name": "max", "display_name": "Max of Amount", "field_ref": ["aggregation", 0] } ] }
+]

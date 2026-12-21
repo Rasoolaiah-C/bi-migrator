@@ -1,0 +1,69 @@
+/// Order lines
+table Sales
+	lineageTag: 00000000-0000-0000-0000-000000000001
+
+	measure 'Total Sales' = SUM(Sales[Amount])
+		formatString: \$#,0.00
+		displayFolder: KPIs
+
+	measure 'Online Sales' = CALCULATE([Total Sales], Sales[Channel] = "Online")
+		formatString: \$#,0
+
+	measure 'Big Order Count' = CALCULATE(COUNTROWS(Sales), FILTER(Sales, Sales[Amount] >= 500))
+
+	measure 'Avg Order Value' =
+			VAR orders = DISTINCTCOUNT(Sales[OrderId])
+			RETURN
+					DIVIDE([Total Sales], orders)
+		formatString: 0.00
+
+	measure 'Share of Total' = DIVIDE([Total Sales], CALCULATE([Total Sales], ALL(Sales)))
+		formatString: 0.0%
+
+	measure 'Sales LY' = CALCULATE([Total Sales], SAMEPERIODLASTYEAR(Sales[OrderDate]))
+
+	measure 'Gross Margin' = SUMX(Sales, Sales[Amount] - Sales[Cost])
+
+	column OrderId
+		dataType: string
+		sourceColumn: OrderId
+		summarizeBy: none
+
+	column OrderDate
+		dataType: dateTime
+		sourceColumn: OrderDate
+
+	column CustomerKey
+		dataType: string
+		isHidden
+		sourceColumn: CustomerKey
+
+	column Channel
+		dataType: string
+		sourceColumn: Channel
+
+	column Amount
+		dataType: double
+		sourceColumn: Amount
+
+	column Cost
+		dataType: double
+		sourceColumn: Cost
+
+	column 'Order Size' =
+			IF(Sales[Amount] >= 500, "Large",
+					IF(Sales[Amount] >= 100, "Medium", "Small"))
+		dataType: string
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+						Source = Snowflake.Databases(SfServer, "WH_S"),
+						Db = Source{[Name = "SHOP", Kind = "Database"]}[Data],
+						Sch = Db{[Name = "CORE", Kind = "Schema"]}[Data],
+						Tbl = Sch{[Name = "ORDER_LINES", Kind = "Table"]}[Data],
+						Renamed = Table.RenameColumns(Tbl, {{"ORDER_ID", "OrderId"}, {"ORDER_DATE", "OrderDate"}, {"CUSTOMER_KEY", "CustomerKey"}, {"CHANNEL", "Channel"}, {"AMOUNT", "Amount"}, {"COST", "Cost"}}),
+						Filtered = Table.SelectRows(Renamed, each [Amount] > 0)
+				in
+						Filtered

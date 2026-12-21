@@ -1,0 +1,31 @@
+{
+  "skill": "read-looker",
+  "file_count": 18,
+  "copied_from": {
+    "plugins/looker-to-powerbi/skills/looker-to-powerbi": [
+      "scripts/lib/lkml.mjs",
+      "scripts/lib/looker-api.mjs"
+    ],
+    "plugins/looker-to-sigma/skills/looker-assessment": [
+      "assessment/PRIVACY.md",
+      "assessment/README.md",
+      "assessment/SKILL.md",
+      "assessment/refs/complexity-scoring.md",
+      "assessment/refs/output-shapes.md",
+      "assessment/refs/token-model.json",
+      "assessment/scripts/dup-dashboards.py",
+      "assessment/scripts/looker-inventory.py",
+      "assessment/scripts/looker_api.py",
+      "assessment/scripts/render-readout-html.rb"
+    ],
+    "plugins/looker-to-sigma/skills/looker-to-sigma": [
+      "scripts/fetch_looker_dashboard.py",
+      "scripts/fetch_looker_look.py",
+      "scripts/looker-render-dashboard.py",
+      "scripts/looker-render-look.py",
+      "scripts/looker_api.py",
+      "scripts/parse_lookml_dashboard.py"
+    ]
+  },
+  "skipped_variants": {}
+}

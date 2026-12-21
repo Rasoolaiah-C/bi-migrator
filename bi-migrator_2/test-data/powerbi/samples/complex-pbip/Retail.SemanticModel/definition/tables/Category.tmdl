@@ -1,0 +1,36 @@
+/// Snowflake: product categories live in their own table (Product -> Category)
+table Category
+	lineageTag: 00000000-0000-0000-0000-000000000008
+
+	column CategoryKey
+		dataType: int64
+		isKey
+		sourceColumn: CATEGORY_KEY
+		summarizeBy: none
+
+	column 'Category Name'
+		dataType: string
+		sourceColumn: CATEGORY_NAME
+		summarizeBy: none
+
+	column 'Category Manager'
+		dataType: string
+		sourceColumn: MANAGER
+		summarizeBy: none
+
+	column 'Country'
+		dataType: string
+		sourceColumn: COUNTRY
+		summarizeBy: none
+		dataCategory: Country
+
+	partition Category = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases(SfServer, "WH_M"),
+				    Db = Source{[Name = "RETAIL", Kind = "Database"]}[Data],
+				    Sch = Db{[Name = "CORE", Kind = "Schema"]}[Data],
+				    Tbl = Sch{[Name = "CATEGORIES", Kind = "Table"]}[Data]
+				in
+				    Tbl

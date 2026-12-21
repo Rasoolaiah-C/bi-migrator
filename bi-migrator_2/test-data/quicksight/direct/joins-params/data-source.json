@@ -1,0 +1,16 @@
+{
+ "Status": 200,
+ "DataSource": {
+  "Arn": "arn:aws:quicksight:us-east-1:111122223333:datasource/retail-sf",
+  "DataSourceId": "retail-sf",
+  "Name": "Retail Snowflake",
+  "Type": "SNOWFLAKE",
+  "DataSourceParameters": {
+   "SnowflakeParameters": {
+    "Host": "retail.snowflakecomputing.com",
+    "Database": "RETAIL",
+    "Warehouse": "BI_WH"
+   }
+  }
+ }
+}

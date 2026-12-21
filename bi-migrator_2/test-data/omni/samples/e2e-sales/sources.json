@@ -1,0 +1,1 @@
+{ "*": { "class": "snowflake", "server": "acct.snowflakecomputing.com", "warehouse": "WH", "dbname": "E2E" } }

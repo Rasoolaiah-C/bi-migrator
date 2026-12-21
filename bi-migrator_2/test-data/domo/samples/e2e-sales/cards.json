@@ -1,0 +1,10 @@
+[
+  { "id": "k1", "title": "Total Amount", "datasetId": "ds-sales", "chartType": "badge_singlevalue", "columns": [], "summaryNumber": { "column": "amount", "aggregation": "SUM", "label": "Total Amount" }, "x": 0, "y": 0, "w": 25, "h": 20 },
+  { "id": "c1", "title": "By Region", "datasetId": "ds-sales", "chartType": "badge_vert_stackedbar", "groupBy": ["region", "channel"],
+    "columns": [ { "column": "region", "mapping": "ITEM" }, { "column": "channel", "mapping": "SERIES" }, { "column": "amount", "aggregation": "SUM", "alias": "Amount" } ],
+    "filters": [ { "column": "channel", "values": ["phone"], "operand": "NOT_IN" } ], "x": 25, "y": 0, "w": 75, "h": 40 },
+  { "id": "c2", "title": "Margin by Size", "datasetId": "ds-sales", "chartType": "badge_datagrid", "groupBy": ["Size"],
+    "columns": [ { "column": "Size" }, { "column": "Margin Pct" }, { "column": "Days Open", "aggregation": "SUM", "alias": "Total Days Open" }, { "column": "amount", "aggregation": "UNIQUE", "alias": "Distinct Amounts" } ], "x": 0, "y": 40, "w": 50, "h": 40 },
+  { "id": "c3", "title": "Monthly", "datasetId": "ds-sales", "chartType": "badge_line", "groupBy": ["created_at"], "dateGrain": { "column": "created_at", "dateTimeElement": "MONTH" },
+    "columns": [ { "column": "created_at", "mapping": "ITEM" }, { "column": "amount", "aggregation": "AVG", "alias": "Avg Amount" } ], "x": 50, "y": 40, "w": 50, "h": 40 }
+]

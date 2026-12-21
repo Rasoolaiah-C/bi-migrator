@@ -1,0 +1,291 @@
+[
+ {
+  "oid": "dash1",
+  "title": "E2E Sales",
+  "filters": [
+   {
+    "jaql": {
+     "dim": "[Commerce.gender]",
+     "title": "Gender",
+     "datatype": "text",
+     "filter": {
+      "members": [
+       "Male",
+       "Female"
+      ]
+     }
+    }
+   }
+  ],
+  "layout": {
+   "columns": [
+    {
+     "width": 50,
+     "cells": [
+      {
+       "subcells": [
+        {
+         "width": 100,
+         "elements": [
+          {
+           "widgetid": "w1",
+           "height": 200
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "subcells": [
+        {
+         "width": 100,
+         "elements": [
+          {
+           "widgetid": "w2",
+           "height": 400
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "width": 50,
+     "cells": [
+      {
+       "subcells": [
+        {
+         "width": 100,
+         "elements": [
+          {
+           "widgetid": "w3",
+           "height": 300
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "widgets": [
+   {
+    "oid": "w1",
+    "title": "Revenue",
+    "type": "indicator",
+    "subtype": "indicator/numeric",
+    "datasource": {
+     "title": "Sales Live"
+    },
+    "metadata": {
+     "panels": [
+      {
+       "name": "value",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Commerce.revenue]",
+          "agg": "sum",
+          "title": "Total Revenue"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "options": {
+     "dashboardFiltersMode": "filter"
+    }
+   },
+   {
+    "oid": "w2",
+    "title": "By Brand",
+    "type": "chart/column",
+    "subtype": "column/stackedcolumn",
+    "datasource": {
+     "title": "Sales Live"
+    },
+    "metadata": {
+     "panels": [
+      {
+       "name": "categories",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Brand.brand]",
+          "title": "Brand"
+         }
+        }
+       ]
+      },
+      {
+       "name": "values",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Commerce.revenue]",
+          "agg": "sum",
+          "title": "Total Revenue"
+         }
+        },
+        {
+         "jaql": {
+          "dim": "[Commerce.visit_id]",
+          "agg": "count",
+          "title": "Visits"
+         }
+        },
+        {
+         "jaql": {
+          "dim": "[Commerce.visit_id]",
+          "agg": "countduplicates",
+          "title": "Rows"
+         }
+        }
+       ]
+      },
+      {
+       "name": "break by",
+       "items": []
+      }
+     ]
+    },
+    "options": {
+     "dashboardFiltersMode": "filter"
+    }
+   },
+   {
+    "oid": "w3",
+    "title": "Monthly",
+    "type": "chart/line",
+    "subtype": "line/classic",
+    "datasource": {
+     "title": "Sales Live"
+    },
+    "metadata": {
+     "panels": [
+      {
+       "name": "categories",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Commerce.order_date]",
+          "level": "months",
+          "title": "Month"
+         }
+        }
+       ]
+      },
+      {
+       "name": "values",
+       "items": [
+        {
+         "jaql": {
+          "title": "AOV",
+          "formula": "SUM([r]) / COUNT([v])",
+          "context": {
+           "[r]": {
+            "dim": "[Commerce.revenue]"
+           },
+           "[v]": {
+            "dim": "[Commerce.visit_id]"
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "name": "filters",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Commerce.quantity]",
+          "title": "quantity",
+          "filter": {
+           "from": 1,
+           "to": 4
+          }
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "options": {
+     "dashboardFiltersMode": "filter"
+    }
+   },
+   {
+    "oid": "w4",
+    "title": "Pivot",
+    "type": "pivot2",
+    "subtype": null,
+    "datasource": {
+     "title": "Sales Live"
+    },
+    "metadata": {
+     "panels": [
+      {
+       "name": "rows",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Brand.brand]",
+          "title": "Brand"
+         }
+        }
+       ]
+      },
+      {
+       "name": "columns",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Commerce.gender]",
+          "title": "Gender"
+         }
+        }
+       ]
+      },
+      {
+       "name": "values",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Commerce.quantity]",
+          "agg": "max",
+          "title": "Max Qty"
+         }
+        }
+       ]
+      },
+      {
+       "name": "filters",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Brand.brand]",
+          "title": "brand",
+          "filter": {
+           "exclude": {
+            "members": [
+             "Dune"
+            ]
+           }
+          }
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "options": {
+     "dashboardFiltersMode": "none"
+    }
+   }
+  ]
+ }
+]

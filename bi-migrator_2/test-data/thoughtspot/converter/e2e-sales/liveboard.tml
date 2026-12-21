@@ -1,0 +1,68 @@
+guid: lb-sales
+liveboard:
+  name: E2E Sales
+  filters:
+  - column: [Segment]
+    oper: in
+    values: [Retail, Corporate]
+  visualizations:
+  - id: Viz_kpi
+    answer:
+      name: Total Amount
+      tables: [{ id: Sales Model, name: Sales Model, fqn: m-sales }]
+      search_query: "[Amount]"
+      answer_columns: [{ name: Total Amount }]
+      chart: { type: KPI }
+      display_mode: CHART_MODE
+  - id: Viz_region
+    answer:
+      name: Amount by Region
+      tables: [{ id: Sales Model, name: Sales Model, fqn: m-sales }]
+      search_query: "[Region] [Amount] [Order ID]"
+      answer_columns: [{ name: Region }, { name: Total Amount }, { name: Unique Number of Order ID }]
+      chart:
+        type: COLUMN
+        axis_configs:
+        - x: [Region]
+          "y": [Total Amount, Unique Number of Order ID]
+      display_mode: CHART_MODE
+  - id: Viz_month
+    answer:
+      name: Monthly Margin
+      tables: [{ id: Sales Model, name: Sales Model, fqn: m-sales }]
+      search_query: "[Order Date].monthly [Margin] [Avg Ticket]"
+      answer_columns: [{ name: Month(Order Date) }, { name: Total Margin }, { name: Avg Ticket }]
+      chart:
+        type: LINE
+        axis_configs:
+        - x: [Month(Order Date)]
+          "y": [Total Margin, Avg Ticket]
+      display_mode: CHART_MODE
+  - id: Viz_status
+    answer:
+      name: Complete by Band
+      tables: [{ id: Sales Model, name: Sales Model, fqn: m-sales }]
+      search_query: "[Band] [Amount] [Status] = 'complete'"
+      answer_columns: [{ name: Band }, { name: Total Amount }, { name: Maximum Amount }]
+      chart: { type: TABLE }
+      display_mode: TABLE_MODE
+  - id: Viz_seg
+    answer:
+      name: Segment x Region
+      tables: [{ id: Sales Model, name: Sales Model, fqn: m-sales }]
+      search_query: "[Segment] [Region] [Amount]"
+      answer_columns: [{ name: Segment }, { name: Region }, { name: Average Amount }]
+      chart:
+        type: PIVOT_TABLE
+        axis_configs:
+        - x: [Segment]
+          color: [Region]
+          "y": [Average Amount]
+      display_mode: CHART_MODE
+  layout:
+    tiles:
+    - { visualization_id: Viz_kpi, x: 0, "y": 0, height: 3, width: 3 }
+    - { visualization_id: Viz_region, x: 3, "y": 0, height: 6, width: 9 }
+    - { visualization_id: Viz_month, x: 0, "y": 6, height: 6, width: 6 }
+    - { visualization_id: Viz_status, x: 6, "y": 6, height: 6, width: 6 }
+    - { visualization_id: Viz_seg, x: 0, "y": 12, height: 6, width: 12 }

@@ -1,0 +1,37 @@
+{
+  "skill": "read-qlik",
+  "file_count": 24,
+  "copied_from": {
+    "plugins/qlik-to-powerbi/skills/qlik-to-powerbi": [
+      "scripts/lib/powerbi/args.mjs",
+      "scripts/lib/qconn.mjs",
+      "scripts/lib/qdisc.mjs",
+      "scripts/lib/qvs.mjs",
+      "scripts/qlik-connections.mjs"
+    ],
+    "plugins/qlik-to-sigma/skills/qlik-assessment": [
+      "assessment/PRIVACY.md",
+      "assessment/README.md",
+      "assessment/SKILL.md",
+      "assessment/refs/complexity-scoring.md",
+      "assessment/refs/output-shapes.md",
+      "assessment/refs/readout-template.md",
+      "assessment/refs/token-model.json",
+      "assessment/scripts/dup-dashboards.py",
+      "assessment/scripts/qlik-inventory.py",
+      "assessment/scripts/render-readout-html.rb"
+    ],
+    "plugins/qlik-to-sigma/skills/qlik-to-sigma": [
+      "scripts/qlik-discover.py",
+      "scripts/qlik-onprem-shim.py",
+      "scripts/qlik-prj-discover.py",
+      "scripts/qlik-screenshot.py",
+      "scripts/qlik-unbuild-discover.py",
+      "scripts/qlik_design_manifest.py",
+      "scripts/qlik_load_expr.py",
+      "scripts/qlik_load_script.py",
+      "scripts/qlik_object_props.py"
+    ]
+  },
+  "skipped_variants": {}
+}

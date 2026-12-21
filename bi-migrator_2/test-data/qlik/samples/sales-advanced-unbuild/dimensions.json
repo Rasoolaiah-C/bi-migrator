@@ -1,0 +1,19 @@
+[
+  {
+    "qInfo": {
+      "qId": "d-region",
+      "qType": "dimension"
+    },
+    "qDim": {
+      "qFieldDefs": [
+        "REGION"
+      ],
+      "qFieldLabels": [
+        "Region"
+      ]
+    },
+    "qMetaDef": {
+      "title": "Region"
+    }
+  }
+]

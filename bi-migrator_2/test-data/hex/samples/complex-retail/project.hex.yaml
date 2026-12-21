@@ -1,0 +1,1056 @@
+schemaVersion: 3
+meta:
+  sourceVersionId: c10e9b03-4d77-41aa-8995-2041e39e767e
+  description: "Worst-case Hex project for converter audits"
+  projectId: d07f5a2f-63db-4be4-82ee-57b076c7b23c
+  title: Complex Retail
+  timezone: null
+  appTheme: LIGHT
+  codeLanguage: PYTHON
+  status: null
+  categories: []
+  castDecimalsDefault: true
+  hexType: PROJECT
+  allowExecutionReordering: true
+  prerunApp: false
+  autoRerunApp: true
+  cachePublishedAppState: true
+  logicQueryCacheTimeout: null
+  publishedQueryCacheTimeout: null
+  refreshStalePublishedApp: true
+  kernelImage: python312
+  kernelSize: medium
+projectAssets:
+  dataConnections: []
+  envVars: []
+  secrets: []
+sharedAssets:
+  secrets: []
+  vcsPackages: []
+  dataConnections:
+    - dataConnectionId: 019fb3c2-ba1b-7496-9eef-ee57befd47fe # Snowflake-Demo (snowflake)
+  externalFileIntegrations: []
+cells:
+  - cellType: INPUT
+    cellId: c93f1aac-2a89-4078-afd0-b8aa4f51be8e
+    cellLabel: Region
+    config:
+      inputType: DROPDOWN
+      name: region
+      outputVariableName: region
+      defaultValue: West
+      options: ["West", "East", "North", "South"]
+  - cellType: INPUT
+    cellId: c3acc764-83c0-4d16-b7b5-21c15a1bed11
+    cellLabel: Categories
+    config:
+      inputType: MULTISELECT
+      name: categories
+      outputVariableName: categories
+      defaultValue: ["Apparel", "Electronics"]
+  - cellType: INPUT
+    cellId: 3a22c9c5-e758-4a0a-862f-01fc6ededc5f
+    cellLabel: Start date
+    config:
+      inputType: DATE
+      name: start_date
+      outputVariableName: start_date
+      defaultValue: "2025-01-01"
+  - cellType: INPUT
+    cellId: c6847a50-fb4f-4cab-a5e6-30b388808ed8
+    cellLabel: Minimum revenue
+    config:
+      inputType: SLIDER
+      name: min_revenue
+      outputVariableName: min_revenue
+      defaultValue: 100
+      min: 0
+      max: 5000
+  - cellType: INPUT
+    cellId: b7792cce-804f-452b-a7dd-1434ee265c78
+    cellLabel: Product search
+    config:
+      inputType: TEXT
+      name: product_search
+      outputVariableName: product_search
+  - cellType: SQL
+    cellId: 5910f268-51a9-4741-8886-9d8c77922aa1
+    cellLabel: orders
+    config:
+      source: |-
+        SELECT o."ORDER_ID", o."ORDER_DATE", o."SHIP_DATE", o."ORDER_STATUS", o."ORDER_CHANNEL",
+               o."NET_REVENUE", o."GROSS_PROFIT", o."QUANTITY_ORDERED",
+               c."REGION", c."STATE", c."SEGMENT", p."CATEGORY", p."PRODUCT_NAME", p."LIST_PRICE",
+               DATEDIFF('day', o."ORDER_DATE", o."SHIP_DATE") AS "SHIP_LAG"
+        FROM DEMO_DB.DEMO.ORDER_FACT o
+        JOIN DEMO_DB.DEMO.CUSTOMER_DIM c ON o."CUSTOMER_KEY" = c."CUSTOMER_KEY"
+        JOIN DEMO_DB.DEMO.PRODUCT_DIM p ON o."PRODUCT_KEY" = p."PRODUCT_KEY"
+        WHERE c."REGION" = {{ region }}
+          AND p."CATEGORY" IN {{ categories }}
+          AND o."ORDER_DATE" >= {{ start_date }}
+          AND o."NET_REVENUE" >= {{ min_revenue }}
+      dataFrameCell: false
+      dataConnectionId: 019fb3c2-ba1b-7496-9eef-ee57befd47fe
+      resultVariableName: orders
+      useRichDisplay: true
+      enablePreview: true
+      sqlCellOutputType: PANDAS
+      useQueryMode: false
+      castDecimals: true
+      useNativeDates: true
+  - cellType: SQL
+    cellId: b78c8539-7ac2-4353-88b6-687fcb9bd199
+    cellLabel: monthly
+    config:
+      source: |-
+        SELECT DATE_TRUNC('month', "ORDER_DATE") AS "MONTH", "REGION",
+               SUM("NET_REVENUE") AS "REVENUE", SUM("GROSS_PROFIT") AS "PROFIT",
+               COUNT(DISTINCT "ORDER_ID") AS "ORDERS",
+               SUM("GROSS_PROFIT") / NULLIF(SUM("NET_REVENUE"), 0) AS "MARGIN_PCT"
+        FROM orders
+        WHERE "PRODUCT_NAME" ILIKE '%' || {{ product_search }} || '%'
+        GROUP BY 1, 2
+      dataFrameCell: true
+      dataConnectionId: 019fb3c2-ba1b-7496-9eef-ee57befd47fe
+      resultVariableName: monthly
+      sqlCellOutputType: PANDAS
+      castDecimals: true
+      useNativeDates: true
+  - cellType: SQL
+    cellId: 50fc1b31-53c3-4a4e-b897-5baeb1c7184b
+    cellLabel: product_rank
+    config:
+      source: |-
+        SELECT "PRODUCT_NAME", "CATEGORY", SUM("NET_REVENUE") AS "REVENUE",
+               RANK() OVER (ORDER BY SUM("NET_REVENUE") DESC) AS "RANK",
+               SUM(SUM("NET_REVENUE")) OVER (PARTITION BY "CATEGORY") AS "CATEGORY_REVENUE"
+        FROM orders GROUP BY 1, 2 QUALIFY "RANK" <= 25
+      dataFrameCell: true
+      dataConnectionId: 019fb3c2-ba1b-7496-9eef-ee57befd47fe
+      resultVariableName: product_rank
+      sqlCellOutputType: PANDAS
+  - cellType: CODE
+    cellId: 3c636963-9198-444a-814f-7eb8538bdcd7
+    cellLabel: forecast
+    config:
+      source: |-
+        import pandas as pd
+        forecast = monthly.assign(REVENUE_FC=monthly["REVENUE"].rolling(3).mean())
+  - cellType: MARKDOWN
+    cellId: 44f01d3e-4892-4a0d-a479-9909492420ca
+    cellLabel: intro
+    config:
+      source: |-
+        ## Retail performance
+        Net of returns, **completed** orders only. Use the _Region_ input to switch.
+  - cellType: METRIC
+    cellId: 1517be91-438c-4cf5-a205-e234bb941b25
+    cellLabel: Net revenue
+    config:
+      title: Net revenue
+      valueVariableName: orders
+      valueColumn: NET_REVENUE
+      valueAggregate: sum
+      valueRowIndex: null
+      showComparison: true
+      comparisonVariableName: monthly
+      comparisonColumn: REVENUE
+      comparisonAggregate: sum
+      format: currency
+  - cellType: METRIC
+    cellId: 31506f74-165c-4792-ba6e-552f6770d8eb
+    cellLabel: Orders
+    config:
+      title: Orders
+      valueVariableName: orders
+      valueColumn: ORDER_ID
+      valueAggregate: count_distinct
+      valueRowIndex: null
+  - cellType: METRIC
+    cellId: c713fe40-9b28-43f1-9106-681e931008bc
+    cellLabel: Margin (first month)
+    config:
+      title: Margin (first month)
+      valueVariableName: monthly
+      valueColumn: MARGIN_PCT
+      valueAggregate: null
+      valueRowIndex: 0
+      format: percent
+  - cellType: EXPLORE
+    cellId: 3c362ee8-114b-4040-a0e0-0661565d88dd
+    cellLabel: Revenue by Category and Channel
+    config:
+      semanticProjectId: null
+      dataframe: orders
+      colorMappings: {}
+      spec:
+        fields:
+          - id: 43ff5d42-1c65-4933-8df3-83728872a463
+            value: CATEGORY
+            channel: base-axis
+            dataType: VARCHAR
+            seriesId: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+            fieldType: COLUMN
+            queryPath: []
+            sort:
+              mode: cross-axis-descending
+          - id: c5712b2d-0d13-4b55-89e6-acd81e07a9ad
+            value: NET_REVENUE
+            channel: cross-axis
+            dataType: FLOAT
+            seriesId: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+            fieldType: COLUMN
+            queryPath: []
+            aggregation: Sum
+          - id: edd9c14a-eb3b-4ddc-8f73-fe619932e933
+            value: ORDER_CHANNEL
+            channel: color
+            dataType: VARCHAR
+            seriesId: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+            fieldType: COLUMN
+            queryPath: []
+        details:
+          fields: []
+          enabled: false
+          showAllBaseTableDetailFields: false
+        viewType: visualization
+        rowTotals: false
+        chartConfig:
+          series:
+            - id: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+              type: bar
+              barGrouped: false
+          settings:
+            legend:
+              position: right
+          seriesGroups:
+            - - 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+        columnTotals: false
+  - cellType: EXPLORE
+    cellId: 1bb17eca-5d96-4034-8fc7-75f7cdc1736f
+    cellLabel: Top products
+    config:
+      semanticProjectId: null
+      dataframe: product_rank
+      colorMappings: {}
+      spec:
+        fields:
+          - id: cffc9d74-c372-48eb-a42b-fbdbcb8de2d8
+            value: PRODUCT_NAME
+            channel: base-axis
+            dataType: VARCHAR
+            seriesId: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+            fieldType: COLUMN
+            queryPath: []
+            lump:
+              predicate:
+                type: topN
+                arg: 10
+              otherLabel: Other
+          - id: 70221418-a59f-4c34-9dd5-68151be2e2e9
+            value: REVENUE
+            channel: cross-axis
+            dataType: FLOAT
+            seriesId: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+            fieldType: COLUMN
+            queryPath: []
+            aggregation: Sum
+        details:
+          fields: []
+          enabled: false
+          showAllBaseTableDetailFields: false
+        viewType: visualization
+        rowTotals: false
+        chartConfig:
+          series:
+            - id: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+              type: bar
+              barGrouped: true
+          settings:
+            legend:
+              position: right
+          orientation: horizontal
+          seriesGroups:
+            - - 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+        columnTotals: false
+  - cellType: EXPLORE
+    cellId: e1da8a63-c356-411c-b0b1-2e7c45098ce3
+    cellLabel: Revenue and profit by month
+    config:
+      semanticProjectId: null
+      dataframe: orders
+      colorMappings: {}
+      spec:
+        fields:
+          - id: e746d8cb-39d4-4559-8e51-9b3eee81b988
+            value: ORDER_DATE
+            channel: base-axis
+            dataType: DATE
+            seriesId: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+            fieldType: COLUMN
+            queryPath: []
+            truncUnit: month
+          - id: c5712b2d-0d13-4b55-89e6-acd81e07a9ad
+            value: NET_REVENUE
+            channel: cross-axis
+            dataType: FLOAT
+            seriesId: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+            fieldType: COLUMN
+            queryPath: []
+            aggregation: Sum
+          - id: a764a856-6c24-40c2-89b1-50ade94b998d
+            value: GROSS_PROFIT
+            channel: cross-axis
+            dataType: FLOAT
+            seriesId: dc83ec76-9fdd-440a-9fe0-d1b2cc4c1886
+            fieldType: COLUMN
+            queryPath: []
+            aggregation: Sum
+        details:
+          fields: []
+          enabled: false
+          showAllBaseTableDetailFields: false
+        viewType: visualization
+        rowTotals: false
+        chartConfig:
+          series:
+            - id: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+              type: line
+              barGrouped: true
+            - id: dc83ec76-9fdd-440a-9fe0-d1b2cc4c1886
+              type: line
+              barGrouped: true
+          settings:
+            legend:
+              position: right
+          seriesGroups:
+            - - 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+        columnTotals: false
+        filters:
+          - field:
+              value: REGION
+              dataType: VARCHAR
+              fieldType: COLUMN
+            operator: IN
+            values: ["West", "East"]
+          - field:
+              value: ORDER_DATE
+              dataType: DATE
+              fieldType: COLUMN
+            operator: AFTER
+            values: ["2025-01-01"]
+          - field:
+              value: NET_REVENUE
+              dataType: FLOAT
+              fieldType: COLUMN
+            operator: GREATER_THAN
+            values: [0]
+  - cellType: EXPLORE
+    cellId: 26ab77c4-7eb6-4878-a0c6-1fa7ad989023
+    cellLabel: Orders by week and status
+    config:
+      semanticProjectId: null
+      dataframe: orders
+      colorMappings: {}
+      spec:
+        fields:
+          - id: e746d8cb-39d4-4559-8e51-9b3eee81b988
+            value: ORDER_DATE
+            channel: base-axis
+            dataType: DATE
+            seriesId: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+            fieldType: COLUMN
+            queryPath: []
+            truncUnit: week
+          - id: 5347d3b9-9ae9-4f0a-9e1f-46a594b7dd13
+            value: ORDER_ID
+            channel: cross-axis
+            dataType: VARCHAR
+            seriesId: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+            fieldType: COLUMN
+            queryPath: []
+            aggregation: CountDistinct
+          - id: 552b98ff-bb6d-4ddb-aa4d-831a43edea85
+            value: ORDER_STATUS
+            channel: color
+            dataType: VARCHAR
+            seriesId: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+            fieldType: COLUMN
+            queryPath: []
+        details:
+          fields: []
+          enabled: false
+          showAllBaseTableDetailFields: false
+        viewType: visualization
+        rowTotals: false
+        chartConfig:
+          series:
+            - id: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+              type: area
+              barGrouped: false
+          settings:
+            legend:
+              position: right
+          seriesGroups:
+            - - 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+        columnTotals: false
+  - cellType: EXPLORE
+    cellId: e3fd5fdb-849b-4b32-a879-d095b9eaf482
+    cellLabel: Segment mix
+    config:
+      semanticProjectId: null
+      dataframe: orders
+      colorMappings: {}
+      spec:
+        fields:
+          - id: 727407b6-1bd1-437c-9917-a680e7f6f3bf
+            value: SEGMENT
+            channel: color
+            dataType: VARCHAR
+            seriesId: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+            fieldType: COLUMN
+            queryPath: []
+          - id: c5712b2d-0d13-4b55-89e6-acd81e07a9ad
+            value: NET_REVENUE
+            channel: cross-axis
+            dataType: FLOAT
+            seriesId: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+            fieldType: COLUMN
+            queryPath: []
+            aggregation: Sum
+        details:
+          fields: []
+          enabled: false
+          showAllBaseTableDetailFields: false
+        viewType: visualization
+        rowTotals: false
+        chartConfig:
+          series:
+            - id: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+              type: pie
+              barGrouped: true
+          settings:
+            legend:
+              position: right
+          seriesGroups:
+            - - 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+        columnTotals: false
+  - cellType: EXPLORE
+    cellId: 4df09121-b891-433d-95bd-d4cc80f2ff54
+    cellLabel: Channel mix
+    config:
+      semanticProjectId: null
+      dataframe: orders
+      colorMappings: {}
+      spec:
+        fields:
+          - id: edd9c14a-eb3b-4ddc-8f73-fe619932e933
+            value: ORDER_CHANNEL
+            channel: color
+            dataType: VARCHAR
+            seriesId: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+            fieldType: COLUMN
+            queryPath: []
+          - id: 4cd67a05-ebea-4801-9058-b838f0be50c7
+            value: _HEX_COUNT_STAR_ARG_
+            channel: cross-axis
+            dataType: NUMBER
+            seriesId: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+            fieldType: COLUMN
+            queryPath: []
+            aggregation: Count
+        details:
+          fields: []
+          enabled: false
+          showAllBaseTableDetailFields: false
+        viewType: visualization
+        rowTotals: false
+        chartConfig:
+          series:
+            - id: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+              type: donut
+              barGrouped: true
+          settings:
+            legend:
+              position: right
+          seriesGroups:
+            - - 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+        columnTotals: false
+  - cellType: EXPLORE
+    cellId: dde397d5-e72d-4d02-b791-330268e83978
+    cellLabel: Price vs revenue
+    config:
+      semanticProjectId: null
+      dataframe: orders
+      colorMappings: {}
+      spec:
+        fields:
+          - id: 4f286934-97b6-42e8-a13a-2b57690aa698
+            value: PRODUCT_NAME
+            channel: color
+            dataType: VARCHAR
+            seriesId: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+            fieldType: COLUMN
+            queryPath: []
+          - id: 90058657-c9a1-4d17-87ae-78a02b39e195
+            value: LIST_PRICE
+            channel: base-axis
+            dataType: FLOAT
+            seriesId: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+            fieldType: COLUMN
+            queryPath: []
+            aggregation: Avg
+          - id: c5712b2d-0d13-4b55-89e6-acd81e07a9ad
+            value: NET_REVENUE
+            channel: cross-axis
+            dataType: FLOAT
+            seriesId: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+            fieldType: COLUMN
+            queryPath: []
+            aggregation: Sum
+          - id: c94fa15f-5928-46b8-ad4b-6f5cfc152aaf
+            value: QUANTITY_ORDERED
+            channel: size
+            dataType: FLOAT
+            seriesId: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+            fieldType: COLUMN
+            queryPath: []
+            aggregation: Sum
+        details:
+          fields: []
+          enabled: false
+          showAllBaseTableDetailFields: false
+        viewType: visualization
+        rowTotals: false
+        chartConfig:
+          series:
+            - id: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+              type: scatter
+              barGrouped: true
+          settings:
+            legend:
+              position: right
+          seriesGroups:
+            - - 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+        columnTotals: false
+  - cellType: EXPLORE
+    cellId: f2deede4-6166-4f01-a3bd-d39f36f4d4e2
+    cellLabel: Revenue vs margin
+    config:
+      semanticProjectId: null
+      dataframe: monthly
+      colorMappings: {}
+      spec:
+        fields:
+          - id: 2766ce40-42f6-4b47-93a9-22571ccccd25
+            value: MONTH
+            channel: base-axis
+            dataType: DATE
+            seriesId: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+            fieldType: COLUMN
+            queryPath: []
+          - id: 70221418-a59f-4c34-9dd5-68151be2e2e9
+            value: REVENUE
+            channel: cross-axis
+            dataType: FLOAT
+            seriesId: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+            fieldType: COLUMN
+            queryPath: []
+            aggregation: Sum
+          - id: 5b1c9aa7-2fb6-4bac-8364-30e5dc248228
+            value: MARGIN_PCT
+            channel: cross-axis
+            dataType: FLOAT
+            seriesId: dc83ec76-9fdd-440a-9fe0-d1b2cc4c1886
+            fieldType: COLUMN
+            queryPath: []
+            aggregation: Avg
+        details:
+          fields: []
+          enabled: false
+          showAllBaseTableDetailFields: false
+        viewType: visualization
+        rowTotals: false
+        chartConfig:
+          series:
+            - id: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+              type: bar
+              barGrouped: true
+            - id: dc83ec76-9fdd-440a-9fe0-d1b2cc4c1886
+              type: line
+              barGrouped: true
+          settings:
+            legend:
+              position: right
+          seriesGroups:
+            - - 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+        columnTotals: false
+  - cellType: EXPLORE
+    cellId: 27006bdb-b89f-43d5-9b03-82d0de97524e
+    cellLabel: Orders heatmap
+    config:
+      semanticProjectId: null
+      dataframe: orders
+      colorMappings: {}
+      spec:
+        fields:
+          - id: 17c97e23-a75d-4d07-b578-4735f09d1f6b
+            value: REGION
+            channel: row
+            dataType: VARCHAR
+            seriesId: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+            fieldType: COLUMN
+            queryPath: []
+          - id: d0c4f0a6-fe3f-4b96-92d1-a477e8d4a716
+            value: ORDER_CHANNEL
+            channel: column
+            dataType: VARCHAR
+            seriesId: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+            fieldType: COLUMN
+            queryPath: []
+          - id: c97ca0aa-e681-4310-81c4-fed07784f979
+            value: ORDER_ID
+            channel: value
+            dataType: VARCHAR
+            seriesId: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+            fieldType: COLUMN
+            queryPath: []
+            aggregation: CountDistinct
+        details:
+          fields: []
+          enabled: false
+          showAllBaseTableDetailFields: false
+        viewType: visualization
+        rowTotals: false
+        chartConfig:
+          series:
+            - id: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+              type: heatmap
+              barGrouped: true
+          settings:
+            legend:
+              position: right
+          seriesGroups:
+            - - 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+        columnTotals: false
+  - cellType: EXPLORE
+    cellId: 93a6f10e-c8e0-4680-9342-80159b7d80c2
+    cellLabel: Revenue by region and quarter
+    config:
+      semanticProjectId: null
+      dataframe: orders
+      colorMappings: {}
+      spec:
+        fields:
+          - id: 17c97e23-a75d-4d07-b578-4735f09d1f6b
+            value: REGION
+            channel: row
+            dataType: VARCHAR
+            seriesId: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+            fieldType: COLUMN
+            queryPath: []
+          - id: d30eb122-7695-4c0b-ac6d-18f7d0f1f5fc
+            value: CATEGORY
+            channel: row
+            dataType: VARCHAR
+            seriesId: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+            fieldType: COLUMN
+            queryPath: []
+          - id: 08036ec1-842e-4d4d-8bbb-744aed6260f1
+            value: ORDER_DATE
+            channel: column
+            dataType: DATE
+            seriesId: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+            fieldType: COLUMN
+            queryPath: []
+            truncUnit: quarter
+          - id: 8a3684ec-171d-44f0-b10a-826ff792b9c1
+            value: NET_REVENUE
+            channel: value
+            dataType: FLOAT
+            seriesId: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+            fieldType: COLUMN
+            queryPath: []
+            aggregation: Sum
+          - id: c97ca0aa-e681-4310-81c4-fed07784f979
+            value: ORDER_ID
+            channel: value
+            dataType: VARCHAR
+            seriesId: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+            fieldType: COLUMN
+            queryPath: []
+            aggregation: CountDistinct
+        details:
+          fields: []
+          enabled: false
+          showAllBaseTableDetailFields: false
+        viewType: pivot
+        rowTotals: true
+        chartConfig:
+          series:
+            - id: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+              type: bar
+              barGrouped: true
+          settings:
+            legend:
+              position: right
+          seriesGroups:
+            - - 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+        columnTotals: true
+  - cellType: EXPLORE
+    cellId: cdee39b1-53ad-4e06-a09e-95b6933fb52a
+    cellLabel: Order lines
+    config:
+      semanticProjectId: null
+      dataframe: orders
+      colorMappings: {}
+      spec:
+        fields:
+          - id: 980027ce-aabc-47a5-a984-e31a9680e749
+            value: ORDER_ID
+            channel: base-axis
+            dataType: VARCHAR
+            seriesId: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+            fieldType: COLUMN
+            queryPath: []
+          - id: e746d8cb-39d4-4559-8e51-9b3eee81b988
+            value: ORDER_DATE
+            channel: base-axis
+            dataType: DATE
+            seriesId: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+            fieldType: COLUMN
+            queryPath: []
+          - id: 873ce3f6-0651-4657-8af2-55f57ed518e5
+            value: REGION
+            channel: base-axis
+            dataType: VARCHAR
+            seriesId: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+            fieldType: COLUMN
+            queryPath: []
+          - id: c5712b2d-0d13-4b55-89e6-acd81e07a9ad
+            value: NET_REVENUE
+            channel: cross-axis
+            dataType: FLOAT
+            seriesId: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+            fieldType: COLUMN
+            queryPath: []
+            aggregation: Sum
+        details:
+          fields: []
+          enabled: false
+          showAllBaseTableDetailFields: false
+        viewType: table
+        rowTotals: false
+        chartConfig:
+          series:
+            - id: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+              type: bar
+              barGrouped: true
+          settings:
+            legend:
+              position: right
+          seriesGroups:
+            - - 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+        columnTotals: false
+  - cellType: CHART
+    cellId: 11f0d6c7-2a3e-4655-bced-a606528a06ca
+    cellLabel: Legacy revenue chart
+    config:
+      dataFrameVariableName: monthly
+      chartSpec:
+        mark: bar
+        x: MONTH
+        y: REVENUE
+  - cellType: TABLE_DISPLAY
+    cellId: bd728198-deb5-44e9-86bc-5ca0c038d8b6
+    cellLabel: Product rank table
+    config:
+      dataFrameVariableName: product_rank
+      dataframe: product_rank
+      spec:
+        fields: []
+  - cellType: EXPLORE
+    cellId: 99b2fc99-d74e-499b-b4fe-a217b279bd9c
+    cellLabel: Forecast (python frame)
+    config:
+      dataframe: forecast
+      spec:
+        fields:
+          - id: 2766ce40-42f6-4b47-93a9-22571ccccd25
+            value: MONTH
+            channel: base-axis
+            dataType: DATE
+            seriesId: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+            fieldType: COLUMN
+            queryPath: []
+          - id: 495a7f10-1fe0-4e04-a5a3-d1ae1051097b
+            value: REVENUE_FC
+            channel: cross-axis
+            dataType: FLOAT
+            seriesId: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+            fieldType: COLUMN
+            queryPath: []
+            aggregation: Sum
+        chartConfig:
+          series:
+            - id: 967cc4d8-5ff2-409f-8492-4b1b2ae93adf
+              type: line
+appLayout:
+  visibleMetadataFields: []
+  fullWidth: true
+  tabs:
+    - name: Overview
+      rows:
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 44f01d3e-4892-4a0d-a479-9909492420ca
+                  sharedFilterId: null
+                  height: 90
+                  showLabel: false
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 30
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: c93f1aac-2a89-4078-afd0-b8aa4f51be8e
+                  sharedFilterId: null
+                  height: 80
+                  showLabel: true
+                  explorable: null
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: c3acc764-83c0-4d16-b7b5-21c15a1bed11
+                  sharedFilterId: null
+                  height: 80
+                  showLabel: true
+                  explorable: null
+            - start: 30
+              end: 60
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 3a22c9c5-e758-4a0a-862f-01fc6ededc5f
+                  sharedFilterId: null
+                  height: 80
+                  showLabel: true
+                  explorable: null
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: c6847a50-fb4f-4cab-a5e6-30b388808ed8
+                  sharedFilterId: null
+                  height: 80
+                  showLabel: true
+                  explorable: null
+            - start: 60
+              end: 90
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: b7792cce-804f-452b-a7dd-1434ee265c78
+                  sharedFilterId: null
+                  height: 80
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 40
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 1517be91-438c-4cf5-a205-e234bb941b25
+                  sharedFilterId: null
+                  height: 120
+                  showLabel: true
+                  explorable: null
+            - start: 40
+              end: 80
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 31506f74-165c-4792-ba6e-552f6770d8eb
+                  sharedFilterId: null
+                  height: 120
+                  showLabel: true
+                  explorable: null
+            - start: 80
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: c713fe40-9b28-43f1-9106-681e931008bc
+                  sharedFilterId: null
+                  height: 120
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 60
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 3c362ee8-114b-4040-a0e0-0661565d88dd
+                  sharedFilterId: null
+                  height: 360
+                  showLabel: true
+                  explorable: null
+            - start: 60
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: e1da8a63-c356-411c-b0b1-2e7c45098ce3
+                  sharedFilterId: null
+                  height: 360
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 40
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: e3fd5fdb-849b-4b32-a879-d095b9eaf482
+                  sharedFilterId: null
+                  height: 300
+                  showLabel: true
+                  explorable: null
+            - start: 40
+              end: 80
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 4df09121-b891-433d-95bd-d4cc80f2ff54
+                  sharedFilterId: null
+                  height: 300
+                  showLabel: true
+                  explorable: null
+            - start: 80
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 1bb17eca-5d96-4034-8fc7-75f7cdc1736f
+                  sharedFilterId: null
+                  height: 300
+                  showLabel: true
+                  explorable: null
+    - name: Detail
+      rows:
+        - columns:
+            - start: 0
+              end: 60
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 26ab77c4-7eb6-4878-a0c6-1fa7ad989023
+                  sharedFilterId: null
+                  height: 340
+                  showLabel: true
+                  explorable: null
+            - start: 60
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: dde397d5-e72d-4d02-b791-330268e83978
+                  sharedFilterId: null
+                  height: 340
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 50
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: f2deede4-6166-4f01-a3bd-d39f36f4d4e2
+                  sharedFilterId: null
+                  height: 340
+                  showLabel: true
+                  explorable: null
+            - start: 50
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 27006bdb-b89f-43d5-9b03-82d0de97524e
+                  sharedFilterId: null
+                  height: 340
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 93a6f10e-c8e0-4680-9342-80159b7d80c2
+                  sharedFilterId: null
+                  height: 420
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: cdee39b1-53ad-4e06-a09e-95b6933fb52a
+                  sharedFilterId: null
+                  height: 420
+                  showLabel: true
+                  explorable: null
+        - columns:
+            - start: 0
+              end: 60
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 11f0d6c7-2a3e-4655-bced-a606528a06ca
+                  sharedFilterId: null
+                  height: 300
+                  showLabel: true
+                  explorable: null
+            - start: 60
+              end: 120
+              elements:
+                - showSource: false
+                  hideOutput: false
+                  type: CELL
+                  cellId: 99b2fc99-d74e-499b-b4fe-a217b279bd9c
+                  sharedFilterId: null
+                  height: 300
+                  showLabel: true
+                  explorable: null
+sharedFilters:
+  - id: fb951451-2311-4ec8-ad45-328083d10a93
+    name: Region filter
+    field: REGION
+    dataframe: orders

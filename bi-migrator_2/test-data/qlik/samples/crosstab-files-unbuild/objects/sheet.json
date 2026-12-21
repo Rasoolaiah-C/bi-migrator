@@ -1,0 +1,176 @@
+{
+  "qProperty": {
+    "qInfo": {
+      "qId": "sheet1",
+      "qType": "sheet"
+    },
+    "qMetaDef": {
+      "title": "Clinic"
+    },
+    "columns": 24,
+    "rows": 18,
+    "cells": [
+      {
+        "name": "k1",
+        "type": "kpi",
+        "col": 0,
+        "row": 0,
+        "colspan": 8,
+        "rowspan": 2
+      },
+      {
+        "name": "k2",
+        "type": "kpi",
+        "col": 8,
+        "row": 0,
+        "colspan": 8,
+        "rowspan": 2
+      },
+      {
+        "name": "b1",
+        "type": "barchart",
+        "col": 0,
+        "row": 2,
+        "colspan": 24,
+        "rowspan": 10
+      },
+      {
+        "name": "t1",
+        "type": "treemap",
+        "col": 0,
+        "row": 12,
+        "colspan": 24,
+        "rowspan": 6
+      }
+    ]
+  },
+  "qChildren": [
+    {
+      "qProperty": {
+        "qInfo": {
+          "qId": "k1",
+          "qType": "kpi"
+        },
+        "visualization": "kpi",
+        "qHyperCubeDef": {
+          "qMeasures": [
+            {
+              "qDef": {
+                "qLabel": "Total Admissions",
+                "qDef": "SUM({<Attribute = {\"Admissions\"}>}Value)"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "qProperty": {
+        "qInfo": {
+          "qId": "k2",
+          "qType": "kpi"
+        },
+        "visualization": "kpi",
+        "qHyperCubeDef": {
+          "qMeasures": [
+            {
+              "qDef": {
+                "qLabel": "Average Age",
+                "qDef": "AVG({<Attribute = {\"Mean Age\"}>}Value)",
+                "qNumFormat": {
+                  "qFmt": "#,##0"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "qProperty": {
+        "qInfo": {
+          "qId": "b1",
+          "qType": "barchart"
+        },
+        "visualization": "barchart",
+        "title": "Emergency and waiting list by speciality",
+        "qHyperCubeDef": {
+          "qDimensions": [
+            {
+              "qDef": {
+                "qFieldDefs": [
+                  "Speciality"
+                ],
+                "qFieldLabels": [
+                  ""
+                ]
+              }
+            }
+          ],
+          "qMeasures": [
+            {
+              "qDef": {
+                "qDef": "Sum({<Attribute = {\"Emergency\"}>}Value)"
+              }
+            },
+            {
+              "qDef": {
+                "qDef": "Sum ({<Attribute ={\"Waiting List\"}>}Value)"
+              }
+            }
+          ]
+        },
+        "dataPoint": {
+          "showLabels": true
+        },
+        "dimensionAxis": {
+          "show": "labels"
+        },
+        "measureAxis": {
+          "show": "none"
+        }
+      }
+    },
+    {
+      "qProperty": {
+        "qInfo": {
+          "qId": "t1",
+          "qType": "treemap"
+        },
+        "visualization": "treemap",
+        "title": "Emergency vs waiting list",
+        "legend": {
+          "show": false
+        },
+        "color": {
+          "auto": false,
+          "mode": "byMeasure",
+          "byMeasureDef": {
+            "label": "Waiting",
+            "key": "Sum({<Attribute={\"Waiting List\"}>}Value)",
+            "type": "expression"
+          }
+        },
+        "qHyperCubeDef": {
+          "qDimensions": [
+            {
+              "qDef": {
+                "qFieldDefs": [
+                  "Speciality"
+                ]
+              }
+            }
+          ],
+          "qMeasures": [
+            {
+              "qDef": {
+                "qLabel": "Emergency",
+                "qDef": "Sum({<Attribute={\"Emergency\"}>}Value)"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

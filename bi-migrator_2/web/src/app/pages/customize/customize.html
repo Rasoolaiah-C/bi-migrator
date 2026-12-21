@@ -1,0 +1,217 @@
+<header class="topbar"><div class="crumbs">Workspace / <span class="here">Customize</span></div></header>
+
+<div class="page">
+  <div class="stack" style="gap: 6px">
+    <h1 class="page-title">Customize</h1>
+    <p class="page-lede">What the migration and test agents can use. PalTech’s built-ins come switched on and can be turned off; add your own for your team’s needs.</p>
+  </div>
+
+  <div class="ktabs" role="tablist" aria-label="What to customize" (keydown)="onTabKey($event)">
+    @for (k of kinds; track k) {
+      <button type="button" role="tab" class="ktab" [id]="'ktab-' + k" [attr.aria-selected]="kind() === k" [attr.tabindex]="kind() === k ? 0 : -1"
+        aria-controls="kpanel" (click)="kind.set(k)">
+        <span class="ktab__icon"><pt-icon [icon]="meta[k].icon" [size]="18" /></span>
+        <span class="stack" style="align-items: flex-start">
+          <span class="strong">{{ meta[k].plural }}</span>
+          <span class="fs-12 muted">{{ store.counts()[k].on }} on · {{ store.counts()[k].total }} in all</span>
+        </span>
+      </button>
+    }
+  </div>
+
+  <section class="card" id="kpanel" role="tabpanel" [attr.aria-labelledby]="'ktab-' + kind()">
+    <div class="phead">
+      <p class="fs-13 muted" style="margin: 0; flex: 1 1 320px">{{ meta[kind()].lede }}</p>
+      <button type="button" class="btn btn--md btn--primary" (click)="add()"><pt-icon icon="plus" [stroke]="2.25" />Add {{ meta[kind()].a }} {{ meta[kind()].label }}</button>
+    </div>
+    <div class="pfilters">
+      <label class="psearch">
+        <span class="sr-only">Search {{ meta[kind()].plural.toLowerCase() }}</span>
+        <pt-icon icon="search" class="psearch__icon" />
+        <input type="search" [placeholder]="'Search ' + meta[kind()].plural.toLowerCase()" [value]="query()" (input)="query.set($any($event.target).value)" />
+      </label>
+      <div role="group" aria-label="Show" class="chips">
+        <button type="button" class="chip" [attr.aria-pressed]="source() === 'all'" (click)="source.set('all')">All {{ sourceCounts().all }}</button>
+        <button type="button" class="chip" [attr.aria-pressed]="source() === 'builtin'" (click)="source.set('builtin')">Built in {{ sourceCounts().builtin }}</button>
+        <button type="button" class="chip" [attr.aria-pressed]="source() === 'yours'" (click)="source.set('yours')">Yours {{ sourceCounts().yours }}</button>
+      </div>
+    </div>
+
+    <ul class="exts" [attr.aria-label]="meta[kind()].plural">
+      @for (x of list(); track x.id) {
+        <li class="ext" [class.ext--off]="!x.enabled">
+          <span class="ext__icon" [class.ext__icon--yours]="!x.builtIn"><pt-icon [icon]="meta[x.kind].icon" [size]="18" /></span>
+          <div class="ext__body">
+            <div class="ext__title">
+              <span class="strong">{{ x.name }}</span>
+              @if (x.version) { <span class="mono fs-12 muted">{{ x.version }}</span> }
+              @if (x.builtIn) {
+                <span class="pill pill--xs tone-run"><pt-icon icon="lock" [size]="10" [stroke]="2.5" style="vertical-align: -1px" /> {{ x.vendor ? 'Official · ' + x.vendor : 'Built in · PalTech' }}</span>
+              } @else {
+                <span class="pill pill--xs tone-warn">Yours</span>
+              }
+              @if (x.note) { <span class="pill pill--xs tone-warn">{{ x.note }}</span> }
+              @if (!x.enabled) { <span class="pill pill--xs tone-idle">Off</span> }
+            </div>
+            @if (x.description) { <span class="fs-13" style="color: var(--grey-800)">{{ x.description }}</span> }
+            <div class="ext__meta">
+              @for (a of x.usedBy; track a) { <span class="tag">{{ a }}</span> }
+              @switch (x.kind) {
+                @case ('skill') {
+                  <span class="fs-12 muted">{{ x.routes }}</span>
+                  @if (x.source) { <span class="mono fs-12 ext__code" title="Folder in the Skills Export">{{ x.source }}</span> }
+                }
+                @case ('mcp') {
+                  <span class="fs-12 muted">{{ x.transport }}</span>
+                  <span class="mono fs-12 ext__code">{{ x.endpoint }}</span>
+                  @if (x.tools) { <span class="fs-12 muted">{{ x.tools }} tools</span> }
+                  @if (x.secrets) { <span class="fs-12 muted">Secrets: <span class="mono">{{ x.secrets }}</span></span> }
+                  <span class="state" [class.state--pass]="x.status === 'Ready'" [class.state--warn]="x.status !== 'Ready' && x.status !== 'Planned'" [class.tone-idle]="x.status === 'Planned'"
+                    [attr.title]="x.status === 'Planned' ? 'Designed in docs/mcp-and-tools-plan.md; not built yet' : null">{{ x.status === 'Planned' ? 'Planned · not built yet' : x.status }}</span>
+                  @if (x.id === 'mv1' && pbiEula(); as e) {
+                    @if (e.accepted) {
+                      <span class="fs-12" style="color: var(--green-600)">Licence accepted by {{ e.accepted.by }}</span>
+                    } @else {
+                      <span class="fs-12"><a [href]="e.url" target="_blank" rel="noopener">Read the EULA</a> ·
+                        <button type="button" class="btn btn--sm" (click)="acceptPbiEula()">I’ve read it: accept</button></span>
+                    }
+                  }
+                }
+                @case ('package') { <span class="fs-12 muted">{{ x.ecosystem }}</span> }
+                @case ('utility') {
+                  <span class="fs-12 semibold">{{ x.when }} {{ x.stage }}</span>
+                  @if (x.blocking) { <span class="fs-12" style="color: var(--red-600)">Blocks the stage if it fails</span> }
+                  <span class="mono fs-12 ext__code">{{ x.command }}</span>
+                }
+              }
+            </div>
+          </div>
+          <div class="ext__actions">
+            @if (!x.builtIn) {
+              <button type="button" class="btn btn--sm" (click)="edit(x)" [attr.aria-label]="'Edit ' + x.name"><pt-icon icon="pencil" [size]="14" />Edit</button>
+              <button type="button" class="btn btn--sm btn--danger" (click)="remove(x)" [attr.aria-label]="'Remove ' + x.name"><pt-icon icon="trash" [size]="14" /></button>
+            }
+            <p-toggleswitch [ngModel]="x.enabled" (ngModelChange)="toggle(x, $event)" [ariaLabel]="'Use ' + x.name" />
+          </div>
+        </li>
+      } @empty {
+        <li class="empty fs-13 muted">
+          @if (query()) { Nothing matches “{{ query() }}”. } @else if (source() === 'yours') { You haven’t added any {{ meta[kind()].plural.toLowerCase() }} yet. } @else { Nothing here yet. }
+        </li>
+      }
+    </ul>
+  </section>
+</div>
+
+<p-dialog [visible]="open()" (visibleChange)="open.set($event)" [modal]="true" [header]="dialogTitle()" [style]="{ width: '620px' }"
+  [breakpoints]="{ '700px': '94vw' }" [draggable]="false" [dismissableMask]="true">
+  @if (open()) {
+  <form class="form" (ngSubmit)="save()" novalidate>
+    <div class="field">
+      <label for="f-name">{{ draft.kind === 'package' ? 'Package name' : 'Name' }}</label>
+      <input pInputText id="f-name" name="name" [(ngModel)]="draft.name" autocomplete="off"
+        [placeholder]="draft.kind === 'package' ? (draft.ecosystem === 'npm' ? '@acme/date-utils' : 'acme-fiscal-calendar') : ''"
+        [attr.aria-invalid]="!!errors()['name']" [attr.aria-describedby]="errors()['name'] ? 'e-name' : null" />
+      @if (errors()['name']) { <span class="err" id="e-name">{{ errors()['name'] }}</span> }
+    </div>
+
+    @if (draft.kind === 'package') {
+      <div class="row2">
+        <div class="field">
+          <label for="f-eco">Ecosystem</label>
+          <p-select inputId="f-eco" name="eco" [options]="ecosystems" [(ngModel)]="draft.ecosystem" />
+        </div>
+        <div class="field">
+          <label for="f-ver">Version</label>
+          <input pInputText id="f-ver" name="ver" [(ngModel)]="draft.version" placeholder="latest" class="mono" />
+        </div>
+      </div>
+    }
+
+    <div class="field">
+      <label for="f-desc">What it’s for <span class="muted" style="font-weight: 400">(optional)</span></label>
+      <input pInputText id="f-desc" name="desc" [(ngModel)]="draft.description" />
+    </div>
+
+    @if (draft.kind !== 'package') {
+      <fieldset class="field fieldset" [attr.aria-describedby]="errors()['usedBy'] ? 'e-usedBy' : null">
+        <legend class="label">Used by</legend>
+        <div class="checks">
+          @for (a of agentsFor(draft.kind); track a; let i = $index) {
+            <label class="check"><input type="checkbox" class="checkbox" [id]="i === 0 ? 'f-usedBy' : null" [name]="'agent' + i" [(ngModel)]="draft.usedBy[a]" />{{ a }}</label>
+          }
+        </div>
+        @if (errors()['usedBy']) { <span class="err" id="e-usedBy">{{ errors()['usedBy'] }}</span> }
+      </fieldset>
+    }
+
+    @switch (draft.kind) {
+      @case ('skill') {
+        <div class="field">
+          <label for="f-routes">Applies to</label>
+          <p-select inputId="f-routes" name="routes" [options]="routeScopes" [(ngModel)]="draft.routes" />
+        </div>
+        <div class="field">
+          <label for="f-instructions">Instructions</label>
+          <textarea pTextarea id="f-instructions" name="instructions" rows="7" class="mono" [(ngModel)]="draft.instructions"
+            placeholder="What the agent should know or do, in Markdown." [attr.aria-invalid]="!!errors()['instructions']"
+            [attr.aria-describedby]="errors()['instructions'] ? 'e-instructions' : 'h-instructions'"></textarea>
+          <span class="hint" id="h-instructions">Or <label for="f-skillfile" class="linklabel">upload a SKILL.md</label> to fill this in.</span>
+          <input type="file" id="f-skillfile" accept=".md,text/markdown" class="sr-only" (change)="onSkillFile($event)" />
+          @if (errors()['instructions']) { <span class="err" id="e-instructions">{{ errors()['instructions'] }}</span> }
+        </div>
+      }
+      @case ('mcp') {
+        <div class="field">
+          <label for="f-transport">How it runs</label>
+          <p-select inputId="f-transport" name="transport" [options]="transports" [(ngModel)]="draft.transport" />
+        </div>
+        <div class="field">
+          <label for="f-endpoint">{{ draft.transport === 'Remote URL' ? 'Server URL' : 'Command' }}</label>
+          <input pInputText id="f-endpoint" name="endpoint" class="mono" [(ngModel)]="draft.endpoint" autocomplete="off"
+            [placeholder]="draft.transport === 'Remote URL' ? 'https://example.internal/mcp' : 'npx -y @acme/catalog-mcp'"
+            [attr.aria-invalid]="!!errors()['endpoint']" [attr.aria-describedby]="errors()['endpoint'] ? 'e-endpoint' : null" />
+          @if (errors()['endpoint']) { <span class="err" id="e-endpoint">{{ errors()['endpoint'] }}</span> }
+        </div>
+        <div class="field">
+          <label for="f-secrets">{{ draft.transport === 'Remote URL' ? 'Headers' : 'Environment variables' }} <span class="muted" style="font-weight: 400">(optional)</span></label>
+          <textarea pTextarea id="f-secrets" name="secrets" rows="3" class="mono" [(ngModel)]="draft.secrets" autocomplete="off" spellcheck="false"
+            placeholder="NAME=value, one per line" aria-describedby="h-secrets"></textarea>
+          <span class="hint" id="h-secrets">Values are encrypted on this computer and never shown again; only the names are listed.@if (isEdit()) { Leave empty to keep the current ones.}</span>
+        </div>
+      }
+      @case ('utility') {
+        <div class="row2">
+          <div class="field">
+            <label for="f-when">Runs</label>
+            <p-select inputId="f-when" name="when" [options]="whens" [(ngModel)]="draft.when" />
+          </div>
+          <div class="field">
+            <label for="f-stage">Stage</label>
+            <p-select inputId="f-stage" name="stage" [options]="stages" [(ngModel)]="draft.stage" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-command">Command</label>
+          <input pInputText id="f-command" name="command" class="mono" [(ngModel)]="draft.command" autocomplete="off" placeholder="python scripts/check.py"
+            [attr.aria-invalid]="!!errors()['command']" [attr.aria-describedby]="errors()['command'] ? 'e-command' : 'h-command'" />
+          <span class="hint" id="h-command">Runs on this computer in the migration’s folder.</span>
+          @if (errors()['command']) { <span class="err" id="e-command">{{ errors()['command'] }}</span> }
+        </div>
+        <div class="switch-row">
+          <p-toggleswitch inputId="f-blocking" name="blocking" [(ngModel)]="draft.blocking" />
+          <label for="f-blocking" class="label">Stop the stage if it fails</label>
+        </div>
+      }
+    }
+
+    <div class="form__actions">
+      @if (draft.kind === 'mcp') { <button type="button" class="btn btn--md" style="margin-right: auto" [disabled]="testing()" (click)="testConnection()" title="Tests the saved settings; save changes first">{{ testing() ? 'Testing…' : 'Test connection' }}</button> }
+      <button type="button" class="btn btn--md" (click)="open.set(false)">Cancel</button>
+      <button type="submit" class="btn btn--md btn--primary">{{ isEdit() ? 'Save' : 'Add' }}</button>
+    </div>
+  </form>
+}
+</p-dialog>
+
+<p-confirmdialog [style]="{ width: '440px' }" [breakpoints]="{ '520px': '94vw' }" />

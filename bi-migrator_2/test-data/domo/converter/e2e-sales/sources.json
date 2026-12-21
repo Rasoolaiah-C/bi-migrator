@@ -1,0 +1,1 @@
+{ "ds-sales": { "class": "postgres", "server": "localhost", "dbname": "e2e", "schema": "main", "table": "sales" } }

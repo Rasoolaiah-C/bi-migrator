@@ -1,0 +1,183 @@
+## __main__
+server/bim/main.py
+server/bim_mcp/__main__.py
+BIM_Agents/common/scripts/assert-doctor-ran.py
+BIM_Agents/common/scripts/assert-gaps-reviewed.py
+BIM_Agents/common/scripts/assert-outputs.py
+BIM_Agents/common/scripts/assert-parity.py
+BIM_Agents/common/scripts/doctor.py
+BIM_Agents/read/read-cognos/assessment/scripts/dup-dashboards.py
+BIM_Agents/read/read-domo/assessment/scripts/dup-dashboards.py
+BIM_Agents/read/read-gooddata/assessment/scripts/assess.py
+BIM_Agents/read/read-gooddata/assessment/scripts/assess_platform.py
+BIM_Agents/read/read-gooddata/assessment/scripts/dup-dashboards.py
+BIM_Agents/read/read-gooddata/scripts/discover.py
+BIM_Agents/read/read-gooddata/scripts/discover_platform.py
+BIM_Agents/read/read-gooddata/scripts/maql.py
+BIM_Agents/read/read-gooddata/scripts/platform_auth.py
+BIM_Agents/read/read-hex/assessment/scripts/dup-dashboards.py
+BIM_Agents/read/read-looker/assessment/scripts/dup-dashboards.py
+BIM_Agents/read/read-looker/assessment/scripts/looker-inventory.py
+BIM_Agents/read/read-looker/assessment/scripts/looker_api.py
+BIM_Agents/read/read-looker/scripts/fetch_looker_dashboard.py
+BIM_Agents/read/read-looker/scripts/fetch_looker_look.py
+BIM_Agents/read/read-looker/scripts/looker-render-dashboard.py
+BIM_Agents/read/read-looker/scripts/looker-render-look.py
+BIM_Agents/read/read-looker/scripts/looker_api.py
+BIM_Agents/read/read-looker/scripts/parse_lookml_dashboard.py
+BIM_Agents/read/read-metabase/assessment/scripts/dup-dashboards.py
+BIM_Agents/read/read-metabase/assessment/scripts/mb-bulk-split.py
+BIM_Agents/read/read-microstrategy/assessment/scripts/assess.py
+BIM_Agents/read/read-microstrategy/assessment/scripts/dup-dashboards.py
+BIM_Agents/read/read-microstrategy/samples/build_schema.py
+BIM_Agents/read/read-microstrategy/scripts/extract-cube.py
+BIM_Agents/read/read-microstrategy/scripts/microstrategy-render-source.py
+BIM_Agents/read/read-microstrategy/scripts/mstr.py
+BIM_Agents/read/read-mode/assessment/scripts/dup-dashboards.py
+BIM_Agents/read/read-omni/assessment/scripts/dup-dashboards.py
+BIM_Agents/read/read-powerbi/assessment/scripts/dup-dashboards.py
+BIM_Agents/read/read-powerbi/assessment/scripts/fabric-inventory.py
+BIM_Agents/read/read-powerbi/assessment/scripts/probe-admin.py
+BIM_Agents/read/read-powerbi/extract-to-warehouse/powerbi-import-to-snowflake/scripts/pbi_import_to_snowflake.py
+BIM_Agents/read/read-powerbi/samples/validate.py
+BIM_Agents/read/read-powerbi/scripts/export-pbi-pages.py
+BIM_Agents/read/read-powerbi/scripts/extract-bookmarks.py
+BIM_Agents/read/read-powerbi/scripts/extract-model-pbix.py
+BIM_Agents/read/read-powerbi/scripts/extract-pbir.py
+BIM_Agents/read/read-powerbi/scripts/extract-report-classic.py
+BIM_Agents/read/read-powerbi/scripts/pbi-freshness.py
+BIM_Agents/read/read-qlik/assessment/scripts/dup-dashboards.py
+BIM_Agents/read/read-qlik/scripts/qlik-discover.py
+BIM_Agents/read/read-qlik/scripts/qlik-onprem-shim.py
+BIM_Agents/read/read-qlik/scripts/qlik-prj-discover.py
+BIM_Agents/read/read-qlik/scripts/qlik-screenshot.py
+BIM_Agents/read/read-qlik/scripts/qlik-unbuild-discover.py
+BIM_Agents/read/read-qlik/scripts/qlik_design_manifest.py
+BIM_Agents/read/read-quicksight/assessment/scripts/dup-dashboards.py
+BIM_Agents/read/read-quicksight/assessment/scripts/quicksight-inventory.py
+BIM_Agents/read/read-quicksight/scripts/quicksight-discover.py
+BIM_Agents/read/read-quicksight/scripts/quicksight-render-source.py
+BIM_Agents/read/read-sisense/assessment/scripts/assess.py
+BIM_Agents/read/read-sisense/scripts/discover.py
+BIM_Agents/read/read-spotfire/assessment/scripts/assess.py
+BIM_Agents/read/read-spotfire/assessment/scripts/dup-dashboards.py
+BIM_Agents/read/read-spotfire/scripts/export_spotfire_manifest.py
+BIM_Agents/read/read-spotfire/scripts/inspect_dxp.py
+BIM_Agents/read/read-streamlit/assessment/scripts/assess-streamlit.py
+BIM_Agents/read/read-streamlit/assessment/scripts/dup-dashboards.py
+BIM_Agents/read/read-tableau/scripts/extract-custom-views.py
+BIM_Agents/read/read-tableau/scripts/get-tableau-token.py
+BIM_Agents/read/read-tableau/scripts/land-extracts.py
+BIM_Agents/read/read-tableau/scripts/parse-twb-layout.py
+BIM_Agents/read/read-tableau/scripts/setup-tableau.py
+BIM_Agents/read/read-tableau/scripts/tableau-discover.py
+BIM_Agents/read/read-tableau/scripts/tableau_source.py
+BIM_Agents/read/read-thoughtspot/assessment/scripts/dup-dashboards.py
+BIM_Agents/read/read-thoughtspot/assessment/scripts/scan.py
+BIM_Agents/read/read-thoughtspot/assessment/scripts/ts_lib.py
+BIM_Agents/read/read-thoughtspot/scripts/thoughtspot-render-source.py
+BIM_Agents/read/read-thoughtspot/scripts/ts_discover.py
+BIM_Agents/read/read-thoughtspot/scripts/ts_lib.py
+BIM_Agents/read/read-thoughtspot/scripts/ts_screenshot.py
+## FastAPI routes
+server/bim/api/assistant.py:10
+server/bim/api/data_sources.py:7
+server/bim/api/extensions.py:8
+server/bim/api/jobs.py:39
+server/bim/api/projects.py:5
+server/bim/api/system.py:8
+server/bim/api/tests.py:7
+server/bim/static.py:1
+## threads/jobs
+server/bim/api/jobs.py:288:    threading.Thread(target=work, name=f"bim-fetch-{jid}", daemon=True).start()
+server/bim/assistant.py:357:    threading.Thread(target=work, name=f"bim-assistant-{chat_id}", daemon=True).start()
+server/bim/assistant.py:438:    threading.Thread(target=watch, daemon=True).start()
+server/bim/assistant.py:443:    threading.Thread(target=lambda: err_tail.extend(proc.stderr.readlines()[-20:]), daemon=True).start()
+server/bim/cleanup.py:97:def start_schedule(sessions: sessionmaker[Session], runs_dir: Path, stop: threading.Event) -> threading.Thread:
+server/bim/cleanup.py:113:    t = threading.Thread(target=loop, name="bim-cleanup", daemon=True)
+server/bim/main.py:31:    async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+server/bim/main.py:56:    app = FastAPI(title="BI Migrator", version=__version__, lifespan=lifespan,
+server/bim/pipeline/agent.py:536:        threading.Thread(target=_watch, daemon=True).start()
+server/bim/pipeline/agent.py:541:        threading.Thread(target=lambda: stderr_tail.extend(proc.stderr.readlines()[-20:]), daemon=True).start()
+server/bim/pipeline/chatbot.py:134:    threading.Thread(target=work, name=f"bim-chat-{job_id}", daemon=True).start()
+server/bim/pipeline/doctor.py:13:from concurrent.futures import ThreadPoolExecutor
+server/bim/pipeline/doctor.py:87:    with ThreadPoolExecutor(max_workers=8) as ex:
+server/bim/pipeline/orchestrator.py:193:        self._workers: list[threading.Thread] = []
+server/bim/pipeline/orchestrator.py:202:            t = threading.Thread(target=self._work, name=f"bim-runqueue-{i}", daemon=True)
+server/bim/pipeline/test_agent.py:159:            threading.Thread(target=self._run_safe, args=(rid,), name=f"bim-test-{rid}", daemon=True).start()
+server/bim/summarize.py:27:from concurrent.futures import ThreadPoolExecutor
+server/bim/summarize.py:532:    with ThreadPoolExecutor(max_workers=max(PARALLEL, len(jobs))) as ex:
+## DB models
+27:class Project(Base):
+41:class DataSource(Base):
+64:class Job(Base):
+98:class StageRun(Base):
+117:class StageMessage(Base):
+129:class StageItemReview(Base):
+142:class Artifact(Base):
+154:class ChangeItem(Base):
+166:class ScopeExclusion(Base):
+173:class TestDefinition(Base):
+191:class TestRun(Base):
+203:class Extension(Base):
+222:class ActivityEvent(Base):
+235:class AppSetting(Base):
+241:class AssistantChat(Base):
+258:class AssistantMessage(Base):
+## node CLIs (process.argv / parseArgs main)
+BIM_Agents/compile/compile.mjs
+BIM_Agents/read/read-cognos/assessment/scripts/render-report.mjs
+BIM_Agents/read/read-cognos/assessment/scripts/score-coverage.mjs
+BIM_Agents/read/read-metabase/assessment/scripts/render-report.mjs
+BIM_Agents/read/read-metabase/assessment/scripts/score-coverage.mjs
+BIM_Agents/read/read-qlik/scripts/qlik-connections.mjs
+BIM_Agents/write/write-powerbi/scripts/desktop-check.mjs
+BIM_Agents/_tools/smoke-test.mjs
+## package scripts
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development",
+    "test": "ng test"
+  },
+  "private": true,
+  "packageManager": "npm@11.16.0",
+  "dependencies": {
+    "@angular/cdk": "^21.2.14",
+    "@angular/common": "^21.2.0",
+    "@angular/compiler": "^21.2.0",
+[project.scripts]
+bim-server = "bim.main:run"
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["bim*"]
+## docker/CI
+## web routes
+5:  { path: '', title: 'Overview · BI Migrator', loadComponent: () => import('./pages/overview/overview').then((m) => m.Overview) },
+6:  { path: 'migrations/new', title: 'New migration · BI Migrator', loadComponent: () => import('./pages/new-migration/new-migration').then((m) => m.NewMigration) },
+8:    path: 'migrations/:id',
+11:      { path: '', pathMatch: 'full', redirectTo: 'pipeline' },
+12:      { path: 'connect', title: 'Connect · Sales Analysis', loadComponent: () => import('./pages/migration/connect').then((m) => m.Connect) },
+13:      { path: 'analysis', title: 'Analysis · Sales Analysis', loadComponent: () => import('./pages/migration/analysis').then((m) => m.Analysis) },
+14:      { path: 'scope', title: 'Scope · Sales Analysis', loadComponent: () => import('./pages/migration/scope').then((m) => m.Scope) },
+15:      { path: 'pipeline', title: 'Pipeline · Sales Analysis', loadComponent: () => import('./pages/migration/pipeline').then((m) => m.Pipeline) },
+16:      { path: 'report', title: 'Report · Sales Analysis', loadComponent: () => import('./pages/migration/report').then((m) => m.Report) },
+17:      { path: 'changes', title: 'Changes required · Sales Analysis', loadComponent: () => import('./pages/migration/changes').then((m) => m.Changes) },
+18:      { path: 'tests', title: 'Tests · Sales Analysis', loadComponent: () => import('./pages/migration/tests').then((m) => m.Tests) },
+19:      { path: 'activity', title: 'Activity · Sales Analysis', loadComponent: () => import('./pages/activity/activity').then((m) => m.MigrationActivity) },
+22:  { path: 'migrations', pathMatch: 'full', redirectTo: `migrations/${SAMPLE_MIGRATION.id}` },
+23:  { path: 'assistant', title: 'Assistant · BI Migrator', loadComponent: () => import('./pages/assistant/assistant').then((m) => m.Assistant) },
+24:  { path: 'assistant/:id', title: 'Assistant · BI Migrator', loadComponent: () => import('./pages/assistant/assistant').then((m) => m.Assistant) },
+25:  { path: 'projects', title: 'Projects · BI Migrator', loadComponent: () => import('./pages/projects/projects').then((m) => m.Projects) },
+26:  { path: 'projects/:id', title: 'Project · BI Migrator', loadComponent: () => import('./pages/projects/project-detail').then((m) => m.ProjectDetail) },
+27:  { path: 'connections', title: 'Connections · BI Migrator', loadComponent: () => import('./pages/connections/connections').then((m) => m.Connections) },
+28:  { path: 'tests', title: 'Test library · BI Migrator', loadComponent: () => import('./pages/test-library/test-library').then((m) => m.TestLibrary) },
+29:  { path: 'customize', title: 'Customize · BI Migrator', loadComponent: () => import('./pages/customize/customize').then((m) => m.Customize) },
+30:  { path: 'activity', title: 'Activity log · BI Migrator', loadComponent: () => import('./pages/activity/activity').then((m) => m.ActivityLog) },
+31:  { path: 'settings', title: 'Settings · BI Migrator', loadComponent: () => import('./pages/settings/settings').then((m) => m.SettingsPage) },
+32:  { path: '**', redirectTo: '' },

@@ -1,0 +1,3 @@
+base_view: customer_lifetime
+label: Customer Lifetime
+joins: {}

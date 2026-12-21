@@ -1,0 +1,36 @@
+{
+  "skill": "read-cognos",
+  "file_count": 25,
+  "copied_from": {
+    "plugins/cognos-to-sigma/skills/cognos-assessment": [
+      "assessment/PRIVACY.md",
+      "assessment/README.md",
+      "assessment/SKILL.md",
+      "assessment/fixtures/global-sales.report.xml",
+      "assessment/fixtures/go-sales-performance.report.xml",
+      "assessment/fixtures/great-outdoors.module.json",
+      "assessment/fixtures/hospital-admissions.report.xml",
+      "assessment/fixtures/hospital.module.json",
+      "assessment/fixtures/product-line-revenue.report.xml",
+      "assessment/fixtures/prof-services.module.json",
+      "assessment/fixtures/sales-overview.report.xml",
+      "assessment/fixtures/telco-churn.module.json",
+      "assessment/refs/ca-rest.md",
+      "assessment/refs/scoring-rubric.md",
+      "assessment/refs/usage-telemetry.md",
+      "assessment/scripts/discover-cognos.sh",
+      "assessment/scripts/dup-dashboards.py",
+      "assessment/scripts/render-report.mjs",
+      "assessment/scripts/score-coverage.mjs"
+    ],
+    "plugins/cognos-to-sigma/skills/cognos-to-sigma": [
+      "converter/cognos-fm.ts",
+      "converter/cognos-report-sources.ts",
+      "scripts/cognos-apikey-session.sh",
+      "scripts/cognos-batch-fetch.sh",
+      "scripts/cognos-discover.sh",
+      "scripts/get-cognos-session.sh"
+    ]
+  },
+  "skipped_variants": {}
+}

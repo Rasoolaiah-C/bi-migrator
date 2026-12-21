@@ -1,0 +1,31 @@
+{
+  "report": { "token": "rPIPE", "name": "Pipeline Review" },
+  "parameters": [ { "name": "min_deal", "default": "5000" }, { "name": "metric_col", "default": "amount" } ],
+  "filters": [ { "name": "Stage", "column": "stage", "query_token": "q1", "type": "multiselect", "values": ["Won", "Open"] } ],
+  "queries": [
+    { "token": "q1", "name": "Deals", "data_source_id": "wh",
+      "raw_query": "{% form %}\nregion:\n  type: select\n  default: West\n  options: [West, East, North]\nstart_date:\n  type: date\n  default: 2025-01-01\nsegments:\n  type: multiselect\n  default: [SMB, ENT]\n{% endform %}\nselect d.deal_id, d.region, d.stage, d.segment, d.amount, d.close_date, d.owner\nfrom deals d\nwhere d.region = '{{ region }}'\n  and d.close_date >= '{{ start_date }}'\n  and d.amount >= {{ min_deal }}\n  and d.segment in ({{ segments }});" },
+    { "token": "q2", "name": "Owners", "data_source_id": "wh", "raw_query": "select * from owners" },
+    { "token": "q3", "name": "Funnel", "data_source_id": "wh", "raw_query": "select * from deal_funnel" },
+    { "token": "q4", "name": "Templated", "data_source_id": "wh", "raw_query": "select region, count(*) as n from deals {% if region == 'West' %}where region = 'West'{% endif %} group by 1" },
+    { "token": "q5", "name": "By Owner", "data_source_id": "wh", "raw_query": "select owner, {{ metric_col }} as value from deals" },
+    { "token": "q6", "name": "Unused", "data_source_id": "wh", "raw_query": "select * from audit_log" }
+  ],
+  "charts": [
+    { "token": "c1", "query_token": "q1", "view": { "selectedChart": "Horizontal Bar", "chartTitle": "Amount by Region", "x": ["region"], "y": [{ "column": "amount", "aggregate": "sum" }] } },
+    { "token": "c2", "query_token": "q1", "view": { "selectedChart": "Stacked Bar", "chartTitle": "Amount by Close Date", "x": ["close_date"], "color": ["stage"], "y": ["amount"] } },
+    { "token": "c3", "query_token": "q1", "view": { "selectedChart": "Big Number", "chartTitle": "Deals", "field": "deal_id", "aggregate": "count distinct" } },
+    { "token": "c4", "query_token": "q1", "view": { "selectedChart": "Scatter", "chartTitle": "Owner Amount vs Deals", "color": ["owner"], "y": [{ "column": "amount", "aggregate": "avg" }, { "column": "deal_id", "aggregate": "count" }] } },
+    { "token": "c5", "query_token": "q1", "view": { "selectedChart": "Donut", "chartTitle": "Median Deal by Segment", "x": ["segment"], "y": [{ "column": "amount", "aggregate": "median" }] } },
+    { "token": "c6", "query_token": "q2", "view": { "selectedChart": "Table", "chartTitle": "Owner List" } },
+    { "token": "c7", "query_token": "q3", "view": { "selectedChart": "Funnel", "chartTitle": "Funnel", "x": ["stage"], "y": [{ "column": "deals", "aggregate": "none" }] } },
+    { "token": "c8", "query_token": "q1", "view": { "selectedChart": "Histogram", "chartTitle": "Deal Size Distribution", "x": ["amount"] } },
+    { "token": "c9", "query_token": "q1", "view": { "selectedChart": "Sankey", "chartTitle": "Stage Flow", "x": ["stage"], "y": ["amount"] } },
+    { "token": "c10", "query_token": "q1", "view": { "selectedChart": "Line Plus Bar", "chartTitle": "Amount Trend", "x": ["close_date"], "y": [{ "column": "amount", "aggregate": "sum" }, { "column": "amount", "aggregate": "average" }] } },
+    { "token": "c11", "query_token": "q4", "view": { "selectedChart": "Line", "chartTitle": "Templated Counts", "x": ["region"], "y": ["n"] } },
+    { "token": "c12", "query_token": "q1", "view": { "selectedChart": "Notebook", "chartTitle": "Python Forecast" } },
+    { "token": "c13", "query_token": "q5", "view": { "selectedChart": "Bar", "chartTitle": "Value by Owner", "x": ["owner"], "y": ["value"] } },
+    { "token": "c14", "query_token": "q1", "view": { "selectedChart": "Pivot Table", "chartTitle": "Region x Stage", "rows": ["region"], "columns": ["stage"], "values": [{ "column": "amount", "aggregate": "max" }, { "column": "*", "aggregate": "count" }] } }
+  ],
+  "notebook": { "cells": [ { "source": "df = datasets['Deals']\ndf.groupby('owner').amount.sum().plot()" } ] }
+}

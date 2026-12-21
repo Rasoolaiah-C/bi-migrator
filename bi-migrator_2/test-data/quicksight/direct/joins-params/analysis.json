@@ -1,0 +1,1042 @@
+{
+ "Status": 200,
+ "AnalysisId": "joins-params",
+ "Name": "Store Sales Review",
+ "Definition": {
+  "DataSetIdentifierDeclarations": [
+   {
+    "Identifier": "sales",
+    "DataSetArn": "arn:aws:quicksight:us-east-1:111122223333:dataset/store-sales"
+   },
+   {
+    "Identifier": "quota",
+    "DataSetArn": "arn:aws:quicksight:us-east-1:111122223333:dataset/quotas"
+   }
+  ],
+  "CalculatedFields": [
+   {
+    "DataSetIdentifier": "sales",
+    "Name": "Total Amount",
+    "Expression": "sum({AMOUNT})"
+   },
+   {
+    "DataSetIdentifier": "sales",
+    "Name": "Big Sale",
+    "Expression": "ifelse({AMOUNT} >= ${Threshold}, 'Big', 'Small')"
+   },
+   {
+    "DataSetIdentifier": "sales",
+    "Name": "Region Total All Data",
+    "Expression": "sumOver(sum({AMOUNT}), [{REGION_CODE}], PRE_FILTER)"
+   },
+   {
+    "DataSetIdentifier": "sales",
+    "Name": "Share of Category",
+    "Expression": "percentOfTotal(sum({AMOUNT}), [{CATEGORY}])"
+   },
+   {
+    "DataSetIdentifier": "sales",
+    "Name": "Amount Rank",
+    "Expression": "rank([sum({AMOUNT}) DESC], [{CATEGORY}])"
+   },
+   {
+    "DataSetIdentifier": "sales",
+    "Name": "Store Total",
+    "Expression": "sum({AMOUNT}, [{STORE_ID}])"
+   },
+   {
+    "DataSetIdentifier": "sales",
+    "Name": "Avg Store Total",
+    "Expression": "avg(sum({AMOUNT}, [{STORE_ID}]))"
+   },
+   {
+    "DataSetIdentifier": "sales",
+    "Name": "Last Year Amount",
+    "Expression": "periodOverPeriodLastValue(sum({AMOUNT}), {SALE_DATE}, YEAR, 1)"
+   },
+   {
+    "DataSetIdentifier": "sales",
+    "Name": "YoY Pct",
+    "Expression": "periodOverPeriodPercentDifference(sum({AMOUNT}), {SALE_DATE}, YEAR, 1)"
+   },
+   {
+    "DataSetIdentifier": "sales",
+    "Name": "Units Change",
+    "Expression": "difference(sum({UNITS}), [{SALE_DATE} ASC], -1, [])"
+   },
+   {
+    "DataSetIdentifier": "sales",
+    "Name": "Week Start",
+    "Expression": "truncDate('WK', {SALE_DATE})"
+   },
+   {
+    "DataSetIdentifier": "sales",
+    "Name": "Weekday Name",
+    "Expression": "formatDate({SALE_DATE}, 'EEE')"
+   },
+   {
+    "DataSetIdentifier": "sales",
+    "Name": "Is Top Region",
+    "Expression": "ifelse({REGION_CODE} = ${TopRegion}, 1, 0)"
+   },
+   {
+    "DataSetIdentifier": "sales",
+    "Name": "Channel Code",
+    "Expression": "switch({Channel}, 'ONLINE', 1, 'STORE', 2, 0)"
+   },
+   {
+    "DataSetIdentifier": "sales",
+    "Name": "Product Prefix",
+    "Expression": "left({PRODUCT_NAME}, 3)"
+   },
+   {
+    "DataSetIdentifier": "sales",
+    "Name": "Kit Flag",
+    "Expression": "ifelse(contains({PRODUCT_NAME}, 'kit', CASE_INSENSITIVE), 'Kit', 'Other')"
+   },
+   {
+    "DataSetIdentifier": "sales",
+    "Name": "Median Amount",
+    "Expression": "percentileCont({AMOUNT}, 50)"
+   },
+   {
+    "DataSetIdentifier": "sales",
+    "Name": "Days Open",
+    "Expression": "dateDiff({OPENED_ON}, {SALE_DATE}, 'DD')"
+   },
+   {
+    "DataSetIdentifier": "sales",
+    "Name": "Rolling Sum",
+    "Expression": "windowSum(sum({AMOUNT}), [{SALE_DATE} ASC], 2, 0)"
+   },
+   {
+    "DataSetIdentifier": "sales",
+    "Name": "Running Units",
+    "Expression": "runningSum(sum({UNITS}), [{SALE_DATE} ASC], [{REGION_CODE}])"
+   },
+   {
+    "DataSetIdentifier": "quota",
+    "Name": "Quota Total",
+    "Expression": "sum({QUOTA})"
+   }
+  ],
+  "ParameterDeclarations": [
+   {
+    "DecimalParameterDeclaration": {
+     "ParameterValueType": "SINGLE_VALUED",
+     "Name": "Threshold",
+     "DefaultValues": {
+      "StaticValues": [
+       100
+      ]
+     }
+    }
+   },
+   {
+    "StringParameterDeclaration": {
+     "ParameterValueType": "SINGLE_VALUED",
+     "Name": "TopRegion",
+     "DefaultValues": {
+      "StaticValues": [
+       "WEST"
+      ]
+     }
+    }
+   },
+   {
+    "DateTimeParameterDeclaration": {
+     "Name": "StartDate",
+     "DefaultValues": {
+      "StaticValues": [
+       "2024-01-01T00:00:00.000Z"
+      ]
+     },
+     "TimeGranularity": "DAY"
+    }
+   }
+  ],
+  "Sheets": [
+   {
+    "SheetId": "s-sales",
+    "Name": "Sales",
+    "Visuals": [
+     {
+      "KPIVisual": {
+       "VisualId": "kpi",
+       "Title": {
+        "FormatText": {
+         "PlainText": "Amount"
+        }
+       },
+       "ChartConfiguration": {
+        "FieldWells": {
+         "Values": [
+          {
+           "NumericalMeasureField": {
+            "FieldId": "k1",
+            "Column": {
+             "DataSetIdentifier": "sales",
+             "ColumnName": "Total Amount"
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "BarChartVisual": {
+       "VisualId": "share",
+       "Title": {
+        "FormatText": {
+         "PlainText": "Share by Category"
+        }
+       },
+       "ChartConfiguration": {
+        "FieldWells": {
+         "BarChartAggregatedFieldWells": {
+          "Category": [
+           {
+            "CategoricalDimensionField": {
+             "FieldId": "b1",
+             "Column": {
+              "DataSetIdentifier": "sales",
+              "ColumnName": "CATEGORY"
+             }
+            }
+           }
+          ],
+          "Values": [
+           {
+            "NumericalMeasureField": {
+             "FieldId": "b2",
+             "Column": {
+              "DataSetIdentifier": "sales",
+              "ColumnName": "Share of Category"
+             }
+            }
+           }
+          ],
+          "Colors": [
+           {
+            "CategoricalDimensionField": {
+             "FieldId": "b3",
+             "Column": {
+              "DataSetIdentifier": "sales",
+              "ColumnName": "Channel"
+             }
+            }
+           }
+          ]
+         }
+        },
+        "Orientation": "HORIZONTAL",
+        "BarsArrangement": "CLUSTERED",
+        "SortConfiguration": {
+         "CategorySort": [
+          {
+           "FieldSort": {
+            "FieldId": "b2",
+            "Direction": "DESC"
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "TableVisual": {
+       "VisualId": "tbl",
+       "Title": {
+        "FormatText": {
+         "PlainText": "Products"
+        }
+       },
+       "ChartConfiguration": {
+        "FieldWells": {
+         "TableAggregatedFieldWells": {
+          "GroupBy": [
+           {
+            "CategoricalDimensionField": {
+             "FieldId": "t1",
+             "Column": {
+              "DataSetIdentifier": "sales",
+              "ColumnName": "PRODUCT_NAME"
+             }
+            }
+           },
+           {
+            "CategoricalDimensionField": {
+             "FieldId": "t2",
+             "Column": {
+              "DataSetIdentifier": "sales",
+              "ColumnName": "CATEGORY"
+             }
+            }
+           }
+          ],
+          "Values": [
+           {
+            "NumericalMeasureField": {
+             "FieldId": "t3",
+             "Column": {
+              "DataSetIdentifier": "sales",
+              "ColumnName": "Total Amount"
+             }
+            }
+           },
+           {
+            "NumericalMeasureField": {
+             "FieldId": "t4",
+             "Column": {
+              "DataSetIdentifier": "sales",
+              "ColumnName": "Amount Rank"
+             }
+            }
+           },
+           {
+            "NumericalMeasureField": {
+             "FieldId": "t5",
+             "Column": {
+              "DataSetIdentifier": "sales",
+              "ColumnName": "UNITS"
+             },
+             "AggregationFunction": {
+              "SimpleNumericalAggregation": "AVERAGE"
+             }
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     },
+     {
+      "LineChartVisual": {
+       "VisualId": "yoy",
+       "Title": {
+        "FormatText": {
+         "PlainText": "Year over Year"
+        }
+       },
+       "ChartConfiguration": {
+        "FieldWells": {
+         "LineChartAggregatedFieldWells": {
+          "Category": [
+           {
+            "DateDimensionField": {
+             "FieldId": "l1",
+             "Column": {
+              "DataSetIdentifier": "sales",
+              "ColumnName": "SALE_DATE"
+             },
+             "DateGranularity": "YEAR"
+            }
+           }
+          ],
+          "Values": [
+           {
+            "NumericalMeasureField": {
+             "FieldId": "l2",
+             "Column": {
+              "DataSetIdentifier": "sales",
+              "ColumnName": "Total Amount"
+             }
+            }
+           },
+           {
+            "NumericalMeasureField": {
+             "FieldId": "l3",
+             "Column": {
+              "DataSetIdentifier": "sales",
+              "ColumnName": "Last Year Amount"
+             }
+            }
+           },
+           {
+            "NumericalMeasureField": {
+             "FieldId": "l4",
+             "Column": {
+              "DataSetIdentifier": "sales",
+              "ColumnName": "YoY Pct"
+             }
+            }
+           }
+          ]
+         }
+        },
+        "Type": "LINE"
+       }
+      }
+     },
+     {
+      "LineChartVisual": {
+       "VisualId": "weekly",
+       "Title": {
+        "FormatText": {
+         "PlainText": "Weekly Units"
+        }
+       },
+       "ChartConfiguration": {
+        "FieldWells": {
+         "LineChartAggregatedFieldWells": {
+          "Category": [
+           {
+            "DateDimensionField": {
+             "FieldId": "w1",
+             "Column": {
+              "DataSetIdentifier": "sales",
+              "ColumnName": "SALE_DATE"
+             },
+             "DateGranularity": "WEEK"
+            }
+           }
+          ],
+          "Values": [
+           {
+            "NumericalMeasureField": {
+             "FieldId": "w2",
+             "Column": {
+              "DataSetIdentifier": "sales",
+              "ColumnName": "Units Change"
+             }
+            }
+           },
+           {
+            "CalculatedMeasureField": {
+             "FieldId": "w3",
+             "Expression": "runningSum(sum({UNITS}), [{SALE_DATE} ASC], [])"
+            }
+           }
+          ]
+         }
+        },
+        "Type": "AREA"
+       }
+      }
+     },
+     {
+      "PivotTableVisual": {
+       "VisualId": "piv",
+       "Title": {
+        "FormatText": {
+         "PlainText": "Stores"
+        }
+       },
+       "ChartConfiguration": {
+        "FieldWells": {
+         "PivotTableAggregatedFieldWells": {
+          "Rows": [
+           {
+            "CategoricalDimensionField": {
+             "FieldId": "p1",
+             "Column": {
+              "DataSetIdentifier": "sales",
+              "ColumnName": "Store Label"
+             }
+            }
+           }
+          ],
+          "Columns": [
+           {
+            "CategoricalDimensionField": {
+             "FieldId": "p2",
+             "Column": {
+              "DataSetIdentifier": "sales",
+              "ColumnName": "Big Sale"
+             }
+            }
+           }
+          ],
+          "Values": [
+           {
+            "NumericalMeasureField": {
+             "FieldId": "p3",
+             "Column": {
+              "DataSetIdentifier": "sales",
+              "ColumnName": "Store Total"
+             }
+            }
+           },
+           {
+            "NumericalMeasureField": {
+             "FieldId": "p4",
+             "Column": {
+              "DataSetIdentifier": "sales",
+              "ColumnName": "Avg Store Total"
+             }
+            }
+           },
+           {
+            "NumericalMeasureField": {
+             "FieldId": "p5",
+             "Column": {
+              "DataSetIdentifier": "sales",
+              "ColumnName": "Median Amount"
+             }
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     }
+    ],
+    "FilterControls": [
+     {
+      "Dropdown": {
+       "FilterControlId": "fcCh",
+       "Title": "Channel",
+       "SourceFilterId": "fChannel",
+       "Type": "MULTI_SELECT"
+      }
+     },
+     {
+      "DateTimePicker": {
+       "FilterControlId": "fcDate",
+       "Title": "Sale Date",
+       "SourceFilterId": "fDate",
+       "Type": "DATE_RANGE"
+      }
+     }
+    ],
+    "ParameterControls": [
+     {
+      "Slider": {
+       "ParameterControlId": "pcT",
+       "Title": "Threshold",
+       "SourceParameterName": "Threshold",
+       "MinimumValue": 0,
+       "MaximumValue": 1000,
+       "StepSize": 10
+      }
+     },
+     {
+      "Dropdown": {
+       "ParameterControlId": "pcR",
+       "Title": "Top Region",
+       "SourceParameterName": "TopRegion",
+       "SelectableValues": {
+        "Values": [
+         "WEST",
+         "EAST",
+         "NORTH"
+        ]
+       }
+      }
+     }
+    ],
+    "TextBoxes": [
+     {
+      "SheetTextBoxId": "tb",
+      "Content": "<text-box>Store sales <b>by product</b></text-box>"
+     }
+    ],
+    "Layouts": [
+     {
+      "Configuration": {
+       "GridLayout": {
+        "Elements": [
+         {
+          "ElementId": "kpi",
+          "ElementType": "VISUAL",
+          "ColumnIndex": 0,
+          "ColumnSpan": 12,
+          "RowIndex": 0,
+          "RowSpan": 10
+         },
+         {
+          "ElementId": "share",
+          "ElementType": "VISUAL",
+          "ColumnIndex": 12,
+          "ColumnSpan": 12,
+          "RowIndex": 0,
+          "RowSpan": 10
+         },
+         {
+          "ElementId": "tbl",
+          "ElementType": "VISUAL",
+          "ColumnIndex": 24,
+          "ColumnSpan": 12,
+          "RowIndex": 0,
+          "RowSpan": 10
+         },
+         {
+          "ElementId": "yoy",
+          "ElementType": "VISUAL",
+          "ColumnIndex": 0,
+          "ColumnSpan": 12,
+          "RowIndex": 10,
+          "RowSpan": 10
+         },
+         {
+          "ElementId": "weekly",
+          "ElementType": "VISUAL",
+          "ColumnIndex": 12,
+          "ColumnSpan": 12,
+          "RowIndex": 10,
+          "RowSpan": 10
+         },
+         {
+          "ElementId": "piv",
+          "ElementType": "VISUAL",
+          "ColumnIndex": 24,
+          "ColumnSpan": 12,
+          "RowIndex": 10,
+          "RowSpan": 10
+         },
+         {
+          "ElementId": "tb",
+          "ElementType": "VISUAL",
+          "ColumnIndex": 0,
+          "ColumnSpan": 12,
+          "RowIndex": 20,
+          "RowSpan": 10
+         }
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "SheetId": "s-quota",
+    "Name": "Quotas",
+    "Visuals": [
+     {
+      "BarChartVisual": {
+       "VisualId": "qbar",
+       "Title": {
+        "FormatText": {
+         "PlainText": "Quota by Region"
+        }
+       },
+       "ChartConfiguration": {
+        "FieldWells": {
+         "BarChartAggregatedFieldWells": {
+          "Category": [
+           {
+            "CategoricalDimensionField": {
+             "FieldId": "q1",
+             "Column": {
+              "DataSetIdentifier": "quota",
+              "ColumnName": "REGION_CODE"
+             }
+            }
+           }
+          ],
+          "Values": [
+           {
+            "NumericalMeasureField": {
+             "FieldId": "q2",
+             "Column": {
+              "DataSetIdentifier": "quota",
+              "ColumnName": "Quota Total"
+             }
+            }
+           }
+          ]
+         }
+        },
+        "SortConfiguration": {
+         "CategorySort": [
+          {
+           "ColumnSort": {
+            "SortBy": {
+             "DataSetIdentifier": "quota",
+             "ColumnName": "REGION_CODE"
+            },
+            "Direction": "ASC"
+           }
+          }
+         ]
+        }
+       },
+       "Actions": [
+        {
+         "CustomActionId": "nav",
+         "Name": "Open sales",
+         "Status": "ENABLED",
+         "Trigger": "DATA_POINT_CLICK",
+         "ActionOperations": [
+          {
+           "NavigationOperation": {
+            "LocalNavigationConfiguration": {
+             "TargetSheetId": "s-sales"
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "TableVisual": {
+       "VisualId": "qtbl",
+       "Title": {
+        "FormatText": {
+         "PlainText": "Quota Detail"
+        }
+       },
+       "ChartConfiguration": {
+        "FieldWells": {
+         "TableAggregatedFieldWells": {
+          "GroupBy": [
+           {
+            "DateDimensionField": {
+             "FieldId": "qt1",
+             "Column": {
+              "DataSetIdentifier": "quota",
+              "ColumnName": "QUARTER_START"
+             },
+             "DateGranularity": "QUARTER"
+            }
+           }
+          ],
+          "Values": [
+           {
+            "NumericalMeasureField": {
+             "FieldId": "qt2",
+             "Column": {
+              "DataSetIdentifier": "quota",
+              "ColumnName": "QUOTA"
+             },
+             "AggregationFunction": {
+              "SimpleNumericalAggregation": "SUM"
+             }
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     }
+    ],
+    "Layouts": [
+     {
+      "Configuration": {
+       "FreeFormLayout": {
+        "Elements": [
+         {
+          "ElementId": "qbar",
+          "ElementType": "VISUAL",
+          "XAxisLocation": "0px",
+          "YAxisLocation": "0px",
+          "Width": "800px",
+          "Height": "400px"
+         },
+         {
+          "ElementId": "qtbl",
+          "ElementType": "VISUAL",
+          "XAxisLocation": "800px",
+          "YAxisLocation": "0px",
+          "Width": "800px",
+          "Height": "400px"
+         }
+        ],
+        "CanvasSizeOptions": {
+         "ScreenCanvasSizeOptions": {
+          "OptimizedViewPortWidth": "1600px"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "FilterGroups": [
+   {
+    "FilterGroupId": "g1",
+    "Status": "ENABLED",
+    "CrossDataset": "SINGLE_DATASET",
+    "Filters": [
+     {
+      "CategoryFilter": {
+       "FilterId": "fChannel",
+       "Column": {
+        "DataSetIdentifier": "sales",
+        "ColumnName": "Channel"
+       },
+       "Configuration": {
+        "FilterListConfiguration": {
+         "MatchOperator": "CONTAINS",
+         "CategoryValues": [
+          "ONLINE",
+          "STORE"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "ScopeConfiguration": {
+     "SelectedSheets": {
+      "SheetVisualScopingConfigurations": [
+       {
+        "SheetId": "s-sales",
+        "Scope": "ALL_VISUALS"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "FilterGroupId": "g2",
+    "Status": "ENABLED",
+    "CrossDataset": "SINGLE_DATASET",
+    "Filters": [
+     {
+      "TimeRangeFilter": {
+       "FilterId": "fDate",
+       "Column": {
+        "DataSetIdentifier": "sales",
+        "ColumnName": "SALE_DATE"
+       },
+       "RangeMinimumValue": {
+        "Parameter": "StartDate"
+       },
+       "RangeMaximumValue": {
+        "StaticValue": "2025-01-01T00:00:00.000Z"
+       },
+       "IncludeMinimum": true,
+       "IncludeMaximum": false,
+       "NullOption": "NON_NULLS_ONLY"
+      }
+     }
+    ],
+    "ScopeConfiguration": {
+     "SelectedSheets": {
+      "SheetVisualScopingConfigurations": [
+       {
+        "SheetId": "s-sales",
+        "Scope": "ALL_VISUALS"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "FilterGroupId": "g3",
+    "Status": "ENABLED",
+    "CrossDataset": "SINGLE_DATASET",
+    "Filters": [
+     {
+      "TopBottomFilter": {
+       "FilterId": "fTop",
+       "Column": {
+        "DataSetIdentifier": "sales",
+        "ColumnName": "PRODUCT_NAME"
+       },
+       "Limit": 10,
+       "AggregationSortConfigurations": [
+        {
+         "Column": {
+          "DataSetIdentifier": "sales",
+          "ColumnName": "AMOUNT"
+         },
+         "SortDirection": "DESC",
+         "AggregationFunction": {
+          "NumericalAggregationFunction": {
+           "SimpleNumericalAggregation": "SUM"
+          }
+         }
+        }
+       ]
+      }
+     }
+    ],
+    "ScopeConfiguration": {
+     "SelectedSheets": {
+      "SheetVisualScopingConfigurations": [
+       {
+        "SheetId": "s-sales",
+        "Scope": "SELECTED_VISUALS",
+        "VisualIds": [
+         "tbl"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "FilterGroupId": "g4",
+    "Status": "ENABLED",
+    "CrossDataset": "SINGLE_DATASET",
+    "Filters": [
+     {
+      "CategoryFilter": {
+       "FilterId": "fPrefix",
+       "Column": {
+        "DataSetIdentifier": "sales",
+        "ColumnName": "PRODUCT_NAME"
+       },
+       "Configuration": {
+        "CustomFilterConfiguration": {
+         "MatchOperator": "STARTS_WITH",
+         "CategoryValue": "Pro",
+         "NullOption": "NON_NULLS_ONLY"
+        }
+       }
+      }
+     }
+    ],
+    "ScopeConfiguration": {
+     "SelectedSheets": {
+      "SheetVisualScopingConfigurations": [
+       {
+        "SheetId": "s-sales",
+        "Scope": "SELECTED_VISUALS",
+        "VisualIds": [
+         "tbl"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "FilterGroupId": "g5",
+    "Status": "ENABLED",
+    "CrossDataset": "ALL_DATASETS",
+    "Filters": [
+     {
+      "CategoryFilter": {
+       "FilterId": "fRegion",
+       "Column": {
+        "DataSetIdentifier": "quota",
+        "ColumnName": "REGION_CODE"
+       },
+       "Configuration": {
+        "CustomFilterConfiguration": {
+         "MatchOperator": "EQUALS",
+         "ParameterName": "TopRegion",
+         "NullOption": "NON_NULLS_ONLY"
+        }
+       }
+      }
+     }
+    ],
+    "ScopeConfiguration": {
+     "SelectedSheets": {
+      "SheetVisualScopingConfigurations": [
+       {
+        "SheetId": "s-quota",
+        "Scope": "ALL_VISUALS"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "FilterGroupId": "g6",
+    "Status": "ENABLED",
+    "CrossDataset": "SINGLE_DATASET",
+    "Filters": [
+     {
+      "RelativeDatesFilter": {
+       "FilterId": "fRel",
+       "Column": {
+        "DataSetIdentifier": "quota",
+        "ColumnName": "QUARTER_START"
+       },
+       "AnchorDateConfiguration": {
+        "AnchorOption": "NOW"
+       },
+       "TimeGranularity": "QUARTER",
+       "RelativeDateType": "PREVIOUS",
+       "NullOption": "NON_NULLS_ONLY"
+      }
+     }
+    ],
+    "ScopeConfiguration": {
+     "SelectedSheets": {
+      "SheetVisualScopingConfigurations": [
+       {
+        "SheetId": "s-quota",
+        "Scope": "SELECTED_VISUALS",
+        "VisualIds": [
+         "qtbl"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "FilterGroupId": "g7",
+    "Status": "ENABLED",
+    "CrossDataset": "SINGLE_DATASET",
+    "Filters": [
+     {
+      "NumericRangeFilter": {
+       "FilterId": "fUnits",
+       "Column": {
+        "DataSetIdentifier": "sales",
+        "ColumnName": "UNITS"
+       },
+       "RangeMinimum": {
+        "StaticValue": 1
+       },
+       "IncludeMinimum": false,
+       "NullOption": "ALL_VALUES"
+      }
+     }
+    ],
+    "ScopeConfiguration": {
+     "SelectedSheets": {
+      "SheetVisualScopingConfigurations": [
+       {
+        "SheetId": "s-sales",
+        "Scope": "SELECTED_VISUALS",
+        "VisualIds": [
+         "piv"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "FilterGroupId": "g8",
+    "Status": "DISABLED",
+    "Filters": [
+     {
+      "CategoryFilter": {
+       "FilterId": "fOff",
+       "Column": {
+        "DataSetIdentifier": "sales",
+        "ColumnName": "CATEGORY"
+       },
+       "Configuration": {
+        "FilterListConfiguration": {
+         "MatchOperator": "CONTAINS",
+         "CategoryValues": [
+          "X"
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "ScopeConfiguration": {
+     "SelectedSheets": {
+      "SheetVisualScopingConfigurations": [
+       {
+        "SheetId": "s-sales",
+        "Scope": "ALL_VISUALS"
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

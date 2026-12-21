@@ -1,0 +1,149 @@
+<header class="topbar">
+  <div class="crumbs">Workspace / <span class="here">Overview</span></div>
+  <label class="search">
+    <span class="sr-only">Search migrations, reports and items</span>
+    <pt-icon icon="search" class="search__icon" />
+    <input id="global-search" type="search" placeholder="Search migrations, reports, items" />
+    <kbd class="mono">Ctrl K</kbd>
+  </label>
+  <a class="btn icon-btn" aria-label="Notifications: the activity log" title="Activity log" routerLink="/activity">
+    <pt-icon icon="bell" [size]="18" />
+  </a>
+</header>
+
+<div class="page">
+  <div class="intro">
+    <div class="stack" style="gap: 6px; flex: 1 1 420px">
+      <h1 class="page-title">Overview</h1>
+      <p class="page-lede">Every migration across your BI tools, what made it across, and what still needs a person.</p>
+    </div>
+    <a class="btn btn--lg btn--primary" routerLink="/migrations/new"><pt-icon icon="plus" [stroke]="2.25" />New migration</a>
+  </div>
+
+  <div class="kpis">
+    <div class="card kpi">
+      <span class="kpi__label">Migrations</span>
+      <span class="kpi__value">{{ kpis().migrations }}</span>
+      <span class="kpi__note">{{ kpis().note }}</span>
+    </div>
+    <div class="card kpi">
+      <span class="kpi__label">Items migrated</span>
+      <span class="kpi__value" style="color: var(--green-500)">{{ kpis().ok }}</span>
+      <span class="kpi__note">{{ kpis().found ? 'of ' + kpis().found + ' found (' + pct() + '%)' : 'Nothing analysed yet' }}</span>
+    </div>
+    <div class="card kpi">
+      <span class="kpi__label">Items not migrated</span>
+      <span class="kpi__value" style="color: var(--yellow-700)">{{ kpis().not }}</span>
+      <span class="kpi__note">Placeholders to rebuild by hand</span>
+    </div>
+    <div class="card kpi">
+      <span class="kpi__label">Changes required</span>
+      <span class="kpi__value" style="color: var(--yellow-700)">{{ kpis().changes }}</span>
+      <span class="kpi__note">Open items on the checklists</span>
+    </div>
+    <div class="card kpi">
+      <span class="kpi__label">Numbers match</span>
+      <span class="kpi__value">{{ kpis().parity }}</span>
+      <span class="kpi__note">Parity checks, source vs target</span>
+    </div>
+  </div>
+
+  <div class="split">
+    <section class="card" style="flex: 3 1 520px" aria-labelledby="needs-h">
+      <div class="card__head">
+        <h2 class="card__title" id="needs-h" style="flex: 1">Needs you</h2>
+        <span class="pill" [class.tone-warn]="needs().length" [class.tone-ok]="!needs().length">{{ needs().length }} waiting</span>
+      </div>
+      @for (n of needs(); track n.link + n.name) {
+        <a class="need" [routerLink]="n.link">
+          <pt-route-pair [from]="n.from" [to]="n.to" />
+          <span class="need__text">
+            <span class="semibold">{{ n.name }}</span>
+            <span class="fs-13 muted">{{ n.route }} · {{ n.what }}</span>
+          </span>
+          <span class="pill" [class]="'pill tone-' + n.tone">{{ n.pill }}</span>
+          <span class="need__when fs-12 muted">{{ n.when }}</span>
+        </a>
+      } @empty {
+        <p class="fs-13 muted" style="margin: 0; padding: 16px 20px">Nothing is waiting for you.</p>
+      }
+    </section>
+
+    <section class="card" style="flex: 2 1 340px" aria-labelledby="routes-h">
+      <div class="card__head">
+        <h2 class="card__title" id="routes-h" style="flex: 1">Routes in use</h2>
+        <a class="fs-13 semibold" style="text-decoration: none" routerLink="/migrations/new">All routes</a>
+      </div>
+      <div class="routes">
+        @for (r of routes(); track r.label) {
+          <div class="stack" style="gap: 6px">
+            <div class="route__row">
+              <span class="semibold" style="flex: 1">{{ r.label }}</span>
+              <span class="mono fs-12 muted">{{ r.n }}</span>
+            </div>
+            <div class="bar" style="background: var(--blue-100)" role="img" [attr.aria-label]="r.label + ': ' + r.n + ' migrations'">
+              <span [style.width.%]="r.pct" style="background: var(--brand)"></span>
+            </div>
+          </div>
+        } @empty {
+          <p class="fs-13 muted" style="margin: 0">No migrations yet. <a routerLink="/migrations/new">Start one</a>.</p>
+        }
+      </div>
+    </section>
+  </div>
+
+  <section class="card" id="projects" aria-labelledby="projects-h">
+    <div class="card__head" style="gap: 12px">
+      <h2 class="card__title" id="projects-h" style="flex: 1 1 200px">Projects</h2>
+      <div role="group" aria-label="Filter projects" class="chips">
+        @for (f of filters(); track f.id) {
+          <button type="button" class="chip" [attr.aria-pressed]="filter() === f.id" (click)="filter.set(f.id)">{{ f.label }} {{ f.n }}</button>
+        }
+      </div>
+      <a class="btn btn--md btn--brand-outline" routerLink="/projects" [queryParams]="{ new: 1 }">New project</a>
+    </div>
+    <div class="table-wrap">
+      <table class="table projects">
+        <thead>
+          <tr>
+            <th>Project</th>
+            <th>Routes</th>
+            <th>Status</th>
+            <th style="width: 220px">Items migrated</th>
+            <th>Reports</th>
+            <th>Changes</th>
+            <th>Tests</th>
+            <th>Last activity</th>
+            <th><span class="sr-only">Action</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of projects(); track p.id) {
+            <tr>
+              <td><a class="semibold proj-link" [routerLink]="['/projects', p.id]">{{ p.name }}</a><div class="mono muted" style="font-size: 11px">{{ p.id }}</div></td>
+              <td style="color: var(--grey-800)">{{ p.routes }}</td>
+              <td><span class="pill" [class]="'pill tone-' + p.tone">{{ p.status }}</span></td>
+              <td>
+                <div class="stack" style="gap: 6px">
+                  <div class="meter" role="img" [attr.aria-label]="p.meterLabel">
+                    <div class="meter__ok" [style.flex-grow]="p.ok"></div>
+                    <div class="meter__not" [style.flex-grow]="p.not"></div>
+                    <div [style.flex-grow]="p.todo"></div>
+                  </div>
+                  <span class="fs-12 muted">{{ p.meterLabel }}</span>
+                </div>
+              </td>
+              <td class="mono fs-12">{{ p.published }}/{{ p.reports.length }}</td>
+              <td>{{ p.openChanges ? p.openChanges + ' open' : '—' }}</td>
+              <td class="mono fs-12">{{ p.tests }}</td>
+              <td class="muted">{{ p.when }}</td>
+              <td style="text-align: right"><a class="btn btn--sm" [routerLink]="['/projects', p.id]" [attr.aria-label]="p.action + ' ' + p.name">{{ p.action }}</a></td>
+            </tr>
+          } @empty {
+            <tr><td colspan="9" class="muted">No projects match this filter.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

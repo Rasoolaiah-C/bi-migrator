@@ -1,0 +1,14 @@
+{
+  "skill": "read-hex",
+  "file_count": 3,
+  "copied_from": {
+    "plugins/hex-to-sigma/skills/hex-assessment": [
+      "assessment/SKILL.md",
+      "assessment/scripts/dup-dashboards.py"
+    ],
+    "plugins/hex-to-sigma/skills/hex-to-sigma": [
+      "converter/hex_yaml.py"
+    ]
+  },
+  "skipped_variants": {}
+}

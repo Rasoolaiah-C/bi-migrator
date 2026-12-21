@@ -1,0 +1,95 @@
+{
+ "orders": [
+  {
+   "order_id": 1,
+   "customer_id": 1,
+   "channel": "web",
+   "amount": 120.5,
+   "profit": 30,
+   "created_at": "2024-01-05 10:00:00"
+  },
+  {
+   "order_id": 2,
+   "customer_id": 1,
+   "channel": "web",
+   "amount": 40,
+   "profit": 10,
+   "created_at": "2024-01-20 12:30:00"
+  },
+  {
+   "order_id": 3,
+   "customer_id": 2,
+   "channel": "store",
+   "amount": 250,
+   "profit": -20,
+   "created_at": "2024-02-11 09:00:00"
+  },
+  {
+   "order_id": 4,
+   "customer_id": 3,
+   "channel": "store",
+   "amount": 75,
+   "profit": 5,
+   "created_at": "2024-02-28 23:59:00"
+  },
+  {
+   "order_id": 5,
+   "customer_id": 3,
+   "channel": "phone",
+   "amount": null,
+   "profit": 3,
+   "created_at": "2024-03-01 08:00:00"
+  },
+  {
+   "order_id": 6,
+   "customer_id": 99,
+   "channel": "web",
+   "amount": 60,
+   "profit": 12,
+   "created_at": "2025-01-15 15:00:00"
+  },
+  {
+   "order_id": 7,
+   "customer_id": 4,
+   "channel": "store",
+   "amount": 5,
+   "profit": 1,
+   "created_at": "2025-03-03 11:11:00"
+  },
+  {
+   "order_id": 8,
+   "customer_id": 2,
+   "channel": null,
+   "amount": 310,
+   "profit": 90,
+   "created_at": null
+  }
+ ],
+ "customers": [
+  {
+   "cust_id": 1,
+   "region": "East",
+   "segment": "Retail"
+  },
+  {
+   "cust_id": 2,
+   "region": "West",
+   "segment": "Corporate"
+  },
+  {
+   "cust_id": 3,
+   "region": "East",
+   "segment": null
+  },
+  {
+   "cust_id": 4,
+   "region": "North",
+   "segment": "Retail"
+  },
+  {
+   "cust_id": 5,
+   "region": "South",
+   "segment": "Retail"
+  }
+ ]
+}

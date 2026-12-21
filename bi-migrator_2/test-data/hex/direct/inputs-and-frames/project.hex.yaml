@@ -1,0 +1,232 @@
+schemaVersion: 3
+meta:
+  projectId: inputs-frames
+  title: Subscriptions Notebook
+cells:
+  - cellType: INPUT
+    cellId: in-plan
+    cellLabel: Plan
+    config:
+      inputType: DROPDOWN
+      name: plan
+      defaultValue: pro
+      options: ["free", "pro", "enterprise"]
+  - cellType: INPUT
+    cellId: in-countries
+    cellLabel: Countries
+    config:
+      inputType: MULTISELECT
+      name: countries
+      defaultValue: ["US", "CA"]
+  - cellType: INPUT
+    cellId: in-min
+    cellLabel: Minimum MRR
+    config:
+      inputType: NUMERIC
+      name: min_mrr
+      defaultValue: 50
+  - cellType: INPUT
+    cellId: in-active
+    cellLabel: Active only
+    config:
+      inputType: CHECKBOX
+      name: active_only
+      defaultValue: true
+  - cellType: INPUT
+    cellId: in-schema
+    cellLabel: Schema
+    config:
+      inputType: TEXT
+      name: schema_name
+      defaultValue: analytics
+  - cellType: SQL
+    cellId: sql-subs
+    cellLabel: subs
+    config:
+      source: |-
+        SELECT s.sub_id, s.account_id, s.plan, s.country, s.mrr, s.started_at, s.cancelled_at, s.is_active
+        FROM {{ schema_name | sqlsafe }}.subscriptions s
+        WHERE s.plan = {{ plan }}
+          AND s.country IN {{ countries }}
+          AND s.mrr >= {{ min_mrr }}
+          AND s.is_active = {{ active_only }}
+      dataConnectionId: conn-pg
+      resultVariableName: subs
+  - cellType: SQL
+    cellId: sql-accounts
+    cellLabel: accounts
+    config:
+      source: SELECT * FROM analytics.accounts
+      dataConnectionId: conn-pg
+      resultVariableName: accounts
+  - cellType: SQL
+    cellId: sql-events
+    cellLabel: events
+    config:
+      source: SELECT * FROM analytics.events
+      dataConnectionId: conn-pg
+      resultVariableName: events
+  - cellType: SQL
+    cellId: sql-cohorts
+    cellLabel: cohorts
+    config:
+      source: |-
+        WITH firsts AS (SELECT account_id, MIN(started_at) AS first_start FROM subs GROUP BY 1)
+        SELECT DATE_TRUNC('month', first_start) AS cohort_month, COUNT(*) AS accounts
+        FROM firsts GROUP BY 1
+      dataFrameCell: true
+      resultVariableName: cohorts
+  - cellType: CODE
+    cellId: py-churn
+    cellLabel: churn model
+    config:
+      source: |-
+        import pandas as pd
+        churn = subs.assign(churned=subs.cancelled_at.notna())
+  - cellType: SQL
+    cellId: sql-churn
+    cellLabel: churn_by_plan
+    config:
+      source: SELECT plan, AVG(CAST(churned AS INT)) AS churn_rate FROM churn GROUP BY 1
+      dataFrameCell: true
+      resultVariableName: churn_by_plan
+  - cellType: SQL
+    cellId: sql-templated
+    cellLabel: templated
+    config:
+      source: |-
+        SELECT plan, SUM(mrr) AS mrr FROM analytics.subscriptions
+        {% if active_only %}WHERE is_active{% endif %}
+        GROUP BY 1
+      dataConnectionId: conn-pg
+      resultVariableName: templated
+  - cellType: MARKDOWN
+    cellId: md1
+    config:
+      source: |-
+        # Subscriptions
+        MRR by plan and country.
+  - cellType: METRIC
+    cellId: m-mrr
+    config:
+      title: Total MRR
+      valueVariableName: subs
+      valueColumn: mrr
+      valueAggregate: Sum
+  - cellType: METRIC
+    cellId: m-accts
+    config:
+      title: Accounts
+      valueVariableName: accounts
+      valueColumn: account_id
+      valueAggregate: CountDistinct
+  - cellType: EXPLORE
+    cellId: e-country
+    cellLabel: MRR by country
+    config:
+      dataframe: subs
+      spec:
+        fields:
+          - { value: country, channel: base-axis, dataType: VARCHAR, fieldType: COLUMN, sort: { mode: base-axis-ascending } }
+          - { value: mrr, channel: cross-axis, dataType: FLOAT, fieldType: COLUMN, aggregation: Median }
+          - { value: mrr, channel: cross-axis, dataType: FLOAT, fieldType: COLUMN, aggregation: StdDev }
+        chartConfig:
+          series:
+            - { id: s1, type: bar }
+        filters:
+          - { field: { value: plan, dataType: VARCHAR }, operator: NOT_IN, values: ["free"] }
+          - { field: { value: mrr, dataType: FLOAT }, operator: BETWEEN, values: [10, 1000] }
+          - { field: { value: cancelled_at, dataType: TIMESTAMP }, operator: IS_NULL, values: [] }
+          - { field: { value: country, dataType: VARCHAR }, operator: CONTAINS, values: ["U"] }
+          - { field: { value: started_at, dataType: TIMESTAMP }, operator: RELATIVE_LAST, values: [30, days] }
+  - cellType: EXPLORE
+    cellId: e-trend
+    cellLabel: Starts by day and year
+    config:
+      dataframe: subs
+      spec:
+        fields:
+          - { value: started_at, channel: base-axis, dataType: TIMESTAMP, fieldType: COLUMN, truncUnit: day }
+          - { value: started_at, channel: color, dataType: TIMESTAMP, fieldType: COLUMN, truncUnit: year }
+          - { value: _HEX_COUNT_STAR_ARG_, channel: cross-axis, fieldType: MEASURE }
+        chartConfig:
+          series:
+            - { id: s1, type: area, barGrouped: false }
+  - cellType: PIVOT
+    cellId: p-plan
+    cellLabel: Plan by country
+    config:
+      dataframe: subs
+      spec:
+        fields:
+          - { value: plan, channel: row, dataType: VARCHAR, fieldType: COLUMN }
+          - { value: country, channel: column, dataType: VARCHAR, fieldType: COLUMN }
+          - { value: mrr, channel: value, dataType: FLOAT, fieldType: COLUMN, aggregation: Avg }
+  - cellType: TABLE_DISPLAY
+    cellId: t-accounts
+    cellLabel: Accounts table
+    config:
+      dataframe: accounts
+      spec:
+        fields: []
+  - cellType: EXPLORE
+    cellId: e-events
+    cellLabel: Events by type
+    config:
+      dataframe: events
+      spec:
+        fields:
+          - { value: event_type, channel: base-axis, dataType: VARCHAR, fieldType: COLUMN }
+          - { value: event_id, channel: cross-axis, dataType: VARCHAR, fieldType: COLUMN, aggregation: Count }
+        chartConfig:
+          series:
+            - { id: s1, type: bar }
+          orientation: horizontal
+  - cellType: EXPLORE
+    cellId: e-cohorts
+    cellLabel: Cohorts
+    config:
+      dataframe: cohorts
+      spec:
+        fields:
+          - { value: cohort_month, channel: base-axis, dataType: DATE, fieldType: COLUMN }
+          - { value: accounts, channel: cross-axis, dataType: INTEGER, fieldType: COLUMN, aggregation: Sum }
+        chartConfig:
+          series:
+            - { id: s1, type: line }
+  - cellType: EXPLORE
+    cellId: e-churn
+    cellLabel: Churn by plan
+    config:
+      dataframe: churn_by_plan
+      spec:
+        fields:
+          - { value: plan, channel: base-axis, fieldType: COLUMN }
+          - { value: churn_rate, channel: cross-axis, fieldType: COLUMN, aggregation: Avg }
+        chartConfig:
+          series:
+            - { id: s1, type: bar }
+  - cellType: EXPLORE
+    cellId: e-templated
+    cellLabel: Templated MRR
+    config:
+      dataframe: templated
+      spec:
+        fields:
+          - { value: plan, channel: base-axis, fieldType: COLUMN }
+          - { value: mrr, channel: cross-axis, fieldType: COLUMN, aggregation: Sum }
+        chartConfig:
+          series:
+            - { id: s1, type: pie }
+  - cellType: WRITEBACK
+    cellId: wb1
+    cellLabel: push scores
+sharedFilters:
+  - id: sf-plan
+    name: Plan filter
+    field: plan
+    dataframe: subs
+  - id: sf-country
+    name: Country filter
+    field: country
+    dataframe: subs

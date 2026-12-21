@@ -1,0 +1,23 @@
+{
+  "skill": "read-microstrategy",
+  "file_count": 10,
+  "copied_from": {
+    "plugins/microstrategy-to-powerbi/skills/microstrategy-to-powerbi": [
+      "scripts/lib/mstr-api.mjs"
+    ],
+    "plugins/microstrategy-to-sigma/skills/microstrategy-assessment": [
+      "assessment/PRIVACY.md",
+      "assessment/SKILL.md",
+      "assessment/scripts/assess.py",
+      "assessment/scripts/dup-dashboards.py"
+    ],
+    "plugins/microstrategy-to-sigma/skills/microstrategy-to-sigma": [
+      "refs/mstr-rest-api.md",
+      "scripts/extract-cube.py",
+      "scripts/extract_datamodel.py",
+      "scripts/microstrategy-render-source.py",
+      "scripts/mstr.py"
+    ]
+  },
+  "skipped_variants": {}
+}

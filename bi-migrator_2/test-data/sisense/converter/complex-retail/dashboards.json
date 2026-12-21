@@ -1,0 +1,2126 @@
+[
+ {
+  "_id": "complex-dash",
+  "title": "Complex Ecommerce",
+  "desc": "",
+  "source": null,
+  "type": "dashboard",
+  "shares": [
+   {
+    "shareId": "6a32fb475397399ec0a31c8f",
+    "type": "user"
+   }
+  ],
+  "style": {},
+  "owner": "6a32fb475397399ec0a31c8f",
+  "userId": "6a32fb475397399ec0a31c8f",
+  "tenantId": "6a32fb475397399ec0a31c9c",
+  "created": "2026-06-18T00:48:14.234Z",
+  "lastUpdated": "2026-06-18T13:20:07.788Z",
+  "layout": {
+   "type": "columnar",
+   "columns": [
+    {
+     "width": 100,
+     "cells": [
+      {
+       "subcells": [
+        {
+         "elements": [
+          {
+           "minHeight": 102,
+           "maxHeight": 1024,
+           "minWidth": 128,
+           "maxWidth": 2048,
+           "height": 384,
+           "defaultWidth": 512,
+           "widgetid": "w_kpi_rev"
+          }
+         ],
+         "index": 0,
+         "stretchable": false,
+         "width": 50
+        }
+       ],
+       "index": 0
+      },
+      {
+       "subcells": [
+        {
+         "elements": [
+          {
+           "minHeight": 102,
+           "maxHeight": 1024,
+           "minWidth": 128,
+           "maxWidth": 2048,
+           "height": 384,
+           "defaultWidth": 512,
+           "widgetid": "w_kpi_margin"
+          }
+         ],
+         "index": 0,
+         "stretchable": false,
+         "width": 50
+        }
+       ],
+       "index": 0
+      },
+      {
+       "subcells": [
+        {
+         "elements": [
+          {
+           "minHeight": 102,
+           "maxHeight": 1024,
+           "minWidth": 128,
+           "maxWidth": 2048,
+           "height": 384,
+           "defaultWidth": 512,
+           "widgetid": "w_gauge"
+          }
+         ],
+         "index": 0,
+         "stretchable": false,
+         "width": 50
+        }
+       ],
+       "index": 0
+      },
+      {
+       "subcells": [
+        {
+         "elements": [
+          {
+           "minHeight": 102,
+           "maxHeight": 1024,
+           "minWidth": 128,
+           "maxWidth": 2048,
+           "height": 384,
+           "defaultWidth": 512,
+           "widgetid": "w_col_stack"
+          }
+         ],
+         "index": 0,
+         "stretchable": false,
+         "width": 50
+        }
+       ],
+       "index": 0
+      },
+      {
+       "subcells": [
+        {
+         "elements": [
+          {
+           "minHeight": 102,
+           "maxHeight": 1024,
+           "minWidth": 128,
+           "maxWidth": 2048,
+           "height": 384,
+           "defaultWidth": 512,
+           "widgetid": "w_bar_top"
+          }
+         ],
+         "index": 0,
+         "stretchable": false,
+         "width": 50
+        }
+       ],
+       "index": 0
+      },
+      {
+       "subcells": [
+        {
+         "elements": [
+          {
+           "minHeight": 102,
+           "maxHeight": 1024,
+           "minWidth": 128,
+           "maxWidth": 2048,
+           "height": 384,
+           "defaultWidth": 512,
+           "widgetid": "w_line"
+          }
+         ],
+         "index": 0,
+         "stretchable": false,
+         "width": 50
+        }
+       ],
+       "index": 0
+      },
+      {
+       "subcells": [
+        {
+         "elements": [
+          {
+           "minHeight": 102,
+           "maxHeight": 1024,
+           "minWidth": 128,
+           "maxWidth": 2048,
+           "height": 384,
+           "defaultWidth": 512,
+           "widgetid": "w_pie"
+          }
+         ],
+         "index": 0,
+         "stretchable": false,
+         "width": 50
+        }
+       ],
+       "index": 0
+      },
+      {
+       "subcells": [
+        {
+         "elements": [
+          {
+           "minHeight": 102,
+           "maxHeight": 1024,
+           "minWidth": 128,
+           "maxWidth": 2048,
+           "height": 384,
+           "defaultWidth": 512,
+           "widgetid": "w_scatter"
+          }
+         ],
+         "index": 0,
+         "stretchable": false,
+         "width": 50
+        }
+       ],
+       "index": 0
+      },
+      {
+       "subcells": [
+        {
+         "elements": [
+          {
+           "minHeight": 102,
+           "maxHeight": 1024,
+           "minWidth": 128,
+           "maxWidth": 2048,
+           "height": 384,
+           "defaultWidth": 512,
+           "widgetid": "w_area"
+          }
+         ],
+         "index": 0,
+         "stretchable": false,
+         "width": 50
+        }
+       ],
+       "index": 0
+      },
+      {
+       "subcells": [
+        {
+         "elements": [
+          {
+           "minHeight": 102,
+           "maxHeight": 1024,
+           "minWidth": 128,
+           "maxWidth": 2048,
+           "height": 384,
+           "defaultWidth": 512,
+           "widgetid": "w_funnel"
+          }
+         ],
+         "index": 0,
+         "stretchable": false,
+         "width": 50
+        }
+       ],
+       "index": 0
+      },
+      {
+       "subcells": [
+        {
+         "elements": [
+          {
+           "minHeight": 102,
+           "maxHeight": 1024,
+           "minWidth": 128,
+           "maxWidth": 2048,
+           "height": 384,
+           "defaultWidth": 512,
+           "widgetid": "w_waterfall"
+          }
+         ],
+         "index": 0,
+         "stretchable": false,
+         "width": 50
+        }
+       ],
+       "index": 0
+      },
+      {
+       "subcells": [
+        {
+         "elements": [
+          {
+           "minHeight": 102,
+           "maxHeight": 1024,
+           "minWidth": 128,
+           "maxWidth": 2048,
+           "height": 384,
+           "defaultWidth": 512,
+           "widgetid": "w_pivot"
+          }
+         ],
+         "index": 0,
+         "stretchable": false,
+         "width": 50
+        }
+       ],
+       "index": 0
+      },
+      {
+       "subcells": [
+        {
+         "elements": [
+          {
+           "minHeight": 102,
+           "maxHeight": 1024,
+           "minWidth": 128,
+           "maxWidth": 2048,
+           "height": 384,
+           "defaultWidth": 512,
+           "widgetid": "w_table"
+          }
+         ],
+         "index": 0,
+         "stretchable": false,
+         "width": 50
+        }
+       ],
+       "index": 0
+      },
+      {
+       "subcells": [
+        {
+         "elements": [
+          {
+           "minHeight": 102,
+           "maxHeight": 1024,
+           "minWidth": 128,
+           "maxWidth": 2048,
+           "height": 384,
+           "defaultWidth": 512,
+           "widgetid": "w_map"
+          }
+         ],
+         "index": 0,
+         "stretchable": false,
+         "width": 50
+        }
+       ],
+       "index": 0
+      },
+      {
+       "subcells": [
+        {
+         "elements": [
+          {
+           "minHeight": 102,
+           "maxHeight": 1024,
+           "minWidth": 128,
+           "maxWidth": 2048,
+           "height": 384,
+           "defaultWidth": 512,
+           "widgetid": "w_treemap"
+          }
+         ],
+         "index": 0,
+         "stretchable": false,
+         "width": 50
+        }
+       ],
+       "index": 0
+      },
+      {
+       "subcells": [
+        {
+         "elements": [
+          {
+           "minHeight": 102,
+           "maxHeight": 1024,
+           "minWidth": 128,
+           "maxWidth": 2048,
+           "height": 384,
+           "defaultWidth": 512,
+           "widgetid": "w_rank"
+          }
+         ],
+         "index": 0,
+         "stretchable": false,
+         "width": 50
+        }
+       ],
+       "index": 0
+      },
+      {
+       "subcells": [
+        {
+         "elements": [
+          {
+           "minHeight": 102,
+           "maxHeight": 1024,
+           "minWidth": 128,
+           "maxWidth": 2048,
+           "height": 384,
+           "defaultWidth": 512,
+           "widgetid": "w_filtered"
+          }
+         ],
+         "index": 0,
+         "stretchable": false,
+         "width": 50
+        }
+       ],
+       "index": 0
+      },
+      {
+       "subcells": [
+        {
+         "elements": [
+          {
+           "minHeight": 102,
+           "maxHeight": 1024,
+           "minWidth": 128,
+           "maxWidth": 2048,
+           "height": 384,
+           "defaultWidth": 512,
+           "widgetid": "w_widgetfilter"
+          }
+         ],
+         "index": 0,
+         "stretchable": false,
+         "width": 50
+        }
+       ],
+       "index": 0
+      },
+      {
+       "subcells": [
+        {
+         "elements": [
+          {
+           "minHeight": 102,
+           "maxHeight": 1024,
+           "minWidth": 128,
+           "maxWidth": 2048,
+           "height": 384,
+           "defaultWidth": 512,
+           "widgetid": "w_text"
+          }
+         ],
+         "index": 0,
+         "stretchable": false,
+         "width": 50
+        }
+       ],
+       "index": 0
+      },
+      {
+       "subcells": [
+        {
+         "elements": [
+          {
+           "minHeight": 102,
+           "maxHeight": 1024,
+           "minWidth": 128,
+           "maxWidth": 2048,
+           "height": 384,
+           "defaultWidth": 512,
+           "widgetid": "w_blox"
+          }
+         ],
+         "index": 0,
+         "stretchable": false,
+         "width": 50
+        }
+       ],
+       "index": 0
+      },
+      {
+       "subcells": [
+        {
+         "elements": [
+          {
+           "minHeight": 102,
+           "maxHeight": 1024,
+           "minWidth": 128,
+           "maxWidth": 2048,
+           "height": 384,
+           "defaultWidth": 512,
+           "widgetid": "w_box"
+          }
+         ],
+         "index": 0,
+         "stretchable": false,
+         "width": 50
+        }
+       ],
+       "index": 0
+      },
+      {
+       "subcells": [
+        {
+         "elements": [
+          {
+           "minHeight": 102,
+           "maxHeight": 1024,
+           "minWidth": 128,
+           "maxWidth": 2048,
+           "height": 384,
+           "defaultWidth": 512,
+           "widgetid": "w_sunburst"
+          }
+         ],
+         "index": 0,
+         "stretchable": false,
+         "width": 50
+        }
+       ],
+       "index": 0
+      }
+     ]
+    }
+   ]
+  },
+  "instanceType": "owner",
+  "dataExploration": true,
+  "lastOpened": "2026-06-18T13:01:51.313Z",
+  "previewLayout": [],
+  "datasource": {
+   "address": "LocalHost",
+   "title": "Sample ECommerce (Snowflake Live)",
+   "database": "Sample ECommerce (Snowflake Live)",
+   "fullname": "LocalHost/Sample ECommerce (Snowflake Live)",
+   "live": true
+  },
+  "oid": "complex-dash",
+  "settings": {
+   "autoUpdateOnFiltersChange": true
+  },
+  "filters": [
+   {
+    "jaql": {
+     "dim": "[Commerce.Gender]",
+     "table": "Commerce",
+     "column": "Gender",
+     "datatype": "text",
+     "title": "Gender",
+     "filter": {
+      "members": [
+       "Male",
+       "Female"
+      ]
+     }
+    }
+   },
+   {
+    "jaql": {
+     "dim": "[Country.Country]",
+     "table": "Country",
+     "column": "Country",
+     "datatype": "text",
+     "title": "Country",
+     "filter": {
+      "exclude": {
+       "members": [
+        "Unknown"
+       ]
+      }
+     }
+    }
+   },
+   {
+    "jaql": {
+     "dim": "[Commerce.Date]",
+     "table": "Commerce",
+     "column": "Date",
+     "datatype": "datetime",
+     "title": "Date",
+     "level": "months",
+     "filter": {
+      "last": {
+       "count": 12,
+       "offset": 0
+      }
+     }
+    }
+   },
+   {
+    "jaql": {
+     "dim": "[Commerce.Date]",
+     "table": "Commerce",
+     "column": "Date",
+     "datatype": "datetime",
+     "title": "Order date",
+     "level": "days",
+     "filter": {
+      "from": "2025-01-01",
+      "to": "2025-12-31"
+     }
+    }
+   },
+   {
+    "jaql": {
+     "dim": "[Commerce.Revenue]",
+     "table": "Commerce",
+     "column": "Revenue",
+     "datatype": "numeric",
+     "title": "Revenue",
+     "filter": {
+      "from": 0,
+      "to": 5000
+     }
+    }
+   },
+   {
+    "jaql": {
+     "dim": "[Category.Category]",
+     "table": "Category",
+     "column": "Category",
+     "datatype": "text",
+     "title": "Category",
+     "filter": {
+      "top": 5,
+      "by": {
+       "dim": "[Commerce.Revenue]",
+       "table": "Commerce",
+       "column": "Revenue",
+       "datatype": "numeric",
+       "title": "Revenue",
+       "agg": "sum"
+      }
+     }
+    }
+   },
+   {
+    "levels": [
+     {
+      "dim": "[Category.Category]",
+      "table": "Category",
+      "column": "Category",
+      "datatype": "text",
+      "title": "Category",
+      "filter": {
+       "members": [
+        "Apparel"
+       ]
+      }
+     },
+     {
+      "dim": "[Brand.Brand]",
+      "table": "Brand",
+      "column": "Brand",
+      "datatype": "text",
+      "title": "Brand",
+      "filter": {
+       "all": true
+      }
+     }
+    ],
+    "isCascading": true
+   },
+   {
+    "jaql": {
+     "dim": "[Brand.Brand]",
+     "table": "Brand",
+     "column": "Brand",
+     "datatype": "text",
+     "title": "Brand",
+     "filter": {
+      "explicit": true,
+      "members": [
+       "Nike",
+       "Adidas"
+      ]
+     }
+    },
+    "disabled": true
+   },
+   {
+    "jaql": {
+     "dim": "[Commerce.Age Range]",
+     "table": "Commerce",
+     "column": "Age Range",
+     "datatype": "text",
+     "title": "Age Range",
+     "filter": {
+      "contains": "2"
+     }
+    }
+   }
+  ],
+  "widgets": [
+   {
+    "_id": "w_kpi_rev",
+    "oid": "w_kpi_rev",
+    "title": "Total Revenue",
+    "type": "indicator",
+    "subtype": "indicator/numeric",
+    "datasource": {
+     "address": "LocalHost",
+     "title": "Sample ECommerce (Snowflake Live)",
+     "database": "Sample ECommerce (Snowflake Live)",
+     "fullname": "LocalHost/Sample ECommerce (Snowflake Live)",
+     "live": true
+    },
+    "dashboardid": "complex-dash",
+    "metadata": {
+     "panels": [
+      {
+       "name": "value",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Commerce.Revenue]",
+          "table": "Commerce",
+          "column": "Revenue",
+          "datatype": "numeric",
+          "title": "Revenue",
+          "agg": "sum"
+         }
+        }
+       ]
+      },
+      {
+       "name": "secondary",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Commerce.Cost]",
+          "table": "Commerce",
+          "column": "Cost",
+          "datatype": "numeric",
+          "title": "Cost",
+          "agg": "sum"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "style": {
+     "subtype": "simple",
+     "skin": "vertical"
+    },
+    "options": {
+     "dashboardFiltersMode": "filter",
+     "selector": true
+    }
+   },
+   {
+    "_id": "w_kpi_margin",
+    "oid": "w_kpi_margin",
+    "title": "Margin %",
+    "type": "indicator",
+    "subtype": "indicator/numeric",
+    "datasource": {
+     "address": "LocalHost",
+     "title": "Sample ECommerce (Snowflake Live)",
+     "database": "Sample ECommerce (Snowflake Live)",
+     "fullname": "LocalHost/Sample ECommerce (Snowflake Live)",
+     "live": true
+    },
+    "dashboardid": "complex-dash",
+    "metadata": {
+     "panels": [
+      {
+       "name": "value",
+       "items": [
+        {
+         "jaql": {
+          "formula": "([R] - [C]) / [R]",
+          "context": {
+           "[R]": {
+            "dim": "[Commerce.Revenue]",
+            "table": "Commerce",
+            "column": "Revenue",
+            "datatype": "numeric",
+            "title": "Revenue",
+            "agg": "sum"
+           },
+           "[C]": {
+            "dim": "[Commerce.Cost]",
+            "table": "Commerce",
+            "column": "Cost",
+            "datatype": "numeric",
+            "title": "Cost",
+            "agg": "sum"
+           }
+          },
+          "title": "Margin %"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "style": {},
+    "options": {
+     "dashboardFiltersMode": "filter",
+     "selector": true
+    }
+   },
+   {
+    "_id": "w_gauge",
+    "oid": "w_gauge",
+    "title": "Orders gauge",
+    "type": "indicator",
+    "subtype": "indicator/gauge",
+    "datasource": {
+     "address": "LocalHost",
+     "title": "Sample ECommerce (Snowflake Live)",
+     "database": "Sample ECommerce (Snowflake Live)",
+     "fullname": "LocalHost/Sample ECommerce (Snowflake Live)",
+     "live": true
+    },
+    "dashboardid": "complex-dash",
+    "metadata": {
+     "panels": [
+      {
+       "name": "value",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Commerce.Visit ID]",
+          "table": "Commerce",
+          "column": "Visit ID",
+          "datatype": "numeric",
+          "title": "Orders",
+          "agg": "countdistinct"
+         }
+        }
+       ]
+      },
+      {
+       "name": "min",
+       "items": [
+        {
+         "jaql": {
+          "formula": "0",
+          "title": "min"
+         }
+        }
+       ]
+      },
+      {
+       "name": "max",
+       "items": [
+        {
+         "jaql": {
+          "formula": "10000",
+          "title": "max"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "style": {},
+    "options": {
+     "dashboardFiltersMode": "filter",
+     "selector": true
+    }
+   },
+   {
+    "_id": "w_col_stack",
+    "oid": "w_col_stack",
+    "title": "Revenue by Category and Gender",
+    "type": "chart/column",
+    "subtype": "column/stackedcolumn",
+    "datasource": {
+     "address": "LocalHost",
+     "title": "Sample ECommerce (Snowflake Live)",
+     "database": "Sample ECommerce (Snowflake Live)",
+     "fullname": "LocalHost/Sample ECommerce (Snowflake Live)",
+     "live": true
+    },
+    "dashboardid": "complex-dash",
+    "metadata": {
+     "panels": [
+      {
+       "name": "categories",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Category.Category]",
+          "table": "Category",
+          "column": "Category",
+          "datatype": "text",
+          "title": "Category"
+         }
+        }
+       ]
+      },
+      {
+       "name": "values",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Commerce.Revenue]",
+          "table": "Commerce",
+          "column": "Revenue",
+          "datatype": "numeric",
+          "title": "Revenue",
+          "agg": "sum"
+         }
+        },
+        {
+         "jaql": {
+          "dim": "[Commerce.Quantity]",
+          "table": "Commerce",
+          "column": "Quantity",
+          "datatype": "numeric",
+          "title": "Quantity",
+          "agg": "sum"
+         }
+        }
+       ]
+      },
+      {
+       "name": "break by",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Commerce.Gender]",
+          "table": "Commerce",
+          "column": "Gender",
+          "datatype": "text",
+          "title": "Gender"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "style": {
+     "type": "stacked",
+     "legend": {
+      "enabled": true,
+      "position": "bottom"
+     }
+    },
+    "options": {
+     "dashboardFiltersMode": "filter",
+     "selector": true
+    }
+   },
+   {
+    "_id": "w_bar_top",
+    "oid": "w_bar_top",
+    "title": "Top 10 Countries",
+    "type": "chart/bar",
+    "subtype": "bar/classic",
+    "datasource": {
+     "address": "LocalHost",
+     "title": "Sample ECommerce (Snowflake Live)",
+     "database": "Sample ECommerce (Snowflake Live)",
+     "fullname": "LocalHost/Sample ECommerce (Snowflake Live)",
+     "live": true
+    },
+    "dashboardid": "complex-dash",
+    "metadata": {
+     "panels": [
+      {
+       "name": "categories",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Country.Country]",
+          "table": "Country",
+          "column": "Country",
+          "datatype": "text",
+          "title": "Country",
+          "filter": {
+           "top": 10,
+           "by": {
+            "dim": "[Commerce.Revenue]",
+            "table": "Commerce",
+            "column": "Revenue",
+            "datatype": "numeric",
+            "title": "Revenue",
+            "agg": "sum"
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "name": "values",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Commerce.Revenue]",
+          "table": "Commerce",
+          "column": "Revenue",
+          "datatype": "numeric",
+          "title": "Revenue",
+          "agg": "sum"
+         }
+        }
+       ]
+      },
+      {
+       "name": "break by",
+       "items": []
+      }
+     ]
+    },
+    "style": {},
+    "options": {
+     "dashboardFiltersMode": "filter",
+     "selector": true
+    }
+   },
+   {
+    "_id": "w_line",
+    "oid": "w_line",
+    "title": "Monthly Revenue, AOV and MoM",
+    "type": "chart/line",
+    "subtype": "line/basic",
+    "datasource": {
+     "address": "LocalHost",
+     "title": "Sample ECommerce (Snowflake Live)",
+     "database": "Sample ECommerce (Snowflake Live)",
+     "fullname": "LocalHost/Sample ECommerce (Snowflake Live)",
+     "live": true
+    },
+    "dashboardid": "complex-dash",
+    "metadata": {
+     "panels": [
+      {
+       "name": "x-axis",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Commerce.Date]",
+          "table": "Commerce",
+          "column": "Date",
+          "datatype": "datetime",
+          "title": "Months in Date",
+          "level": "months"
+         }
+        }
+       ]
+      },
+      {
+       "name": "values",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Commerce.Revenue]",
+          "table": "Commerce",
+          "column": "Revenue",
+          "datatype": "numeric",
+          "title": "Revenue",
+          "agg": "sum"
+         }
+        },
+        {
+         "jaql": {
+          "formula": "[R] / [O]",
+          "context": {
+           "[R]": {
+            "dim": "[Commerce.Revenue]",
+            "table": "Commerce",
+            "column": "Revenue",
+            "datatype": "numeric",
+            "title": "Revenue",
+            "agg": "sum"
+           },
+           "[O]": {
+            "dim": "[Commerce.Visit ID]",
+            "table": "Commerce",
+            "column": "Visit ID",
+            "datatype": "numeric",
+            "title": "Orders",
+            "agg": "countdistinct"
+           }
+          },
+          "title": "Avg Order Value"
+         }
+        },
+        {
+         "jaql": {
+          "formula": "DIFFPAST([R])",
+          "context": {
+           "[R]": {
+            "dim": "[Commerce.Revenue]",
+            "table": "Commerce",
+            "column": "Revenue",
+            "datatype": "numeric",
+            "title": "Revenue",
+            "agg": "sum"
+           }
+          },
+          "title": "Revenue MoM"
+         }
+        },
+        {
+         "jaql": {
+          "formula": "RSUM([R])",
+          "context": {
+           "[R]": {
+            "dim": "[Commerce.Revenue]",
+            "table": "Commerce",
+            "column": "Revenue",
+            "datatype": "numeric",
+            "title": "Revenue",
+            "agg": "sum"
+           }
+          },
+          "title": "Running Revenue"
+         }
+        }
+       ]
+      },
+      {
+       "name": "break by",
+       "items": []
+      }
+     ]
+    },
+    "style": {},
+    "options": {
+     "dashboardFiltersMode": "filter",
+     "selector": true
+    }
+   },
+   {
+    "_id": "w_pie",
+    "oid": "w_pie",
+    "title": "Quantity by Brand",
+    "type": "chart/pie",
+    "subtype": "pie/donut",
+    "datasource": {
+     "address": "LocalHost",
+     "title": "Sample ECommerce (Snowflake Live)",
+     "database": "Sample ECommerce (Snowflake Live)",
+     "fullname": "LocalHost/Sample ECommerce (Snowflake Live)",
+     "live": true
+    },
+    "dashboardid": "complex-dash",
+    "metadata": {
+     "panels": [
+      {
+       "name": "categories",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Brand.Brand]",
+          "table": "Brand",
+          "column": "Brand",
+          "datatype": "text",
+          "title": "Brand"
+         }
+        }
+       ]
+      },
+      {
+       "name": "values",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Commerce.Quantity]",
+          "table": "Commerce",
+          "column": "Quantity",
+          "datatype": "numeric",
+          "title": "Quantity",
+          "agg": "sum"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "style": {},
+    "options": {
+     "dashboardFiltersMode": "filter",
+     "selector": true
+    }
+   },
+   {
+    "_id": "w_scatter",
+    "oid": "w_scatter",
+    "title": "Cost vs Revenue by Brand",
+    "type": "chart/scatter",
+    "subtype": "scatter/basic",
+    "datasource": {
+     "address": "LocalHost",
+     "title": "Sample ECommerce (Snowflake Live)",
+     "database": "Sample ECommerce (Snowflake Live)",
+     "fullname": "LocalHost/Sample ECommerce (Snowflake Live)",
+     "live": true
+    },
+    "dashboardid": "complex-dash",
+    "metadata": {
+     "panels": [
+      {
+       "name": "x-axis",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Commerce.Cost]",
+          "table": "Commerce",
+          "column": "Cost",
+          "datatype": "numeric",
+          "title": "Cost",
+          "agg": "sum"
+         }
+        }
+       ]
+      },
+      {
+       "name": "y-axis",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Commerce.Revenue]",
+          "table": "Commerce",
+          "column": "Revenue",
+          "datatype": "numeric",
+          "title": "Revenue",
+          "agg": "sum"
+         }
+        }
+       ]
+      },
+      {
+       "name": "point",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Brand.Brand]",
+          "table": "Brand",
+          "column": "Brand",
+          "datatype": "text",
+          "title": "Brand"
+         }
+        }
+       ]
+      },
+      {
+       "name": "size",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Commerce.Visit ID]",
+          "table": "Commerce",
+          "column": "Visit ID",
+          "datatype": "numeric",
+          "title": "Orders",
+          "agg": "countdistinct"
+         }
+        }
+       ]
+      },
+      {
+       "name": "break by / color",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Category.Category]",
+          "table": "Category",
+          "column": "Category",
+          "datatype": "text",
+          "title": "Category"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "style": {},
+    "options": {
+     "dashboardFiltersMode": "filter",
+     "selector": true
+    }
+   },
+   {
+    "_id": "w_area",
+    "oid": "w_area",
+    "title": "Quarterly Revenue by Category",
+    "type": "chart/area",
+    "subtype": "area/stacked",
+    "datasource": {
+     "address": "LocalHost",
+     "title": "Sample ECommerce (Snowflake Live)",
+     "database": "Sample ECommerce (Snowflake Live)",
+     "fullname": "LocalHost/Sample ECommerce (Snowflake Live)",
+     "live": true
+    },
+    "dashboardid": "complex-dash",
+    "metadata": {
+     "panels": [
+      {
+       "name": "x-axis",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Commerce.Date]",
+          "table": "Commerce",
+          "column": "Date",
+          "datatype": "datetime",
+          "title": "Quarters in Date",
+          "level": "quarters"
+         }
+        }
+       ]
+      },
+      {
+       "name": "values",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Commerce.Revenue]",
+          "table": "Commerce",
+          "column": "Revenue",
+          "datatype": "numeric",
+          "title": "Revenue",
+          "agg": "sum"
+         }
+        }
+       ]
+      },
+      {
+       "name": "break by",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Category.Category]",
+          "table": "Category",
+          "column": "Category",
+          "datatype": "text",
+          "title": "Category"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "style": {},
+    "options": {
+     "dashboardFiltersMode": "filter",
+     "selector": true
+    }
+   },
+   {
+    "_id": "w_funnel",
+    "oid": "w_funnel",
+    "title": "Orders by Category",
+    "type": "chart/funnel",
+    "subtype": "funnel/classic",
+    "datasource": {
+     "address": "LocalHost",
+     "title": "Sample ECommerce (Snowflake Live)",
+     "database": "Sample ECommerce (Snowflake Live)",
+     "fullname": "LocalHost/Sample ECommerce (Snowflake Live)",
+     "live": true
+    },
+    "dashboardid": "complex-dash",
+    "metadata": {
+     "panels": [
+      {
+       "name": "categories",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Category.Category]",
+          "table": "Category",
+          "column": "Category",
+          "datatype": "text",
+          "title": "Category"
+         }
+        }
+       ]
+      },
+      {
+       "name": "values",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Commerce.Visit ID]",
+          "table": "Commerce",
+          "column": "Visit ID",
+          "datatype": "numeric",
+          "title": "Orders",
+          "agg": "countdistinct"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "style": {},
+    "options": {
+     "dashboardFiltersMode": "filter",
+     "selector": true
+    }
+   },
+   {
+    "_id": "w_waterfall",
+    "oid": "w_waterfall",
+    "title": "Margin bridge",
+    "type": "chart/waterfall",
+    "subtype": "waterfall/classic",
+    "datasource": {
+     "address": "LocalHost",
+     "title": "Sample ECommerce (Snowflake Live)",
+     "database": "Sample ECommerce (Snowflake Live)",
+     "fullname": "LocalHost/Sample ECommerce (Snowflake Live)",
+     "live": true
+    },
+    "dashboardid": "complex-dash",
+    "metadata": {
+     "panels": [
+      {
+       "name": "categories",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Category.Category]",
+          "table": "Category",
+          "column": "Category",
+          "datatype": "text",
+          "title": "Category"
+         }
+        }
+       ]
+      },
+      {
+       "name": "values",
+       "items": [
+        {
+         "jaql": {
+          "formula": "[R] - [C]",
+          "context": {
+           "[R]": {
+            "dim": "[Commerce.Revenue]",
+            "table": "Commerce",
+            "column": "Revenue",
+            "datatype": "numeric",
+            "title": "Revenue",
+            "agg": "sum"
+           },
+           "[C]": {
+            "dim": "[Commerce.Cost]",
+            "table": "Commerce",
+            "column": "Cost",
+            "datatype": "numeric",
+            "title": "Cost",
+            "agg": "sum"
+           }
+          },
+          "title": "Margin"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "style": {},
+    "options": {
+     "dashboardFiltersMode": "filter",
+     "selector": true
+    }
+   },
+   {
+    "_id": "w_pivot",
+    "oid": "w_pivot",
+    "title": "Revenue by Country and Quarter",
+    "type": "pivot2",
+    "subtype": "pivot2",
+    "datasource": {
+     "address": "LocalHost",
+     "title": "Sample ECommerce (Snowflake Live)",
+     "database": "Sample ECommerce (Snowflake Live)",
+     "fullname": "LocalHost/Sample ECommerce (Snowflake Live)",
+     "live": true
+    },
+    "dashboardid": "complex-dash",
+    "metadata": {
+     "panels": [
+      {
+       "name": "rows",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Country.Country]",
+          "table": "Country",
+          "column": "Country",
+          "datatype": "text",
+          "title": "Country"
+         }
+        },
+        {
+         "jaql": {
+          "dim": "[Category.Category]",
+          "table": "Category",
+          "column": "Category",
+          "datatype": "text",
+          "title": "Category"
+         }
+        }
+       ]
+      },
+      {
+       "name": "columns",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Commerce.Date]",
+          "table": "Commerce",
+          "column": "Date",
+          "datatype": "datetime",
+          "title": "Quarters in Date",
+          "level": "quarters"
+         }
+        }
+       ]
+      },
+      {
+       "name": "values",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Commerce.Revenue]",
+          "table": "Commerce",
+          "column": "Revenue",
+          "datatype": "numeric",
+          "title": "Revenue",
+          "agg": "sum"
+         }
+        },
+        {
+         "jaql": {
+          "dim": "[Commerce.Visit ID]",
+          "table": "Commerce",
+          "column": "Visit ID",
+          "datatype": "numeric",
+          "title": "Orders",
+          "agg": "countdistinct"
+         }
+        },
+        {
+         "jaql": {
+          "formula": "CONTRIBUTION([R])",
+          "context": {
+           "[R]": {
+            "dim": "[Commerce.Revenue]",
+            "table": "Commerce",
+            "column": "Revenue",
+            "datatype": "numeric",
+            "title": "Revenue",
+            "agg": "sum"
+           }
+          },
+          "title": "Share"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "style": {},
+    "options": {
+     "dashboardFiltersMode": "filter",
+     "selector": true
+    }
+   },
+   {
+    "_id": "w_table",
+    "oid": "w_table",
+    "title": "Order lines",
+    "type": "tablewidget",
+    "subtype": "tablewidget",
+    "datasource": {
+     "address": "LocalHost",
+     "title": "Sample ECommerce (Snowflake Live)",
+     "database": "Sample ECommerce (Snowflake Live)",
+     "fullname": "LocalHost/Sample ECommerce (Snowflake Live)",
+     "live": true
+    },
+    "dashboardid": "complex-dash",
+    "metadata": {
+     "panels": [
+      {
+       "name": "columns",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Commerce.Visit ID]",
+          "table": "Commerce",
+          "column": "Visit ID",
+          "datatype": "numeric",
+          "title": "Visit"
+         }
+        },
+        {
+         "jaql": {
+          "dim": "[Commerce.Date]",
+          "table": "Commerce",
+          "column": "Date",
+          "datatype": "datetime",
+          "title": "Date",
+          "level": "days"
+         }
+        },
+        {
+         "jaql": {
+          "dim": "[Country.Country]",
+          "table": "Country",
+          "column": "Country",
+          "datatype": "text",
+          "title": "Country"
+         }
+        },
+        {
+         "jaql": {
+          "dim": "[Brand.Brand]",
+          "table": "Brand",
+          "column": "Brand",
+          "datatype": "text",
+          "title": "Brand"
+         }
+        },
+        {
+         "jaql": {
+          "dim": "[Commerce.Revenue]",
+          "table": "Commerce",
+          "column": "Revenue",
+          "datatype": "numeric",
+          "title": "Revenue",
+          "agg": "sum"
+         }
+        },
+        {
+         "jaql": {
+          "dim": "[Commerce.Quantity]",
+          "table": "Commerce",
+          "column": "Quantity",
+          "datatype": "numeric",
+          "title": "Avg Quantity",
+          "agg": "avg"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "style": {},
+    "options": {
+     "dashboardFiltersMode": "filter",
+     "selector": true
+    }
+   },
+   {
+    "_id": "w_map",
+    "oid": "w_map",
+    "title": "Revenue by Country map",
+    "type": "map/area",
+    "subtype": "map/area",
+    "datasource": {
+     "address": "LocalHost",
+     "title": "Sample ECommerce (Snowflake Live)",
+     "database": "Sample ECommerce (Snowflake Live)",
+     "fullname": "LocalHost/Sample ECommerce (Snowflake Live)",
+     "live": true
+    },
+    "dashboardid": "complex-dash",
+    "metadata": {
+     "panels": [
+      {
+       "name": "geo",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Country.Country]",
+          "table": "Country",
+          "column": "Country",
+          "datatype": "text",
+          "title": "Country"
+         }
+        }
+       ]
+      },
+      {
+       "name": "value",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Commerce.Revenue]",
+          "table": "Commerce",
+          "column": "Revenue",
+          "datatype": "numeric",
+          "title": "Revenue",
+          "agg": "sum"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "style": {},
+    "options": {
+     "dashboardFiltersMode": "filter",
+     "selector": true
+    }
+   },
+   {
+    "_id": "w_treemap",
+    "oid": "w_treemap",
+    "title": "Revenue treemap",
+    "type": "treemap",
+    "subtype": "treemap",
+    "datasource": {
+     "address": "LocalHost",
+     "title": "Sample ECommerce (Snowflake Live)",
+     "database": "Sample ECommerce (Snowflake Live)",
+     "fullname": "LocalHost/Sample ECommerce (Snowflake Live)",
+     "live": true
+    },
+    "dashboardid": "complex-dash",
+    "metadata": {
+     "panels": [
+      {
+       "name": "categories",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Category.Category]",
+          "table": "Category",
+          "column": "Category",
+          "datatype": "text",
+          "title": "Category"
+         }
+        },
+        {
+         "jaql": {
+          "dim": "[Brand.Brand]",
+          "table": "Brand",
+          "column": "Brand",
+          "datatype": "text",
+          "title": "Brand"
+         }
+        }
+       ]
+      },
+      {
+       "name": "values",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Commerce.Revenue]",
+          "table": "Commerce",
+          "column": "Revenue",
+          "datatype": "numeric",
+          "title": "Revenue",
+          "agg": "sum"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "style": {},
+    "options": {
+     "dashboardFiltersMode": "filter",
+     "selector": true
+    }
+   },
+   {
+    "_id": "w_rank",
+    "oid": "w_rank",
+    "title": "Brand rank",
+    "type": "chart/column",
+    "subtype": "column/classic",
+    "datasource": {
+     "address": "LocalHost",
+     "title": "Sample ECommerce (Snowflake Live)",
+     "database": "Sample ECommerce (Snowflake Live)",
+     "fullname": "LocalHost/Sample ECommerce (Snowflake Live)",
+     "live": true
+    },
+    "dashboardid": "complex-dash",
+    "metadata": {
+     "panels": [
+      {
+       "name": "categories",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Brand.Brand]",
+          "table": "Brand",
+          "column": "Brand",
+          "datatype": "text",
+          "title": "Brand"
+         }
+        }
+       ]
+      },
+      {
+       "name": "values",
+       "items": [
+        {
+         "jaql": {
+          "formula": "RANK([R], \"DESC\")",
+          "context": {
+           "[R]": {
+            "dim": "[Commerce.Revenue]",
+            "table": "Commerce",
+            "column": "Revenue",
+            "datatype": "numeric",
+            "title": "Revenue",
+            "agg": "sum"
+           }
+          },
+          "title": "Revenue Rank"
+         }
+        },
+        {
+         "jaql": {
+          "formula": "ROUND([R] / 1000, 1)",
+          "context": {
+           "[R]": {
+            "dim": "[Commerce.Revenue]",
+            "table": "Commerce",
+            "column": "Revenue",
+            "datatype": "numeric",
+            "title": "Revenue",
+            "agg": "sum"
+           }
+          },
+          "title": "Revenue (k)"
+         }
+        }
+       ]
+      },
+      {
+       "name": "break by",
+       "items": []
+      }
+     ]
+    },
+    "style": {},
+    "options": {
+     "dashboardFiltersMode": "filter",
+     "selector": true
+    }
+   },
+   {
+    "_id": "w_filtered",
+    "oid": "w_filtered",
+    "title": "Online revenue",
+    "type": "indicator",
+    "subtype": "indicator/numeric",
+    "datasource": {
+     "address": "LocalHost",
+     "title": "Sample ECommerce (Snowflake Live)",
+     "database": "Sample ECommerce (Snowflake Live)",
+     "fullname": "LocalHost/Sample ECommerce (Snowflake Live)",
+     "live": true
+    },
+    "dashboardid": "complex-dash",
+    "metadata": {
+     "panels": [
+      {
+       "name": "value",
+       "items": [
+        {
+         "jaql": {
+          "formula": "[R]",
+          "context": {
+           "[R]": {
+            "dim": "[Commerce.Revenue]",
+            "table": "Commerce",
+            "column": "Revenue",
+            "datatype": "numeric",
+            "title": "Revenue",
+            "agg": "sum",
+            "filter": {
+             "members": [
+              "Online"
+             ]
+            }
+           }
+          },
+          "title": "Online revenue"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "style": {},
+    "options": {
+     "dashboardFiltersMode": "filter",
+     "selector": true
+    }
+   },
+   {
+    "_id": "w_widgetfilter",
+    "oid": "w_widgetfilter",
+    "title": "Female revenue by category",
+    "type": "chart/column",
+    "subtype": "column/classic",
+    "datasource": {
+     "address": "LocalHost",
+     "title": "Sample ECommerce (Snowflake Live)",
+     "database": "Sample ECommerce (Snowflake Live)",
+     "fullname": "LocalHost/Sample ECommerce (Snowflake Live)",
+     "live": true
+    },
+    "dashboardid": "complex-dash",
+    "metadata": {
+     "panels": [
+      {
+       "name": "categories",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Category.Category]",
+          "table": "Category",
+          "column": "Category",
+          "datatype": "text",
+          "title": "Category"
+         }
+        }
+       ]
+      },
+      {
+       "name": "values",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Commerce.Revenue]",
+          "table": "Commerce",
+          "column": "Revenue",
+          "datatype": "numeric",
+          "title": "Revenue",
+          "agg": "sum"
+         }
+        }
+       ]
+      },
+      {
+       "name": "break by",
+       "items": []
+      },
+      {
+       "name": "filters",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Commerce.Gender]",
+          "table": "Commerce",
+          "column": "Gender",
+          "datatype": "text",
+          "title": "Gender",
+          "filter": {
+           "members": [
+            "Female"
+           ]
+          }
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "style": {},
+    "options": {
+     "dashboardFiltersMode": "filter",
+     "selector": true
+    }
+   },
+   {
+    "_id": "w_text",
+    "oid": "w_text",
+    "title": "Notes",
+    "type": "richtexteditor",
+    "subtype": "richtexteditor",
+    "datasource": {
+     "address": "LocalHost",
+     "title": "Sample ECommerce (Snowflake Live)",
+     "database": "Sample ECommerce (Snowflake Live)",
+     "fullname": "LocalHost/Sample ECommerce (Snowflake Live)",
+     "live": true
+    },
+    "dashboardid": "complex-dash",
+    "metadata": {
+     "panels": []
+    },
+    "style": {
+     "content": {
+      "html": "<h2>Retail KPIs</h2><p>Net of returns.</p>"
+     }
+    },
+    "options": {
+     "dashboardFiltersMode": "filter",
+     "selector": true
+    }
+   },
+   {
+    "_id": "w_blox",
+    "oid": "w_blox",
+    "title": "Card",
+    "type": "BloX",
+    "subtype": "BloX",
+    "datasource": {
+     "address": "LocalHost",
+     "title": "Sample ECommerce (Snowflake Live)",
+     "database": "Sample ECommerce (Snowflake Live)",
+     "fullname": "LocalHost/Sample ECommerce (Snowflake Live)",
+     "live": true
+    },
+    "dashboardid": "complex-dash",
+    "metadata": {
+     "panels": [
+      {
+       "name": "value",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Commerce.Revenue]",
+          "table": "Commerce",
+          "column": "Revenue",
+          "datatype": "numeric",
+          "title": "Revenue",
+          "agg": "sum"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "style": {},
+    "options": {
+     "dashboardFiltersMode": "filter",
+     "selector": true
+    }
+   },
+   {
+    "_id": "w_box",
+    "oid": "w_box",
+    "title": "Revenue distribution",
+    "type": "chart/boxplot",
+    "subtype": "boxplot",
+    "datasource": {
+     "address": "LocalHost",
+     "title": "Sample ECommerce (Snowflake Live)",
+     "database": "Sample ECommerce (Snowflake Live)",
+     "fullname": "LocalHost/Sample ECommerce (Snowflake Live)",
+     "live": true
+    },
+    "dashboardid": "complex-dash",
+    "metadata": {
+     "panels": [
+      {
+       "name": "categories",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Category.Category]",
+          "table": "Category",
+          "column": "Category",
+          "datatype": "text",
+          "title": "Category"
+         }
+        }
+       ]
+      },
+      {
+       "name": "values",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Commerce.Revenue]",
+          "table": "Commerce",
+          "column": "Revenue",
+          "datatype": "numeric",
+          "title": "Median revenue",
+          "agg": "median"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "style": {},
+    "options": {
+     "dashboardFiltersMode": "filter",
+     "selector": true
+    }
+   },
+   {
+    "_id": "w_sunburst",
+    "oid": "w_sunburst",
+    "title": "Category sunburst",
+    "type": "sunburst",
+    "subtype": "sunburst",
+    "datasource": {
+     "address": "LocalHost",
+     "title": "Sample ECommerce (Snowflake Live)",
+     "database": "Sample ECommerce (Snowflake Live)",
+     "fullname": "LocalHost/Sample ECommerce (Snowflake Live)",
+     "live": true
+    },
+    "dashboardid": "complex-dash",
+    "metadata": {
+     "panels": [
+      {
+       "name": "categories",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Category.Category]",
+          "table": "Category",
+          "column": "Category",
+          "datatype": "text",
+          "title": "Category"
+         }
+        },
+        {
+         "jaql": {
+          "dim": "[Brand.Brand]",
+          "table": "Brand",
+          "column": "Brand",
+          "datatype": "text",
+          "title": "Brand"
+         }
+        }
+       ]
+      },
+      {
+       "name": "values",
+       "items": [
+        {
+         "jaql": {
+          "dim": "[Commerce.Revenue]",
+          "table": "Commerce",
+          "column": "Revenue",
+          "datatype": "numeric",
+          "title": "Revenue",
+          "agg": "sum"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    "style": {},
+    "options": {
+     "dashboardFiltersMode": "filter",
+     "selector": true
+    }
+   }
+  ]
+ }
+]

@@ -1,0 +1,2289 @@
+bi-migrator_1/
+├── .reference/   [generated/vendor — excluded]
+├── BIM_Agents/
+│   ├── _tools/
+│   │   ├── build_export.py
+│   │   ├── gen_docs.py
+│   │   └── smoke-test.mjs
+│   ├── agents/
+│   │   ├── bi-migration-orchestrator.md
+│   │   ├── bi-read-handoff.md
+│   │   ├── bi-summarizer-agent.md
+│   │   └── bi-write-handoff.md
+│   ├── bi-summarizer/
+│   │   ├── examples/
+│   │   │   └── sales-overview.bi-summary.json
+│   │   ├── refs/
+│   │   │   └── source-constructs.md
+│   │   ├── templates/
+│   │   │   └── bi-summary.template.md
+│   │   └── SKILL.md
+│   ├── common/
+│   │   ├── scripts/
+│   │   │   ├── lib/
+│   │   │   │   ├── node_gates.py
+│   │   │   │   └── node_gates.rb
+│   │   │   ├── assert-doctor-ran.py
+│   │   │   ├── assert-doctor-ran.rb
+│   │   │   ├── assert-gaps-reviewed.py
+│   │   │   ├── assert-gaps-reviewed.rb
+│   │   │   ├── assert-outputs.py
+│   │   │   ├── assert-outputs.rb
+│   │   │   ├── assert-parity.py
+│   │   │   ├── assert-parity.rb
+│   │   │   ├── doctor.py
+│   │   │   └── doctor.rb
+│   │   ├── MANIFEST.json
+│   │   └── README.md
+│   ├── compile/
+│   │   ├── backends/
+│   │   │   ├── omni/
+│   │   │   │   ├── vendor/
+│   │   │   │   │   ├── powerbi/
+│   │   │   │   │   │   ├── calctable.mjs
+│   │   │   │   │   │   ├── daxfmt.mjs
+│   │   │   │   │   │   ├── daxparse.mjs
+│   │   │   │   │   │   └── mparse.mjs
+│   │   │   │   │   └── omni-model.mjs
+│   │   │   │   ├── build.mjs
+│   │   │   │   └── sql.mjs
+│   │   │   ├── powerbi/
+│   │   │   │   └── build.mjs
+│   │   │   ├── quicksight/
+│   │   │   │   ├── vendor/
+│   │   │   │   │   ├── powerbi/
+│   │   │   │   │   │   └── daxfmt.mjs
+│   │   │   │   │   └── quicksight/
+│   │   │   │   │       ├── qsdeploy.mjs
+│   │   │   │   │       └── qskit.mjs
+│   │   │   │   └── build.mjs
+│   │   │   ├── streamlit/
+│   │   │   │   ├── vendor/
+│   │   │   │   │   └── ata-convert.mjs
+│   │   │   │   ├── build.mjs
+│   │   │   │   └── sql.mjs
+│   │   │   └── tableau/
+│   │   │       ├── vendor/
+│   │   │       │   ├── powerbi/
+│   │   │       │   │   ├── calctable.mjs
+│   │   │       │   │   ├── daxfmt.mjs
+│   │   │       │   │   ├── daxparse.mjs
+│   │   │       │   │   └── mparse.mjs
+│   │   │       │   ├── calc.mjs
+│   │   │       │   ├── sheets.mjs
+│   │   │       │   ├── tds.mjs
+│   │   │       │   └── xmlw.mjs
+│   │   │       ├── build.mjs
+│   │   │       └── formula.mjs
+│   │   ├── core/
+│   │   │   ├── daxlower.mjs
+│   │   │   ├── extract.mjs
+│   │   │   ├── fallback.mjs
+│   │   │   ├── neutral.mjs
+│   │   │   ├── pbimodel.mjs
+│   │   │   ├── render.mjs
+│   │   │   ├── sqlparams.mjs
+│   │   │   └── validate.mjs
+│   │   ├── frontends/
+│   │   │   ├── ata/
+│   │   │   │   └── runner.mjs
+│   │   │   ├── cognos-direct/
+│   │   │   │   ├── core.mjs
+│   │   │   │   ├── expr.mjs
+│   │   │   │   ├── index.mjs
+│   │   │   │   ├── lower.mjs
+│   │   │   │   ├── model.mjs
+│   │   │   │   ├── report.mjs
+│   │   │   │   ├── xml.mjs
+│   │   │   │   └── zip.mjs
+│   │   │   ├── domo/
+│   │   │   │   ├── vendor/
+│   │   │   │   │   ├── powerbi/
+│   │   │   │   │   │   ├── args.mjs
+│   │   │   │   │   │   ├── daxeval.mjs
+│   │   │   │   │   │   ├── daxfmt.mjs
+│   │   │   │   │   │   ├── daxparse.mjs
+│   │   │   │   │   │   ├── fabric.mjs
+│   │   │   │   │   │   ├── kit.mjs
+│   │   │   │   │   │   ├── mquery.mjs
+│   │   │   │   │   │   ├── parity.mjs
+│   │   │   │   │   │   ├── pbip.mjs
+│   │   │   │   │   │   ├── sqlexpr.mjs
+│   │   │   │   │   │   ├── sqlreport.mjs
+│   │   │   │   │   │   └── yaml.mjs
+│   │   │   │   │   ├── domo-api.mjs
+│   │   │   │   │   └── domo.mjs
+│   │   │   │   └── index.mjs
+│   │   │   ├── domo-direct/
+│   │   │   │   ├── beast.mjs
+│   │   │   │   └── index.mjs
+│   │   │   ├── gooddata/
+│   │   │   │   ├── vendor/
+│   │   │   │   │   ├── powerbi/
+│   │   │   │   │   │   ├── args.mjs
+│   │   │   │   │   │   ├── daxeval.mjs
+│   │   │   │   │   │   ├── daxfmt.mjs
+│   │   │   │   │   │   ├── daxparse.mjs
+│   │   │   │   │   │   ├── fabric.mjs
+│   │   │   │   │   │   ├── kit.mjs
+│   │   │   │   │   │   ├── mquery.mjs
+│   │   │   │   │   │   ├── parity.mjs
+│   │   │   │   │   │   ├── pbip.mjs
+│   │   │   │   │   │   ├── sqlexpr.mjs
+│   │   │   │   │   │   ├── sqlreport.mjs
+│   │   │   │   │   │   └── yaml.mjs
+│   │   │   │   │   └── gooddata.mjs
+│   │   │   │   └── index.mjs
+│   │   │   ├── gooddata-direct/
+│   │   │   │   ├── index.mjs
+│   │   │   │   ├── lower.mjs
+│   │   │   │   └── maql.mjs
+│   │   │   ├── hex/
+│   │   │   │   ├── vendor/
+│   │   │   │   │   ├── powerbi/
+│   │   │   │   │   │   ├── args.mjs
+│   │   │   │   │   │   ├── daxeval.mjs
+│   │   │   │   │   │   ├── daxfmt.mjs
+│   │   │   │   │   │   ├── daxparse.mjs
+│   │   │   │   │   │   ├── fabric.mjs
+│   │   │   │   │   │   ├── kit.mjs
+│   │   │   │   │   │   ├── mquery.mjs
+│   │   │   │   │   │   ├── parity.mjs
+│   │   │   │   │   │   ├── pbip.mjs
+│   │   │   │   │   │   ├── sqlexpr.mjs
+│   │   │   │   │   │   ├── sqlreport.mjs
+│   │   │   │   │   │   └── yaml.mjs
+│   │   │   │   │   └── hex.mjs
+│   │   │   │   └── index.mjs
+│   │   │   ├── hex-direct/
+│   │   │   │   └── index.mjs
+│   │   │   ├── looker/
+│   │   │   │   ├── vendor/
+│   │   │   │   │   ├── powerbi/
+│   │   │   │   │   │   ├── args.mjs
+│   │   │   │   │   │   ├── daxeval.mjs
+│   │   │   │   │   │   ├── daxfmt.mjs
+│   │   │   │   │   │   ├── daxparse.mjs
+│   │   │   │   │   │   ├── fabric.mjs
+│   │   │   │   │   │   ├── kit.mjs
+│   │   │   │   │   │   ├── mquery.mjs
+│   │   │   │   │   │   ├── parity.mjs
+│   │   │   │   │   │   ├── pbip.mjs
+│   │   │   │   │   │   ├── sqlexpr.mjs
+│   │   │   │   │   │   └── yaml.mjs
+│   │   │   │   │   ├── lkml.mjs
+│   │   │   │   │   ├── looker-api.mjs
+│   │   │   │   │   └── looker.mjs
+│   │   │   │   └── index.mjs
+│   │   │   ├── looker-direct/
+│   │   │   │   ├── index.mjs
+│   │   │   │   └── sql.mjs
+│   │   │   ├── metabase/
+│   │   │   │   ├── vendor/
+│   │   │   │   │   ├── powerbi/
+│   │   │   │   │   │   ├── args.mjs
+│   │   │   │   │   │   ├── daxeval.mjs
+│   │   │   │   │   │   ├── daxfmt.mjs
+│   │   │   │   │   │   ├── daxparse.mjs
+│   │   │   │   │   │   ├── fabric.mjs
+│   │   │   │   │   │   ├── kit.mjs
+│   │   │   │   │   │   ├── mquery.mjs
+│   │   │   │   │   │   ├── parity.mjs
+│   │   │   │   │   │   ├── pbip.mjs
+│   │   │   │   │   │   ├── sqlexpr.mjs
+│   │   │   │   │   │   ├── sqlreport.mjs
+│   │   │   │   │   │   └── yaml.mjs
+│   │   │   │   │   ├── metabase-api.mjs
+│   │   │   │   │   ├── metabase.mjs
+│   │   │   │   │   └── pmbql-normalize.mjs
+│   │   │   │   └── index.mjs
+│   │   │   ├── metabase-direct/
+│   │   │   │   ├── index.mjs
+│   │   │   │   ├── mbql.mjs
+│   │   │   │   └── native.mjs
+│   │   │   ├── microstrategy/
+│   │   │   │   ├── vendor/
+│   │   │   │   │   ├── powerbi/
+│   │   │   │   │   │   ├── args.mjs
+│   │   │   │   │   │   ├── daxeval.mjs
+│   │   │   │   │   │   ├── daxfmt.mjs
+│   │   │   │   │   │   ├── daxparse.mjs
+│   │   │   │   │   │   ├── fabric.mjs
+│   │   │   │   │   │   ├── kit.mjs
+│   │   │   │   │   │   ├── mquery.mjs
+│   │   │   │   │   │   ├── parity.mjs
+│   │   │   │   │   │   ├── pbip.mjs
+│   │   │   │   │   │   ├── sqlexpr.mjs
+│   │   │   │   │   │   ├── sqlreport.mjs
+│   │   │   │   │   │   └── yaml.mjs
+│   │   │   │   │   ├── mstr-api.mjs
+│   │   │   │   │   └── mstr.mjs
+│   │   │   │   └── index.mjs
+│   │   │   ├── microstrategy-direct/
+│   │   │   │   ├── expr.mjs
+│   │   │   │   ├── index.mjs
+│   │   │   │   ├── lower.mjs
+│   │   │   │   └── qualify.mjs
+│   │   │   ├── mode/
+│   │   │   │   ├── vendor/
+│   │   │   │   │   ├── powerbi/
+│   │   │   │   │   │   ├── args.mjs
+│   │   │   │   │   │   ├── daxeval.mjs
+│   │   │   │   │   │   ├── daxfmt.mjs
+│   │   │   │   │   │   ├── daxparse.mjs
+│   │   │   │   │   │   ├── fabric.mjs
+│   │   │   │   │   │   ├── kit.mjs
+│   │   │   │   │   │   ├── mquery.mjs
+│   │   │   │   │   │   ├── parity.mjs
+│   │   │   │   │   │   ├── pbip.mjs
+│   │   │   │   │   │   ├── sqlexpr.mjs
+│   │   │   │   │   │   ├── sqlreport.mjs
+│   │   │   │   │   │   └── yaml.mjs
+│   │   │   │   │   ├── mode-api.mjs
+│   │   │   │   │   └── mode.mjs
+│   │   │   │   └── index.mjs
+│   │   │   ├── mode-direct/
+│   │   │   │   ├── common.mjs
+│   │   │   │   ├── index.mjs
+│   │   │   │   └── template.mjs
+│   │   │   ├── omni/
+│   │   │   │   ├── vendor/
+│   │   │   │   │   ├── powerbi/
+│   │   │   │   │   │   ├── args.mjs
+│   │   │   │   │   │   ├── daxeval.mjs
+│   │   │   │   │   │   ├── daxfmt.mjs
+│   │   │   │   │   │   ├── daxparse.mjs
+│   │   │   │   │   │   ├── fabric.mjs
+│   │   │   │   │   │   ├── kit.mjs
+│   │   │   │   │   │   ├── mquery.mjs
+│   │   │   │   │   │   ├── parity.mjs
+│   │   │   │   │   │   ├── pbip.mjs
+│   │   │   │   │   │   ├── sqlexpr.mjs
+│   │   │   │   │   │   └── yaml.mjs
+│   │   │   │   │   ├── omni-api.mjs
+│   │   │   │   │   └── omni.mjs
+│   │   │   │   └── index.mjs
+│   │   │   ├── omni-direct/
+│   │   │   │   ├── index.mjs
+│   │   │   │   ├── load.mjs
+│   │   │   │   └── sql.mjs
+│   │   │   ├── powerbi/
+│   │   │   │   └── index.mjs
+│   │   │   ├── qlik/
+│   │   │   │   ├── vendor/
+│   │   │   │   │   ├── powerbi/
+│   │   │   │   │   │   ├── daxfmt.mjs
+│   │   │   │   │   │   └── mquery.mjs
+│   │   │   │   │   ├── qconn.mjs
+│   │   │   │   │   ├── qdisc.mjs
+│   │   │   │   │   ├── qexpr.mjs
+│   │   │   │   │   ├── qmodel.mjs
+│   │   │   │   │   └── qvs.mjs
+│   │   │   │   ├── index.mjs
+│   │   │   │   ├── lower.mjs
+│   │   │   │   └── structure.mjs
+│   │   │   ├── quicksight/
+│   │   │   │   ├── vendor/
+│   │   │   │   │   ├── powerbi/
+│   │   │   │   │   │   ├── args.mjs
+│   │   │   │   │   │   ├── daxeval.mjs
+│   │   │   │   │   │   ├── daxfmt.mjs
+│   │   │   │   │   │   ├── daxparse.mjs
+│   │   │   │   │   │   ├── fabric.mjs
+│   │   │   │   │   │   ├── kit.mjs
+│   │   │   │   │   │   ├── mquery.mjs
+│   │   │   │   │   │   ├── parity.mjs
+│   │   │   │   │   │   ├── pbip.mjs
+│   │   │   │   │   │   ├── sqlexpr.mjs
+│   │   │   │   │   │   ├── sqlreport.mjs
+│   │   │   │   │   │   └── yaml.mjs
+│   │   │   │   │   ├── qsexpr.mjs
+│   │   │   │   │   └── quicksight.mjs
+│   │   │   │   └── index.mjs
+│   │   │   ├── quicksight-direct/
+│   │   │   │   ├── index.mjs
+│   │   │   │   ├── lower.mjs
+│   │   │   │   └── model.mjs
+│   │   │   ├── sisense/
+│   │   │   │   ├── vendor/
+│   │   │   │   │   ├── powerbi/
+│   │   │   │   │   │   ├── args.mjs
+│   │   │   │   │   │   ├── daxeval.mjs
+│   │   │   │   │   │   ├── daxfmt.mjs
+│   │   │   │   │   │   ├── daxparse.mjs
+│   │   │   │   │   │   ├── fabric.mjs
+│   │   │   │   │   │   ├── kit.mjs
+│   │   │   │   │   │   ├── mquery.mjs
+│   │   │   │   │   │   ├── parity.mjs
+│   │   │   │   │   │   ├── pbip.mjs
+│   │   │   │   │   │   ├── sqlexpr.mjs
+│   │   │   │   │   │   ├── sqlreport.mjs
+│   │   │   │   │   │   └── yaml.mjs
+│   │   │   │   │   ├── sisense-api.mjs
+│   │   │   │   │   └── sisense.mjs
+│   │   │   │   └── index.mjs
+│   │   │   ├── sisense-direct/
+│   │   │   │   ├── index.mjs
+│   │   │   │   ├── jaql.mjs
+│   │   │   │   └── model.mjs
+│   │   │   ├── spotfire/
+│   │   │   │   ├── vendor/
+│   │   │   │   │   ├── powerbi/
+│   │   │   │   │   │   ├── args.mjs
+│   │   │   │   │   │   ├── daxeval.mjs
+│   │   │   │   │   │   ├── daxfmt.mjs
+│   │   │   │   │   │   ├── daxparse.mjs
+│   │   │   │   │   │   ├── fabric.mjs
+│   │   │   │   │   │   ├── kit.mjs
+│   │   │   │   │   │   ├── mquery.mjs
+│   │   │   │   │   │   ├── parity.mjs
+│   │   │   │   │   │   ├── pbip.mjs
+│   │   │   │   │   │   ├── sqlexpr.mjs
+│   │   │   │   │   │   ├── sqlreport.mjs
+│   │   │   │   │   │   └── yaml.mjs
+│   │   │   │   │   └── spotfire.mjs
+│   │   │   │   └── index.mjs
+│   │   │   ├── spotfire-direct/
+│   │   │   │   ├── expr.mjs
+│   │   │   │   ├── index.mjs
+│   │   │   │   └── lower.mjs
+│   │   │   ├── streamlit/
+│   │   │   │   ├── vendor/
+│   │   │   │   │   ├── powerbi/
+│   │   │   │   │   │   ├── args.mjs
+│   │   │   │   │   │   ├── daxeval.mjs
+│   │   │   │   │   │   ├── daxfmt.mjs
+│   │   │   │   │   │   ├── daxparse.mjs
+│   │   │   │   │   │   ├── fabric.mjs
+│   │   │   │   │   │   ├── kit.mjs
+│   │   │   │   │   │   ├── mquery.mjs
+│   │   │   │   │   │   ├── parity.mjs
+│   │   │   │   │   │   ├── pbip.mjs
+│   │   │   │   │   │   ├── sqlexpr.mjs
+│   │   │   │   │   │   ├── sqlreport.mjs
+│   │   │   │   │   │   └── yaml.mjs
+│   │   │   │   │   └── streamlit.mjs
+│   │   │   │   └── index.mjs
+│   │   │   ├── streamlit-direct/
+│   │   │   │   ├── index.mjs
+│   │   │   │   ├── lower.mjs
+│   │   │   │   └── py.mjs
+│   │   │   ├── tableau/
+│   │   │   │   ├── vendor/
+│   │   │   │   │   ├── powerbi/
+│   │   │   │   │   │   ├── args.mjs
+│   │   │   │   │   │   ├── daxfmt.mjs
+│   │   │   │   │   │   ├── fabric.mjs
+│   │   │   │   │   │   ├── mquery.mjs
+│   │   │   │   │   │   ├── parity.mjs
+│   │   │   │   │   │   ├── pbip.mjs
+│   │   │   │   │   │   └── zip.mjs
+│   │   │   │   │   ├── convert.mjs
+│   │   │   │   │   ├── dax.mjs
+│   │   │   │   │   ├── model.mjs
+│   │   │   │   │   ├── report.mjs
+│   │   │   │   │   ├── tableau-rest.mjs
+│   │   │   │   │   ├── twb.mjs
+│   │   │   │   │   └── xml.mjs
+│   │   │   │   └── index.mjs
+│   │   │   ├── tableau-direct/
+│   │   │   │   ├── calc.mjs
+│   │   │   │   ├── index.mjs
+│   │   │   │   ├── lower.mjs
+│   │   │   │   └── model.mjs
+│   │   │   ├── thoughtspot/
+│   │   │   │   ├── vendor/
+│   │   │   │   │   ├── powerbi/
+│   │   │   │   │   │   ├── args.mjs
+│   │   │   │   │   │   ├── daxeval.mjs
+│   │   │   │   │   │   ├── daxfmt.mjs
+│   │   │   │   │   │   ├── daxparse.mjs
+│   │   │   │   │   │   ├── fabric.mjs
+│   │   │   │   │   │   ├── kit.mjs
+│   │   │   │   │   │   ├── mquery.mjs
+│   │   │   │   │   │   ├── parity.mjs
+│   │   │   │   │   │   ├── pbip.mjs
+│   │   │   │   │   │   ├── sqlexpr.mjs
+│   │   │   │   │   │   └── yaml.mjs
+│   │   │   │   │   ├── thoughtspot.mjs
+│   │   │   │   │   ├── ts-api.mjs
+│   │   │   │   │   └── tsformula.mjs
+│   │   │   │   └── index.mjs
+│   │   │   └── thoughtspot-direct/
+│   │   │       ├── formula.mjs
+│   │   │       ├── index.mjs
+│   │   │       └── search.mjs
+│   │   ├── tests/
+│   │   │   ├── fixtures/
+│   │   │   │   ├── domo/
+│   │   │   │   │   ├── beast-mode-matrix/
+│   │   │   │   │   │   ├── beast-modes.json
+│   │   │   │   │   │   ├── blocked-beast-modes.json
+│   │   │   │   │   │   ├── cards.json
+│   │   │   │   │   │   ├── dataset-map.json
+│   │   │   │   │   │   └── datasets.json
+│   │   │   │   │   └── e2e-sales/
+│   │   │   │   │       ├── beast-modes.json
+│   │   │   │   │       ├── cards.json
+│   │   │   │   │       ├── datasets.json
+│   │   │   │   │       ├── pages.json
+│   │   │   │   │       └── sources.json
+│   │   │   │   ├── gooddata/
+│   │   │   │   │   ├── complex-retail/
+│   │   │   │   │   │   └── workspace.json
+│   │   │   │   │   ├── e2e-sales/
+│   │   │   │   │   │   ├── sources.json
+│   │   │   │   │   │   └── workspace.json
+│   │   │   │   │   └── test_workspace_orders.json
+│   │   │   │   ├── hex/
+│   │   │   │   │   ├── complex-retail/
+│   │   │   │   │   │   └── project.hex.yaml
+│   │   │   │   │   ├── e2e-sales/
+│   │   │   │   │   │   ├── project.hex.yaml
+│   │   │   │   │   │   └── sources.json
+│   │   │   │   │   └── commerce-dashboard.hex.yaml
+│   │   │   │   ├── looker/
+│   │   │   │   │   ├── complex-retail/
+│   │   │   │   │   │   ├── views/
+│   │   │   │   │   │   │   ├── customer_dim.view.lkml
+│   │   │   │   │   │   │   ├── customer_lifetime.view.lkml
+│   │   │   │   │   │   │   ├── date_dim.view.lkml
+│   │   │   │   │   │   │   ├── order_fact.view.lkml
+│   │   │   │   │   │   │   ├── product_dim.view.lkml
+│   │   │   │   │   │   │   └── returns.view.lkml
+│   │   │   │   │   │   ├── complex_retail.dashboard.lookml
+│   │   │   │   │   │   └── complex_retail.model.lkml
+│   │   │   │   │   └── sources.json
+│   │   │   │   ├── metabase/
+│   │   │   │   │   ├── e2e-sales/
+│   │   │   │   │   │   ├── export.json
+│   │   │   │   │   │   └── sources.json
+│   │   │   │   │   └── estate/
+│   │   │   │   │       ├── exec-overview.dashboard.json
+│   │   │   │   │       ├── metadata.json
+│   │   │   │   │       ├── pmbql-expressions.card.json
+│   │   │   │   │       ├── pmbql-params.dashboard.json
+│   │   │   │   │       └── pmbql-structured.card.json
+│   │   │   │   ├── microstrategy/
+│   │   │   │   │   ├── e2e-sales/
+│   │   │   │   │   │   ├── bundle.json
+│   │   │   │   │   │   └── sources.json
+│   │   │   │   │   └── bundle.json
+│   │   │   │   ├── mode/
+│   │   │   │   │   ├── e2e-sales/
+│   │   │   │   │   │   ├── report.json
+│   │   │   │   │   │   └── sources.json
+│   │   │   │   │   ├── report-fixture.json
+│   │   │   │   │   └── report-r1.json
+│   │   │   │   ├── omni/
+│   │   │   │   │   ├── complex-retail/
+│   │   │   │   │   │   ├── public/
+│   │   │   │   │   │   │   ├── orders.view
+│   │   │   │   │   │   │   ├── products.view
+│   │   │   │   │   │   │   ├── returns.view
+│   │   │   │   │   │   │   └── users.view
+│   │   │   │   │   │   ├── dashboard-export.json
+│   │   │   │   │   │   ├── model.yaml
+│   │   │   │   │   │   ├── orders.topic
+│   │   │   │   │   │   └── relationships.yaml
+│   │   │   │   │   └── e2e-sales/
+│   │   │   │   │       ├── main/
+│   │   │   │   │       │   ├── orders.view
+│   │   │   │   │       │   └── users.view
+│   │   │   │   │       ├── dashboard-export.json
+│   │   │   │   │       ├── orders.topic
+│   │   │   │   │       ├── relationships.yaml
+│   │   │   │   │       └── sources.json
+│   │   │   │   ├── powerbi/
+│   │   │   │   │   ├── complex-pbip/
+│   │   │   │   │   │   ├── Retail.Report/
+│   │   │   │   │   │   │   ├── StaticResources/
+│   │   │   │   │   │   │   │   └── SharedResources/
+│   │   │   │   │   │   │   │       └── BaseThemes/
+│   │   │   │   │   │   │   │           └── CY24SU10.json
+│   │   │   │   │   │   │   ├── definition/
+│   │   │   │   │   │   │   │   ├── bookmarks/
+│   │   │   │   │   │   │   │   │   ├── bm1.bookmark.json
+│   │   │   │   │   │   │   │   │   └── bookmarks.json
+│   │   │   │   │   │   │   │   ├── pages/
+│   │   │   │   │   │   │   │   │   ├── detail/
+│   │   │   │   │   │   │   │   │   │   ├── visuals/
+│   │   │   │   │   │   │   │   │   │   │   ├── fn1/
+│   │   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   │   ├── m1/
+│   │   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   │   ├── mp1/
+│   │   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   │   ├── sc1/
+│   │   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   │   └── t1/
+│   │   │   │   │   │   │   │   │   │   │       └── visual.json
+│   │   │   │   │   │   │   │   │   │   └── page.json
+│   │   │   │   │   │   │   │   │   ├── drill/
+│   │   │   │   │   │   │   │   │   │   ├── visuals/
+│   │   │   │   │   │   │   │   │   │   │   ├── d1/
+│   │   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   │   ├── d2/
+│   │   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   │   ├── d3/
+│   │   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   │   └── d4/
+│   │   │   │   │   │   │   │   │   │   │       └── visual.json
+│   │   │   │   │   │   │   │   │   │   └── page.json
+│   │   │   │   │   │   │   │   │   ├── overview/
+│   │   │   │   │   │   │   │   │   │   ├── visuals/
+│   │   │   │   │   │   │   │   │   │   │   ├── btn1/
+│   │   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   │   ├── c1/
+│   │   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   │   ├── c2/
+│   │   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   │   ├── c3/
+│   │   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   │   ├── c4/
+│   │   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   │   ├── img1/
+│   │   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   │   ├── sl1/
+│   │   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   │   ├── sl2/
+│   │   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   │   ├── sl3/
+│   │   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   │   ├── txt1/
+│   │   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   │   ├── v1/
+│   │   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   │   ├── v2/
+│   │   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   │   ├── v3/
+│   │   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   │   ├── v4/
+│   │   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   │   ├── v5/
+│   │   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   │   ├── v6/
+│   │   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   │   ├── v7/
+│   │   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   │   └── v8/
+│   │   │   │   │   │   │   │   │   │   │       └── visual.json
+│   │   │   │   │   │   │   │   │   │   └── page.json
+│   │   │   │   │   │   │   │   │   └── pages.json
+│   │   │   │   │   │   │   │   ├── report.json
+│   │   │   │   │   │   │   │   └── version.json
+│   │   │   │   │   │   │   └── definition.pbir
+│   │   │   │   │   │   ├── Retail.SemanticModel/
+│   │   │   │   │   │   │   ├── definition/
+│   │   │   │   │   │   │   │   ├── roles/
+│   │   │   │   │   │   │   │   │   ├── Online Only.tmdl
+│   │   │   │   │   │   │   │   │   └── West Managers.tmdl
+│   │   │   │   │   │   │   │   ├── tables/
+│   │   │   │   │   │   │   │   │   ├── Big Order Threshold.tmdl
+│   │   │   │   │   │   │   │   │   ├── Calendar.tmdl
+│   │   │   │   │   │   │   │   │   ├── Customer.tmdl
+│   │   │   │   │   │   │   │   │   ├── Product.tmdl
+│   │   │   │   │   │   │   │   │   ├── Sales.tmdl
+│   │   │   │   │   │   │   │   │   └── Targets.tmdl
+│   │   │   │   │   │   │   │   ├── expressions.tmdl
+│   │   │   │   │   │   │   │   ├── model.tmdl
+│   │   │   │   │   │   │   │   └── relationships.tmdl
+│   │   │   │   │   │   │   └── definition.pbism
+│   │   │   │   │   │   └── Retail.pbip
+│   │   │   │   │   ├── fixture_02_time_intelligence.bim
+│   │   │   │   │   └── fixture_03_filter_context.bim
+│   │   │   │   ├── quicksight/
+│   │   │   │   │   ├── complex-retail/
+│   │   │   │   │   │   ├── analysis.json
+│   │   │   │   │   │   ├── dataset-orders-enriched.json
+│   │   │   │   │   │   └── dataset-regional-targets.json
+│   │   │   │   │   └── e2e-sales/
+│   │   │   │   │       ├── analysis.json
+│   │   │   │   │       ├── dataset.json
+│   │   │   │   │       └── sources.json
+│   │   │   │   ├── sisense/
+│   │   │   │   │   ├── complex-retail/
+│   │   │   │   │   │   ├── dashboards.json
+│   │   │   │   │   │   └── model_ecommerce.json
+│   │   │   │   │   └── e2e-sales/
+│   │   │   │   │       ├── dashboards.json
+│   │   │   │   │       ├── model.json
+│   │   │   │   │       └── sources.json
+│   │   │   │   ├── spotfire/
+│   │   │   │   │   ├── complex-retail/
+│   │   │   │   │   │   ├── source-map.json
+│   │   │   │   │   │   └── spotfire-manifest.json
+│   │   │   │   │   └── e2e-sales/
+│   │   │   │   │       ├── source-map.json
+│   │   │   │   │       ├── sources.json
+│   │   │   │   │       └── spotfire-manifest.json
+│   │   │   │   ├── streamlit/
+│   │   │   │   │   ├── complex-retail/
+│   │   │   │   │   │   ├── pages/
+│   │   │   │   │   │   │   └── 2_Returns.py
+│   │   │   │   │   │   ├── sql/
+│   │   │   │   │   │   │   └── orders.sql
+│   │   │   │   │   │   └── streamlit_app.py
+│   │   │   │   │   └── e2e-app/
+│   │   │   │   │       ├── sources.json
+│   │   │   │   │       └── streamlit_app.py
+│   │   │   │   ├── tableau/
+│   │   │   │   │   ├── group-fields.twb
+│   │   │   │   │   ├── retail-joins.twb
+│   │   │   │   │   └── weekly-behavior-monitor.twb
+│   │   │   │   └── thoughtspot/
+│   │   │   │       ├── complex-retail/
+│   │   │   │       │   ├── complex_retail_liveboard.tml
+│   │   │   │       │   └── complex_retail_model.tml
+│   │   │   │       └── e2e-sales/
+│   │   │   │           ├── liveboard.tml
+│   │   │   │           ├── model.tml
+│   │   │   │           ├── sources.json
+│   │   │   │           └── tables.tml
+│   │   │   ├── fixtures-cognos-direct/
+│   │   │   │   ├── features/
+│   │   │   │   │   ├── features.report.xml
+│   │   │   │   │   └── sample-data-module.module.json
+│   │   │   │   ├── go-sales/
+│   │   │   │   │   ├── go-sales-performance.report.xml
+│   │   │   │   │   └── sample-data-module.module.json
+│   │   │   │   ├── great-outdoors/
+│   │   │   │   │   ├── great-outdoors.module.json
+│   │   │   │   │   └── sales-overview-charts.report.xml
+│   │   │   │   ├── acme-warehouse.fm.xml
+│   │   │   │   ├── banking-risk-crosstab.report.xml
+│   │   │   │   ├── go-sales-performance.report.xml
+│   │   │   │   ├── great-outdoors.module.json
+│   │   │   │   └── ... (+5 more files)
+│   │   │   ├── fixtures-domo-direct/
+│   │   │   │   └── ops-review/
+│   │   │   │       ├── beast-modes.json
+│   │   │   │       ├── card-201.json
+│   │   │   │       ├── card-202.json
+│   │   │   │       ├── cards.json
+│   │   │   │       ├── page-900.json
+│   │   │   │       └── sources.json
+│   │   │   ├── fixtures-gooddata-direct/
+│   │   │   │   └── feature-mix/
+│   │   │   │       ├── sources.json
+│   │   │   │       └── workspace.json
+│   │   │   ├── fixtures-hex-direct/
+│   │   │   │   └── inputs-and-frames/
+│   │   │   │       ├── accounts.csv
+│   │   │   │       ├── project.hex.yaml
+│   │   │   │       └── sources.json
+│   │   │   ├── fixtures-looker-direct/
+│   │   │   │   ├── e2e-sales/
+│   │   │   │   │   ├── customers.view.lkml
+│   │   │   │   │   ├── data.json
+│   │   │   │   │   ├── e2e.dashboard.lookml
+│   │   │   │   │   ├── e2e.model.lkml
+│   │   │   │   │   └── ... (+3 more files)
+│   │   │   │   ├── readiness-chain-extends/
+│   │   │   │   │   ├── readiness.model.lkml
+│   │   │   │   │   └── readiness.view.lkml
+│   │   │   │   ├── skilltest-course-performance/
+│   │   │   │   │   ├── views/
+│   │   │   │   │   │   ├── enrollment_metrics.view.lkml
+│   │   │   │   │   │   └── period_bridge.view.lkml
+│   │   │   │   │   ├── course_performance.dashboard.lookml
+│   │   │   │   │   ├── course_performance.model.lkml
+│   │   │   │   │   ├── oracle_expected.json
+│   │   │   │   │   └── warehouse_rows.json
+│   │   │   │   ├── skilltest-derived/
+│   │   │   │   │   ├── views/
+│   │   │   │   │   │   ├── perf_base.view.lkml
+│   │   │   │   │   │   ├── perf_incremental.view.lkml
+│   │   │   │   │   │   ├── perf_nested.view.lkml
+│   │   │   │   │   │   ├── perf_pdt.view.lkml
+│   │   │   │   │   │   └── perf_plain.view.lkml
+│   │   │   │   │   └── demo.model.lkml
+│   │   │   │   ├── skilltest-looks/
+│   │   │   │   │   ├── views/
+│   │   │   │   │   │   ├── customer_dim.view.lkml
+│   │   │   │   │   │   ├── date_dim.view.lkml
+│   │   │   │   │   │   ├── order_fact.view.lkml
+│   │   │   │   │   │   ├── product_dim.view.lkml
+│   │   │   │   │   │   ├── promo_dim.view.lkml
+│   │   │   │   │   │   └── store_dim.view.lkml
+│   │   │   │   │   ├── demo_thelook.model.lkml
+│   │   │   │   │   ├── look_bar.contract.json
+│   │   │   │   │   ├── look_custom_measure.contract.json
+│   │   │   │   │   ├── look_dims_only.contract.json
+│   │   │   │   │   └── ... (+3 more files)
+│   │   │   │   ├── skilltest-orders/
+│   │   │   │   │   ├── views/
+│   │   │   │   │   │   ├── customer_dim.view.lkml
+│   │   │   │   │   │   └── order_fact.view.lkml
+│   │   │   │   │   ├── skilltest_orders.dashboard.lookml
+│   │   │   │   │   └── skilltest_orders.model.lkml
+│   │   │   │   └── sources.json
+│   │   │   ├── fixtures-metabase-direct/
+│   │   │   │   ├── ata-estate/
+│   │   │   │   │   ├── exec-overview.dashboard.json
+│   │   │   │   │   ├── legacy-grid.dashboard.json
+│   │   │   │   │   ├── metadata.json
+│   │   │   │   │   ├── orders-model.card.json
+│   │   │   │   │   └── ... (+9 more files)
+│   │   │   │   └── retail-hand/
+│   │   │   │       ├── cards.json
+│   │   │   │       ├── dashboard.json
+│   │   │   │       ├── metadata.json
+│   │   │   │       └── sources.json
+│   │   │   ├── fixtures-microstrategy-direct/
+│   │   │   │   ├── levels-filters/
+│   │   │   │   │   ├── bundle.json
+│   │   │   │   │   └── sources.json
+│   │   │   │   └── reports-only/
+│   │   │   │       ├── bundle.json
+│   │   │   │       ├── filters.json
+│   │   │   │       └── sources.json
+│   │   │   ├── fixtures-mode-direct/
+│   │   │   │   ├── api-select-star/
+│   │   │   │   │   ├── qa.csv
+│   │   │   │   │   ├── report.json
+│   │   │   │   │   └── sources.json
+│   │   │   │   └── pipeline-liquid/
+│   │   │   │       ├── q2.csv
+│   │   │   │       ├── report.json
+│   │   │   │       └── sources.json
+│   │   │   ├── fixtures-omni-direct/
+│   │   │   │   ├── joins-filters/
+│   │   │   │   │   ├── sales/
+│   │   │   │   │   │   ├── calendar.view
+│   │   │   │   │   │   ├── order_lines.view
+│   │   │   │   │   │   ├── regions.view
+│   │   │   │   │   │   ├── shipments.view
+│   │   │   │   │   │   └── targets.view
+│   │   │   │   │   ├── model.yaml
+│   │   │   │   │   ├── order_lines.topic
+│   │   │   │   │   ├── relationships.yaml
+│   │   │   │   │   └── sales-review.import.json
+│   │   │   │   ├── orders-overview/
+│   │   │   │   │   ├── public/
+│   │   │   │   │   │   ├── orders.view
+│   │   │   │   │   │   ├── scratch.query.view
+│   │   │   │   │   │   └── users.view
+│   │   │   │   │   ├── dashboard-export.json
+│   │   │   │   │   ├── model.yaml
+│   │   │   │   │   ├── orders.topic
+│   │   │   │   │   └── relationships.yaml
+│   │   │   │   └── roundtrip-looker-retail/
+│   │   │   │       ├── dashboards/
+│   │   │   │       │   ├── complex_retail_overview.import.json
+│   │   │   │       │   └── complex_retail_overview.v2.json
+│   │   │   │       └── model/
+│   │   │   │           ├── customer_dim.topic
+│   │   │   │           ├── customer_dim.view
+│   │   │   │           ├── customer_lifetime.topic
+│   │   │   │           ├── customer_lifetime.view
+│   │   │   │           └── ... (+11 more files)
+│   │   │   ├── fixtures-quicksight-direct/
+│   │   │   │   ├── joins-params/
+│   │   │   │   │   ├── analysis.json
+│   │   │   │   │   ├── data-source.json
+│   │   │   │   │   ├── dataset-quotas.json
+│   │   │   │   │   └── dataset-store-sales.json
+│   │   │   │   └── orders-overview/
+│   │   │   │       ├── analysis.json
+│   │   │   │       └── dataset-orders-enriched.json
+│   │   │   ├── fixtures-sisense-direct/
+│   │   │   │   └── live-model/
+│   │   │   │       ├── dashboard.dash
+│   │   │   │       ├── model.smodel
+│   │   │   │       └── sources.json
+│   │   │   ├── fixtures-spotfire-direct/
+│   │   │   │   └── over-features/
+│   │   │   │       ├── source-map.json
+│   │   │   │       ├── sources.json
+│   │   │   │       └── spotfire-manifest.json
+│   │   │   ├── fixtures-streamlit/
+│   │   │   │   └── sqlite-pbip/
+│   │   │   │       ├── Shop.Report/
+│   │   │   │       │   ├── definition/
+│   │   │   │       │   │   └── pages/
+│   │   │   │       │   │       ├── p1/
+│   │   │   │       │   │       │   ├── visuals/
+│   │   │   │       │   │       │   │   ├── kpi/
+│   │   │   │       │   │       │   │   │   └── visual.json
+│   │   │   │       │   │       │   │   ├── rank/
+│   │   │   │       │   │       │   │   │   └── visual.json
+│   │   │   │       │   │       │   │   ├── reg/
+│   │   │   │       │   │       │   │   │   └── visual.json
+│   │   │   │       │   │       │   │   ├── size/
+│   │   │   │       │   │       │   │   │   └── visual.json
+│   │   │   │       │   │       │   │   ├── sl1/
+│   │   │   │       │   │       │   │   │   └── visual.json
+│   │   │   │       │   │       │   │   ├── sl2/
+│   │   │   │       │   │       │   │   │   └── visual.json
+│   │   │   │       │   │       │   │   ├── tab/
+│   │   │   │       │   │       │   │   │   └── visual.json
+│   │   │   │       │   │       │   │   └── trend/
+│   │   │   │       │   │       │   │       └── visual.json
+│   │   │   │       │   │       │   └── page.json
+│   │   │   │       │   │       └── pages.json
+│   │   │   │       │   └── definition.pbir
+│   │   │   │       └── Shop.SemanticModel/
+│   │   │   │           ├── definition.pbism
+│   │   │   │           └── model.bim
+│   │   │   ├── fixtures-streamlit-direct/
+│   │   │   │   ├── patterns/
+│   │   │   │   │   ├── pages/
+│   │   │   │   │   │   └── 1_Details.py
+│   │   │   │   │   └── app.py
+│   │   │   │   ├── retail-fulfillment-control-tower/
+│   │   │   │   │   ├── .streamlit/
+│   │   │   │   │   │   └── config.toml
+│   │   │   │   │   ├── app_pages/
+│   │   │   │   │   │   ├── exceptions.py
+│   │   │   │   │   │   ├── executive.py
+│   │   │   │   │   │   ├── fulfillment.py
+│   │   │   │   │   │   └── returns.py
+│   │   │   │   │   ├── lib/
+│   │   │   │   │   │   ├── data.py
+│   │   │   │   │   │   ├── filters.py
+│   │   │   │   │   │   └── metrics.py
+│   │   │   │   │   ├── sql/
+│   │   │   │   │   │   └── orders.sql
+│   │   │   │   │   ├── pyproject.toml
+│   │   │   │   │   ├── snowflake.yml
+│   │   │   │   │   └── streamlit_app.py
+│   │   │   │   └── simple-retail/
+│   │   │   │       ├── .streamlit/
+│   │   │   │       │   └── config.toml
+│   │   │   │       ├── pyproject.toml
+│   │   │   │       ├── snowflake.yml
+│   │   │   │       └── streamlit_app.py
+│   │   │   ├── fixtures-tableau-direct/
+│   │   │   │   ├── complex-retail.twb
+│   │   │   │   ├── direct-features.twb
+│   │   │   │   ├── join-object-graph.twb
+│   │   │   │   └── role-playing-objectgraph.twb
+│   │   │   ├── fixtures-thoughtspot-direct/
+│   │   │   │   ├── retail-analytics/
+│   │   │   │   │   ├── retail-analytics-liveboard.tml
+│   │   │   │   │   └── retail-analytics-model.tml
+│   │   │   │   └── worksheet-answer/
+│   │   │   │       ├── answer.tml
+│   │   │   │       ├── sources.json
+│   │   │   │       ├── tables.tml
+│   │   │   │       └── worksheet.tml
+│   │   │   ├── _fixture_summaries.mjs
+│   │   │   ├── backend-omni.test.mjs
+│   │   │   ├── backend-quicksight.test.mjs
+│   │   │   ├── backend-streamlit.test.mjs
+│   │   │   ├── backend-tableau.test.mjs
+│   │   │   ├── compile.test.mjs
+│   │   │   ├── core-sqlparams.test.mjs
+│   │   │   ├── frontend-cognos-direct.test.mjs
+│   │   │   ├── frontend-domo-direct.test.mjs
+│   │   │   ├── frontend-domo.test.mjs
+│   │   │   ├── frontend-gooddata-direct.test.mjs
+│   │   │   ├── frontend-gooddata.test.mjs
+│   │   │   ├── frontend-hex-direct.test.mjs
+│   │   │   ├── frontend-hex.test.mjs
+│   │   │   ├── frontend-looker-direct.test.mjs
+│   │   │   ├── frontend-metabase-direct.test.mjs
+│   │   │   ├── frontend-metabase.test.mjs
+│   │   │   ├── frontend-microstrategy-direct.test.mjs
+│   │   │   ├── frontend-microstrategy.test.mjs
+│   │   │   ├── frontend-mode-direct.test.mjs
+│   │   │   ├── frontend-mode.test.mjs
+│   │   │   ├── frontend-omni-direct.test.mjs
+│   │   │   ├── frontend-omni.test.mjs
+│   │   │   ├── frontend-quicksight-direct.test.mjs
+│   │   │   ├── frontend-quicksight.test.mjs
+│   │   │   ├── frontend-sisense-direct.test.mjs
+│   │   │   ├── frontend-sisense.test.mjs
+│   │   │   ├── frontend-spotfire-direct.test.mjs
+│   │   │   ├── frontend-spotfire.test.mjs
+│   │   │   ├── frontend-streamlit-direct.test.mjs
+│   │   │   ├── frontend-streamlit.test.mjs
+│   │   │   ├── frontend-tableau-direct.test.mjs
+│   │   │   ├── frontend-tableau.test.mjs
+│   │   │   ├── frontend-thoughtspot-direct.test.mjs
+│   │   │   ├── frontend-thoughtspot.test.mjs
+│   │   │   ├── frontends.test.mjs
+│   │   │   └── helpers.mjs
+│   │   ├── vendor/
+│   │   │   └── ata-powerbi/
+│   │   │       ├── calctable.mjs
+│   │   │       ├── daxfmt.mjs
+│   │   │       ├── daxparse.mjs
+│   │   │       ├── mparse.mjs
+│   │   │       ├── pbi-read.mjs
+│   │   │       ├── tmdl.mjs
+│   │   │       └── zip.mjs
+│   │   ├── README.md
+│   │   └── compile.mjs
+│   ├── contracts/
+│   │   ├── bi-summary.md
+│   │   ├── bi-summary.schema.json
+│   │   ├── neutral-formula.md
+│   │   ├── source-extract.md
+│   │   ├── source-extract.schema.json
+│   │   └── write-report.md
+│   ├── read/
+│   │   ├── read-cognos/
+│   │   │   ├── assessment/
+│   │   │   │   ├── fixtures/
+│   │   │   │   │   ├── global-sales.report.xml
+│   │   │   │   │   ├── go-sales-performance.report.xml
+│   │   │   │   │   ├── great-outdoors.module.json
+│   │   │   │   │   ├── hospital-admissions.report.xml
+│   │   │   │   │   └── ... (+5 more files)
+│   │   │   │   ├── refs/
+│   │   │   │   │   ├── ca-rest.md
+│   │   │   │   │   ├── scoring-rubric.md
+│   │   │   │   │   └── usage-telemetry.md
+│   │   │   │   ├── scripts/
+│   │   │   │   │   ├── discover-cognos.sh
+│   │   │   │   │   ├── dup-dashboards.py
+│   │   │   │   │   ├── render-report.mjs
+│   │   │   │   │   └── score-coverage.mjs
+│   │   │   │   ├── PRIVACY.md
+│   │   │   │   ├── README.md
+│   │   │   │   └── SKILL.md
+│   │   │   ├── converter/
+│   │   │   │   ├── cognos-fm.ts
+│   │   │   │   └── cognos-report-sources.ts
+│   │   │   ├── samples/
+│   │   │   │   ├── acme-warehouse.fm.xml
+│   │   │   │   ├── banking-risk-crosstab.report.xml
+│   │   │   │   ├── go-sales-performance.report.xml
+│   │   │   │   ├── great-outdoors.module.json
+│   │   │   │   └── ... (+5 more files)
+│   │   │   ├── scripts/
+│   │   │   │   ├── cognos-apikey-session.sh
+│   │   │   │   ├── cognos-batch-fetch.sh
+│   │   │   │   ├── cognos-discover.sh
+│   │   │   │   └── get-cognos-session.sh
+│   │   │   ├── MANIFEST.json
+│   │   │   └── SKILL.md
+│   │   ├── read-domo/
+│   │   │   ├── assessment/
+│   │   │   │   ├── fixtures/
+│   │   │   │   │   ├── tier-a/
+│   │   │   │   │   │   ├── activity-log.json
+│   │   │   │   │   │   ├── beast-modes.json
+│   │   │   │   │   │   ├── card-defs.json
+│   │   │   │   │   │   ├── cards.json
+│   │   │   │   │   │   └── ... (+5 more files)
+│   │   │   │   │   └── tier-b/
+│   │   │   │   │       ├── activity-log.json
+│   │   │   │   │       ├── cards.json
+│   │   │   │   │       ├── dataflows.json
+│   │   │   │   │       ├── datasets.json
+│   │   │   │   │       └── ... (+3 more files)
+│   │   │   │   ├── refs/
+│   │   │   │   │   ├── complexity-scoring.md
+│   │   │   │   │   ├── governance-datasets.md
+│   │   │   │   │   ├── output-shapes.md
+│   │   │   │   │   └── readout-template.md
+│   │   │   │   ├── scripts/
+│   │   │   │   │   ├── discover-domo.rb
+│   │   │   │   │   ├── dup-dashboards.py
+│   │   │   │   │   ├── probe-governance.rb
+│   │   │   │   │   ├── render-readout.rb
+│   │   │   │   │   └── score-coverage.rb
+│   │   │   │   ├── PRIVACY.md
+│   │   │   │   ├── README.md
+│   │   │   │   ├── SKILL.md
+│   │   │   │   └── run-offline.sh
+│   │   │   ├── extract-to-warehouse/
+│   │   │   │   └── domo-import-to-snowflake/
+│   │   │   │       ├── refs/
+│   │   │   │       │   ├── live-validation.md
+│   │   │   │       │   ├── naming-and-sentinel.md
+│   │   │   │       │   └── type-mapping.md
+│   │   │   │       ├── scripts/
+│   │   │   │       │   ├── lib/
+│   │   │   │       │   │   ├── domo_extract.rb
+│   │   │   │       │   │   ├── landing_manifest.rb
+│   │   │   │       │   │   ├── snowflake_ddl.rb
+│   │   │   │       │   │   └── snowflake_load.rb
+│   │   │   │       │   └── domo_import_to_snowflake.rb
+│   │   │   │       ├── PRIVACY.md
+│   │   │   │       ├── README.md
+│   │   │   │       └── SKILL.md
+│   │   │   ├── samples/
+│   │   │   │   ├── beast-mode-matrix/
+│   │   │   │   │   ├── beast-modes.json
+│   │   │   │   │   ├── blocked-beast-modes.json
+│   │   │   │   │   ├── cards.json
+│   │   │   │   │   ├── dataset-map.json
+│   │   │   │   │   └── datasets.json
+│   │   │   │   ├── domo-estate/
+│   │   │   │   │   ├── beast-modes.json
+│   │   │   │   │   ├── cards.json
+│   │   │   │   │   ├── dm-ids.json
+│   │   │   │   │   ├── dm-spec.json
+│   │   │   │   │   └── pages.json
+│   │   │   │   ├── domo-live-raw/
+│   │   │   │   │   ├── card-definition-v3-beastmode-kpi.json
+│   │   │   │   │   ├── card-definition-v3.json
+│   │   │   │   │   ├── cards-adminsummary.json
+│   │   │   │   │   ├── cards-public.json
+│   │   │   │   │   ├── stacks-page-v4.json
+│   │   │   │   │   └── stacks-page.json
+│   │   │   │   ├── domo-nogeom/
+│   │   │   │   │   ├── cards.json
+│   │   │   │   │   ├── chart-specs.json
+│   │   │   │   │   └── pages.json
+│   │   │   │   └── e2e-sales/
+│   │   │   │       ├── beast-modes.json
+│   │   │   │       ├── cards.json
+│   │   │   │       ├── data.json
+│   │   │   │       ├── datasets.json
+│   │   │   │       ├── pages.json
+│   │   │   │       └── sources.json
+│   │   │   ├── scripts/
+│   │   │   │   ├── lib/
+│   │   │   │   │   ├── domo-api.mjs
+│   │   │   │   │   ├── domo_rest.rb
+│   │   │   │   │   ├── domo_util.rb
+│   │   │   │   │   └── ruby_compat.rb
+│   │   │   │   ├── domo-capture-visuals.rb
+│   │   │   │   ├── domo-discover.rb
+│   │   │   │   └── get-domo-token.sh
+│   │   │   ├── MANIFEST.json
+│   │   │   └── SKILL.md
+│   │   ├── read-gooddata/
+│   │   │   ├── assessment/
+│   │   │   │   ├── scripts/
+│   │   │   │   │   ├── assess.py
+│   │   │   │   │   ├── assess_platform.py
+│   │   │   │   │   └── dup-dashboards.py
+│   │   │   │   ├── PRIVACY.md
+│   │   │   │   └── SKILL.md
+│   │   │   ├── refs/
+│   │   │   │   ├── gooddata-api.md
+│   │   │   │   └── gooddata-platform-api.md
+│   │   │   ├── samples/
+│   │   │   │   ├── complex-retail/
+│   │   │   │   │   └── workspace.json
+│   │   │   │   ├── e2e-sales/
+│   │   │   │   │   ├── data.json
+│   │   │   │   │   ├── sources.json
+│   │   │   │   │   └── workspace.json
+│   │   │   │   ├── expected_flags.json
+│   │   │   │   └── test_workspace_orders.json
+│   │   │   ├── scripts/
+│   │   │   │   ├── discover.py
+│   │   │   │   ├── discover_platform.py
+│   │   │   │   ├── maql.py
+│   │   │   │   └── platform_auth.py
+│   │   │   ├── MANIFEST.json
+│   │   │   └── SKILL.md
+│   │   ├── read-hex/
+│   │   │   ├── assessment/
+│   │   │   │   ├── scripts/
+│   │   │   │   │   └── dup-dashboards.py
+│   │   │   │   └── SKILL.md
+│   │   │   ├── converter/
+│   │   │   │   └── hex_yaml.py
+│   │   │   ├── samples/
+│   │   │   │   ├── complex-retail/
+│   │   │   │   │   └── project.hex.yaml
+│   │   │   │   ├── e2e-sales/
+│   │   │   │   │   ├── data.json
+│   │   │   │   │   ├── project.hex.yaml
+│   │   │   │   │   └── sources.json
+│   │   │   │   ├── commerce-dashboard.hex.yaml
+│   │   │   │   └── complex-retail.hex.yaml
+│   │   │   ├── MANIFEST.json
+│   │   │   └── SKILL.md
+│   │   ├── read-looker/
+│   │   │   ├── assessment/
+│   │   │   │   ├── refs/
+│   │   │   │   │   ├── complexity-scoring.md
+│   │   │   │   │   ├── output-shapes.md
+│   │   │   │   │   └── token-model.json
+│   │   │   │   ├── scripts/
+│   │   │   │   │   ├── dup-dashboards.py
+│   │   │   │   │   ├── looker-inventory.py
+│   │   │   │   │   ├── looker_api.py
+│   │   │   │   │   └── render-readout-html.rb
+│   │   │   │   ├── PRIVACY.md
+│   │   │   │   ├── README.md
+│   │   │   │   └── SKILL.md
+│   │   │   ├── samples/
+│   │   │   │   ├── complex-retail/
+│   │   │   │   │   ├── views/
+│   │   │   │   │   │   ├── customer_dim.view.lkml
+│   │   │   │   │   │   ├── customer_lifetime.view.lkml
+│   │   │   │   │   │   ├── date_dim.view.lkml
+│   │   │   │   │   │   ├── order_fact.view.lkml
+│   │   │   │   │   │   ├── product_dim.view.lkml
+│   │   │   │   │   │   └── returns.view.lkml
+│   │   │   │   │   ├── complex_retail.dashboard.lookml
+│   │   │   │   │   └── complex_retail.model.lkml
+│   │   │   │   ├── e2e-sales/
+│   │   │   │   │   ├── customers.view.lkml
+│   │   │   │   │   ├── data.json
+│   │   │   │   │   ├── e2e.dashboard.lookml
+│   │   │   │   │   ├── e2e.model.lkml
+│   │   │   │   │   └── ... (+3 more files)
+│   │   │   │   ├── readiness-chain-extends/
+│   │   │   │   │   ├── readiness.model.lkml
+│   │   │   │   │   └── readiness.view.lkml
+│   │   │   │   ├── skilltest-course-performance/
+│   │   │   │   │   ├── views/
+│   │   │   │   │   │   ├── enrollment_metrics.view.lkml
+│   │   │   │   │   │   └── period_bridge.view.lkml
+│   │   │   │   │   ├── course_performance.dashboard.lookml
+│   │   │   │   │   ├── course_performance.model.lkml
+│   │   │   │   │   ├── oracle_expected.json
+│   │   │   │   │   └── warehouse_rows.json
+│   │   │   │   ├── skilltest-derived/
+│   │   │   │   │   ├── views/
+│   │   │   │   │   │   ├── perf_base.view.lkml
+│   │   │   │   │   │   ├── perf_incremental.view.lkml
+│   │   │   │   │   │   ├── perf_nested.view.lkml
+│   │   │   │   │   │   ├── perf_pdt.view.lkml
+│   │   │   │   │   │   └── perf_plain.view.lkml
+│   │   │   │   │   └── demo.model.lkml
+│   │   │   │   ├── skilltest-looks/
+│   │   │   │   │   ├── views/
+│   │   │   │   │   │   ├── customer_dim.view.lkml
+│   │   │   │   │   │   ├── date_dim.view.lkml
+│   │   │   │   │   │   ├── order_fact.view.lkml
+│   │   │   │   │   │   ├── product_dim.view.lkml
+│   │   │   │   │   │   ├── promo_dim.view.lkml
+│   │   │   │   │   │   └── store_dim.view.lkml
+│   │   │   │   │   ├── demo_thelook.model.lkml
+│   │   │   │   │   ├── look_bar.contract.json
+│   │   │   │   │   ├── look_custom_measure.contract.json
+│   │   │   │   │   ├── look_dims_only.contract.json
+│   │   │   │   │   └── ... (+3 more files)
+│   │   │   │   ├── skilltest-orders/
+│   │   │   │   │   ├── views/
+│   │   │   │   │   │   ├── customer_dim.view.lkml
+│   │   │   │   │   │   └── order_fact.view.lkml
+│   │   │   │   │   ├── skilltest_orders.dashboard.lookml
+│   │   │   │   │   └── skilltest_orders.model.lkml
+│   │   │   │   ├── skilltest-orders-dynamic/
+│   │   │   │   │   ├── views/
+│   │   │   │   │   │   ├── customer_dim.view.lkml
+│   │   │   │   │   │   └── order_fact.view.lkml
+│   │   │   │   │   ├── skilltest_orders.dashboard.lookml
+│   │   │   │   │   └── skilltest_orders.model.lkml
+│   │   │   │   └── sources.json
+│   │   │   ├── scripts/
+│   │   │   │   ├── lib/
+│   │   │   │   │   ├── lkml.mjs
+│   │   │   │   │   └── looker-api.mjs
+│   │   │   │   ├── fetch_looker_dashboard.py
+│   │   │   │   ├── fetch_looker_look.py
+│   │   │   │   ├── looker-render-dashboard.py
+│   │   │   │   ├── looker-render-look.py
+│   │   │   │   ├── looker_api.py
+│   │   │   │   └── parse_lookml_dashboard.py
+│   │   │   ├── MANIFEST.json
+│   │   │   └── SKILL.md
+│   │   ├── read-metabase/
+│   │   │   ├── assessment/
+│   │   │   │   ├── fixtures/
+│   │   │   │   │   ├── 101.card.json
+│   │   │   │   │   ├── 102.card.json
+│   │   │   │   │   ├── 103.card.json
+│   │   │   │   │   ├── 104.card.json
+│   │   │   │   │   ├── 201.dashboard.json
+│   │   │   │   │   └── 202.dashboard.json
+│   │   │   │   ├── refs/
+│   │   │   │   │   ├── mb-rest.md
+│   │   │   │   │   ├── scoring-rubric.md
+│   │   │   │   │   └── usage-telemetry.md
+│   │   │   │   ├── scripts/
+│   │   │   │   │   ├── discover-metabase.sh
+│   │   │   │   │   ├── dup-dashboards.py
+│   │   │   │   │   ├── mb-bulk-split.py
+│   │   │   │   │   ├── pmbql-normalize.mjs
+│   │   │   │   │   ├── render-report.mjs
+│   │   │   │   │   └── score-coverage.mjs
+│   │   │   │   ├── PRIVACY.md
+│   │   │   │   ├── README.md
+│   │   │   │   └── SKILL.md
+│   │   │   ├── converter/
+│   │   │   │   └── pmbql-normalize.mjs
+│   │   │   ├── samples/
+│   │   │   │   ├── e2e-sales/
+│   │   │   │   │   ├── data.json
+│   │   │   │   │   ├── export.json
+│   │   │   │   │   └── sources.json
+│   │   │   │   ├── bq-estate.card.json
+│   │   │   │   ├── complex-ops.dashboard.json
+│   │   │   │   ├── exec-overview.dashboard.json
+│   │   │   │   ├── legacy-grid.dashboard.json
+│   │   │   │   └── ... (+11 more files)
+│   │   │   ├── scripts/
+│   │   │   │   ├── lib/
+│   │   │   │   │   ├── metabase-api.mjs
+│   │   │   │   │   └── pmbql-normalize.mjs
+│   │   │   │   ├── get-metabase-session.sh
+│   │   │   │   └── metabase-discover.sh
+│   │   │   ├── MANIFEST.json
+│   │   │   └── SKILL.md
+│   │   ├── read-microstrategy/
+│   │   │   ├── assessment/
+│   │   │   │   ├── scripts/
+│   │   │   │   │   ├── assess.py
+│   │   │   │   │   └── dup-dashboards.py
+│   │   │   │   ├── PRIVACY.md
+│   │   │   │   └── SKILL.md
+│   │   │   ├── refs/
+│   │   │   │   └── mstr-rest-api.md
+│   │   │   ├── samples/
+│   │   │   │   ├── e2e-sales/
+│   │   │   │   │   ├── bundle.json
+│   │   │   │   │   ├── data.json
+│   │   │   │   │   └── sources.json
+│   │   │   │   ├── BUILD_SPEC.md
+│   │   │   │   ├── ae_winners.json
+│   │   │   │   ├── build_schema.py
+│   │   │   │   ├── bundle-charts.json
+│   │   │   │   └── ... (+5 more files)
+│   │   │   ├── scripts/
+│   │   │   │   ├── lib/
+│   │   │   │   │   └── mstr-api.mjs
+│   │   │   │   ├── extract-cube.py
+│   │   │   │   ├── extract_datamodel.py
+│   │   │   │   ├── microstrategy-render-source.py
+│   │   │   │   └── mstr.py
+│   │   │   ├── MANIFEST.json
+│   │   │   └── SKILL.md
+│   │   ├── read-mode/
+│   │   │   ├── assessment/
+│   │   │   │   ├── scripts/
+│   │   │   │   │   └── dup-dashboards.py
+│   │   │   │   └── SKILL.md
+│   │   │   ├── samples/
+│   │   │   │   ├── e2e-sales/
+│   │   │   │   │   ├── data.json
+│   │   │   │   │   ├── report.json
+│   │   │   │   │   └── sources.json
+│   │   │   │   ├── query-run-succeeded.json
+│   │   │   │   ├── report-fixture.json
+│   │   │   │   └── report-r1.json
+│   │   │   ├── scripts/
+│   │   │   │   ├── lib/
+│   │   │   │   │   ├── mode-api.mjs
+│   │   │   │   │   └── mode_rest.rb
+│   │   │   │   └── mode-discover.rb
+│   │   │   ├── MANIFEST.json
+│   │   │   └── SKILL.md
+│   │   ├── read-omni/
+│   │   │   ├── assessment/
+│   │   │   │   ├── scripts/
+│   │   │   │   │   ├── dup-dashboards.py
+│   │   │   │   │   └── omni-inventory.rb
+│   │   │   │   └── SKILL.md
+│   │   │   ├── refs/
+│   │   │   │   └── omni-source-contract.md
+│   │   │   ├── samples/
+│   │   │   │   ├── complex-retail/
+│   │   │   │   │   ├── public/
+│   │   │   │   │   │   ├── orders.view
+│   │   │   │   │   │   ├── products.view
+│   │   │   │   │   │   ├── returns.view
+│   │   │   │   │   │   └── users.view
+│   │   │   │   │   ├── dashboard-export.json
+│   │   │   │   │   ├── model.yaml
+│   │   │   │   │   ├── orders.topic
+│   │   │   │   │   └── relationships.yaml
+│   │   │   │   ├── e2e-sales/
+│   │   │   │   │   ├── main/
+│   │   │   │   │   │   ├── orders.view
+│   │   │   │   │   │   └── users.view
+│   │   │   │   │   ├── dashboard-export.json
+│   │   │   │   │   ├── data.json
+│   │   │   │   │   ├── orders.topic
+│   │   │   │   │   ├── relationships.yaml
+│   │   │   │   │   └── sources.json
+│   │   │   │   └── orders-overview/
+│   │   │   │       ├── public/
+│   │   │   │       │   ├── orders.view
+│   │   │   │       │   ├── scratch.query.view
+│   │   │   │       │   └── users.view
+│   │   │   │       ├── dashboard-export.json
+│   │   │   │       ├── model.yaml
+│   │   │   │       ├── orders.topic
+│   │   │   │       └── relationships.yaml
+│   │   │   ├── scripts/
+│   │   │   │   ├── lib/
+│   │   │   │   │   ├── omni-api.mjs
+│   │   │   │   │   ├── omni_export.rb
+│   │   │   │   │   ├── omni_model.rb
+│   │   │   │   │   └── omni_rest.rb
+│   │   │   │   └── omni-discover.rb
+│   │   │   ├── MANIFEST.json
+│   │   │   └── SKILL.md
+│   │   ├── read-powerbi/
+│   │   │   ├── assessment/
+│   │   │   │   ├── fixtures/
+│   │   │   │   │   └── sample-readout/
+│   │   │   │   │       ├── README.md
+│   │   │   │   │       ├── complexity.json
+│   │   │   │   │       ├── inventory.json
+│   │   │   │   │       ├── migration-plan.json
+│   │   │   │   │       └── ... (+3 more files)
+│   │   │   │   ├── refs/
+│   │   │   │   │   ├── fabric-fields.md
+│   │   │   │   │   ├── output-shapes.md
+│   │   │   │   │   ├── readout-template.md
+│   │   │   │   │   └── token-model.json
+│   │   │   │   ├── scripts/
+│   │   │   │   │   ├── build-shortlist.rb
+│   │   │   │   │   ├── dup-dashboards.py
+│   │   │   │   │   ├── fabric-inventory.py
+│   │   │   │   │   ├── migration-plan.rb
+│   │   │   │   │   ├── probe-admin.py
+│   │   │   │   │   ├── probe-admin.rb
+│   │   │   │   │   ├── render-readout-html.rb
+│   │   │   │   │   ├── render-readout.rb
+│   │   │   │   │   ├── requirements.txt
+│   │   │   │   │   └── score-complexity.rb
+│   │   │   │   ├── PRIVACY.md
+│   │   │   │   ├── README.md
+│   │   │   │   └── SKILL.md
+│   │   │   ├── extract-to-warehouse/
+│   │   │   │   └── powerbi-import-to-snowflake/
+│   │   │   │       ├── fixtures/
+│   │   │   │       │   └── sample-manifest.json
+│   │   │   │       ├── refs/
+│   │   │   │       │   ├── naming-alignment.md
+│   │   │   │       │   ├── pagination.md
+│   │   │   │       │   ├── sync-and-grant.md
+│   │   │   │       │   └── what-gets-landed.md
+│   │   │   │       ├── scripts/
+│   │   │   │       │   └── pbi_import_to_snowflake.py
+│   │   │   │       ├── PRIVACY.md
+│   │   │   │       ├── README.md
+│   │   │   │       └── SKILL.md
+│   │   │   ├── samples/
+│   │   │   │   ├── complex-pbip/
+│   │   │   │   │   ├── Retail.Report/
+│   │   │   │   │   │   ├── StaticResources/
+│   │   │   │   │   │   │   └── SharedResources/
+│   │   │   │   │   │   │       └── BaseThemes/
+│   │   │   │   │   │   │           └── CY24SU10.json
+│   │   │   │   │   │   ├── definition/
+│   │   │   │   │   │   │   ├── bookmarks/
+│   │   │   │   │   │   │   │   ├── bm1.bookmark.json
+│   │   │   │   │   │   │   │   └── bookmarks.json
+│   │   │   │   │   │   │   ├── pages/
+│   │   │   │   │   │   │   │   ├── detail/
+│   │   │   │   │   │   │   │   │   ├── visuals/
+│   │   │   │   │   │   │   │   │   │   ├── fn1/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   ├── m1/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   ├── mp1/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   ├── sc1/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   └── t1/
+│   │   │   │   │   │   │   │   │   │       └── visual.json
+│   │   │   │   │   │   │   │   │   └── page.json
+│   │   │   │   │   │   │   │   ├── drill/
+│   │   │   │   │   │   │   │   │   ├── visuals/
+│   │   │   │   │   │   │   │   │   │   ├── d1/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   ├── d2/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   ├── d3/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   └── d4/
+│   │   │   │   │   │   │   │   │   │       └── visual.json
+│   │   │   │   │   │   │   │   │   └── page.json
+│   │   │   │   │   │   │   │   ├── overview/
+│   │   │   │   │   │   │   │   │   ├── visuals/
+│   │   │   │   │   │   │   │   │   │   ├── btn1/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   ├── c1/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   ├── c2/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   ├── c3/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   ├── c4/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   ├── img1/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   ├── sl1/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   ├── sl2/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   ├── sl3/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   ├── txt1/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   ├── v1/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   ├── v2/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   ├── v3/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   ├── v4/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   ├── v5/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   ├── v6/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   ├── v7/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   └── v8/
+│   │   │   │   │   │   │   │   │   │       └── visual.json
+│   │   │   │   │   │   │   │   │   └── page.json
+│   │   │   │   │   │   │   │   ├── returns/
+│   │   │   │   │   │   │   │   │   ├── visuals/
+│   │   │   │   │   │   │   │   │   │   ├── rc1/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   ├── rc2/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   ├── rc3/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   ├── rd1/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   ├── rg1/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   ├── rg2/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   ├── rk1/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   ├── rm1/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   ├── rs1/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   ├── rs2/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   ├── rs3/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   ├── rt1/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   ├── rv1/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   ├── rv2/
+│   │   │   │   │   │   │   │   │   │   │   └── visual.json
+│   │   │   │   │   │   │   │   │   │   └── rv3/
+│   │   │   │   │   │   │   │   │   │       └── visual.json
+│   │   │   │   │   │   │   │   │   └── page.json
+│   │   │   │   │   │   │   │   └── pages.json
+│   │   │   │   │   │   │   ├── report.json
+│   │   │   │   │   │   │   └── version.json
+│   │   │   │   │   │   └── definition.pbir
+│   │   │   │   │   ├── Retail.SemanticModel/
+│   │   │   │   │   │   ├── definition/
+│   │   │   │   │   │   │   ├── roles/
+│   │   │   │   │   │   │   │   ├── Online Only.tmdl
+│   │   │   │   │   │   │   │   └── West Managers.tmdl
+│   │   │   │   │   │   │   ├── tables/
+│   │   │   │   │   │   │   │   ├── Big Order Threshold.tmdl
+│   │   │   │   │   │   │   │   ├── Calendar.tmdl
+│   │   │   │   │   │   │   │   ├── Category.tmdl
+│   │   │   │   │   │   │   │   ├── Customer.tmdl
+│   │   │   │   │   │   │   │   └── ... (+4 more files)
+│   │   │   │   │   │   │   ├── expressions.tmdl
+│   │   │   │   │   │   │   ├── model.tmdl
+│   │   │   │   │   │   │   └── relationships.tmdl
+│   │   │   │   │   │   └── definition.pbism
+│   │   │   │   │   └── Retail.pbip
+│   │   │   │   ├── conditional_formats/
+│   │   │   │   │   ├── matrix_databars_bcapps.visual.json
+│   │   │   │   │   ├── tableEx_gradient_databars.visual.json
+│   │   │   │   │   └── tableEx_rules_thresholds.visual.json
+│   │   │   │   ├── native_query_cor_pl/
+│   │   │   │   │   └── model.bim
+│   │   │   │   ├── sales-pbip/
+│   │   │   │   │   ├── Sales.Report/
+│   │   │   │   │   │   ├── definition/
+│   │   │   │   │   │   │   └── pages/
+│   │   │   │   │   │   │       ├── p1/
+│   │   │   │   │   │   │       │   ├── visuals/
+│   │   │   │   │   │   │       │   │   ├── v1/
+│   │   │   │   │   │   │       │   │   │   └── visual.json
+│   │   │   │   │   │   │       │   │   ├── v2/
+│   │   │   │   │   │   │       │   │   │   └── visual.json
+│   │   │   │   │   │   │       │   │   ├── v3/
+│   │   │   │   │   │   │       │   │   │   └── visual.json
+│   │   │   │   │   │   │       │   │   └── v4/
+│   │   │   │   │   │   │       │   │       └── visual.json
+│   │   │   │   │   │   │       │   └── page.json
+│   │   │   │   │   │   │       └── pages.json
+│   │   │   │   │   │   └── definition.pbir
+│   │   │   │   │   └── Sales.SemanticModel/
+│   │   │   │   │       ├── definition/
+│   │   │   │   │       │   ├── roles/
+│   │   │   │   │       │   │   └── West.tmdl
+│   │   │   │   │       │   ├── tables/
+│   │   │   │   │       │   │   ├── Customer.tmdl
+│   │   │   │   │       │   │   └── Sales.tmdl
+│   │   │   │   │       │   ├── expressions.tmdl
+│   │   │   │   │       │   ├── model.tmdl
+│   │   │   │   │       │   └── relationships.tmdl
+│   │   │   │   │       └── definition.pbism
+│   │   │   │   ├── sqlite-pbip/
+│   │   │   │   │   ├── Shop.Report/
+│   │   │   │   │   │   ├── definition/
+│   │   │   │   │   │   │   └── pages/
+│   │   │   │   │   │   │       ├── p1/
+│   │   │   │   │   │   │       │   ├── visuals/
+│   │   │   │   │   │   │       │   │   ├── kpi/
+│   │   │   │   │   │   │       │   │   │   └── visual.json
+│   │   │   │   │   │   │       │   │   ├── rank/
+│   │   │   │   │   │   │       │   │   │   └── visual.json
+│   │   │   │   │   │   │       │   │   ├── reg/
+│   │   │   │   │   │   │       │   │   │   └── visual.json
+│   │   │   │   │   │   │       │   │   ├── size/
+│   │   │   │   │   │   │       │   │   │   └── visual.json
+│   │   │   │   │   │   │       │   │   ├── sl1/
+│   │   │   │   │   │   │       │   │   │   └── visual.json
+│   │   │   │   │   │   │       │   │   ├── sl2/
+│   │   │   │   │   │   │       │   │   │   └── visual.json
+│   │   │   │   │   │   │       │   │   ├── tab/
+│   │   │   │   │   │   │       │   │   │   └── visual.json
+│   │   │   │   │   │   │       │   │   └── trend/
+│   │   │   │   │   │   │       │   │       └── visual.json
+│   │   │   │   │   │   │       │   └── page.json
+│   │   │   │   │   │   │       └── pages.json
+│   │   │   │   │   │   └── definition.pbir
+│   │   │   │   │   └── Shop.SemanticModel/
+│   │   │   │   │       ├── definition.pbism
+│   │   │   │   │       └── model.bim
+│   │   │   │   ├── fixture_01_mechanical.bim
+│   │   │   │   ├── fixture_02_time_intelligence.bim
+│   │   │   │   ├── fixture_03_filter_context.bim
+│   │   │   │   ├── fixture_04_iterators_rank_var.bim
+│   │   │   │   └── ... (+7 more files)
+│   │   │   ├── scripts/
+│   │   │   │   ├── lib/
+│   │   │   │   │   └── powerbi/
+│   │   │   │   │       ├── calctable.mjs
+│   │   │   │   │       ├── daxfmt.mjs
+│   │   │   │   │       ├── daxparse.mjs
+│   │   │   │   │       ├── mparse.mjs
+│   │   │   │   │       ├── pbi-read.mjs
+│   │   │   │   │       ├── tmdl.mjs
+│   │   │   │   │       └── zip.mjs
+│   │   │   │   ├── export-pbi-pages.py
+│   │   │   │   ├── extract-bookmarks.py
+│   │   │   │   ├── extract-model-pbix.py
+│   │   │   │   ├── extract-pbir.py
+│   │   │   │   ├── extract-report-classic.py
+│   │   │   │   ├── fabric-auth-check.py
+│   │   │   │   ├── fabric-extract-batch.py
+│   │   │   │   ├── fabric-extract.py
+│   │   │   │   ├── pbi-freshness.py
+│   │   │   │   └── pbi_fabric.py
+│   │   │   ├── MANIFEST.json
+│   │   │   └── SKILL.md
+│   │   ├── read-qlik/
+│   │   │   ├── assessment/
+│   │   │   │   ├── refs/
+│   │   │   │   │   ├── complexity-scoring.md
+│   │   │   │   │   ├── output-shapes.md
+│   │   │   │   │   ├── readout-template.md
+│   │   │   │   │   └── token-model.json
+│   │   │   │   ├── scripts/
+│   │   │   │   │   ├── dup-dashboards.py
+│   │   │   │   │   ├── qlik-inventory.py
+│   │   │   │   │   └── render-readout-html.rb
+│   │   │   │   ├── PRIVACY.md
+│   │   │   │   ├── README.md
+│   │   │   │   └── SKILL.md
+│   │   │   ├── samples/
+│   │   │   │   ├── calendar-sheet-unbuild/
+│   │   │   │   │   ├── objects/
+│   │   │   │   │   │   └── sheet-overview.json
+│   │   │   │   │   ├── app-properties.json
+│   │   │   │   │   ├── connections.yml
+│   │   │   │   │   ├── corectl.yml
+│   │   │   │   │   ├── dimensions.json
+│   │   │   │   │   ├── measures.json
+│   │   │   │   │   └── script.qvs
+│   │   │   │   ├── corectl-country-unbuild/
+│   │   │   │   │   ├── objects/
+│   │   │   │   │   │   └── sheet-country-overview.json
+│   │   │   │   │   ├── app-properties.json
+│   │   │   │   │   ├── connections.yml
+│   │   │   │   │   ├── corectl.yml
+│   │   │   │   │   ├── dimensions.json
+│   │   │   │   │   ├── measures.json
+│   │   │   │   │   └── script.qvs
+│   │   │   │   ├── crosstab-files-unbuild/
+│   │   │   │   │   ├── objects/
+│   │   │   │   │   │   └── sheet.json
+│   │   │   │   │   ├── app-properties.json
+│   │   │   │   │   ├── connections.yml
+│   │   │   │   │   ├── corectl.yml
+│   │   │   │   │   ├── dimensions.json
+│   │   │   │   │   ├── measures.json
+│   │   │   │   │   └── script.qvs
+│   │   │   │   ├── map-layers/
+│   │   │   │   │   ├── map-layout.json
+│   │   │   │   │   └── map-properties.json
+│   │   │   │   ├── qlikview-retail-prj/
+│   │   │   │   │   ├── CH01.xml
+│   │   │   │   │   ├── CH02.xml
+│   │   │   │   │   ├── CH03.xml
+│   │   │   │   │   ├── CH04.xml
+│   │   │   │   │   └── ... (+4 more files)
+│   │   │   │   ├── retail-orders/
+│   │   │   │   │   ├── app-meta.json
+│   │   │   │   │   ├── charts.json
+│   │   │   │   │   ├── converter-input.json
+│   │   │   │   │   ├── converter-out.json
+│   │   │   │   │   └── ... (+6 more files)
+│   │   │   │   ├── sales-advanced-unbuild/
+│   │   │   │   │   ├── objects/
+│   │   │   │   │   │   └── sheet-sales.json
+│   │   │   │   │   ├── app-properties.json
+│   │   │   │   │   ├── connections.yml
+│   │   │   │   │   ├── corectl.yml
+│   │   │   │   │   ├── dimensions.json
+│   │   │   │   │   └── ... (+3 more files)
+│   │   │   │   └── README.md
+│   │   │   ├── scripts/
+│   │   │   │   ├── lib/
+│   │   │   │   │   ├── powerbi/
+│   │   │   │   │   │   └── args.mjs
+│   │   │   │   │   ├── qconn.mjs
+│   │   │   │   │   ├── qdisc.mjs
+│   │   │   │   │   └── qvs.mjs
+│   │   │   │   ├── qlik-connections.mjs
+│   │   │   │   ├── qlik-discover.py
+│   │   │   │   ├── qlik-onprem-shim.py
+│   │   │   │   ├── qlik-prj-discover.py
+│   │   │   │   ├── qlik-screenshot.py
+│   │   │   │   ├── qlik-unbuild-discover.py
+│   │   │   │   ├── qlik_design_manifest.py
+│   │   │   │   ├── qlik_load_expr.py
+│   │   │   │   ├── qlik_load_script.py
+│   │   │   │   └── qlik_object_props.py
+│   │   │   ├── MANIFEST.json
+│   │   │   └── SKILL.md
+│   │   ├── read-quicksight/
+│   │   │   ├── assessment/
+│   │   │   │   ├── fixtures/
+│   │   │   │   │   └── sample-readout/
+│   │   │   │   │       ├── README.md
+│   │   │   │   │       ├── complexity.json
+│   │   │   │   │       ├── inventory.json
+│   │   │   │   │       ├── migration-plan.json
+│   │   │   │   │       ├── readout.md
+│   │   │   │   │       └── shortlist.json
+│   │   │   │   ├── refs/
+│   │   │   │   │   ├── output-shapes.md
+│   │   │   │   │   └── readout-template.md
+│   │   │   │   ├── scripts/
+│   │   │   │   │   ├── build-shortlist.rb
+│   │   │   │   │   ├── dup-dashboards.py
+│   │   │   │   │   ├── migration-plan.rb
+│   │   │   │   │   ├── quicksight-inventory.py
+│   │   │   │   │   ├── render-readout-html.rb
+│   │   │   │   │   ├── render-readout.rb
+│   │   │   │   │   ├── requirements.txt
+│   │   │   │   │   └── score-quicksight-complexity.rb
+│   │   │   │   ├── PRIVACY.md
+│   │   │   │   ├── README.md
+│   │   │   │   └── SKILL.md
+│   │   │   ├── samples/
+│   │   │   │   ├── complex-retail/
+│   │   │   │   │   ├── analysis.json
+│   │   │   │   │   ├── dataset-orders-enriched.json
+│   │   │   │   │   └── dataset-regional-targets.json
+│   │   │   │   ├── e2e-sales/
+│   │   │   │   │   ├── analysis.json
+│   │   │   │   │   ├── data.json
+│   │   │   │   │   ├── dataset.json
+│   │   │   │   │   └── sources.json
+│   │   │   │   ├── dataset-orders-enriched.json
+│   │   │   │   └── orders-overview-analysis.json
+│   │   │   ├── scripts/
+│   │   │   │   ├── quicksight-discover.py
+│   │   │   │   └── quicksight-render-source.py
+│   │   │   ├── MANIFEST.json
+│   │   │   └── SKILL.md
+│   │   ├── read-sisense/
+│   │   │   ├── assessment/
+│   │   │   │   ├── scripts/
+│   │   │   │   │   └── assess.py
+│   │   │   │   ├── PRIVACY.md
+│   │   │   │   └── SKILL.md
+│   │   │   ├── refs/
+│   │   │   │   └── sisense-rest-api.md
+│   │   │   ├── samples/
+│   │   │   │   ├── complex-retail/
+│   │   │   │   │   ├── dashboards.json
+│   │   │   │   │   └── model_ecommerce.json
+│   │   │   │   ├── e2e-sales/
+│   │   │   │   │   ├── dashboards.json
+│   │   │   │   │   ├── data.json
+│   │   │   │   │   ├── model.json
+│   │   │   │   │   └── sources.json
+│   │   │   │   ├── dashboards.json
+│   │   │   │   └── model_ecommerce.json
+│   │   │   ├── scripts/
+│   │   │   │   ├── lib/
+│   │   │   │   │   └── sisense-api.mjs
+│   │   │   │   ├── discover.py
+│   │   │   │   └── sisense-auth.sh
+│   │   │   ├── MANIFEST.json
+│   │   │   └── SKILL.md
+│   │   ├── read-spotfire/
+│   │   │   ├── assessment/
+│   │   │   │   ├── fixtures/
+│   │   │   │   │   ├── full/
+│   │   │   │   │   │   └── manifest.json
+│   │   │   │   │   └── metadata-only/
+│   │   │   │   │       └── library-items.json
+│   │   │   │   ├── refs/
+│   │   │   │   │   ├── complexity-scoring.md
+│   │   │   │   │   ├── evidence-tiers.md
+│   │   │   │   │   └── library-rest-v2.md
+│   │   │   │   ├── scripts/
+│   │   │   │   │   ├── assess.py
+│   │   │   │   │   └── dup-dashboards.py
+│   │   │   │   ├── PRIVACY.md
+│   │   │   │   ├── README.md
+│   │   │   │   ├── SKILL.md
+│   │   │   │   └── run-offline.sh
+│   │   │   ├── refs/
+│   │   │   │   ├── spotfire-exporter.md
+│   │   │   │   ├── spotfire-source-map.example.json
+│   │   │   │   └── spotfire-source-map.schema.json
+│   │   │   ├── samples/
+│   │   │   │   ├── complex-retail/
+│   │   │   │   │   ├── source-map.json
+│   │   │   │   │   └── spotfire-manifest.json
+│   │   │   │   ├── e2e-sales/
+│   │   │   │   │   ├── data.json
+│   │   │   │   │   ├── source-map.json
+│   │   │   │   │   ├── sources.json
+│   │   │   │   │   └── spotfire-manifest.json
+│   │   │   │   ├── source-map.json
+│   │   │   │   └── spotfire-manifest.json
+│   │   │   ├── scripts/
+│   │   │   │   ├── export_spotfire_manifest.py
+│   │   │   │   └── inspect_dxp.py
+│   │   │   ├── MANIFEST.json
+│   │   │   └── SKILL.md
+│   │   ├── read-streamlit/
+│   │   │   ├── assessment/
+│   │   │   │   ├── refs/
+│   │   │   │   │   └── migration-readout.md
+│   │   │   │   ├── scripts/
+│   │   │   │   │   ├── assess-streamlit.py
+│   │   │   │   │   └── dup-dashboards.py
+│   │   │   │   └── SKILL.md
+│   │   │   ├── converter/
+│   │   │   │   ├── analyzer.py
+│   │   │   │   └── model.py
+│   │   │   ├── samples/
+│   │   │   │   ├── complex-retail/
+│   │   │   │   │   ├── pages/
+│   │   │   │   │   │   └── 2_Returns.py
+│   │   │   │   │   ├── sql/
+│   │   │   │   │   │   └── orders.sql
+│   │   │   │   │   └── streamlit_app.py
+│   │   │   │   ├── e2e-app/
+│   │   │   │   │   ├── data.json
+│   │   │   │   │   ├── sources.json
+│   │   │   │   │   └── streamlit_app.py
+│   │   │   │   ├── retail-fulfillment-control-tower/
+│   │   │   │   │   ├── .streamlit/
+│   │   │   │   │   │   └── config.toml
+│   │   │   │   │   ├── app_pages/
+│   │   │   │   │   │   ├── exceptions.py
+│   │   │   │   │   │   ├── executive.py
+│   │   │   │   │   │   ├── fulfillment.py
+│   │   │   │   │   │   └── returns.py
+│   │   │   │   │   ├── lib/
+│   │   │   │   │   │   ├── data.py
+│   │   │   │   │   │   ├── filters.py
+│   │   │   │   │   │   └── metrics.py
+│   │   │   │   │   ├── sql/
+│   │   │   │   │   │   └── orders.sql
+│   │   │   │   │   ├── EXPECTED.md
+│   │   │   │   │   ├── INTERACTION-VALIDATION.md
+│   │   │   │   │   ├── pyproject.toml
+│   │   │   │   │   ├── snowflake.yml
+│   │   │   │   │   ├── source-validation.sql
+│   │   │   │   │   └── streamlit_app.py
+│   │   │   │   └── simple-retail/
+│   │   │   │       ├── .streamlit/
+│   │   │   │       │   └── config.toml
+│   │   │   │       ├── pyproject.toml
+│   │   │   │       ├── snowflake.yml
+│   │   │   │       └── streamlit_app.py
+│   │   │   ├── MANIFEST.json
+│   │   │   └── SKILL.md
+│   │   ├── read-tableau/
+│   │   │   ├── assessment/
+│   │   │   │   ├── refs/
+│   │   │   │   │   ├── admin-insights-fields.md
+│   │   │   │   │   ├── output-shapes.md
+│   │   │   │   │   ├── readout-template.md
+│   │   │   │   │   └── token-model.json
+│   │   │   │   ├── scripts/
+│   │   │   │   │   ├── aggregate-complexity.rb
+│   │   │   │   │   ├── analyze-datasources.rb
+│   │   │   │   │   ├── analyze-users.rb
+│   │   │   │   │   ├── analyze-views.rb
+│   │   │   │   │   ├── build-shortlist.rb
+│   │   │   │   │   ├── consolidation-candidates.rb
+│   │   │   │   │   ├── fetch-all-twbs.rb
+│   │   │   │   │   ├── fetch-metadata-graph.rb
+│   │   │   │   │   ├── get-tableau-token.sh
+│   │   │   │   │   ├── inventory-rest.rb
+│   │   │   │   │   ├── migration-plan.rb
+│   │   │   │   │   ├── probe-admin-insights.rb
+│   │   │   │   │   ├── render-readout-html.rb
+│   │   │   │   │   ├── render-readout.rb
+│   │   │   │   │   ├── setup-tableau.sh
+│   │   │   │   │   └── test-predicted-parity.rb
+│   │   │   │   ├── PRIVACY.md
+│   │   │   │   ├── README.md
+│   │   │   │   └── SKILL.md
+│   │   │   ├── extract-to-warehouse/
+│   │   │   │   └── tableau-vds-to-cdw/
+│   │   │   │       ├── refs/
+│   │   │   │       │   └── collision-provenance.md
+│   │   │   │       ├── scripts/
+│   │   │   │       │   ├── test_vds_landing_lib.py
+│   │   │   │       │   └── vds_landing_lib.py
+│   │   │   │       └── SKILL.md
+│   │   │   ├── refs/
+│   │   │   │   ├── extract-landing.md
+│   │   │   │   └── tableau-rest.md
+│   │   │   ├── samples/
+│   │   │   │   ├── complex-retail.twb
+│   │   │   │   ├── group-fields.twb
+│   │   │   │   ├── join-object-graph.twb
+│   │   │   │   ├── retail-joins.twb
+│   │   │   │   └── ... (+3 more files)
+│   │   │   ├── scripts/
+│   │   │   │   ├── lib/
+│   │   │   │   │   ├── powerbi/
+│   │   │   │   │   │   ├── daxfmt.mjs
+│   │   │   │   │   │   └── zip.mjs
+│   │   │   │   │   ├── streamlit/
+│   │   │   │   │   │   └── sqlgen.mjs
+│   │   │   │   │   ├── cli_encoding.rb
+│   │   │   │   │   ├── fcp_normalize.rb
+│   │   │   │   │   ├── mcp_source.rb
+│   │   │   │   │   ├── migration_process.rb
+│   │   │   │   │   ├── py_resolve.rb
+│   │   │   │   │   ├── ruby_compat.rb
+│   │   │   │   │   ├── tableau-rest.mjs
+│   │   │   │   │   ├── tableau_rest.py
+│   │   │   │   │   ├── tableau_rest.rb
+│   │   │   │   │   ├── tcalc-parse.mjs
+│   │   │   │   │   ├── twb.mjs
+│   │   │   │   │   ├── twb_xml.rb
+│   │   │   │   │   ├── workdir_guard.py
+│   │   │   │   │   ├── workdir_guard.rb
+│   │   │   │   │   ├── xml.mjs
+│   │   │   │   │   └── zip_extract.rb
+│   │   │   │   ├── extract-calc-fields.rb
+│   │   │   │   ├── extract-custom-sql.rb
+│   │   │   │   ├── extract-custom-views.py
+│   │   │   │   ├── fetch-view-data.rb
+│   │   │   │   ├── get-tableau-token.py
+│   │   │   │   ├── get-tableau-token.sh
+│   │   │   │   ├── hydrate-custom-sql.rb
+│   │   │   │   ├── import-tableau-mcp.rb
+│   │   │   │   ├── land-extracts.py
+│   │   │   │   ├── parse-twb-layout.py
+│   │   │   │   ├── parse-twb-layout.rb
+│   │   │   │   ├── published_datasource.py
+│   │   │   │   ├── resolve-published-ds.rb
+│   │   │   │   ├── setup-tableau.py
+│   │   │   │   ├── setup-tableau.rb
+│   │   │   │   ├── tableau-discover.py
+│   │   │   │   ├── tableau-discover.rb
+│   │   │   │   └── tableau_source.py
+│   │   │   ├── MANIFEST.json
+│   │   │   └── SKILL.md
+│   │   └── read-thoughtspot/
+│   │       ├── assessment/
+│   │       │   ├── refs/
+│   │       │   │   ├── output-shapes.md
+│   │       │   │   ├── readout-template.md
+│   │       │   │   └── token-model.json
+│   │       │   ├── scripts/
+│   │       │   │   ├── dup-dashboards.py
+│   │       │   │   ├── render-readout-html.rb
+│   │       │   │   ├── render_html.py
+│   │       │   │   ├── scan.py
+│   │       │   │   └── ts_lib.py
+│   │       │   ├── PRIVACY.md
+│   │       │   ├── README.md
+│   │       │   └── SKILL.md
+│   │       ├── samples/
+│   │       │   ├── complex-retail/
+│   │       │   │   ├── complex_retail_liveboard.tml
+│   │       │   │   └── complex_retail_model.tml
+│   │       │   ├── e2e-sales/
+│   │       │   │   ├── data.json
+│   │       │   │   ├── liveboard.tml
+│   │       │   │   ├── model.tml
+│   │       │   │   ├── sources.json
+│   │       │   │   └── tables.tml
+│   │       │   ├── complex-retail-liveboard.tml
+│   │       │   ├── complex-retail-model.tml
+│   │       │   ├── retail-analytics-liveboard.tml
+│   │       │   └── retail-analytics-model.tml
+│   │       ├── scripts/
+│   │       │   ├── lib/
+│   │       │   │   └── ts-api.mjs
+│   │       │   ├── thoughtspot-render-source.py
+│   │       │   ├── ts_discover.py
+│   │       │   ├── ts_lib.py
+│   │       │   └── ts_screenshot.py
+│   │       ├── MANIFEST.json
+│   │       └── SKILL.md
+│   ├── write/
+│   │   ├── write-omni/
+│   │   │   ├── refs/
+│   │   │   │   └── from-bi-summary.md
+│   │   │   ├── scripts/
+│   │   │   │   └── lib/
+│   │   │   │       └── omni-api.mjs
+│   │   │   ├── MANIFEST.json
+│   │   │   └── SKILL.md
+│   │   ├── write-powerbi/
+│   │   │   ├── refs/
+│   │   │   │   └── from-bi-summary.md
+│   │   │   ├── scripts/
+│   │   │   │   ├── lib/
+│   │   │   │   │   └── powerbi/
+│   │   │   │   │       ├── args.mjs
+│   │   │   │   │       ├── daxfmt.mjs
+│   │   │   │   │       ├── desktop.mjs
+│   │   │   │   │       ├── fabric.mjs
+│   │   │   │   │       ├── kit.mjs
+│   │   │   │   │       ├── mquery.mjs
+│   │   │   │   │       ├── parity.mjs
+│   │   │   │   │       ├── pbip.mjs
+│   │   │   │   │       ├── sqlexpr.mjs
+│   │   │   │   │       ├── sqlreport.mjs
+│   │   │   │   │       └── zip.mjs
+│   │   │   │   └── desktop-check.mjs
+│   │   │   ├── MANIFEST.json
+│   │   │   └── SKILL.md
+│   │   ├── write-quicksight/
+│   │   │   ├── refs/
+│   │   │   │   └── from-bi-summary.md
+│   │   │   ├── scripts/
+│   │   │   │   └── lib/
+│   │   │   │       ├── powerbi/
+│   │   │   │       │   └── daxfmt.mjs
+│   │   │   │       └── quicksight/
+│   │   │   │           ├── qsdeploy.mjs
+│   │   │   │           ├── qskit.mjs
+│   │   │   │           └── qsparity.mjs
+│   │   │   ├── MANIFEST.json
+│   │   │   └── SKILL.md
+│   │   ├── write-streamlit/
+│   │   │   ├── refs/
+│   │   │   │   └── from-bi-summary.md
+│   │   │   ├── scripts/
+│   │   │   │   └── lib/
+│   │   │   │       └── streamlit/
+│   │   │   │           ├── appgen.mjs
+│   │   │   │           ├── parity.mjs
+│   │   │   │           ├── runtime-py.mjs
+│   │   │   │           └── sqlgen.mjs
+│   │   │   ├── MANIFEST.json
+│   │   │   └── SKILL.md
+│   │   └── write-tableau/
+│   │       ├── refs/
+│   │       │   └── from-bi-summary.md
+│   │       ├── scripts/
+│   │       │   └── lib/
+│   │       │       ├── tableau-rest.mjs
+│   │       │       └── xmlw.mjs
+│   │       ├── MANIFEST.json
+│   │       └── SKILL.md
+│   ├── BIM_AGENTS.md
+│   ├── README.md
+│   └── capability-matrix.json
+├── bi-migrator-handoff/
+│   ├── design/
+│   │   ├── design-systems/
+│   │   │   ├── paltech-ds/
+│   │   │   │   ├── README.md
+│   │   │   │   └── colors_and_type.css
+│   │   │   └── pt-palette/
+│   │   │       ├── README.md
+│   │   │       └── palette-tokens.css
+│   │   └── screens/
+│   │       ├── Main.dc.html
+│   │       ├── NewMigration.dc.html
+│   │       ├── Pipeline.dc.html
+│   │       ├── Rail.dc.html
+│   │       ├── Report.dc.html
+│   │       ├── Tests.dc.html
+│   │       └── canvas.json
+│   ├── reference/
+│   │   ├── portage-template.html
+│   │   └── q2p-ui-template.html
+│   └── CLAUDE.md
+├── docs/
+│   └── mcp-and-tools-plan.md
+├── server/
+│   ├── bim/
+│   │   ├── __pycache__/   [generated/vendor — excluded]
+│   │   ├── api/
+│   │   │   ├── __pycache__/   [generated/vendor — excluded]
+│   │   │   ├── __init__.py
+│   │   │   ├── assistant.py
+│   │   │   ├── data_sources.py
+│   │   │   ├── extensions.py
+│   │   │   ├── jobs.py
+│   │   │   ├── projects.py
+│   │   │   ├── system.py
+│   │   │   └── tests.py
+│   │   ├── catalog/
+│   │   │   ├── capability-matrix.json
+│   │   │   └── seed.json
+│   │   ├── pipeline/
+│   │   │   ├── __pycache__/   [generated/vendor — excluded]
+│   │   │   ├── __init__.py
+│   │   │   ├── agent.py
+│   │   │   ├── chatbot.py
+│   │   │   ├── compiled.py
+│   │   │   ├── connections.py
+│   │   │   ├── datacheck.py
+│   │   │   ├── doctor.py
+│   │   │   ├── needs.py
+│   │   │   ├── orchestrator.py
+│   │   │   ├── precheck.py
+│   │   │   ├── sourcedata.py
+│   │   │   ├── stages.py
+│   │   │   └── test_agent.py
+│   │   ├── __init__.py
+│   │   ├── assistant.py
+│   │   ├── cleanup.py
+│   │   ├── common.py
+│   │   ├── config.py
+│   │   ├── crypto.py
+│   │   ├── db.py
+│   │   ├── eula.py
+│   │   ├── ids.py
+│   │   ├── main.py
+│   │   ├── mcp_check.py
+│   │   ├── models.py
+│   │   ├── platforms.py
+│   │   ├── questions.py
+│   │   ├── results.py
+│   │   ├── security.py
+│   │   ├── seed.py
+│   │   ├── settings.py
+│   │   ├── signin_env.py
+│   │   ├── static.py
+│   │   ├── summarize.py
+│   │   ├── vendor_checks.py
+│   │   └── views.py
+│   ├── bim_mcp/
+│   │   ├── __pycache__/   [generated/vendor — excluded]
+│   │   ├── app/
+│   │   │   ├── __init__.py
+│   │   │   └── server.py
+│   │   ├── read/
+│   │   │   ├── __pycache__/   [generated/vendor — excluded]
+│   │   │   ├── qlik/
+│   │   │   │   ├── qvf.mjs
+│   │   │   │   ├── qvf_unbuild.mjs
+│   │   │   │   ├── qvfdata.mjs
+│   │   │   │   └── read_qlik.mjs
+│   │   │   ├── __init__.py
+│   │   │   ├── core.py
+│   │   │   ├── qlik.py
+│   │   │   ├── qlik_cloud.py
+│   │   │   ├── qlik_extract.py
+│   │   │   ├── server.py
+│   │   │   └── uploads.py
+│   │   ├── verify/
+│   │   │   ├── __pycache__/   [generated/vendor — excluded]
+│   │   │   ├── pbi/
+│   │   │   │   ├── datacheck.mjs
+│   │   │   │   └── pbipcheck.mjs
+│   │   │   ├── __init__.py
+│   │   │   ├── core.py
+│   │   │   └── server.py
+│   │   ├── __init__.py
+│   │   ├── __main__.py
+│   │   └── paths.py
+│   ├── bim_server.egg-info/
+│   │   ├── PKG-INFO
+│   │   ├── SOURCES.txt
+│   │   ├── dependency_links.txt
+│   │   ├── entry_points.txt
+│   │   ├── requires.txt
+│   │   └── top_level.txt
+│   ├── tests/
+│   │   ├── __pycache__/   [generated/vendor — excluded]
+│   │   ├── fixtures/
+│   │   │   └── qlik/
+│   │   │       ├── crosstab-files-unbuild/
+│   │   │       │   ├── objects/
+│   │   │       │   │   └── sheet.json
+│   │   │       │   ├── app-properties.json
+│   │   │       │   ├── connections.yml
+│   │   │       │   ├── corectl.yml
+│   │   │       │   ├── dimensions.json
+│   │   │       │   ├── measures.json
+│   │   │       │   └── script.qvs
+│   │   │       ├── retail-orders/
+│   │   │       │   ├── app-meta.json
+│   │   │       │   ├── charts.json
+│   │   │       │   ├── converter-input.json
+│   │   │       │   ├── dimensions.json
+│   │   │       │   └── ... (+4 more files)
+│   │   │       └── sales-advanced-unbuild/
+│   │   │           ├── objects/
+│   │   │           │   └── sheet-sales.json
+│   │   │           ├── app-properties.json
+│   │   │           ├── connections.yml
+│   │   │           ├── corectl.yml
+│   │   │           ├── dimensions.json
+│   │   │           └── ... (+3 more files)
+│   │   ├── conftest.py
+│   │   ├── test_api.py
+│   │   ├── test_compiled.py
+│   │   ├── test_compiled_sources.py
+│   │   ├── test_compiled_targets.py
+│   │   ├── test_connections.py
+│   │   ├── test_datacheck.py
+│   │   ├── test_pipeline.py
+│   │   ├── test_read.py
+│   │   ├── test_skills.py
+│   │   ├── test_vendor_checks.py
+│   │   ├── test_verify.py
+│   │   └── verify_fixtures.py
+│   ├── README.md
+│   └── pyproject.toml
+├── web/
+│   ├── .angular/   [generated/vendor — excluded]
+│   ├── dist/   [generated/vendor — excluded]
+│   ├── node_modules/   [generated/vendor — excluded]
+│   ├── public/
+│   │   └── favicon.ico
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── core/
+│   │   │   │   ├── activity.store.ts
+│   │   │   │   ├── api.service.ts
+│   │   │   │   ├── connections.store.ts
+│   │   │   │   ├── customize.store.ts
+│   │   │   │   ├── live-status.ts
+│   │   │   │   ├── migration.store.ts
+│   │   │   │   ├── notify.service.ts
+│   │   │   │   ├── one-shot-param.ts
+│   │   │   │   ├── projects.store.ts
+│   │   │   │   ├── sample-data.ts
+│   │   │   │   ├── settings.store.ts
+│   │   │   │   ├── source-data.ts
+│   │   │   │   ├── source-uploads.ts
+│   │   │   │   ├── test-library.store.ts
+│   │   │   │   └── tools.ts
+│   │   │   ├── pages/
+│   │   │   │   ├── activity/
+│   │   │   │   │   └── activity.ts
+│   │   │   │   ├── assistant/
+│   │   │   │   │   ├── assistant.css
+│   │   │   │   │   ├── assistant.html
+│   │   │   │   │   └── assistant.ts
+│   │   │   │   ├── connections/
+│   │   │   │   │   ├── connections.css
+│   │   │   │   │   ├── connections.html
+│   │   │   │   │   └── connections.ts
+│   │   │   │   ├── customize/
+│   │   │   │   │   ├── customize.css
+│   │   │   │   │   ├── customize.html
+│   │   │   │   │   └── customize.ts
+│   │   │   │   ├── migration/
+│   │   │   │   │   ├── analysis.html
+│   │   │   │   │   ├── analysis.ts
+│   │   │   │   │   ├── changes.ts
+│   │   │   │   │   ├── connect.html
+│   │   │   │   │   ├── connect.ts
+│   │   │   │   │   ├── desktop-card.ts
+│   │   │   │   │   ├── gap-review.ts
+│   │   │   │   │   ├── migration-shell.css
+│   │   │   │   │   ├── migration-shell.html
+│   │   │   │   │   ├── migration-shell.ts
+│   │   │   │   │   ├── pipeline.css
+│   │   │   │   │   ├── pipeline.html
+│   │   │   │   │   ├── pipeline.ts
+│   │   │   │   │   ├── questions-card.ts
+│   │   │   │   │   ├── report.html
+│   │   │   │   │   ├── report.ts
+│   │   │   │   │   ├── scope.css
+│   │   │   │   │   ├── scope.html
+│   │   │   │   │   ├── scope.ts
+│   │   │   │   │   ├── source-upload.ts
+│   │   │   │   │   ├── stage-checks.ts
+│   │   │   │   │   ├── stage-results.ts
+│   │   │   │   │   ├── tests-live.ts
+│   │   │   │   │   ├── tests.css
+│   │   │   │   │   ├── tests.html
+│   │   │   │   │   ├── tests.ts
+│   │   │   │   │   └── thread-questions.ts
+│   │   │   │   ├── new-migration/
+│   │   │   │   │   ├── new-migration.css
+│   │   │   │   │   ├── new-migration.html
+│   │   │   │   │   └── new-migration.ts
+│   │   │   │   ├── overview/
+│   │   │   │   │   ├── overview.css
+│   │   │   │   │   ├── overview.html
+│   │   │   │   │   └── overview.ts
+│   │   │   │   ├── projects/
+│   │   │   │   │   ├── project-detail.html
+│   │   │   │   │   ├── project-detail.ts
+│   │   │   │   │   ├── projects.html
+│   │   │   │   │   └── projects.ts
+│   │   │   │   ├── settings/
+│   │   │   │   │   ├── settings.css
+│   │   │   │   │   ├── settings.html
+│   │   │   │   │   └── settings.ts
+│   │   │   │   └── test-library/
+│   │   │   │       ├── test-library.css
+│   │   │   │       ├── test-library.html
+│   │   │   │       └── test-library.ts
+│   │   │   ├── ui/
+│   │   │   │   ├── activity-feed.css
+│   │   │   │   ├── activity-feed.html
+│   │   │   │   ├── activity-feed.ts
+│   │   │   │   ├── changes-list.ts
+│   │   │   │   ├── icon.ts
+│   │   │   │   ├── markdown.ts
+│   │   │   │   ├── rail.css
+│   │   │   │   ├── rail.html
+│   │   │   │   ├── rail.ts
+│   │   │   │   ├── report-picker.ts
+│   │   │   │   └── tool-tile.ts
+│   │   │   ├── app.config.ts
+│   │   │   ├── app.routes.ts
+│   │   │   └── app.ts
+│   │   ├── styles/
+│   │   │   └── paltech-tokens.css
+│   │   ├── index.html
+│   │   ├── main.ts
+│   │   └── styles.css
+│   ├── .editorconfig
+│   ├── .gitignore
+│   ├── .prettierrc
+│   ├── README.md
+│   ├── angular.json
+│   ├── package-lock.json
+│   ├── package.json
+│   ├── proxy.conf.json
+│   ├── tsconfig.app.json
+│   ├── tsconfig.json
+│   └── tsconfig.spec.json
+├── .gitignore
+├── HANDOVER.md
+└── PROJECT_REFERENCE.md

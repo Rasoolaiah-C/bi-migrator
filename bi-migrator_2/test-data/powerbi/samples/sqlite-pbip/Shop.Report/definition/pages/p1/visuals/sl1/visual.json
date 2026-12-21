@@ -1,0 +1,1 @@
+{"name": "sl1", "position": {"x": 300, "y": 0, "width": 300, "height": 120}, "visual": {"visualType": "slicer", "query": {"queryState": {"Values": {"projections": [{"field": {"Column": {"Expression": {"SourceRef": {"Entity": "Customer"}}, "Property": "Region"}}}]}}}}}

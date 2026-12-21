@@ -1,0 +1,32 @@
+{
+  "skill": "read-quicksight",
+  "file_count": 21,
+  "copied_from": {
+    "plugins/quicksight-to-sigma/skills/quicksight-assessment": [
+      "assessment/PRIVACY.md",
+      "assessment/README.md",
+      "assessment/SKILL.md",
+      "assessment/fixtures/sample-readout/README.md",
+      "assessment/fixtures/sample-readout/complexity.json",
+      "assessment/fixtures/sample-readout/inventory.json",
+      "assessment/fixtures/sample-readout/migration-plan.json",
+      "assessment/fixtures/sample-readout/readout.md",
+      "assessment/fixtures/sample-readout/shortlist.json",
+      "assessment/refs/output-shapes.md",
+      "assessment/refs/readout-template.md",
+      "assessment/scripts/build-shortlist.rb",
+      "assessment/scripts/dup-dashboards.py",
+      "assessment/scripts/migration-plan.rb",
+      "assessment/scripts/quicksight-inventory.py",
+      "assessment/scripts/render-readout-html.rb",
+      "assessment/scripts/render-readout.rb",
+      "assessment/scripts/requirements.txt",
+      "assessment/scripts/score-quicksight-complexity.rb"
+    ],
+    "plugins/quicksight-to-sigma/skills/quicksight-to-sigma": [
+      "scripts/quicksight-discover.py",
+      "scripts/quicksight-render-source.py"
+    ]
+  },
+  "skipped_variants": {}
+}

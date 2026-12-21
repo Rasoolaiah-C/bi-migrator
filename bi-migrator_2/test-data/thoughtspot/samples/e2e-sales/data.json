@@ -1,0 +1,18 @@
+{
+  "ORDERS": [
+    {"ID": 1, "CUSTOMER_ID": 1, "STATUS": "complete", "AMOUNT": 120, "COST": 70, "CREATED_AT": "2024-01-05 10:00:00"},
+    {"ID": 2, "CUSTOMER_ID": 1, "STATUS": "pending", "AMOUNT": 40, "COST": 10, "CREATED_AT": "2024-01-20 12:30:00"},
+    {"ID": 3, "CUSTOMER_ID": 2, "STATUS": "complete", "AMOUNT": 250, "COST": 200, "CREATED_AT": "2024-02-11 09:00:00"},
+    {"ID": 4, "CUSTOMER_ID": 3, "STATUS": "cancelled", "AMOUNT": 75, "COST": null, "CREATED_AT": "2024-02-28 23:59:00"},
+    {"ID": 5, "CUSTOMER_ID": 3, "STATUS": "complete", "AMOUNT": null, "COST": 5, "CREATED_AT": "2024-03-01 08:00:00"},
+    {"ID": 6, "CUSTOMER_ID": 99, "STATUS": "complete", "AMOUNT": 60, "COST": 20, "CREATED_AT": "2025-01-15 15:00:00"},
+    {"ID": 7, "CUSTOMER_ID": 4, "STATUS": "pending", "AMOUNT": 5, "COST": 1, "CREATED_AT": "2025-03-03 11:11:00"}
+  ],
+  "CUSTOMERS": [
+    {"ID": 1, "REGION": "East", "SEGMENT": "Retail"},
+    {"ID": 2, "REGION": "West", "SEGMENT": "Corporate"},
+    {"ID": 3, "REGION": "East", "SEGMENT": "Corporate"},
+    {"ID": 4, "REGION": "North", "SEGMENT": "Retail"},
+    {"ID": 5, "REGION": "South", "SEGMENT": "Retail"}
+  ]
+}

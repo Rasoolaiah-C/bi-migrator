@@ -1,0 +1,25 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "web", "start", "--", "--port", "4200"],
+      "port": 4200
+    },
+    {
+      "name": "server",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "tools/dev.ps1", "-Agent", "claude"],
+      "port": 8765,
+      "autoPort": false
+    },
+    {
+      "name": "server-dry-run",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "tools/dev.ps1", "-Agent", "dry-run"],
+      "port": 8765,
+      "autoPort": false
+    }
+  ]
+}

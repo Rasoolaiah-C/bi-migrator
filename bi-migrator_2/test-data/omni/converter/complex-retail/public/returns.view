@@ -1,0 +1,23 @@
+schema: public
+table_name: returns
+
+dimensions:
+  id:
+    primary_key: true
+    sql: '"ID"'
+  order_id:
+    sql: '"ORDER_ID"'
+  reason:
+    sql: '"REASON"'
+  amount:
+    sql: '"AMOUNT"'
+  returned_at:
+    sql: '"RETURNED_AT"'
+    timeframes: [date, month]
+
+measures:
+  count:
+    aggregate_type: count
+  total_amount:
+    sql: ${returns.amount}
+    aggregate_type: sum

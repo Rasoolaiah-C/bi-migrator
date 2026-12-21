@@ -1,0 +1,44 @@
+<nav class="rail" aria-label="Main">
+  <a class="brand" routerLink="/">
+    <span class="brand__mark"><pt-icon icon="migrate" [size]="18" [stroke]="2.25" /></span>
+    <span class="brand__text">
+      <span class="brand__name">BI Migrator</span>
+      <span class="brand__tag">Any source · any target</span>
+    </span>
+  </a>
+
+  <a class="new" routerLink="/migrations/new"><pt-icon icon="plus" [stroke]="2.25" />New migration</a>
+
+  <div class="items">
+    @for (it of items(); track it.id) {
+      <a class="item" [routerLink]="it.link" [attr.aria-current]="active() === it.id ? 'page' : null">
+        <pt-icon [icon]="it.icon" [size]="18" [stroke]="1.9" />
+        <span class="item__label">{{ it.label }}</span>
+        @if (it.count !== undefined) {
+          <span class="item__count" [class]="'item__count item__count--' + it.countKind">{{ it.count }}</span>
+        }
+      </a>
+    }
+  </div>
+
+  <div class="foot">
+    <div class="local">
+      <pt-icon icon="shield" [style.color]="'#ffac0f'" />
+      <span>Runs on this computer. Your original is never changed, and nothing is sent until you publish.</span>
+    </div>
+    @if (api.online() !== null) {
+      <div class="backend" [class.backend--off]="!api.online()" role="status">
+        <span class="backend__dot" aria-hidden="true"></span>
+        @if (api.online()) {
+          <span>Backend connected · {{ api.health()?.agent === 'claude' ? 'Claude Code agent' : 'dry-run agent' }}</span>
+        } @else {
+          <span>Sample data · backend not running</span>
+        }
+      </div>
+    }
+    <div class="powered">
+      <span>Powered by <b class="pal">Pal</b><b class="tech">Tech</b></span>
+      <span class="mono">v3.0</span>
+    </div>
+  </div>
+</nav>

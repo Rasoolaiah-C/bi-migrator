@@ -1,0 +1,146 @@
+# Hand-written: multi-column joins, measure filters, measures over measures, level of detail, groups, timeframes
+schema: SALES
+table_name: ORDER_LINES
+
+dimensions:
+  order_id:
+    sql: '"ORDER_ID"'
+  line_no:
+    sql: '"LINE_NO"'
+  region_code:
+    sql: '"REGION_CODE"'
+  sku:
+    sql: '"SKU"'
+  status:
+    sql: '"STATUS"'
+  ship_mode:
+    sql: ship_mode
+  ship_date:
+    sql: '"SHIP_DATE"'
+    timeframes: [date, week, month, year, week_of_year]
+  qty:
+    sql: '"QTY"'
+  unit_price:
+    sql: '"UNIT_PRICE"'
+    format: usdcurrency_2
+  discount:
+    sql: '"DISCOUNT"'
+    format: percent_1
+  line_amount:
+    label: Line Amount
+    sql: ${order_lines.qty} * ${order_lines.unit_price} * (1 - COALESCE(${order_lines.discount}, 0))
+    format: usdcurrency_2
+  is_discounted:
+    sql: ${order_lines.discount} > 0
+  status_group:
+    sql: ${order_lines.status}
+    groups:
+      - name: Open
+        filter:
+          is: [NEW, PICKING]
+      - name: Done
+        filter:
+          is: SHIPPED
+    else: Other
+  region_name:
+    label: Region Name
+    sql: UPPER(${regions.name})
+  ship_week_label:
+    sql: TO_CHAR(${order_lines.ship_date}, 'IYYY-IW')
+  user_flag:
+    sql: CASE WHEN {{ omni_attributes.team }} = 'ops' THEN ${order_lines.status} END
+
+measures:
+  line_count:
+    aggregate_type: count
+  revenue:
+    label: Revenue
+    sql: ${order_lines.line_amount}
+    aggregate_type: sum
+    format: usdcurrency_0
+  units:
+    sql: ${order_lines.qty}
+    aggregate_type: sum
+  order_count:
+    sql: ${order_lines.order_id}
+    aggregate_type: count_distinct
+  aov:
+    label: Average Order Value
+    sql: ${order_lines.revenue} / NULLIF(${order_lines.order_count}, 0)
+  discounted_revenue:
+    sql: ${order_lines.line_amount}
+    aggregate_type: sum
+    filters:
+      order_lines.is_discounted:
+        is: true
+  discount_share:
+    sql: ${order_lines.discounted_revenue} / NULLIF(${order_lines.revenue}, 0)
+    format: percent_1
+  west_revenue:
+    sql: ${order_lines.line_amount}
+    aggregate_type: sum
+    filters:
+      regions.name:
+        is: West
+  big_line_revenue:
+    sql: ${order_lines.line_amount}
+    aggregate_type: sum
+    filters:
+      line_amount:
+        greater_than_or_equal_to: 1000
+      status:
+        not: [CANCELLED, null]
+  recent_revenue:
+    sql: ${order_lines.line_amount}
+    aggregate_type: sum
+    filters:
+      order_lines.ship_date:
+        on_or_after: '2024-01-01'
+  pro_revenue:
+    sql: ${order_lines.line_amount}
+    aggregate_type: sum
+    filters:
+      sku:
+        starts_with: PRO
+  mid_revenue:
+    sql: ${order_lines.line_amount}
+    aggregate_type: sum
+    filters:
+      unit_price:
+        between: [10, 100]
+  revenue_vs_target:
+    label: Revenue vs Target
+    sql: ${order_lines.revenue} - ${targets.total_target}
+  revenue_index:
+    sql: (${order_lines.aov} * 100) / NULLIF(${order_lines.units}, 0)
+  region_revenue:
+    sql: ${order_lines.line_amount}
+    aggregate_type: sum
+    level_of_detail:
+      fixed: [order_lines.region_code]
+  avg_order_revenue:
+    sql: ${order_lines.line_amount}
+    aggregate_type: average
+    level_of_detail:
+      aggregate_type: sum
+      always_include: [order_lines.order_id]
+  shipping_per_order:
+    sql: ${shipments.freight}
+    aggregate_type: sum_distinct_on
+    custom_primary_key_sql: ${order_lines.order_id}
+  last_30_revenue:
+    sql: ${order_lines.line_amount}
+    aggregate_type: sum
+    filters:
+      ship_date:
+        kind: last
+        value: 30
+        unit: day
+  filtered_ratio:
+    sql: ${order_lines.revenue} / NULLIF(${order_lines.units}, 0)
+    filters:
+      status:
+        is: SHIPPED
+  sku_list:
+    sql: ${order_lines.sku}
+    aggregate_type: list

@@ -1,0 +1,29 @@
+{
+  "skill": "read-thoughtspot",
+  "file_count": 16,
+  "copied_from": {
+    "plugins/thoughtspot-to-powerbi/skills/thoughtspot-to-powerbi": [
+      "scripts/lib/ts-api.mjs"
+    ],
+    "plugins/thoughtspot-to-sigma/skills/thoughtspot-assessment": [
+      "assessment/PRIVACY.md",
+      "assessment/README.md",
+      "assessment/SKILL.md",
+      "assessment/refs/output-shapes.md",
+      "assessment/refs/readout-template.md",
+      "assessment/refs/token-model.json",
+      "assessment/scripts/dup-dashboards.py",
+      "assessment/scripts/render-readout-html.rb",
+      "assessment/scripts/render_html.py",
+      "assessment/scripts/scan.py",
+      "assessment/scripts/ts_lib.py"
+    ],
+    "plugins/thoughtspot-to-sigma/skills/thoughtspot-to-sigma": [
+      "scripts/thoughtspot-render-source.py",
+      "scripts/ts_discover.py",
+      "scripts/ts_lib.py",
+      "scripts/ts_screenshot.py"
+    ]
+  },
+  "skipped_variants": {}
+}

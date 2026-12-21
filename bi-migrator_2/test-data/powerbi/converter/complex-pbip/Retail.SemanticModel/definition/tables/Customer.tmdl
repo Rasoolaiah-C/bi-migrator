@@ -1,0 +1,65 @@
+table Customer
+	lineageTag: 00000000-0000-0000-0000-000000000002
+
+	measure 'Customer Count' = COUNTROWS(Customer)
+		formatString: #,0
+
+	column CustomerKey
+		dataType: string
+		isKey
+		sourceColumn: CustomerKey
+		summarizeBy: none
+
+	column 'Customer Name'
+		dataType: string
+		sourceColumn: NAME
+		summarizeBy: none
+
+	column Region
+		dataType: string
+		sourceColumn: REGION
+		summarizeBy: none
+		dataCategory: StateOrProvince
+
+	column Segment
+		dataType: string
+		sourceColumn: SEGMENT
+		summarizeBy: none
+		sortByColumn: 'Segment Order'
+
+	column 'Segment Order'
+		dataType: int64
+		isHidden
+		sourceColumn: SEGMENT_ORDER
+		summarizeBy: none
+
+	column City
+		dataType: string
+		sourceColumn: CITY
+		summarizeBy: none
+		dataCategory: City
+
+	column 'Signup Date'
+		dataType: dateTime
+		sourceColumn: SIGNUP_DATE
+		summarizeBy: none
+
+	column 'Tenure Years' = DATEDIFF(Customer[Signup Date], TODAY(), YEAR)
+		dataType: int64
+		summarizeBy: none
+
+	hierarchy Geography
+		level Region
+			column: Region
+		level City
+			column: City
+
+	partition Customer = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases(SfServer, "WH_M"),
+				    Db = Source{[Name = "RETAIL", Kind = "Database"]}[Data],
+				    Data = Value.NativeQuery(Db, "SELECT CUSTOMER_KEY AS ""CustomerKey"", NAME, REGION, SEGMENT, CASE SEGMENT WHEN 'Enterprise' THEN 1 WHEN 'SMB' THEN 2 ELSE 3 END AS SEGMENT_ORDER, CITY, SIGNUP_DATE FROM CORE.CUSTOMERS WHERE ACTIVE = TRUE", null, [EnableFolding = true])
+				in
+				    Data

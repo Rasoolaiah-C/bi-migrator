@@ -1,0 +1,13 @@
+{
+  "skill": "write-streamlit",
+  "file_count": 4,
+  "copied_from": {
+    "shared/lib/streamlit": [
+      "scripts/lib/streamlit/appgen.mjs",
+      "scripts/lib/streamlit/parity.mjs",
+      "scripts/lib/streamlit/runtime-py.mjs",
+      "scripts/lib/streamlit/sqlgen.mjs"
+    ]
+  },
+  "skipped_variants": {}
+}

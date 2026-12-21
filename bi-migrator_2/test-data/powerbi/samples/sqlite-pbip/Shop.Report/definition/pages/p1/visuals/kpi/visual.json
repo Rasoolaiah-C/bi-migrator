@@ -1,0 +1,1 @@
+{"name": "kpi", "position": {"x": 0, "y": 0, "width": 300, "height": 120}, "visual": {"visualType": "card", "query": {"queryState": {"Values": {"projections": [{"field": {"Measure": {"Expression": {"SourceRef": {"Entity": "Sales"}}, "Property": "Total Sales"}}}]}}}, "visualContainerObjects": {"title": [{"properties": {"text": {"expr": {"Literal": {"Value": "'Total'"}}}}}]}}}

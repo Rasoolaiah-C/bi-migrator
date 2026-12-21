@@ -1,0 +1,52 @@
+table Product
+	lineageTag: 00000000-0000-0000-0000-000000000003
+
+	column ProductKey
+		dataType: int64
+		isKey
+		sourceColumn: PRODUCT_KEY
+		summarizeBy: none
+
+	column Product
+		dataType: string
+		sourceColumn: PRODUCT_NAME
+		summarizeBy: none
+
+	column Category
+		dataType: string
+		sourceColumn: CATEGORY
+		summarizeBy: none
+
+	column Subcategory
+		dataType: string
+		sourceColumn: SUBCATEGORY
+		summarizeBy: none
+
+	column 'List Price'
+		dataType: decimal
+		formatString: \$#,0.00
+		sourceColumn: LIST_PRICE
+		summarizeBy: none
+
+	column 'Price Band' = SWITCH(TRUE(), Product[List Price] >= 500, "Premium", Product[List Price] >= 100, "Standard", "Budget")
+		dataType: string
+		summarizeBy: none
+
+	hierarchy 'Product Hierarchy'
+		level Category
+			column: Category
+		level Subcategory
+			column: Subcategory
+		level Product
+			column: Product
+
+	partition Product = m
+		mode: import
+		source =
+				let
+				    Source = Snowflake.Databases(SfServer, "WH_M"),
+				    Db = Source{[Name = "RETAIL", Kind = "Database"]}[Data],
+				    Sch = Db{[Name = "CORE", Kind = "Schema"]}[Data],
+				    Tbl = Sch{[Name = "PRODUCTS", Kind = "Table"]}[Data]
+				in
+				    Tbl

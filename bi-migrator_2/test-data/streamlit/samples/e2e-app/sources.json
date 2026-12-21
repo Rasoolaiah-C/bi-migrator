@@ -1,0 +1,1 @@
+{ "warehouse": { "class": "postgres", "server": "localhost", "dbname": "e2e" } }

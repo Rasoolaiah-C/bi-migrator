@@ -1,0 +1,2195 @@
+{
+  "id": 31,
+  "name": "Complex Ops",
+  "description": "Worst-case Metabase dashboard for converter audits.",
+  "parameters": [
+    {
+      "id": "p_date",
+      "name": "Order date",
+      "slug": "order_date",
+      "type": "date/all-options",
+      "default": "past12months"
+    },
+    {
+      "id": "p_region",
+      "name": "Region",
+      "slug": "region",
+      "type": "string/=",
+      "default": [
+        "West"
+      ],
+      "values_source_type": "static-list",
+      "values_source_config": {
+        "values": [
+          "West",
+          "East",
+          "North",
+          "South"
+        ]
+      }
+    },
+    {
+      "id": "p_tier",
+      "name": "Tier",
+      "slug": "tier",
+      "type": "string/!=",
+      "default": null
+    },
+    {
+      "id": "p_store",
+      "name": "Store contains",
+      "slug": "store_contains",
+      "type": "string/contains",
+      "default": null
+    },
+    {
+      "id": "p_amount",
+      "name": "Amount",
+      "slug": "amount",
+      "type": "number/between",
+      "default": [
+        0,
+        5000
+      ]
+    },
+    {
+      "id": "p_start",
+      "name": "Start date",
+      "slug": "start_date",
+      "type": "date/single",
+      "default": "2025-01-01"
+    },
+    {
+      "id": "p_topn",
+      "name": "Top N",
+      "slug": "top_n",
+      "type": "number/=",
+      "default": [
+        20
+      ]
+    },
+    {
+      "id": "p_unused",
+      "name": "Unused",
+      "slug": "unused",
+      "type": "string/=",
+      "default": null
+    }
+  ],
+  "tabs": [
+    {
+      "id": 21,
+      "name": "Overview"
+    },
+    {
+      "id": 22,
+      "name": "Detail"
+    }
+  ],
+  "dashcards": [
+    {
+      "id": 1,
+      "card_id": null,
+      "dashboard_tab_id": 21,
+      "row": 0,
+      "col": 0,
+      "size_x": 24,
+      "size_y": 1,
+      "parameter_mappings": [],
+      "visualization_settings": {
+        "virtual_card": {
+          "display": "heading"
+        },
+        "text": "Operations \u2014 worst case"
+      }
+    },
+    {
+      "id": 2,
+      "card_id": 301,
+      "dashboard_tab_id": 21,
+      "row": 1,
+      "col": 0,
+      "size_x": 6,
+      "size_y": 3,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_date",
+          "card_id": 301,
+          "target": [
+            "dimension",
+            [
+              "field",
+              71,
+              null
+            ]
+          ]
+        }
+      ],
+      "card": {
+        "id": 301,
+        "name": "Net Revenue",
+        "type": "question",
+        "display": "scalar",
+        "database_id": 2,
+        "table_id": 45,
+        "dataset_query": {
+          "type": "query",
+          "database": 2,
+          "query": {
+            "source-table": 45,
+            "aggregation": [
+              [
+                "sum",
+                [
+                  "field",
+                  72,
+                  null
+                ]
+              ]
+            ]
+          }
+        },
+        "visualization_settings": {
+          "column_settings": {
+            "[\"name\",\"sum\"]": {
+              "number_style": "currency",
+              "decimals": 0
+            }
+          }
+        },
+        "result_metadata": [
+          {
+            "name": "sum",
+            "display_name": "Sum of Sales Amount",
+            "base_type": "type/Float",
+            "field_ref": [
+              "aggregation",
+              0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "card_id": 302,
+      "dashboard_tab_id": 21,
+      "row": 1,
+      "col": 6,
+      "size_x": 6,
+      "size_y": 3,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_date",
+          "card_id": 302,
+          "target": [
+            "dimension",
+            [
+              "field",
+              71,
+              null
+            ]
+          ]
+        }
+      ],
+      "card": {
+        "id": 302,
+        "name": "Revenue vs last month",
+        "type": "question",
+        "display": "smartscalar",
+        "database_id": 2,
+        "table_id": 45,
+        "dataset_query": {
+          "type": "query",
+          "database": 2,
+          "query": {
+            "source-table": 45,
+            "aggregation": [
+              [
+                "sum",
+                [
+                  "field",
+                  72,
+                  null
+                ]
+              ]
+            ],
+            "breakout": [
+              [
+                "field",
+                71,
+                {
+                  "temporal-unit": "month"
+                }
+              ]
+            ]
+          }
+        },
+        "visualization_settings": {
+          "scalar.comparisons": [
+            {
+              "id": "c1",
+              "type": "previousPeriod"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 4,
+      "card_id": 303,
+      "dashboard_tab_id": 21,
+      "row": 1,
+      "col": 12,
+      "size_x": 6,
+      "size_y": 3,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_date",
+          "card_id": 303,
+          "target": [
+            "dimension",
+            [
+              "field",
+              71,
+              null
+            ]
+          ]
+        }
+      ],
+      "card": {
+        "id": 303,
+        "name": "Discount rate",
+        "type": "question",
+        "display": "gauge",
+        "database_id": 2,
+        "table_id": 45,
+        "dataset_query": {
+          "type": "query",
+          "database": 2,
+          "query": {
+            "source-table": 45,
+            "aggregation": [
+              [
+                "aggregation-options",
+                [
+                  "/",
+                  [
+                    "sum",
+                    [
+                      "field",
+                      74,
+                      null
+                    ]
+                  ],
+                  [
+                    "sum",
+                    [
+                      "field",
+                      72,
+                      null
+                    ]
+                  ]
+                ],
+                {
+                  "name": "discount_rate",
+                  "display-name": "Discount rate"
+                }
+              ]
+            ]
+          }
+        },
+        "visualization_settings": {
+          "gauge.segments": [
+            {
+              "min": 0,
+              "max": 0.1,
+              "color": "#84BB4C"
+            },
+            {
+              "min": 0.1,
+              "max": 0.3,
+              "color": "#ED6E6E"
+            }
+          ],
+          "column_settings": {
+            "[\"name\",\"discount_rate\"]": {
+              "number_style": "percent"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": 5,
+      "card_id": 304,
+      "dashboard_tab_id": 21,
+      "row": 1,
+      "col": 18,
+      "size_x": 6,
+      "size_y": 3,
+      "parameter_mappings": [],
+      "card": {
+        "id": 304,
+        "name": "Target attainment",
+        "type": "question",
+        "display": "progress",
+        "database_id": 2,
+        "table_id": 45,
+        "dataset_query": {
+          "type": "query",
+          "database": 2,
+          "query": {
+            "source-table": 45,
+            "aggregation": [
+              [
+                "sum",
+                [
+                  "field",
+                  72,
+                  null
+                ]
+              ]
+            ]
+          }
+        },
+        "visualization_settings": {
+          "progress.goal": 1000000
+        }
+      }
+    },
+    {
+      "id": 6,
+      "card_id": 305,
+      "dashboard_tab_id": 21,
+      "row": 4,
+      "col": 0,
+      "size_x": 12,
+      "size_y": 6,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_date",
+          "card_id": 305,
+          "target": [
+            "dimension",
+            [
+              "field",
+              71,
+              null
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_region",
+          "card_id": 305,
+          "target": [
+            "dimension",
+            [
+              "field",
+              85,
+              {
+                "join-alias": "Customer"
+              }
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_tier",
+          "card_id": 305,
+          "target": [
+            "dimension",
+            [
+              "field",
+              84,
+              {
+                "join-alias": "Customer"
+              }
+            ]
+          ]
+        }
+      ],
+      "card": {
+        "id": 305,
+        "name": "Revenue by month and tier",
+        "type": "question",
+        "display": "bar",
+        "database_id": 2,
+        "table_id": 45,
+        "dataset_query": {
+          "type": "query",
+          "database": 2,
+          "query": {
+            "source-table": 45,
+            "joins": [
+              {
+                "source-table": 46,
+                "alias": "Customer",
+                "strategy": "left-join",
+                "condition": [
+                  "=",
+                  [
+                    "field",
+                    75,
+                    null
+                  ],
+                  [
+                    "field",
+                    81,
+                    {
+                      "join-alias": "Customer"
+                    }
+                  ]
+                ],
+                "fields": "all"
+              }
+            ],
+            "aggregation": [
+              [
+                "sum",
+                [
+                  "field",
+                  72,
+                  null
+                ]
+              ],
+              [
+                "count"
+              ]
+            ],
+            "breakout": [
+              [
+                "field",
+                71,
+                {
+                  "temporal-unit": "month"
+                }
+              ],
+              [
+                "field",
+                84,
+                {
+                  "join-alias": "Customer"
+                }
+              ]
+            ]
+          }
+        },
+        "visualization_settings": {
+          "graph.dimensions": [
+            "ORDER_DATE",
+            "LOYALTY_TIER"
+          ],
+          "graph.metrics": [
+            "sum",
+            "count"
+          ],
+          "stackable.stack_type": "stacked",
+          "series_settings": {
+            "sum": {
+              "display": "bar",
+              "color": "#509EE3"
+            },
+            "count": {
+              "display": "line",
+              "axis": "right"
+            }
+          },
+          "graph.y_axis.title_text": "Revenue"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "card_id": 306,
+      "dashboard_tab_id": 21,
+      "row": 4,
+      "col": 12,
+      "size_x": 12,
+      "size_y": 6,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_date",
+          "card_id": 306,
+          "target": [
+            "dimension",
+            [
+              "field",
+              71,
+              null
+            ]
+          ]
+        }
+      ],
+      "card": {
+        "id": 306,
+        "name": "Cumulative revenue",
+        "type": "question",
+        "display": "line",
+        "database_id": 2,
+        "table_id": 45,
+        "dataset_query": {
+          "type": "query",
+          "database": 2,
+          "query": {
+            "source-table": 45,
+            "aggregation": [
+              [
+                "cum-sum",
+                [
+                  "field",
+                  72,
+                  null
+                ]
+              ],
+              [
+                "cum-count"
+              ]
+            ],
+            "breakout": [
+              [
+                "field",
+                71,
+                {
+                  "temporal-unit": "week"
+                }
+              ]
+            ],
+            "filter": [
+              "time-interval",
+              [
+                "field",
+                71,
+                null
+              ],
+              -12,
+              "month"
+            ]
+          }
+        },
+        "visualization_settings": {
+          "graph.dimensions": [
+            "ORDER_DATE"
+          ],
+          "graph.metrics": [
+            "sum",
+            "count"
+          ],
+          "graph.show_trendline": true,
+          "graph.goal_value": 50000,
+          "graph.show_goal": true
+        }
+      }
+    },
+    {
+      "id": 8,
+      "card_id": 307,
+      "dashboard_tab_id": 21,
+      "row": 10,
+      "col": 0,
+      "size_x": 8,
+      "size_y": 6,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_region",
+          "card_id": 307,
+          "target": [
+            "dimension",
+            [
+              "field",
+              85,
+              {
+                "join-alias": "Customer"
+              }
+            ]
+          ]
+        }
+      ],
+      "card": {
+        "id": 307,
+        "name": "Revenue by region (combo)",
+        "type": "question",
+        "display": "combo",
+        "database_id": 2,
+        "table_id": 45,
+        "dataset_query": {
+          "type": "query",
+          "database": 2,
+          "query": {
+            "source-table": 45,
+            "joins": [
+              {
+                "source-table": 46,
+                "alias": "Customer",
+                "strategy": "left-join",
+                "condition": [
+                  "=",
+                  [
+                    "field",
+                    75,
+                    null
+                  ],
+                  [
+                    "field",
+                    81,
+                    {
+                      "join-alias": "Customer"
+                    }
+                  ]
+                ],
+                "fields": "all"
+              }
+            ],
+            "aggregation": [
+              [
+                "sum",
+                [
+                  "field",
+                  72,
+                  null
+                ]
+              ],
+              [
+                "avg",
+                [
+                  "field",
+                  74,
+                  null
+                ]
+              ]
+            ],
+            "breakout": [
+              [
+                "field",
+                85,
+                {
+                  "join-alias": "Customer"
+                }
+              ]
+            ]
+          }
+        },
+        "visualization_settings": {
+          "graph.dimensions": [
+            "REGION"
+          ],
+          "graph.metrics": [
+            "sum",
+            "avg"
+          ],
+          "series_settings": {
+            "avg": {
+              "display": "line",
+              "axis": "right"
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": 9,
+      "card_id": 308,
+      "dashboard_tab_id": 21,
+      "row": 10,
+      "col": 8,
+      "size_x": 8,
+      "size_y": 6,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_store",
+          "card_id": 308,
+          "target": [
+            "dimension",
+            [
+              "field",
+              92,
+              {
+                "join-alias": "Store"
+              }
+            ]
+          ]
+        }
+      ],
+      "card": {
+        "id": 308,
+        "name": "Qty vs discount",
+        "type": "question",
+        "display": "scatter",
+        "database_id": 2,
+        "table_id": 45,
+        "dataset_query": {
+          "type": "query",
+          "database": 2,
+          "query": {
+            "source-table": 45,
+            "joins": [
+              {
+                "source-table": 47,
+                "alias": "Store",
+                "strategy": "inner-join",
+                "condition": [
+                  "=",
+                  [
+                    "field",
+                    76,
+                    null
+                  ],
+                  [
+                    "field",
+                    91,
+                    {
+                      "join-alias": "Store"
+                    }
+                  ]
+                ],
+                "fields": "all"
+              }
+            ],
+            "aggregation": [
+              [
+                "sum",
+                [
+                  "field",
+                  73,
+                  null
+                ]
+              ],
+              [
+                "sum",
+                [
+                  "field",
+                  74,
+                  null
+                ]
+              ],
+              [
+                "count"
+              ]
+            ],
+            "breakout": [
+              [
+                "field",
+                92,
+                {
+                  "join-alias": "Store"
+                }
+              ]
+            ]
+          }
+        },
+        "visualization_settings": {
+          "graph.dimensions": [
+            "STORE_NAME"
+          ],
+          "graph.metrics": [
+            "sum",
+            "sum_2"
+          ],
+          "scatter.bubble": "count"
+        }
+      }
+    },
+    {
+      "id": 10,
+      "card_id": 309,
+      "dashboard_tab_id": 21,
+      "row": 10,
+      "col": 16,
+      "size_x": 8,
+      "size_y": 6,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_amount",
+          "card_id": 309,
+          "target": [
+            "dimension",
+            [
+              "field",
+              72,
+              null
+            ]
+          ]
+        }
+      ],
+      "card": {
+        "id": 309,
+        "name": "Order size histogram",
+        "type": "question",
+        "display": "bar",
+        "database_id": 2,
+        "table_id": 45,
+        "dataset_query": {
+          "type": "query",
+          "database": 2,
+          "query": {
+            "source-table": 45,
+            "aggregation": [
+              [
+                "count"
+              ]
+            ],
+            "breakout": [
+              [
+                "field",
+                72,
+                {
+                  "binning": {
+                    "strategy": "num-bins",
+                    "num-bins": 10
+                  }
+                }
+              ]
+            ]
+          }
+        },
+        "visualization_settings": {
+          "graph.dimensions": [
+            "SALES_AMOUNT"
+          ],
+          "graph.metrics": [
+            "count"
+          ]
+        }
+      }
+    },
+    {
+      "id": 11,
+      "card_id": 310,
+      "dashboard_tab_id": 21,
+      "row": 16,
+      "col": 0,
+      "size_x": 12,
+      "size_y": 6,
+      "parameter_mappings": [],
+      "card": {
+        "id": 310,
+        "name": "Area by state",
+        "type": "question",
+        "display": "area",
+        "database_id": 2,
+        "table_id": 45,
+        "dataset_query": {
+          "type": "query",
+          "database": 2,
+          "query": {
+            "source-table": 45,
+            "joins": [
+              {
+                "source-table": 47,
+                "alias": "Store",
+                "strategy": "inner-join",
+                "condition": [
+                  "=",
+                  [
+                    "field",
+                    76,
+                    null
+                  ],
+                  [
+                    "field",
+                    91,
+                    {
+                      "join-alias": "Store"
+                    }
+                  ]
+                ],
+                "fields": "all"
+              }
+            ],
+            "aggregation": [
+              [
+                "sum",
+                [
+                  "field",
+                  72,
+                  null
+                ]
+              ]
+            ],
+            "breakout": [
+              [
+                "field",
+                71,
+                {
+                  "temporal-unit": "quarter"
+                }
+              ],
+              [
+                "field",
+                94,
+                {
+                  "join-alias": "Store"
+                }
+              ]
+            ]
+          }
+        },
+        "visualization_settings": {
+          "graph.dimensions": [
+            "ORDER_DATE",
+            "STATE"
+          ],
+          "graph.metrics": [
+            "sum"
+          ],
+          "stackable.stack_type": "normalized"
+        }
+      }
+    },
+    {
+      "id": 12,
+      "card_id": 311,
+      "dashboard_tab_id": 21,
+      "row": 16,
+      "col": 12,
+      "size_x": 12,
+      "size_y": 6,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_region",
+          "card_id": 311,
+          "target": [
+            "dimension",
+            [
+              "field",
+              85,
+              {
+                "join-alias": "Customer"
+              }
+            ]
+          ]
+        }
+      ],
+      "card": {
+        "id": 311,
+        "name": "Revenue waterfall",
+        "type": "question",
+        "display": "waterfall",
+        "database_id": 2,
+        "table_id": 45,
+        "dataset_query": {
+          "type": "query",
+          "database": 2,
+          "query": {
+            "source-table": 45,
+            "joins": [
+              {
+                "source-table": 46,
+                "alias": "Customer",
+                "strategy": "left-join",
+                "condition": [
+                  "=",
+                  [
+                    "field",
+                    75,
+                    null
+                  ],
+                  [
+                    "field",
+                    81,
+                    {
+                      "join-alias": "Customer"
+                    }
+                  ]
+                ],
+                "fields": "all"
+              }
+            ],
+            "aggregation": [
+              [
+                "sum",
+                [
+                  "field",
+                  72,
+                  null
+                ]
+              ]
+            ],
+            "breakout": [
+              [
+                "field",
+                85,
+                {
+                  "join-alias": "Customer"
+                }
+              ]
+            ]
+          }
+        },
+        "visualization_settings": {
+          "graph.dimensions": [
+            "REGION"
+          ],
+          "graph.metrics": [
+            "sum"
+          ],
+          "waterfall.show_total": true
+        }
+      }
+    },
+    {
+      "id": 13,
+      "card_id": null,
+      "dashboard_tab_id": 22,
+      "row": 22,
+      "col": 0,
+      "size_x": 24,
+      "size_y": 1,
+      "parameter_mappings": [],
+      "visualization_settings": {
+        "virtual_card": {
+          "display": "text"
+        },
+        "text": "## Detail\nTables, pivots and the SQL card. [Docs](https://example.invalid)"
+      }
+    },
+    {
+      "id": 14,
+      "card_id": 312,
+      "dashboard_tab_id": 22,
+      "row": 23,
+      "col": 0,
+      "size_x": 8,
+      "size_y": 6,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_tier",
+          "card_id": 312,
+          "target": [
+            "dimension",
+            [
+              "field",
+              84,
+              {
+                "join-alias": "Customer"
+              }
+            ]
+          ]
+        }
+      ],
+      "card": {
+        "id": 312,
+        "name": "Tier mix",
+        "type": "question",
+        "display": "pie",
+        "database_id": 2,
+        "table_id": 45,
+        "dataset_query": {
+          "type": "query",
+          "database": 2,
+          "query": {
+            "source-table": 45,
+            "joins": [
+              {
+                "source-table": 46,
+                "alias": "Customer",
+                "strategy": "left-join",
+                "condition": [
+                  "=",
+                  [
+                    "field",
+                    75,
+                    null
+                  ],
+                  [
+                    "field",
+                    81,
+                    {
+                      "join-alias": "Customer"
+                    }
+                  ]
+                ],
+                "fields": "all"
+              }
+            ],
+            "aggregation": [
+              [
+                "count"
+              ]
+            ],
+            "breakout": [
+              [
+                "field",
+                84,
+                {
+                  "join-alias": "Customer"
+                }
+              ]
+            ]
+          }
+        },
+        "visualization_settings": {
+          "pie.dimension": "LOYALTY_TIER",
+          "pie.metric": "count",
+          "pie.show_legend": true,
+          "pie.slice_threshold": 2
+        }
+      }
+    },
+    {
+      "id": 15,
+      "card_id": 313,
+      "dashboard_tab_id": 22,
+      "row": 23,
+      "col": 16,
+      "size_x": 16,
+      "size_y": 6,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_date",
+          "card_id": 313,
+          "target": [
+            "dimension",
+            [
+              "field",
+              71,
+              null
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_region",
+          "card_id": 313,
+          "target": [
+            "dimension",
+            [
+              "field",
+              85,
+              {
+                "join-alias": "Customer"
+              }
+            ]
+          ]
+        }
+      ],
+      "card": {
+        "id": 313,
+        "name": "Region x Tier x Quarter",
+        "type": "question",
+        "display": "pivot",
+        "database_id": 2,
+        "table_id": 45,
+        "dataset_query": {
+          "type": "query",
+          "database": 2,
+          "query": {
+            "source-table": 45,
+            "joins": [
+              {
+                "source-table": 46,
+                "alias": "Customer",
+                "strategy": "left-join",
+                "condition": [
+                  "=",
+                  [
+                    "field",
+                    75,
+                    null
+                  ],
+                  [
+                    "field",
+                    81,
+                    {
+                      "join-alias": "Customer"
+                    }
+                  ]
+                ],
+                "fields": "all"
+              }
+            ],
+            "aggregation": [
+              [
+                "sum",
+                [
+                  "field",
+                  72,
+                  null
+                ]
+              ],
+              [
+                "distinct",
+                [
+                  "field",
+                  70,
+                  null
+                ]
+              ]
+            ],
+            "breakout": [
+              [
+                "field",
+                85,
+                {
+                  "join-alias": "Customer"
+                }
+              ],
+              [
+                "field",
+                84,
+                {
+                  "join-alias": "Customer"
+                }
+              ],
+              [
+                "field",
+                71,
+                {
+                  "temporal-unit": "quarter"
+                }
+              ]
+            ]
+          }
+        },
+        "visualization_settings": {
+          "pivot_table.column_split": {
+            "rows": [
+              [
+                "field",
+                85,
+                {
+                  "join-alias": "Customer"
+                }
+              ],
+              [
+                "field",
+                84,
+                {
+                  "join-alias": "Customer"
+                }
+              ]
+            ],
+            "columns": [
+              [
+                "field",
+                71,
+                {
+                  "temporal-unit": "quarter"
+                }
+              ]
+            ],
+            "values": [
+              [
+                "aggregation",
+                0
+              ],
+              [
+                "aggregation",
+                1
+              ]
+            ]
+          },
+          "pivot.show_row_totals": true
+        }
+      }
+    },
+    {
+      "id": 16,
+      "card_id": 314,
+      "dashboard_tab_id": 22,
+      "row": 29,
+      "col": 0,
+      "size_x": 24,
+      "size_y": 8,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_date",
+          "card_id": 314,
+          "target": [
+            "dimension",
+            [
+              "field",
+              71,
+              null
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_region",
+          "card_id": 314,
+          "target": [
+            "dimension",
+            [
+              "field",
+              85,
+              {
+                "join-alias": "Customer"
+              }
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_amount",
+          "card_id": 314,
+          "target": [
+            "dimension",
+            [
+              "field",
+              72,
+              null
+            ]
+          ]
+        }
+      ],
+      "card": {
+        "id": 314,
+        "name": "Order lines",
+        "type": "question",
+        "display": "table",
+        "database_id": 2,
+        "table_id": 45,
+        "dataset_query": {
+          "type": "query",
+          "database": 2,
+          "query": {
+            "source-table": 45,
+            "joins": [
+              {
+                "source-table": 46,
+                "alias": "Customer",
+                "strategy": "left-join",
+                "condition": [
+                  "=",
+                  [
+                    "field",
+                    75,
+                    null
+                  ],
+                  [
+                    "field",
+                    81,
+                    {
+                      "join-alias": "Customer"
+                    }
+                  ]
+                ],
+                "fields": "all"
+              },
+              {
+                "source-table": 47,
+                "alias": "Store",
+                "strategy": "inner-join",
+                "condition": [
+                  "=",
+                  [
+                    "field",
+                    76,
+                    null
+                  ],
+                  [
+                    "field",
+                    91,
+                    {
+                      "join-alias": "Store"
+                    }
+                  ]
+                ],
+                "fields": "all"
+              }
+            ],
+            "expressions": {
+              "Net": [
+                "-",
+                [
+                  "field",
+                  72,
+                  null
+                ],
+                [
+                  "field",
+                  74,
+                  null
+                ]
+              ],
+              "Big order": [
+                "case",
+                [
+                  [
+                    [
+                      ">",
+                      [
+                        "field",
+                        72,
+                        null
+                      ],
+                      500
+                    ],
+                    "Big"
+                  ]
+                ],
+                {
+                  "default": "Small"
+                }
+              ],
+              "Days old": [
+                "datetime-diff",
+                [
+                  "field",
+                  71,
+                  null
+                ],
+                [
+                  "now"
+                ],
+                "day"
+              ],
+              "Customer": [
+                "concat",
+                [
+                  "field",
+                  82,
+                  {
+                    "join-alias": "Customer"
+                  }
+                ],
+                " ",
+                [
+                  "field",
+                  83,
+                  {
+                    "join-alias": "Customer"
+                  }
+                ]
+              ]
+            },
+            "fields": [
+              [
+                "field",
+                70,
+                null
+              ],
+              [
+                "field",
+                71,
+                null
+              ],
+              [
+                "field",
+                72,
+                null
+              ],
+              [
+                "expression",
+                "Net"
+              ],
+              [
+                "expression",
+                "Big order"
+              ],
+              [
+                "expression",
+                "Days old"
+              ],
+              [
+                "expression",
+                "Customer"
+              ],
+              [
+                "field",
+                93,
+                {
+                  "join-alias": "Store"
+                }
+              ]
+            ],
+            "filter": [
+              "and",
+              [
+                "=",
+                [
+                  "field",
+                  85,
+                  {
+                    "join-alias": "Customer"
+                  }
+                ],
+                "West",
+                "East"
+              ],
+              [
+                ">",
+                [
+                  "field",
+                  72,
+                  null
+                ],
+                0
+              ],
+              [
+                "not-null",
+                [
+                  "field",
+                  93,
+                  {
+                    "join-alias": "Store"
+                  }
+                ]
+              ],
+              [
+                "starts-with",
+                [
+                  "field",
+                  92,
+                  {
+                    "join-alias": "Store"
+                  }
+                ],
+                "Mega",
+                {
+                  "case-sensitive": false
+                }
+              ]
+            ],
+            "order-by": [
+              [
+                "desc",
+                [
+                  "field",
+                  72,
+                  null
+                ]
+              ]
+            ],
+            "limit": 500
+          }
+        },
+        "visualization_settings": {
+          "table.columns": [
+            {
+              "name": "ORDER_NUMBER",
+              "enabled": true
+            },
+            {
+              "name": "SALES_AMOUNT",
+              "enabled": true
+            },
+            {
+              "name": "Net",
+              "enabled": true
+            },
+            {
+              "name": "Big order",
+              "enabled": true
+            },
+            {
+              "name": "Days old",
+              "enabled": false
+            },
+            {
+              "name": "Customer",
+              "enabled": true
+            },
+            {
+              "name": "CITY",
+              "enabled": true
+            },
+            {
+              "name": "ORDER_DATE",
+              "enabled": true
+            }
+          ],
+          "table.column_formatting": [
+            {
+              "type": "range",
+              "columns": [
+                "Net"
+              ],
+              "colors": [
+                "white",
+                "green"
+              ]
+            },
+            {
+              "type": "single",
+              "columns": [
+                "SALES_AMOUNT"
+              ],
+              "operator": ">",
+              "value": 500,
+              "color": "#ED6E6E"
+            }
+          ],
+          "column_settings": {
+            "[\"name\",\"SALES_AMOUNT\"]": {
+              "number_style": "currency",
+              "currency": "EUR"
+            },
+            "[\"name\",\"ORDER_DATE\"]": {
+              "date_style": "YYYY-MM-DD"
+            }
+          },
+          "click_behavior": {
+            "type": "link",
+            "linkType": "dashboard",
+            "targetId": 9
+          }
+        }
+      }
+    },
+    {
+      "id": 17,
+      "card_id": 315,
+      "dashboard_tab_id": 22,
+      "row": 37,
+      "col": 0,
+      "size_x": 12,
+      "size_y": 8,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_region",
+          "card_id": 315,
+          "target": [
+            "dimension",
+            [
+              "template-tag",
+              "region"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_start",
+          "card_id": 315,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "start_date"
+            ]
+          ]
+        },
+        {
+          "parameter_id": "p_topn",
+          "card_id": 315,
+          "target": [
+            "variable",
+            [
+              "template-tag",
+              "top_n"
+            ]
+          ]
+        }
+      ],
+      "card": {
+        "id": 315,
+        "name": "Top customers (SQL)",
+        "type": "question",
+        "display": "row",
+        "database_id": 2,
+        "table_id": 45,
+        "dataset_query": {
+          "type": "native",
+          "database": 2,
+          "native": {
+            "query": "SELECT c.FIRST_NAME || ' ' || c.LAST_NAME AS customer, SUM(o.SALES_AMOUNT) AS revenue, COUNT(*) AS orders\nFROM DEMO.ORDER_FACT o JOIN DEMO.CUSTOMER_DIM c ON o.CUSTOMER_KEY = c.CUSTOMER_KEY\nWHERE {{region}} AND o.ORDER_DATE >= {{start_date}} [[AND c.LOYALTY_TIER = {{tier}}]]\nGROUP BY 1 ORDER BY 2 DESC LIMIT {{top_n}}",
+            "template-tags": {
+              "region": {
+                "id": "t1",
+                "name": "region",
+                "display-name": "Region",
+                "type": "dimension",
+                "dimension": [
+                  "field",
+                  85,
+                  null
+                ],
+                "widget-type": "string/="
+              },
+              "start_date": {
+                "id": "t2",
+                "name": "start_date",
+                "display-name": "Start date",
+                "type": "date",
+                "default": "2025-01-01"
+              },
+              "tier": {
+                "id": "t3",
+                "name": "tier",
+                "display-name": "Tier",
+                "type": "text",
+                "required": false
+              },
+              "top_n": {
+                "id": "t4",
+                "name": "top_n",
+                "display-name": "Top N",
+                "type": "number",
+                "default": "20"
+              }
+            }
+          }
+        },
+        "visualization_settings": {
+          "graph.dimensions": [
+            "customer"
+          ],
+          "graph.metrics": [
+            "revenue"
+          ]
+        },
+        "result_metadata": [
+          {
+            "name": "customer",
+            "display_name": "customer",
+            "base_type": "type/Text",
+            "field_ref": [
+              "field",
+              "customer",
+              {
+                "base-type": "type/Text"
+              }
+            ]
+          },
+          {
+            "name": "revenue",
+            "display_name": "revenue",
+            "base_type": "type/Float",
+            "field_ref": [
+              "field",
+              "revenue",
+              {
+                "base-type": "type/Float"
+              }
+            ]
+          },
+          {
+            "name": "orders",
+            "display_name": "orders",
+            "base_type": "type/Integer",
+            "field_ref": [
+              "field",
+              "orders",
+              {
+                "base-type": "type/Integer"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "card_id": 316,
+      "dashboard_tab_id": 22,
+      "row": 37,
+      "col": 12,
+      "size_x": 12,
+      "size_y": 8,
+      "parameter_mappings": [],
+      "card": {
+        "id": 316,
+        "name": "Customer detail",
+        "type": "question",
+        "display": "object",
+        "database_id": 2,
+        "table_id": 45,
+        "dataset_query": {
+          "type": "query",
+          "database": 2,
+          "query": {
+            "source-table": 46,
+            "filter": [
+              "=",
+              [
+                "field",
+                81,
+                null
+              ],
+              1
+            ]
+          }
+        },
+        "visualization_settings": {}
+      }
+    },
+    {
+      "id": 19,
+      "card_id": 317,
+      "dashboard_tab_id": 22,
+      "row": 45,
+      "col": 0,
+      "size_x": 12,
+      "size_y": 6,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_region",
+          "card_id": 317,
+          "target": [
+            "dimension",
+            [
+              "field",
+              85,
+              {
+                "join-alias": "Customer"
+              }
+            ]
+          ]
+        }
+      ],
+      "card": {
+        "id": 317,
+        "name": "Stores map",
+        "type": "question",
+        "display": "map",
+        "database_id": 2,
+        "table_id": 45,
+        "dataset_query": {
+          "type": "query",
+          "database": 2,
+          "query": {
+            "source-table": 45,
+            "joins": [
+              {
+                "source-table": 47,
+                "alias": "Store",
+                "strategy": "inner-join",
+                "condition": [
+                  "=",
+                  [
+                    "field",
+                    76,
+                    null
+                  ],
+                  [
+                    "field",
+                    91,
+                    {
+                      "join-alias": "Store"
+                    }
+                  ]
+                ],
+                "fields": "all"
+              }
+            ],
+            "aggregation": [
+              [
+                "sum",
+                [
+                  "field",
+                  72,
+                  null
+                ]
+              ]
+            ],
+            "breakout": [
+              [
+                "field",
+                94,
+                {
+                  "join-alias": "Store"
+                }
+              ]
+            ]
+          }
+        },
+        "visualization_settings": {
+          "map.type": "region",
+          "map.region": "us_states",
+          "map.dimension": "STATE",
+          "map.metric": "sum"
+        }
+      }
+    },
+    {
+      "id": 20,
+      "card_id": 318,
+      "dashboard_tab_id": 22,
+      "row": 45,
+      "col": 12,
+      "size_x": 12,
+      "size_y": 6,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_tier",
+          "card_id": 318,
+          "target": [
+            "dimension",
+            [
+              "field",
+              84,
+              {
+                "join-alias": "Customer"
+              }
+            ]
+          ]
+        }
+      ],
+      "card": {
+        "id": 318,
+        "name": "Orders funnel",
+        "type": "question",
+        "display": "funnel",
+        "database_id": 2,
+        "table_id": 45,
+        "dataset_query": {
+          "type": "query",
+          "database": 2,
+          "query": {
+            "source-table": 45,
+            "joins": [
+              {
+                "source-table": 46,
+                "alias": "Customer",
+                "strategy": "left-join",
+                "condition": [
+                  "=",
+                  [
+                    "field",
+                    75,
+                    null
+                  ],
+                  [
+                    "field",
+                    81,
+                    {
+                      "join-alias": "Customer"
+                    }
+                  ]
+                ],
+                "fields": "all"
+              }
+            ],
+            "aggregation": [
+              [
+                "count"
+              ]
+            ],
+            "breakout": [
+              [
+                "field",
+                84,
+                {
+                  "join-alias": "Customer"
+                }
+              ]
+            ]
+          }
+        },
+        "visualization_settings": {
+          "funnel.type": "funnel"
+        }
+      }
+    },
+    {
+      "id": 21,
+      "card_id": 319,
+      "dashboard_tab_id": 22,
+      "row": 51,
+      "col": 0,
+      "size_x": 12,
+      "size_y": 6,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_date",
+          "card_id": 319,
+          "target": [
+            "dimension",
+            [
+              "field",
+              71,
+              null
+            ]
+          ]
+        }
+      ],
+      "card": {
+        "id": 319,
+        "name": "Monthly revenue (nested)",
+        "type": "question",
+        "display": "line",
+        "database_id": 2,
+        "table_id": 45,
+        "dataset_query": {
+          "type": "query",
+          "database": 2,
+          "query": {
+            "source-query": {
+              "source-table": 45,
+              "aggregation": [
+                [
+                  "sum",
+                  [
+                    "field",
+                    72,
+                    null
+                  ]
+                ]
+              ],
+              "breakout": [
+                [
+                  "field",
+                  71,
+                  {
+                    "temporal-unit": "day"
+                  }
+                ]
+              ]
+            },
+            "aggregation": [
+              [
+                "avg",
+                [
+                  "field",
+                  "sum",
+                  {
+                    "base-type": "type/Float"
+                  }
+                ]
+              ]
+            ],
+            "breakout": [
+              [
+                "field",
+                "ORDER_DATE",
+                {
+                  "base-type": "type/DateTime",
+                  "temporal-unit": "month"
+                }
+              ]
+            ]
+          }
+        },
+        "visualization_settings": {
+          "graph.dimensions": [
+            "ORDER_DATE"
+          ],
+          "graph.metrics": [
+            "avg"
+          ]
+        }
+      }
+    },
+    {
+      "id": 22,
+      "card_id": 320,
+      "dashboard_tab_id": 22,
+      "row": 51,
+      "col": 12,
+      "size_x": 12,
+      "size_y": 6,
+      "parameter_mappings": [
+        {
+          "parameter_id": "p_date",
+          "card_id": 320,
+          "target": [
+            "dimension",
+            [
+              "field",
+              71,
+              null
+            ]
+          ]
+        }
+      ],
+      "card": {
+        "id": 320,
+        "name": "Offset growth",
+        "type": "question",
+        "display": "line",
+        "database_id": 2,
+        "table_id": 45,
+        "dataset_query": {
+          "type": "query",
+          "database": 2,
+          "query": {
+            "source-table": 45,
+            "aggregation": [
+              [
+                "sum",
+                [
+                  "field",
+                  72,
+                  null
+                ]
+              ],
+              [
+                "aggregation-options",
+                [
+                  "/",
+                  [
+                    "-",
+                    [
+                      "sum",
+                      [
+                        "field",
+                        72,
+                        null
+                      ]
+                    ],
+                    [
+                      "offset",
+                      {
+                        "name": "prev"
+                      },
+                      [
+                        "sum",
+                        [
+                          "field",
+                          72,
+                          null
+                        ]
+                      ],
+                      -1
+                    ]
+                  ],
+                  [
+                    "offset",
+                    {
+                      "name": "prev2"
+                    },
+                    [
+                      "sum",
+                      [
+                        "field",
+                        72,
+                        null
+                      ]
+                    ],
+                    -1
+                  ]
+                ],
+                {
+                  "name": "growth",
+                  "display-name": "MoM growth"
+                }
+              ]
+            ],
+            "breakout": [
+              [
+                "field",
+                71,
+                {
+                  "temporal-unit": "month"
+                }
+              ]
+            ]
+          }
+        },
+        "visualization_settings": {
+          "graph.dimensions": [
+            "ORDER_DATE"
+          ],
+          "graph.metrics": [
+            "sum",
+            "growth"
+          ]
+        }
+      }
+    },
+    {
+      "id": 23,
+      "card_id": null,
+      "dashboard_tab_id": 22,
+      "row": 57,
+      "col": 0,
+      "size_x": 6,
+      "size_y": 2,
+      "parameter_mappings": [],
+      "visualization_settings": {
+        "virtual_card": {
+          "display": "link"
+        },
+        "link": {
+          "url": "https://example.invalid/runbook"
+        }
+      }
+    }
+  ]
+}

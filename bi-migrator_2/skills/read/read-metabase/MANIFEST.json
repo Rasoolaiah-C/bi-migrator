@@ -1,0 +1,36 @@
+{
+  "skill": "read-metabase",
+  "file_count": 23,
+  "copied_from": {
+    "plugins/metabase-to-powerbi/skills/metabase-to-powerbi": [
+      "scripts/lib/metabase-api.mjs",
+      "scripts/lib/pmbql-normalize.mjs"
+    ],
+    "plugins/metabase-to-sigma/skills/metabase-assessment": [
+      "assessment/PRIVACY.md",
+      "assessment/README.md",
+      "assessment/SKILL.md",
+      "assessment/fixtures/101.card.json",
+      "assessment/fixtures/102.card.json",
+      "assessment/fixtures/103.card.json",
+      "assessment/fixtures/104.card.json",
+      "assessment/fixtures/201.dashboard.json",
+      "assessment/fixtures/202.dashboard.json",
+      "assessment/refs/mb-rest.md",
+      "assessment/refs/scoring-rubric.md",
+      "assessment/refs/usage-telemetry.md",
+      "assessment/scripts/discover-metabase.sh",
+      "assessment/scripts/dup-dashboards.py",
+      "assessment/scripts/mb-bulk-split.py",
+      "assessment/scripts/pmbql-normalize.mjs",
+      "assessment/scripts/render-report.mjs",
+      "assessment/scripts/score-coverage.mjs"
+    ],
+    "plugins/metabase-to-sigma/skills/metabase-to-sigma": [
+      "converter/pmbql-normalize.mjs",
+      "scripts/get-metabase-session.sh",
+      "scripts/metabase-discover.sh"
+    ]
+  },
+  "skipped_variants": {}
+}

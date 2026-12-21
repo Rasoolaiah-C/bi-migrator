@@ -1,0 +1,609 @@
+{
+ "ldm": {
+  "datasets": [
+   {
+    "id": "customer",
+    "title": "Customer",
+    "dataSourceTableId": {
+     "dataSourceId": "wh",
+     "id": "customers",
+     "path": [
+      "main",
+      "customers"
+     ]
+    },
+    "attributes": [
+     {
+      "id": "customer",
+      "title": "Customer Key",
+      "sourceColumn": "CUSTOMER_KEY",
+      "sourceColumnDataType": "INT",
+      "labels": [
+       {
+        "id": "customer.name",
+        "title": "Customer Key",
+        "sourceColumn": "CUSTOMER_KEY",
+        "sourceColumnDataType": "INT"
+       }
+      ]
+     },
+     {
+      "id": "region",
+      "title": "Region",
+      "sourceColumn": "REGION",
+      "sourceColumnDataType": "STRING",
+      "labels": [
+       {
+        "id": "region.name",
+        "title": "Region",
+        "sourceColumn": "REGION",
+        "sourceColumnDataType": "STRING"
+       }
+      ]
+     }
+    ],
+    "facts": [],
+    "grain": [
+     {
+      "id": "customer",
+      "type": "attribute"
+     }
+    ],
+    "references": []
+   },
+   {
+    "id": "order",
+    "title": "Orders",
+    "dataSourceTableId": {
+     "dataSourceId": "wh",
+     "id": "orders",
+     "path": [
+      "main",
+      "orders"
+     ]
+    },
+    "attributes": [
+     {
+      "id": "order_id",
+      "title": "Order Id",
+      "sourceColumn": "ORDER_ID",
+      "sourceColumnDataType": "STRING",
+      "labels": [
+       {
+        "id": "order_id.name",
+        "title": "Order Id",
+        "sourceColumn": "ORDER_ID",
+        "sourceColumnDataType": "STRING"
+       }
+      ]
+     },
+     {
+      "id": "channel",
+      "title": "Channel",
+      "sourceColumn": "CHANNEL",
+      "sourceColumnDataType": "STRING",
+      "labels": [
+       {
+        "id": "channel.name",
+        "title": "Channel",
+        "sourceColumn": "CHANNEL",
+        "sourceColumnDataType": "STRING"
+       }
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "net_revenue",
+      "title": "Net Revenue",
+      "sourceColumn": "NET_REVENUE",
+      "sourceColumnDataType": "NUMERIC"
+     }
+    ],
+    "grain": [
+     {
+      "id": "order_id",
+      "type": "attribute"
+     }
+    ],
+    "references": [
+     {
+      "identifier": {
+       "id": "customer",
+       "type": "dataset"
+      },
+      "multivalue": false,
+      "sources": [
+       {
+        "column": "CUSTOMER_KEY",
+        "dataType": "INT",
+        "target": {
+         "id": "customer",
+         "type": "attribute"
+        }
+       }
+      ]
+     },
+     {
+      "identifier": {
+       "id": "date",
+       "type": "dateInstance"
+      },
+      "multivalue": false,
+      "sources": [
+       {
+        "column": "ORDER_DATE",
+        "dataType": "DATE"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "dateInstances": [
+   {
+    "id": "date",
+    "title": "Date",
+    "granularities": [
+     "DAY",
+     "MONTH",
+     "YEAR"
+    ]
+   }
+  ]
+ },
+ "analytics": {
+  "metrics": [
+   {
+    "id": "m_rev",
+    "title": "Revenue",
+    "content": {
+     "maql": "SELECT SUM({fact/net_revenue})",
+     "format": "$#,##0"
+    }
+   },
+   {
+    "id": "m_orders",
+    "title": "Orders",
+    "content": {
+     "maql": "SELECT COUNT({attribute/order_id})"
+    }
+   },
+   {
+    "id": "m_web_rev",
+    "title": "Web Revenue",
+    "content": {
+     "maql": "SELECT SUM({fact/net_revenue}) WHERE {label/channel.name} = \"web\""
+    }
+   },
+   {
+    "id": "m_share",
+    "title": "Region Share",
+    "content": {
+     "maql": "SELECT {metric/m_rev} / (SELECT {metric/m_rev} BY ALL {attribute/region})",
+     "format": "#,##0.0%"
+    }
+   },
+   {
+    "id": "m_aov",
+    "title": "AOV",
+    "content": {
+     "maql": "SELECT {metric/m_rev} / {metric/m_orders}"
+    }
+   },
+   {
+    "id": "m_big",
+    "title": "Big Orders",
+    "content": {
+     "maql": "SELECT COUNT({attribute/order_id}) WHERE {fact/net_revenue} > 100"
+    }
+   }
+  ],
+  "visualizationObjects": [
+   {
+    "id": "i_kpi",
+    "title": "Revenue KPI",
+    "content": {
+     "visualizationUrl": "local:headline",
+     "buckets": [
+      {
+       "localIdentifier": "measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "m1",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_rev",
+              "type": "metric"
+             }
+            }
+           }
+          },
+          "title": "Revenue"
+         }
+        }
+       ]
+      }
+     ],
+     "filters": []
+    }
+   },
+   {
+    "id": "i_region",
+    "title": "By Region",
+    "content": {
+     "visualizationUrl": "local:column",
+     "buckets": [
+      {
+       "localIdentifier": "measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "m1",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_rev",
+              "type": "metric"
+             }
+            }
+           }
+          },
+          "title": "Revenue"
+         }
+        },
+        {
+         "measure": {
+          "localIdentifier": "m2",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_share",
+              "type": "metric"
+             }
+            }
+           }
+          },
+          "title": "Region Share"
+         }
+        },
+        {
+         "measure": {
+          "localIdentifier": "m3",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_web_rev",
+              "type": "metric"
+             }
+            }
+           }
+          },
+          "title": "Web Revenue"
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "view",
+       "items": [
+        {
+         "attribute": {
+          "localIdentifier": "a1",
+          "displayForm": {
+           "identifier": {
+            "id": "region.name",
+            "type": "label"
+           }
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "filters": []
+    }
+   },
+   {
+    "id": "i_channel",
+    "title": "By Channel",
+    "content": {
+     "visualizationUrl": "local:table",
+     "buckets": [
+      {
+       "localIdentifier": "measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "m1",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_orders",
+              "type": "metric"
+             }
+            }
+           }
+          },
+          "title": "Orders"
+         }
+        },
+        {
+         "measure": {
+          "localIdentifier": "m2",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_aov",
+              "type": "metric"
+             }
+            }
+           }
+          },
+          "title": "AOV"
+         }
+        },
+        {
+         "measure": {
+          "localIdentifier": "m3",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "net_revenue",
+              "type": "fact"
+             }
+            },
+            "aggregation": "max"
+           }
+          },
+          "title": "Max Revenue"
+         }
+        },
+        {
+         "measure": {
+          "localIdentifier": "m4",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_big",
+              "type": "metric"
+             }
+            }
+           }
+          },
+          "title": "Big Orders"
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "attribute",
+       "items": [
+        {
+         "attribute": {
+          "localIdentifier": "a1",
+          "displayForm": {
+           "identifier": {
+            "id": "channel.name",
+            "type": "label"
+           }
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "filters": [
+      {
+       "negativeAttributeFilter": {
+        "displayForm": {
+         "identifier": {
+          "id": "channel.name",
+          "type": "label"
+         }
+        },
+        "notIn": {
+         "values": [
+          "phone"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   },
+   {
+    "id": "i_month",
+    "title": "Monthly",
+    "content": {
+     "visualizationUrl": "local:line",
+     "buckets": [
+      {
+       "localIdentifier": "measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "m1",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_rev",
+              "type": "metric"
+             }
+            }
+           }
+          },
+          "title": "Revenue"
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "trend",
+       "items": [
+        {
+         "attribute": {
+          "localIdentifier": "a1",
+          "displayForm": {
+           "identifier": {
+            "id": "date.month",
+            "type": "label"
+           }
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "filters": [
+      {
+       "absoluteDateFilter": {
+        "dataSet": {
+         "identifier": {
+          "id": "date",
+          "type": "dataset"
+         }
+        },
+        "from": "2024-01-01",
+        "to": "2024-12-31"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "filterContexts": [
+   {
+    "id": "fc1",
+    "content": {
+     "filters": [
+      {
+       "dashboardAttributeFilter": {
+        "title": "Region",
+        "displayForm": {
+         "identifier": {
+          "id": "region.name",
+          "type": "label"
+         }
+        },
+        "negativeSelection": false,
+        "attributeElements": {
+         "values": [
+          "East",
+          "West"
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "analyticalDashboards": [
+   {
+    "id": "d1",
+    "title": "E2E Sales",
+    "content": {
+     "filterContextRef": {
+      "identifier": {
+       "id": "fc1",
+       "type": "filterContext"
+      }
+     },
+     "layout": {
+      "sections": [
+       {
+        "items": [
+         {
+          "size": {
+           "xl": {
+            "gridWidth": 4,
+            "gridHeight": 12
+           }
+          },
+          "widget": {
+           "type": "insight",
+           "insight": {
+            "identifier": {
+             "id": "i_kpi"
+            }
+           },
+           "title": "Revenue KPI"
+          }
+         },
+         {
+          "size": {
+           "xl": {
+            "gridWidth": 8,
+            "gridHeight": 22
+           }
+          },
+          "widget": {
+           "type": "insight",
+           "insight": {
+            "identifier": {
+             "id": "i_region"
+            }
+           },
+           "title": "By Region",
+           "ignoreDashboardFilters": [
+            {
+             "type": "attributeFilterReference"
+            }
+           ]
+          }
+         },
+         {
+          "size": {
+           "xl": {
+            "gridWidth": 6,
+            "gridHeight": 22
+           }
+          },
+          "widget": {
+           "type": "insight",
+           "insight": {
+            "identifier": {
+             "id": "i_channel"
+            }
+           },
+           "title": "By Channel"
+          }
+         },
+         {
+          "size": {
+           "xl": {
+            "gridWidth": 6,
+            "gridHeight": 22
+           }
+          },
+          "widget": {
+           "type": "insight",
+           "insight": {
+            "identifier": {
+             "id": "i_month"
+            }
+           },
+           "title": "Monthly"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "schema_version": 1,
+ "database": "E2E",
+ "schema": "PUBLIC",
+ "tables": {
+  "table:sales": {
+   "table": "SALES"
+  },
+  "table:customers": {
+   "table": "CUSTOMERS"
+  }
+ }
+}

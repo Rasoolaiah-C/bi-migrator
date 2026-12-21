@@ -1,0 +1,168 @@
+<header class="topbar">
+  <div class="crumbs"><a routerLink="/">Migrations</a> / <span class="here">New migration</span></div>
+  <a class="btn btn--md" routerLink="/">Cancel</a>
+</header>
+
+<div class="page">
+  <div class="stack" style="gap: 6px">
+    <h1 class="page-title">New migration</h1>
+    <p class="page-lede">Pick what you are migrating from and to. The model, calculations and pages are converted for you; anything that needs a person is listed afterwards.</p>
+  </div>
+
+  <ol class="steps" aria-label="Steps">
+    <li class="steps__item steps__item--on" aria-current="step">
+      <span class="steps__n">1</span>
+      <span class="stack"><span class="strong">Source and target</span><span class="fs-12 muted">Any BI tool to any other</span></span>
+    </li>
+    <li class="steps__item">
+      <span class="steps__n">2</span>
+      <span class="stack"><span class="semibold">Connect</span><span class="fs-12 muted">Upload, or sign in to the source</span></span>
+    </li>
+    <li class="steps__item">
+      <span class="steps__n">3</span>
+      <span class="stack"><span class="semibold">Migrate and review</span><span class="fs-12 muted">Staged pipeline with gates</span></span>
+    </li>
+    <li class="steps__item">
+      <span class="steps__n">4</span>
+      <span class="stack"><span class="semibold">Publish and test</span><span class="fs-12 muted">Compare the numbers in both tools</span></span>
+    </li>
+  </ol>
+
+  <div class="split">
+    <div class="stack" style="flex: 3 1 560px; min-width: 0; gap: 24px">
+      <section class="card card--pad" style="gap: 14px" aria-labelledby="from-h">
+        <div class="section-head"><h2 class="card__title" id="from-h">Migrating from</h2><span class="fs-12 muted">{{ sources.length }} tools · the source is only read</span></div>
+        <div role="group" aria-labelledby="from-h" class="tiles">
+          @for (s of sources; track s.id) {
+            <button type="button" class="tool" [attr.aria-pressed]="from() === s.id" (click)="from.set(s.id)">
+              <pt-tool-tile [tool]="s.id" [size]="36" />
+              <span class="tool__text"><span class="strong">{{ tools[s.id].name }}</span><span class="tool__sub">{{ s.input }}</span></span>
+            </button>
+          }
+        </div>
+      </section>
+
+      <section class="card card--pad" style="gap: 14px" aria-labelledby="to-h">
+        <div class="section-head"><h2 class="card__title" id="to-h">Migrating to</h2><span class="fs-12 muted">{{ targetCount() }} of {{ targets().length }} can be written from {{ tools[from()].name }}</span></div>
+        <div role="group" aria-labelledby="to-h" class="tiles">
+          @for (t of targets(); track t.id) {
+            <button type="button" class="tool" [attr.aria-pressed]="to() === t.id" [disabled]="t.blocked"
+              [attr.aria-describedby]="'mat-' + t.id" (click)="pickTarget(t.id, t.blocked)">
+              <pt-tool-tile [tool]="t.id" [size]="36" />
+              <span class="tool__text">
+                <span class="strong">{{ tools[t.id].name }}</span>
+                <span class="tool__sub">{{ t.blocked ? (t.id === from() ? 'Same tool as the source' : 'No route from ' + tools[from()].name + ' yet') : t.output }}</span>
+                @if (t.maturity) { <span class="mat" [class]="'mat mat--' + t.maturity" [id]="'mat-' + t.id">{{ maturityLabel[t.maturity] }}</span> }
+              </span>
+            </button>
+          }
+        </div>
+        <p class="fs-12 muted" style="margin: 0">Route maturity, most to least proven: Gold, Live, Foundation. A route is as mature as the weaker of its reader and writer; less mature routes leave more on Changes required.</p>
+      </section>
+
+      <section class="card card--pad" style="gap: 14px" aria-labelledby="mode-h">
+        <h2 class="card__title" id="mode-h">How should it run?</h2>
+        <div role="radiogroup" aria-labelledby="mode-h" class="modes">
+          <button type="button" role="radio" class="mode" [attr.aria-checked]="mode() === 'review'" (click)="mode.set('review')">
+            <span class="mode__title"><pt-icon icon="list-checks" />Review each stage</span>
+            <span class="fs-13 muted">The pipeline stops at a gate after every stage. Approve it, ask the agent for changes, or re-run it with your feedback.</span>
+          </button>
+          <button type="button" role="radio" class="mode" [attr.aria-checked]="mode() === 'auto'" (click)="mode.set('auto')">
+            <span class="mode__title"><pt-icon icon="zap" />Automatic</span>
+            <span class="fs-13 muted">Every stage runs and decides for itself, keeping the result closest to the source. You see what it chose in the report.</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <aside class="stack" style="flex: 2 1 340px; min-width: 0; gap: 16px" aria-label="Route summary">
+      <section class="card card--pad">
+        <span class="eyebrow">Route</span>
+        <div class="route">
+          <pt-tool-tile [tool]="from()" [size]="44" />
+          <pt-icon icon="arrow-right" [size]="20" style="color: var(--brand)" />
+          <pt-tool-tile [tool]="to()" [size]="44" />
+          <span class="stack" style="margin-left: 4px">
+            <span class="strong" style="font-size: 15px">{{ tools[from()].name }} → {{ tools[to()].name }}</span>
+            <span class="fs-12 muted">{{ mode() === 'review' ? 'Review each stage · 5 gates' : 'Automatic · report at the end' }}</span>
+          </span>
+        </div>
+        <div class="note stack" style="gap: 8px">
+          <span class="strong fs-13">What gets converted</span>
+          <span class="fs-13" style="color: var(--grey-800)">{{ tools[from()].name }} {{ target().converts }}.</span>
+          <span class="fs-12" style="display: flex; flex-wrap: wrap; align-items: center; gap: 6px">
+            <span class="muted">Skills</span>
+            <span class="mono">{{ skill() }}</span>
+            @if (maturity(); as m) { <span class="mat" [class]="'mat mat--' + m">{{ maturityLabel[m] }}</span> }
+          </span>
+        </div>
+        @if (to() === 'pb') {
+          <fieldset class="field" style="border: 0; margin: 0; padding: 0">
+            <legend class="label" style="margin-bottom: 6px">Publish to</legend>
+            <div class="connect-by">
+              <button type="button" class="seg" [attr.aria-pressed]="publishTo() === 'workspace'" (click)="publishTo.set('workspace')">Power BI workspace</button>
+              <button type="button" class="seg" [attr.aria-pressed]="publishTo() === 'fabric'" (click)="publishTo.set('fabric')">Microsoft Fabric</button>
+            </div>
+            <span class="hint">{{ publishTo() === 'fabric' ? 'Direct Lake semantic model and report in a Fabric workspace.' : 'Import or DirectQuery semantic model and report in a Power BI workspace.' }}</span>
+          </fieldset>
+        }
+        <div class="field">
+          <label for="nm-name">Migration name</label>
+          @if (many()) {
+            <span class="fs-13 muted">Each of the {{ reports().length }} reports becomes its own migration, named after the report.</span>
+          } @else {
+            <input pInputText id="nm-name" type="text" [(ngModel)]="name" [placeholder]="reports()[0]?.name ?? 'Usually the report’s name'"
+              [attr.aria-invalid]="nameError() ? true : null" [attr.aria-describedby]="nameError() ? 'nm-name-err' : null" />
+          }
+          @if (nameError()) { <span class="err" id="nm-name-err">{{ nameError() }}</span> }
+        </div>
+        <div class="field">
+          <label for="nm-project">Project</label>
+          <p-select inputId="nm-project" [options]="projects()" [(ngModel)]="project" />
+        </div>
+      </section>
+
+      <section class="card card--pad" style="gap: 14px">
+        <span class="eyebrow" id="conn-h">Connect to {{ tools[from()].name }}</span>
+        <div class="connect-by" role="group" aria-labelledby="conn-h">
+          <button type="button" class="seg" [attr.aria-pressed]="connectBy() === 'signin'" (click)="connectBy.set('signin')">Sign in</button>
+          <button type="button" class="seg" [attr.aria-pressed]="connectBy() === 'upload'" (click)="connectBy.set('upload')">Upload a file or folder</button>
+        </div>
+        @if (connectBy() === 'signin') {
+          <div class="field">
+            <label for="nm-conn">{{ source().conn.label }}</label>
+            <p-select inputId="nm-conn" [options]="connOptions()" [ngModel]="connection()" (ngModelChange)="onConnection($event)"
+              [placeholder]="'No ' + tools[from()].name + ' connection yet'" />
+            <span class="hint">{{ sourceConnections().length ? source().conn.hint : 'Pick “Add a connection…” to set one up.' }}</span>
+          </div>
+          @if (connId()) {
+            <div class="field">
+              <span class="label" id="nm-reports">Reports to migrate</span>
+              <pt-report-picker [connectionId]="connId()" [connectionName]="connection()" [(selected)]="reports" />
+            </div>
+          }
+        } @else {
+          <div class="field">
+            <label for="nm-file">File or folder</label>
+            <label class="drop" for="nm-file">
+              <pt-icon icon="upload" [size]="18" />
+              <span>{{ fileName() || (uploadSpec() ? 'Choose a file (' + uploadSpec()!.accept.split(',').join(' ') + ')' : 'Choose a file') }}</span>
+            </label>
+            <input id="nm-file" type="file" class="sr-only" [attr.accept]="uploadSpec()?.accept ?? null" (change)="onFile($event)" />
+            @if (canRead()) {
+              <span class="hint">The app’s .qvf, or a .zip of a <span class="mono">qlik app unbuild</span> or <span class="mono">corectl unbuild</span> folder, read on this computer before the migration starts.</span>
+            } @else if (uploadSpec(); as u) {
+              <span class="hint">{{ u.hint }}. Read on this computer; nothing is uploaded anywhere.{{ u.help ? ' ' + u.help : '' }}</span>
+            } @else {
+              <span class="hint">{{ source().input }}. Read on this computer; nothing is uploaded anywhere.</span>
+            }
+          </div>
+        }
+        <button type="button" class="btn btn--lg btn--primary btn--block" [disabled]="starting()" (click)="start()">{{ starting() ? 'Starting…' : many() ? 'Start ' + reports().length + ' migrations' : 'Start migration' }}<pt-icon icon="arrow-right" [stroke]="2.25" /></button>
+        @if (api.online() === false) {
+          <span class="hint" style="text-align: center">The backend isn’t running, so this opens the Sales Analysis sample.</span>
+        }
+      </section>
+    </aside>
+  </div>
+</div>

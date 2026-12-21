@@ -1,0 +1,25 @@
+{
+  "id": 77, "name": "Retail Performance",
+  "parameters": [
+    { "id": "pr", "name": "Region", "slug": "region", "type": "string/=", "default": ["West"] },
+    { "id": "pd", "name": "Sold", "slug": "sold", "type": "date/all-options" },
+    { "id": "pt", "name": "Target Region", "slug": "target_region", "type": "string/=", "default": "West", "isMultiSelect": false }
+  ],
+  "tabs": [ { "id": 1, "name": "Sales" }, { "id": 2, "name": "Stock" } ],
+  "dashcards": [
+    { "id": 1, "card_id": null, "dashboard_tab_id": 1, "row": 0, "col": 0, "size_x": 24, "size_y": 2,
+      "visualization_settings": { "virtual_card": { "display": "heading" }, "text": "Retail performance" } },
+    { "id": 2, "card_id": 702, "dashboard_tab_id": 1, "row": 2, "col": 0, "size_x": 12, "size_y": 6 },
+    { "id": 3, "card_id": 703, "dashboard_tab_id": 1, "row": 2, "col": 12, "size_x": 12, "size_y": 6,
+      "parameter_mappings": [
+        { "parameter_id": "pr", "card_id": 703, "target": ["dimension", ["field", 3023, { "source-field": 3012 }]] },
+        { "parameter_id": "pd", "card_id": 703, "target": ["dimension", ["field", 3014, null]] } ],
+      "visualization_settings": { "click_behavior": { "type": "crossfilter" } } },
+    { "id": 4, "card_id": 705, "dashboard_tab_id": 1, "row": 8, "col": 0, "size_x": 12, "size_y": 6,
+      "parameter_mappings": [ { "parameter_id": "pr", "card_id": 705, "target": ["dimension", ["field", 3023, { "source-field": 3012 }]] } ] },
+    { "id": 5, "card_id": 707, "dashboard_tab_id": 1, "row": 8, "col": 12, "size_x": 12, "size_y": 6 },
+    { "id": 6, "card_id": 704, "dashboard_tab_id": 2, "row": 0, "col": 0, "size_x": 16, "size_y": 8 },
+    { "id": 7, "card_id": 706, "dashboard_tab_id": 2, "row": 0, "col": 16, "size_x": 8, "size_y": 8,
+      "parameter_mappings": [ { "parameter_id": "pt", "card_id": 706, "target": ["variable", ["template-tag", "region"]] } ] }
+  ]
+}

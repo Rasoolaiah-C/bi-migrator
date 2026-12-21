@@ -1,0 +1,11 @@
+[
+  {
+    "qInfo": { "qId": "DateH", "qType": "dimension" },
+    "qDim": {
+      "qGrouping": "H",
+      "qFieldDefs": ["Order Date.autoCalendar.Year", "Order Date.autoCalendar.Quarter", "Order Date.autoCalendar.Month"],
+      "qFieldLabels": []
+    },
+    "qMetaDef": { "title": "Order Date hierarchy" }
+  }
+]

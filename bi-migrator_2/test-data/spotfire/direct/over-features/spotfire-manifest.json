@@ -1,0 +1,628 @@
+{
+ "manifest_type": "spotfire_neutral_manifest",
+ "manifest_version": "1.0",
+ "source": {
+  "source_id": "dxp:over-features",
+  "name": "Over Features"
+ },
+ "model": {
+  "tables": [
+   {
+    "source_id": "table:orders",
+    "name": "Orders",
+    "source": {
+     "kind": "linked",
+     "provider": "PostgreSQL",
+     "server": "pg.example",
+     "database": "SHOP"
+    },
+    "columns": [
+     {
+      "source_id": "column:orders.id",
+      "name": "Order ID",
+      "data_type": "Integer",
+      "external_name": "ORDER_ID",
+      "calculated": false,
+      "expression": null
+     },
+     {
+      "source_id": "column:orders.date",
+      "name": "Order Date",
+      "data_type": "Date",
+      "external_name": "ORDER_DATE",
+      "calculated": false,
+      "expression": null
+     },
+     {
+      "source_id": "column:orders.region",
+      "name": "Region",
+      "data_type": "String",
+      "external_name": "REGION",
+      "calculated": false,
+      "expression": null
+     },
+     {
+      "source_id": "column:orders.category",
+      "name": "Category",
+      "data_type": "String",
+      "external_name": "CATEGORY",
+      "calculated": false,
+      "expression": null
+     },
+     {
+      "source_id": "column:orders.sales",
+      "name": "Sales",
+      "data_type": "Real",
+      "external_name": "SALES",
+      "calculated": false,
+      "expression": null
+     },
+     {
+      "source_id": "column:orders.qty",
+      "name": "Quantity",
+      "data_type": "Integer",
+      "external_name": "QUANTITY",
+      "calculated": false,
+      "expression": null
+     },
+     {
+      "source_id": "column:orders.store",
+      "name": "Store ID",
+      "data_type": "Integer",
+      "external_name": "STORE_ID",
+      "calculated": false,
+      "expression": null
+     },
+     {
+      "source_id": "column:orders.note",
+      "name": "Note",
+      "data_type": "String",
+      "external_name": "NOTE",
+      "calculated": false,
+      "expression": null
+     },
+     {
+      "source_id": "column:orders.share",
+      "name": "Region Share Of Total",
+      "data_type": "Real",
+      "calculated": true,
+      "expression": "Sum([Sales]) OVER ([Region]) / Sum([Sales])"
+     },
+     {
+      "source_id": "column:orders.dp",
+      "name": "Above Target",
+      "data_type": "Boolean",
+      "calculated": true,
+      "expression": "[Sales] > DocumentProperty(\"Target\")"
+     },
+     {
+      "source_id": "column:orders.prefix",
+      "name": "Prefixed",
+      "data_type": "String",
+      "calculated": true,
+      "expression": "${Prefix} & [Region]"
+     },
+     {
+      "source_id": "column:orders.month",
+      "name": "Order Month",
+      "data_type": "Date",
+      "calculated": true,
+      "expression": "DateTrunc(\"month\", [Order Date])"
+     },
+     {
+      "source_id": "column:orders.q",
+      "name": "Order Quarter Text",
+      "data_type": "String",
+      "calculated": true,
+      "expression": "\"Q\" & String(Quarter([Order Date]))"
+     },
+     {
+      "source_id": "column:orders.big",
+      "name": "Big Flag",
+      "data_type": "Integer",
+      "calculated": true,
+      "expression": "case when [Sales] > 100 and not ([Region] in (\"North\", \"South\")) then 1 when [Note] is null then 0 else -1 end"
+     },
+     {
+      "source_id": "column:orders.mid",
+      "name": "Note Head",
+      "data_type": "String",
+      "calculated": true,
+      "expression": "Mid([Note], 1, 3)"
+     },
+     {
+      "source_id": "column:orders.bad",
+      "name": "Broken",
+      "data_type": "Real",
+      "calculated": true,
+      "expression": "Sum([Sales]"
+     }
+    ],
+    "source_operations": []
+   },
+   {
+    "source_id": "table:stores",
+    "name": "Stores",
+    "source": {
+     "kind": "linked",
+     "provider": "PostgreSQL",
+     "server": "pg.example",
+     "database": "SHOP"
+    },
+    "columns": [
+     {
+      "source_id": "column:stores.id",
+      "name": "Store ID",
+      "data_type": "Integer",
+      "external_name": "STORE_ID",
+      "calculated": false,
+      "expression": null
+     },
+     {
+      "source_id": "column:stores.name",
+      "name": "Store Name",
+      "data_type": "String",
+      "external_name": "STORE_NAME",
+      "calculated": false,
+      "expression": null
+     }
+    ]
+   },
+   {
+    "source_id": "table:tags",
+    "name": "Tags",
+    "source": {
+     "kind": "linked",
+     "provider": "PostgreSQL",
+     "server": "pg.example",
+     "database": "SHOP"
+    },
+    "columns": [
+     {
+      "source_id": "column:tags.region",
+      "name": "Region",
+      "data_type": "String",
+      "external_name": "REGION",
+      "calculated": false,
+      "expression": null
+     },
+     {
+      "source_id": "column:tags.tag",
+      "name": "Tag",
+      "data_type": "String",
+      "external_name": "TAG",
+      "calculated": false,
+      "expression": null
+     }
+    ]
+   },
+   {
+    "source_id": "table:upload",
+    "name": "Upload",
+    "source": {
+     "kind": "embedded",
+     "provider": null
+    },
+    "columns": [
+     {
+      "source_id": "column:upload.k",
+      "name": "Key",
+      "data_type": "String",
+      "external_name": "KEY",
+      "calculated": false,
+      "expression": null
+     }
+    ]
+   }
+  ],
+  "relations": [
+   {
+    "source_id": "relation:stores-orders",
+    "name": "Stores to Orders",
+    "relation_type": "OneToMany",
+    "left": {
+     "table_id": "table:stores",
+     "column_ids": [
+      "column:stores.id"
+     ]
+    },
+    "right": {
+     "table_id": "table:orders",
+     "column_ids": [
+      "column:orders.store"
+     ]
+    }
+   },
+   {
+    "source_id": "relation:orders-tags",
+    "name": "Orders and Tags",
+    "relation_type": "ManyToMany",
+    "left": {
+     "table_id": "table:orders",
+     "column_ids": [
+      "column:orders.region"
+     ]
+    },
+    "right": {
+     "table_id": "table:tags",
+     "column_ids": [
+      "column:tags.region"
+     ]
+    }
+   }
+  ]
+ },
+ "presentation": {
+  "filtering_schemes": [
+   {
+    "source_id": "filtering-scheme:default",
+    "name": "Default",
+    "filters": [
+     {
+      "source_id": "filter:category",
+      "name": "Category",
+      "filter_type": "radio",
+      "column": "Category",
+      "table": "table:orders",
+      "values": [
+       "Tech"
+      ]
+     }
+    ]
+   }
+  ],
+  "pages": [
+   {
+    "source_id": "page:trends",
+    "name": "Trends",
+    "filters": [
+     {
+      "source_id": "filter:qty",
+      "name": "Quantity",
+      "filter_type": "range",
+      "column": "Quantity",
+      "table": "table:orders",
+      "state_summary": {
+       "min": 1,
+       "max": 50
+      }
+     }
+    ],
+    "visuals": [
+     {
+      "source_id": "visual:running",
+      "name": "Running sales",
+      "visual_type": "Line Chart",
+      "data_table_id": "table:orders",
+      "axes": [
+       {
+        "source_id": "axis:running.x",
+        "name": "X",
+        "axis_type": "Category",
+        "expression": "<BinByDateTime([Order Date],\"Year.Month\",1)>"
+       },
+       {
+        "source_id": "axis:running.y",
+        "name": "Y",
+        "axis_type": "Values",
+        "expression": "Sum([Sales]) OVER (AllPrevious([Axis.X]))"
+       }
+      ],
+      "filters": [],
+      "layout": {
+       "status": "available",
+       "unit": "normalized",
+       "x": 0,
+       "y": 0,
+       "width": 0.5,
+       "height": 0.5
+      },
+      "mod_id": null
+     },
+     {
+      "source_id": "visual:prev",
+      "name": "Sales vs previous month",
+      "visual_type": "Bar Chart",
+      "data_table_id": "table:orders",
+      "axes": [
+       {
+        "source_id": "axis:prev.x",
+        "name": "X",
+        "axis_type": "Category",
+        "expression": "<BinByDateTime([Order Date],\"Year.Month\",1)>"
+       },
+       {
+        "source_id": "axis:prev.y",
+        "name": "Y",
+        "axis_type": "Values",
+        "expression": "Sum([Sales]) - Sum([Sales]) OVER (Previous([Axis.X]))"
+       }
+      ],
+      "filters": [],
+      "layout": {
+       "status": "available",
+       "unit": "normalized",
+       "x": 0.5,
+       "y": 0,
+       "width": 0.5,
+       "height": 0.5
+      },
+      "mod_id": null
+     },
+     {
+      "source_id": "visual:share",
+      "name": "Share within region",
+      "visual_type": "Bar Chart",
+      "data_table_id": "table:orders",
+      "axes": [
+       {
+        "source_id": "axis:share.x",
+        "name": "X",
+        "axis_type": "Category",
+        "expression": "<[Region] NEST [Category]>"
+       },
+       {
+        "source_id": "axis:share.y",
+        "name": "Y",
+        "axis_type": "Values",
+        "expression": "Sum([Sales]) / Sum([Sales]) OVER (Parent([Axis.X]))"
+       }
+      ],
+      "filters": [],
+      "layout": {
+       "status": "available",
+       "unit": "normalized",
+       "x": 0,
+       "y": 0.5,
+       "width": 0.5,
+       "height": 0.5
+      },
+      "mod_id": null
+     },
+     {
+      "source_id": "visual:color-run",
+      "name": "Running by category",
+      "visual_type": "Line Chart",
+      "data_table_id": "table:orders",
+      "axes": [
+       {
+        "source_id": "axis:color-run.x",
+        "name": "X",
+        "axis_type": "Category",
+        "expression": "<DateTrunc(\"month\", [Order Date])>"
+       },
+       {
+        "source_id": "axis:color-run.color",
+        "name": "Color",
+        "axis_type": "Color",
+        "expression": "<[Category]>"
+       },
+       {
+        "source_id": "axis:color-run.y",
+        "name": "Y",
+        "axis_type": "Values",
+        "expression": "Sum([Sales]) OVER (Intersect([Axis.Color], AllPrevious([Axis.X])))"
+       }
+      ],
+      "filters": [],
+      "layout": {
+       "status": "available",
+       "unit": "normalized",
+       "x": 0.5,
+       "y": 0.5,
+       "width": 0.5,
+       "height": 0.25
+      },
+      "mod_id": null
+     },
+     {
+      "source_id": "visual:moving",
+      "name": "3-month average",
+      "visual_type": "Line Chart",
+      "data_table_id": "table:orders",
+      "axes": [
+       {
+        "source_id": "axis:moving.x",
+        "name": "X",
+        "axis_type": "Category",
+        "expression": "<BinByDateTime([Order Date],\"Year.Month\",1)>"
+       },
+       {
+        "source_id": "axis:moving.y",
+        "name": "Y",
+        "axis_type": "Values",
+        "expression": "Avg([Sales]) OVER (LastPeriods(3, [Axis.X]))"
+       }
+      ],
+      "filters": [
+       {
+        "source_id": "filter:moving.expr",
+        "name": "Big orders",
+        "filter_type": "expression",
+        "expression": "[Sales] >= 10 and [Region] <> \"Test\""
+       }
+      ],
+      "layout": {
+       "status": "available",
+       "unit": "normalized",
+       "x": 0.5,
+       "y": 0.75,
+       "width": 0.5,
+       "height": 0.25
+      },
+      "mod_id": null
+     }
+    ]
+   },
+   {
+    "source_id": "page:other",
+    "name": "Other",
+    "visuals": [
+     {
+      "source_id": "visual:next-sum",
+      "name": "Next running",
+      "visual_type": "Line Chart",
+      "data_table_id": "table:orders",
+      "axes": [
+       {
+        "source_id": "axis:next-sum.x",
+        "name": "X",
+        "axis_type": "Category",
+        "expression": "<[Region]>"
+       },
+       {
+        "source_id": "axis:next-sum.y",
+        "name": "Y",
+        "axis_type": "Values",
+        "expression": "Sum([Sales]) OVER (AllNext([Axis.X]))"
+       }
+      ],
+      "filters": [],
+      "layout": {
+       "status": "available",
+       "unit": "normalized",
+       "x": 0,
+       "y": 0,
+       "width": 0.5,
+       "height": 0.5
+      },
+      "mod_id": null
+     },
+     {
+      "source_id": "visual:trellis",
+      "name": "By store",
+      "visual_type": "Bar Chart",
+      "data_table_id": "table:orders",
+      "axes": [
+       {
+        "source_id": "axis:trellis.x",
+        "name": "X",
+        "axis_type": "Category",
+        "expression": "<[Stores].[Store Name]>"
+       },
+       {
+        "source_id": "axis:trellis.y",
+        "name": "Y",
+        "axis_type": "Values",
+        "expression": "Sum([Sales])"
+       },
+       {
+        "source_id": "axis:trellis.trellis",
+        "name": "Trellis",
+        "axis_type": "Trellis",
+        "expression": "<[Region]>"
+       }
+      ],
+      "filters": [],
+      "layout": {
+       "status": "available",
+       "unit": "normalized",
+       "x": 0.5,
+       "y": 0,
+       "width": 0.5,
+       "height": 0.5
+      },
+      "mod_id": null
+     },
+     {
+      "source_id": "visual:parallel",
+      "name": "Profile",
+      "visual_type": "Parallel Coordinate Plot",
+      "data_table_id": "table:orders",
+      "axes": [
+       {
+        "source_id": "axis:parallel.columns",
+        "name": "Columns",
+        "axis_type": "Columns",
+        "expression": "[Sales], [Quantity]"
+       }
+      ],
+      "filters": [],
+      "layout": {
+       "status": "available",
+       "unit": "normalized",
+       "x": 0,
+       "y": 0.5,
+       "width": 0.5,
+       "height": 0.5
+      },
+      "mod_id": null
+     },
+     {
+      "source_id": "visual:thenexpr",
+      "name": "Post aggregation",
+      "visual_type": "Bar Chart",
+      "data_table_id": "table:orders",
+      "axes": [
+       {
+        "source_id": "axis:thenexpr.x",
+        "name": "X",
+        "axis_type": "Category",
+        "expression": "<[Region]>"
+       },
+       {
+        "source_id": "axis:thenexpr.y",
+        "name": "Y",
+        "axis_type": "Values",
+        "expression": "Sum([Sales]) THEN [Value] / Sum([Value]) OVER (All([Axis.X]))"
+       }
+      ],
+      "filters": [
+       {
+        "source_id": "filter:thenexpr.date",
+        "name": "Order Date",
+        "filter_type": "date-range",
+        "column": "Order Date",
+        "table": "table:orders",
+        "state_summary": {
+         "from": "2025-01-01",
+         "to": "2025-06-30"
+        }
+       }
+      ],
+      "layout": {
+       "status": "available",
+       "unit": "normalized",
+       "x": 0.5,
+       "y": 0.5,
+       "width": 0.5,
+       "height": 0.5
+      },
+      "mod_id": null
+     }
+    ]
+   }
+  ]
+ },
+ "document_properties": [
+  {
+   "source_id": "docprop:Target",
+   "name": "Target",
+   "value_type": "Real",
+   "value": "250",
+   "values": [
+    "250"
+   ]
+  },
+  {
+   "source_id": "docprop:Prefix",
+   "name": "Prefix",
+   "value_type": "String",
+   "value": "R-",
+   "values": [
+    "R-"
+   ]
+  }
+ ],
+ "automation": {
+  "scripts": [],
+  "data_functions": []
+ },
+ "bookmarks": [],
+ "security": {
+  "requires_manual_review": false,
+  "signals": []
+ },
+ "unsupported": [],
+ "export_errors": []
+}

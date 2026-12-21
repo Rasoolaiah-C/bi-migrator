@@ -1,0 +1,52 @@
+guid: m-sales
+model:
+  name: Sales Model
+  model_tables:
+  - name: ORDERS
+    joins:
+    - with: CUSTOMERS
+      'on': '[ORDERS::CUSTOMER_ID] = [CUSTOMERS::ID]'
+      type: LEFT_OUTER
+      cardinality: MANY_TO_ONE
+  - name: CUSTOMERS
+  formulas:
+  - id: f_margin
+    name: Margin
+    expr: "[ORDERS::AMOUNT] - [ORDERS::COST]"
+  - id: f_ticket
+    name: Avg Ticket
+    expr: safe_divide ( sum ( [Amount] ) , count ( [Order ID] ) )
+  - id: f_band
+    name: Band
+    expr: if ( [ORDERS::AMOUNT] >= 100 ) then "High" else if ( [ORDERS::AMOUNT] in { 40 , 60 } ) then "Mid" else "Low"
+  columns:
+  - name: Order ID
+    column_id: ORDERS::ID
+    properties: { column_type: ATTRIBUTE }
+  - name: Status
+    column_id: ORDERS::STATUS
+    properties: { column_type: ATTRIBUTE }
+  - name: Order Date
+    column_id: ORDERS::CREATED_AT
+    properties: { column_type: ATTRIBUTE }
+  - name: Amount
+    column_id: ORDERS::AMOUNT
+    properties: { column_type: MEASURE, aggregation: SUM }
+  - name: Region
+    column_id: CUSTOMERS::REGION
+    properties: { column_type: ATTRIBUTE }
+  - name: Segment
+    column_id: CUSTOMERS::SEGMENT
+    properties: { column_type: ATTRIBUTE }
+  - name: Customer Key
+    column_id: CUSTOMERS::ID
+    properties: { column_type: ATTRIBUTE }
+  - name: Margin
+    formula_id: f_margin
+    properties: { column_type: MEASURE }
+  - name: Avg Ticket
+    formula_id: f_ticket
+    properties: { column_type: MEASURE }
+  - name: Band
+    formula_id: f_band
+    properties: { column_type: ATTRIBUTE }

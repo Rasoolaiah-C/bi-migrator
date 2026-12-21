@@ -1,0 +1,29 @@
+{
+  "token": "rAPI",
+  "name": "Revenue Ops (API)",
+  "_links": { "self": { "href": "/api/acme/reports/rAPI" } },
+  "_embedded": {
+    "queries": {
+      "_embedded": {
+        "queries": [
+          {
+            "token": "qa", "name": "Orders", "data_source_id": "77",
+            "raw_query": "SELECT * FROM analytics.orders",
+            "_embedded": { "charts": { "_embedded": { "charts": [
+              { "token": "ca1", "view": { "selectedChart": "Line", "chartTitle": "Revenue by Month", "x": ["ORDER_MONTH"], "y": [{ "column": "REVENUE", "aggregate": "sum" }], "color": ["CHANNEL"] } },
+              { "token": "ca2", "view": { "selectedChart": "Big Number", "chartTitle": "Orders", "field": "ORDER_ID", "aggregate": "countd" } }
+            ] } } }
+          },
+          {
+            "token": "qb", "name": "Customers", "data_source_id": "77",
+            "raw_query": "SELECT * FROM analytics.customers",
+            "_embedded": { "charts": { "_embedded": { "charts": [
+              { "token": "cb1", "view": { "selectedChart": "Pie", "chartTitle": "Customers by Tier", "x": ["tier"], "y": [{ "column": "*", "aggregate": "count" }] } },
+              { "token": "cb2", "view": { "selectedChart": "Area", "chartTitle": "Signups", "x": ["signup_week"], "y": [{ "column": "customer_id", "aggregate": "countd" }] } }
+            ] } } }
+          }
+        ]
+      }
+    }
+  }
+}

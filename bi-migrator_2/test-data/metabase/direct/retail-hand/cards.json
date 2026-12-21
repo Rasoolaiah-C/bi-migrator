@@ -1,0 +1,99 @@
+[
+  { "id": 701, "name": "Sales Base", "type": "model", "display": "table", "database_id": 3,
+    "description": "Sales joined to inventory on two columns, with revenue and margin custom columns; test orders left out.",
+    "dataset_query": { "type": "query", "database": 3, "query": {
+      "source-table": 301,
+      "joins": [ { "source-table": 304, "alias": "Inventory", "strategy": "left-join", "fields": "all",
+        "condition": ["and",
+          ["=", ["field", 3012, null], ["field", 3041, { "join-alias": "Inventory" }]],
+          ["=", ["field", 3013, null], ["field", 3042, { "join-alias": "Inventory" }]]] } ],
+      "expressions": {
+        "Revenue": ["-", ["*", ["field", 3015, null], ["field", 3016, null]], ["coalesce", ["field", 3017, null], 0]],
+        "Margin": ["-", ["expression", "Revenue"], ["*", ["field", 3015, null], ["field", 3033, { "source-field": 3013 }]]],
+        "Size": ["case", [[[">=", ["expression", "Revenue"], 500], "Big"], [[">=", ["expression", "Revenue"], 100], "Medium"]], { "default": "Small" }],
+        "Channel Code": ["upper", ["substring", ["field", 3018, null], 1, 3]]
+      },
+      "filter": ["!=", ["field", 3018, null], "test"]
+    } },
+    "result_metadata": [] },
+
+  { "id": 702, "name": "Revenue by Month", "type": "question", "display": "line", "database_id": 3,
+    "dataset_query": { "type": "query", "database": 3, "query": {
+      "source-table": "card__701",
+      "breakout": [["field", "sold_at", { "base-type": "type/DateTime", "temporal-unit": "month" }]],
+      "aggregation": [
+        ["aggregation-options", ["sum", ["field", "Revenue", { "base-type": "type/Float" }]], { "name": "revenue", "display-name": "Revenue" }],
+        ["aggregation-options", ["cum-sum", ["field", "Revenue", { "base-type": "type/Float" }]], { "name": "running_revenue", "display-name": "Running Revenue" }],
+        ["cum-count"]
+      ]
+    } },
+    "result_metadata": [] },
+
+  { "id": 703, "name": "Channel Mix by Region", "type": "question", "display": "bar", "database_id": 3,
+    "dataset_query": { "lib/type": "mbql/query", "database": 3, "stages": [ { "lib/type": "mbql.stage/mbql", "source-table": 301,
+      "expressions": [
+        ["*", { "lib/uuid": "e1", "lib/expression-name": "Line Revenue" }, ["field", { "lib/uuid": "e2" }, 3015], ["field", { "lib/uuid": "e3" }, 3016]]
+      ],
+      "aggregation": [
+        ["count-where", { "lib/uuid": "a1", "name": "online_orders", "display-name": "Online Orders" }, ["=", { "lib/uuid": "a2" }, ["field", { "lib/uuid": "a3" }, 3018], "online"]],
+        ["sum-where", { "lib/uuid": "a4", "name": "online_revenue", "display-name": "Online Revenue" }, ["expression", { "lib/uuid": "a5" }, "Line Revenue"], ["=", { "lib/uuid": "a6" }, ["field", { "lib/uuid": "a7" }, 3018], "online"]],
+        ["share", { "lib/uuid": "a8", "name": "online_share", "display-name": "Online Share" }, ["=", { "lib/uuid": "a9" }, ["field", { "lib/uuid": "a10" }, 3018], "online"]],
+        ["distinct", { "lib/uuid": "a11" }, ["field", { "lib/uuid": "a12" }, 3013]],
+        ["metric", { "lib/uuid": "a13" }, 9001],
+        ["/", { "lib/uuid": "a14", "name": "avg_ticket", "display-name": "Average Ticket" }, ["sum", { "lib/uuid": "a15" }, ["expression", { "lib/uuid": "a16" }, "Line Revenue"]], ["count", { "lib/uuid": "a17" }]]
+      ],
+      "breakout": [["field", { "lib/uuid": "b1", "source-field": 3012 }, 3023]],
+      "filters": [["segment", { "lib/uuid": "f1" }, 8001], ["contains", { "lib/uuid": "f2", "case-sensitive": false }, ["field", { "lib/uuid": "f3", "source-field": 3012 }, 3022], "mall"]]
+    } ] },
+    "result_metadata": [],
+    "visualization_settings": { "stackable.stack_type": "stacked" } },
+
+  { "id": 704, "name": "Stock Cover by Category", "type": "question", "display": "table", "database_id": 3,
+    "dataset_query": { "type": "query", "database": 3, "query": {
+      "source-table": 301,
+      "joins": [ { "source-table": 304, "alias": "Inventory", "strategy": "inner-join",
+        "condition": ["and",
+          ["=", ["field", 3012, null], ["field", 3041, { "join-alias": "Inventory" }]],
+          ["=", ["field", 3013, null], ["field", 3042, { "join-alias": "Inventory" }]]] } ],
+      "aggregation": [["sum", ["field", 3043, { "join-alias": "Inventory" }]], ["sum", ["field", 3015, null]]],
+      "breakout": [["field", 3032, { "source-field": 3013 }]],
+      "order-by": [["desc", ["aggregation", 0]]],
+      "limit": 10
+    } },
+    "result_metadata": [] },
+
+  { "id": 705, "name": "Average Daily Revenue by Region", "type": "question", "display": "row", "database_id": 3,
+    "dataset_query": { "lib/type": "mbql/query", "database": 3, "stages": [
+      { "lib/type": "mbql.stage/mbql", "source-table": 301,
+        "aggregation": [["sum", { "lib/uuid": "s1" }, ["*", { "lib/uuid": "s2" }, ["field", { "lib/uuid": "s3" }, 3015], ["field", { "lib/uuid": "s4" }, 3016]]]],
+        "breakout": [["field", { "lib/uuid": "s5", "source-field": 3012 }, 3023], ["field", { "lib/uuid": "s6", "temporal-unit": "day" }, 3014]] },
+      { "lib/type": "mbql.stage/mbql",
+        "aggregation": [["avg", { "lib/uuid": "s7", "display-name": "Average Daily Revenue" }, ["field", { "lib/uuid": "s8" }, "sum"]]],
+        "breakout": [["field", { "lib/uuid": "s9" }, "region"]] }
+    ] },
+    "result_metadata": [] },
+
+  { "id": 706, "name": "Store Targets (SQL)", "type": "question", "display": "bar", "database_id": 3,
+    "dataset_query": { "type": "native", "database": 3, "native": {
+      "query": "SELECT s.store_name, t.target FROM targets t JOIN stores s ON s.store_id = t.store_id WHERE s.region = {{region}} [[AND t.target >= {{min_target}}]]",
+      "template-tags": {
+        "region": { "id": "r1", "name": "region", "display-name": "Target Region", "type": "text", "default": "West" },
+        "min_target": { "id": "r2", "name": "min_target", "display-name": "Min Target", "type": "number" }
+      } } },
+    "result_metadata": [ { "name": "store_name", "display_name": "Store Name", "base_type": "type/Text" }, { "name": "target", "display_name": "Target", "base_type": "type/Float" } ],
+    "visualization_settings": { "graph.dimensions": ["store_name"], "graph.metrics": ["target"] } },
+
+  { "id": 707, "name": "Weekday Pattern (last 30 days)", "type": "question", "display": "bar", "database_id": 3,
+    "dataset_query": { "type": "query", "database": 3, "query": {
+      "source-table": 301,
+      "aggregation": [["avg", ["field", 3015, null]], ["max", ["field", 3016, null]]],
+      "breakout": [["field", 3014, { "temporal-unit": "day-of-week" }]],
+      "filter": ["and", ["time-interval", ["field", 3014, null], -30, "day"], ["between", ["field", 3014, null], "2024-01-01", "2026-12-31"]]
+    } },
+    "result_metadata": [] },
+
+  { "id": 9001, "name": "Gross Units", "table_id": 301, "description": "Units sold with a sale date.",
+    "definition": { "source-table": 301, "aggregation": [["sum", ["field", 3015, null]]], "filter": ["not-null", ["field", 3014, null]] } },
+  { "id": 8001, "name": "Retail channels", "table_id": 301,
+    "definition": { "source-table": 301, "filter": ["=", ["field", 3018, null], "store", "online"] } }
+]

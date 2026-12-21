@@ -1,0 +1,1 @@
+{ "snowflake_demo": { "class": "snowflake", "server": "acct.snowflakecomputing.com", "warehouse": "WH" }, "*": { "class": "snowflake", "server": "acct.snowflakecomputing.com", "warehouse": "WH" } }

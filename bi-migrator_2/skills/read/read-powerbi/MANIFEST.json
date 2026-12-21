@@ -1,0 +1,108 @@
+{
+  "skill": "read-powerbi",
+  "file_count": 50,
+  "copied_from": {
+    "plugins/powerbi-to-omni/skills/powerbi-to-omni": [
+      "scripts/lib/powerbi/calctable.mjs",
+      "scripts/lib/powerbi/daxfmt.mjs",
+      "scripts/lib/powerbi/daxparse.mjs",
+      "scripts/lib/powerbi/mparse.mjs",
+      "scripts/lib/powerbi/pbi-read.mjs",
+      "scripts/lib/powerbi/tmdl.mjs",
+      "scripts/lib/powerbi/zip.mjs"
+    ],
+    "plugins/powerbi-to-sigma/skills/powerbi-assessment": [
+      "assessment/PRIVACY.md",
+      "assessment/README.md",
+      "assessment/SKILL.md",
+      "assessment/fixtures/sample-readout/README.md",
+      "assessment/fixtures/sample-readout/complexity.json",
+      "assessment/fixtures/sample-readout/inventory.json",
+      "assessment/fixtures/sample-readout/migration-plan.json",
+      "assessment/fixtures/sample-readout/probe-admin-raw.json",
+      "assessment/fixtures/sample-readout/readout.md",
+      "assessment/fixtures/sample-readout/shortlist.json",
+      "assessment/refs/fabric-fields.md",
+      "assessment/refs/output-shapes.md",
+      "assessment/refs/readout-template.md",
+      "assessment/refs/token-model.json",
+      "assessment/scripts/build-shortlist.rb",
+      "assessment/scripts/dup-dashboards.py",
+      "assessment/scripts/fabric-inventory.py",
+      "assessment/scripts/migration-plan.rb",
+      "assessment/scripts/probe-admin.py",
+      "assessment/scripts/probe-admin.rb",
+      "assessment/scripts/render-readout-html.rb",
+      "assessment/scripts/render-readout.rb",
+      "assessment/scripts/requirements.txt",
+      "assessment/scripts/score-complexity.rb"
+    ],
+    "plugins/powerbi-to-sigma/skills/powerbi-import-to-snowflake": [
+      "extract-to-warehouse/powerbi-import-to-snowflake/PRIVACY.md",
+      "extract-to-warehouse/powerbi-import-to-snowflake/README.md",
+      "extract-to-warehouse/powerbi-import-to-snowflake/SKILL.md",
+      "extract-to-warehouse/powerbi-import-to-snowflake/fixtures/sample-manifest.json",
+      "extract-to-warehouse/powerbi-import-to-snowflake/refs/naming-alignment.md",
+      "extract-to-warehouse/powerbi-import-to-snowflake/refs/pagination.md",
+      "extract-to-warehouse/powerbi-import-to-snowflake/refs/sync-and-grant.md",
+      "extract-to-warehouse/powerbi-import-to-snowflake/refs/what-gets-landed.md",
+      "extract-to-warehouse/powerbi-import-to-snowflake/scripts/pbi_import_to_snowflake.py"
+    ],
+    "plugins/powerbi-to-sigma/skills/powerbi-to-sigma": [
+      "scripts/export-pbi-pages.py",
+      "scripts/extract-bookmarks.py",
+      "scripts/extract-model-pbix.py",
+      "scripts/extract-pbir.py",
+      "scripts/extract-report-classic.py",
+      "scripts/fabric-auth-check.py",
+      "scripts/fabric-extract-batch.py",
+      "scripts/fabric-extract.py",
+      "scripts/pbi-freshness.py",
+      "scripts/pbi_fabric.py"
+    ]
+  },
+  "skipped_variants": {
+    "samples/complex-pbip/Retail.Report/definition/pages/pages.json": [
+      "plugins/powerbi-to-quicksight/skills/powerbi-to-quicksight"
+    ],
+    "samples/complex-pbip/Retail.SemanticModel/definition/relationships.tmdl": [
+      "plugins/powerbi-to-quicksight/skills/powerbi-to-quicksight"
+    ],
+    "samples/complex-pbip/Retail.SemanticModel/definition/tables/Customer.tmdl": [
+      "plugins/powerbi-to-quicksight/skills/powerbi-to-quicksight"
+    ],
+    "samples/complex-pbip/Retail.SemanticModel/definition/tables/Product.tmdl": [
+      "plugins/powerbi-to-quicksight/skills/powerbi-to-quicksight"
+    ],
+    "samples/fixture_01_mechanical.bim": [
+      "plugins/powerbi-to-omni/skills/powerbi-to-omni",
+      "plugins/powerbi-to-streamlit/skills/powerbi-to-streamlit",
+      "plugins/powerbi-to-tableau/skills/powerbi-to-tableau"
+    ],
+    "samples/fixture_02_time_intelligence.bim": [
+      "plugins/powerbi-to-omni/skills/powerbi-to-omni",
+      "plugins/powerbi-to-streamlit/skills/powerbi-to-streamlit",
+      "plugins/powerbi-to-tableau/skills/powerbi-to-tableau"
+    ],
+    "samples/fixture_03_filter_context.bim": [
+      "plugins/powerbi-to-omni/skills/powerbi-to-omni",
+      "plugins/powerbi-to-streamlit/skills/powerbi-to-streamlit",
+      "plugins/powerbi-to-tableau/skills/powerbi-to-tableau"
+    ],
+    "samples/fixture_04_iterators_rank_var.bim": [
+      "plugins/powerbi-to-omni/skills/powerbi-to-omni"
+    ],
+    "samples/fixture_05_relationships_hard.bim": [
+      "plugins/powerbi-to-omni/skills/powerbi-to-omni"
+    ],
+    "samples/fixture_06_kitchen_sink.bim": [
+      "plugins/powerbi-to-omni/skills/powerbi-to-omni"
+    ],
+    "samples/fixture_07_comp_distribution.bim": [
+      "plugins/powerbi-to-omni/skills/powerbi-to-omni"
+    ],
+    "samples/fixture_08_safety_absence_patterns.bim": [
+      "plugins/powerbi-to-omni/skills/powerbi-to-omni"
+    ]
+  }
+}

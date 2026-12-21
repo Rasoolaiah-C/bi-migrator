@@ -1,0 +1,129 @@
+schema: public
+table_name: orders
+
+dimensions:
+  id:
+    primary_key: true
+    sql: '"ID"'
+  user_id:
+    sql: '"USER_ID"'
+  product_id:
+    sql: '"PRODUCT_ID"'
+  status:
+    sql: '"STATUS"'
+  channel:
+    sql: '"CHANNEL"'
+  sale_price:
+    label: Sale Price
+    sql: '"SALE_PRICE"'
+    format: usdcurrency_2
+  cost:
+    sql: '"COST"'
+  quantity:
+    sql: '"QUANTITY"'
+  created_at:
+    label: Created At
+    sql: '"CREATED_AT"'
+    timeframes: [date, week, month, quarter, year, day_of_week_name, month_name, hour_of_day]
+  shipped_at:
+    sql: '"SHIPPED_AT"'
+    timeframes: [date, month]
+  margin:
+    label: Margin
+    sql: ${orders.sale_price} - ${orders.cost}
+  margin_pct:
+    sql: CASE WHEN ${orders.sale_price} = 0 THEN 0 ELSE (${orders.sale_price} - ${orders.cost}) / ${orders.sale_price} END
+    format: percent_1
+  channel_group:
+    sql: CASE WHEN ${orders.channel} IN ('ONLINE', 'APP') THEN 'Digital' WHEN ${orders.channel} = 'STORE' THEN 'Retail' ELSE 'Other' END
+  is_big:
+    sql: ${orders.sale_price} >= 500
+  days_to_ship:
+    sql: DATEDIFF('day', ${orders.created_at}, ${orders.shipped_at})
+  price_tier:
+    sql: ${orders.sale_price}
+    bin_boundaries: [0, 100, 500, 1000]
+  size_group:
+    sql: ${orders.quantity}
+    groups:
+      - name: Single
+        filter:
+          is: 1
+      - name: Few
+        filter:
+          is: [2, 3, 4, 5]
+    else: Bulk
+  region_gate:
+    hidden: true
+    sql: CASE WHEN {{ omni_attributes.region }} = 'all' THEN ${users.region} ELSE 'redacted' END
+  price_text:
+    sql: ${orders.sale_price}::string
+  created_label:
+    sql: TO_CHAR(${orders.created_at}, 'YYYY-MM')
+  weird:
+    sql: REGEXP_SUBSTR(${orders.status}, '[A-Z]+')
+
+measures:
+  count:
+    aggregate_type: count
+    label: Order Count
+  order_count_distinct:
+    aggregate_type: count_distinct
+    sql: ${orders.id}
+  total_revenue:
+    label: Total Revenue
+    sql: ${orders.sale_price}
+    aggregate_type: sum
+    format: usdcurrency_2
+  total_margin:
+    sql: ${orders.margin}
+    aggregate_type: sum
+  avg_price:
+    sql: ${orders.sale_price}
+    aggregate_type: average
+  max_price:
+    sql: ${orders.sale_price}
+    aggregate_type: max
+  median_price:
+    sql: ${orders.sale_price}
+    aggregate_type: median
+  p90_price:
+    sql: ${orders.sale_price}
+    aggregate_type: percentile
+    percentile: 90
+  completed_revenue:
+    sql: ${orders.sale_price}
+    aggregate_type: sum
+    filters:
+      orders.status:
+        is: [complete, shipped]
+  online_orders:
+    aggregate_type: count_distinct
+    sql: ${orders.id}
+    filters:
+      orders.channel:
+        is: ONLINE
+      orders.is_big:
+        is: true
+  big_revenue:
+    sql: ${orders.sale_price}
+    aggregate_type: sum
+    filters:
+      orders.sale_price:
+        greater_than: 500
+  revenue_per_order:
+    label: Revenue per Order
+    sql: ${orders.total_revenue} / nullif(${orders.count}, 0)
+    format: usdcurrency_2
+  margin_pct_total:
+    sql: ${orders.total_margin} / nullif(${orders.total_revenue}, 0)
+    format: percent_1
+  inline_avg:
+    sql: AVG(${orders.sale_price})
+  channel_list:
+    aggregate_type: list
+    sql: ${orders.channel}
+  revenue_per_user:
+    sql: ${orders.total_revenue} / nullif(${users.count}, 0)
+  running_revenue:
+    sql: SUM(${orders.sale_price}) OVER (ORDER BY ${orders.created_at})

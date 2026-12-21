@@ -1,0 +1,2 @@
+expression SfServer = "acct.example.snowflakecomputing.com" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 00000000-0000-0000-0000-0000000000aa

@@ -1,0 +1,2315 @@
+{
+ "Status": 200,
+ "AnalysisId": "complex-retail",
+ "Name": "Complex Retail Analysis",
+ "ResourceStatus": "CREATION_SUCCESSFUL",
+ "Definition": {
+  "DataSetIdentifierDeclarations": [
+   {
+    "Identifier": "orders",
+    "DataSetArn": "arn:aws:quicksight:us-east-1:123456789012:dataset/orders-enriched"
+   },
+   {
+    "Identifier": "targets",
+    "DataSetArn": "arn:aws:quicksight:us-east-1:123456789012:dataset/regional-targets"
+   }
+  ],
+  "Sheets": [
+   {
+    "SheetId": "sheet-overview",
+    "Name": "Overview",
+    "ContentType": "INTERACTIVE",
+    "Visuals": [
+     {
+      "KPIVisual": {
+       "VisualId": "kpiRevenue",
+       "Title": {
+        "Visibility": "VISIBLE",
+        "FormatText": {
+         "PlainText": "Net Revenue"
+        }
+       },
+       "ChartConfiguration": {
+        "FieldWells": {
+         "Values": [
+          {
+           "NumericalMeasureField": {
+            "FieldId": "v1",
+            "Column": {
+             "DataSetIdentifier": "orders",
+             "ColumnName": "NET_REVENUE"
+            },
+            "AggregationFunction": {
+             "SimpleNumericalAggregation": "SUM"
+            },
+            "FormatConfiguration": {
+             "NumberDisplayFormatConfiguration": {
+              "Prefix": "$",
+              "SeparatorConfiguration": {
+               "ThousandsSeparator": {
+                "Visibility": "VISIBLE"
+               }
+              },
+              "DecimalPlacesConfiguration": {
+               "DecimalPlaces": 2
+              }
+             }
+            }
+           }
+          }
+         ],
+         "TargetValues": [
+          {
+           "NumericalMeasureField": {
+            "FieldId": "t1",
+            "Column": {
+             "DataSetIdentifier": "targets",
+             "ColumnName": "TARGET_REVENUE"
+            },
+            "AggregationFunction": {
+             "SimpleNumericalAggregation": "SUM"
+            }
+           }
+          }
+         ],
+         "TrendGroups": [
+          {
+           "DateDimensionField": {
+            "FieldId": "tg1",
+            "Column": {
+             "DataSetIdentifier": "orders",
+             "ColumnName": "ORDER_DATE"
+            },
+            "DateGranularity": "MONTH"
+           }
+          }
+         ]
+        },
+        "KPIOptions": {
+         "Comparison": {
+          "ComparisonMethod": "PERCENT_DIFFERENCE"
+         },
+         "PrimaryValueDisplayType": "COMPARISON",
+         "Sparkline": {
+          "Visibility": "VISIBLE",
+          "Type": "LINE"
+         }
+        }
+       },
+       "ConditionalFormatting": {
+        "ConditionalFormattingOptions": [
+         {
+          "PrimaryValue": {
+           "TextColor": {
+            "Solid": {
+             "Expression": "{NET_PROFIT} < 0",
+             "Color": "#D93025"
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     },
+     {
+      "KPIVisual": {
+       "VisualId": "kpiOrders",
+       "Title": {
+        "Visibility": "VISIBLE",
+        "FormatText": {
+         "PlainText": "Orders"
+        }
+       },
+       "ChartConfiguration": {
+        "FieldWells": {
+         "Values": [
+          {
+           "CalculatedMeasureField": {
+            "FieldId": "v2",
+            "Expression": "distinct_count({ORDER_ID})"
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "KPIVisual": {
+       "VisualId": "kpiMargin",
+       "Title": {
+        "Visibility": "VISIBLE",
+        "FormatText": {
+         "PlainText": "Profit Margin"
+        }
+       },
+       "ChartConfiguration": {
+        "FieldWells": {
+         "Values": [
+          {
+           "CalculatedMeasureField": {
+            "FieldId": "v3",
+            "Expression": "sum({NET_PROFIT}) / sum({NET_REVENUE})"
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "BarChartVisual": {
+       "VisualId": "barCategory",
+       "Title": {
+        "Visibility": "VISIBLE",
+        "FormatText": {
+         "PlainText": "Revenue by Category and Channel Group"
+        }
+       },
+       "ChartConfiguration": {
+        "FieldWells": {
+         "BarChartAggregatedFieldWells": {
+          "Category": [
+           {
+            "CategoricalDimensionField": {
+             "FieldId": "c1",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "CATEGORY"
+             }
+            }
+           }
+          ],
+          "Values": [
+           {
+            "NumericalMeasureField": {
+             "FieldId": "v4",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "NET_REVENUE"
+             },
+             "AggregationFunction": {
+              "SimpleNumericalAggregation": "SUM"
+             }
+            }
+           }
+          ],
+          "Colors": [
+           {
+            "CategoricalDimensionField": {
+             "FieldId": "col1",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "Channel Group"
+             }
+            }
+           }
+          ]
+         }
+        },
+        "SortConfiguration": {
+         "CategorySort": [
+          {
+           "FieldSort": {
+            "FieldId": "v4",
+            "Direction": "DESC"
+           }
+          }
+         ],
+         "CategoryItemsLimit": {
+          "ItemsLimit": 10
+         }
+        },
+        "Orientation": "VERTICAL",
+        "BarsArrangement": "STACKED_PERCENT",
+        "ReferenceLines": [
+         {
+          "DataConfiguration": {
+           "StaticConfiguration": {
+            "Value": 100000
+           }
+          },
+          "LabelConfiguration": {
+           "CustomLabelConfiguration": {
+            "CustomLabel": "Target"
+           }
+          }
+         }
+        ],
+        "DataLabels": {
+         "Visibility": "VISIBLE"
+        },
+        "Legend": {
+         "Position": "RIGHT"
+        }
+       },
+       "ColumnHierarchies": [],
+       "Actions": [
+        {
+         "CustomActionId": "actFilter",
+         "Name": "Filter others",
+         "Trigger": "DATA_POINT_CLICK",
+         "Status": "ENABLED",
+         "ActionOperations": [
+          {
+           "FilterOperation": {
+            "SelectedFieldsConfiguration": {
+             "SelectedFieldOptions": "ALL_FIELDS"
+            },
+            "TargetVisualsConfiguration": {
+             "SameSheetTargetVisualConfiguration": {
+              "TargetVisualOptions": "ALL_VISUALS"
+             }
+            }
+           }
+          }
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "LineChartVisual": {
+       "VisualId": "lineMonth",
+       "Title": {
+        "Visibility": "VISIBLE",
+        "FormatText": {
+         "PlainText": "Revenue and Margin by Month"
+        }
+       },
+       "ChartConfiguration": {
+        "FieldWells": {
+         "LineChartAggregatedFieldWells": {
+          "Category": [
+           {
+            "DateDimensionField": {
+             "FieldId": "d1",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "ORDER_DATE"
+             },
+             "DateGranularity": "MONTH",
+             "HierarchyId": "dateHier"
+            }
+           }
+          ],
+          "Values": [
+           {
+            "NumericalMeasureField": {
+             "FieldId": "v5",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "NET_REVENUE"
+             },
+             "AggregationFunction": {
+              "SimpleNumericalAggregation": "SUM"
+             }
+            }
+           },
+           {
+            "CalculatedMeasureField": {
+             "FieldId": "v6",
+             "Expression": "sum({NET_PROFIT}) / sum({NET_REVENUE})"
+            }
+           }
+          ],
+          "Colors": []
+         }
+        },
+        "Type": "LINE",
+        "SecondaryYAxisDisplayOptions": {
+         "AxisOptions": {}
+        },
+        "Series": [
+         {
+          "FieldSeriesItem": {
+           "FieldId": "v6",
+           "AxisBinding": "SECONDARY_YAXIS"
+          }
+         }
+        ],
+        "ForecastConfigurations": [
+         {
+          "ForecastProperties": {
+           "PeriodsForward": 3
+          }
+         }
+        ],
+        "ReferenceLines": [
+         {
+          "DataConfiguration": {
+           "DynamicConfiguration": {
+            "Column": {
+             "DataSetIdentifier": "orders",
+             "ColumnName": "NET_REVENUE"
+            },
+            "Calculation": {
+             "SimpleNumericalAggregation": "AVERAGE"
+            }
+           }
+          }
+         }
+        ]
+       },
+       "ColumnHierarchies": [
+        {
+         "DateTimeHierarchy": {
+          "HierarchyId": "dateHier"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "ComboChartVisual": {
+       "VisualId": "comboTrend",
+       "Title": {
+        "Visibility": "VISIBLE",
+        "FormatText": {
+         "PlainText": "Revenue vs 3mo Avg"
+        }
+       },
+       "ChartConfiguration": {
+        "FieldWells": {
+         "ComboChartAggregatedFieldWells": {
+          "Category": [
+           {
+            "DateDimensionField": {
+             "FieldId": "d2",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "ORDER_DATE"
+             },
+             "DateGranularity": "MONTH"
+            }
+           }
+          ],
+          "BarValues": [
+           {
+            "NumericalMeasureField": {
+             "FieldId": "v7",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "NET_REVENUE"
+             },
+             "AggregationFunction": {
+              "SimpleNumericalAggregation": "SUM"
+             }
+            }
+           }
+          ],
+          "LineValues": [
+           {
+            "CalculatedMeasureField": {
+             "FieldId": "v8",
+             "Expression": "windowAvg(sum({NET_REVENUE}), [{ORDER_DATE} ASC], 2, 0, [])"
+            }
+           }
+          ],
+          "Colors": []
+         }
+        },
+        "BarsArrangement": "CLUSTERED"
+       }
+      }
+     },
+     {
+      "PieChartVisual": {
+       "VisualId": "pieChannel",
+       "Title": {
+        "Visibility": "VISIBLE",
+        "FormatText": {
+         "PlainText": "Orders by Channel Group"
+        }
+       },
+       "ChartConfiguration": {
+        "FieldWells": {
+         "PieChartAggregatedFieldWells": {
+          "Category": [
+           {
+            "CategoricalDimensionField": {
+             "FieldId": "c2",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "Channel Group"
+             }
+            }
+           }
+          ],
+          "Values": [
+           {
+            "CalculatedMeasureField": {
+             "FieldId": "v9",
+             "Expression": "distinct_count({ORDER_ID})"
+            }
+           }
+          ],
+          "SmallMultiples": [
+           {
+            "CategoricalDimensionField": {
+             "FieldId": "sm1",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "REGION"
+             }
+            }
+           }
+          ]
+         }
+        },
+        "DonutOptions": {
+         "ArcOptions": {
+          "ArcThickness": "MEDIUM"
+         }
+        },
+        "DataLabels": {
+         "Visibility": "VISIBLE",
+         "LabelContent": "PERCENT"
+        }
+       }
+      }
+     },
+     {
+      "PivotTableVisual": {
+       "VisualId": "pivotRegion",
+       "Title": {
+        "Visibility": "VISIBLE",
+        "FormatText": {
+         "PlainText": "Revenue by Region and Quarter"
+        }
+       },
+       "ChartConfiguration": {
+        "FieldWells": {
+         "PivotTableAggregatedFieldWells": {
+          "Rows": [
+           {
+            "CategoricalDimensionField": {
+             "FieldId": "r1",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "REGION"
+             }
+            }
+           },
+           {
+            "CategoricalDimensionField": {
+             "FieldId": "r2",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "CATEGORY"
+             }
+            }
+           }
+          ],
+          "Columns": [
+           {
+            "DateDimensionField": {
+             "FieldId": "pc1",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "ORDER_DATE"
+             },
+             "DateGranularity": "QUARTER"
+            }
+           }
+          ],
+          "Values": [
+           {
+            "NumericalMeasureField": {
+             "FieldId": "v10",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "NET_REVENUE"
+             },
+             "AggregationFunction": {
+              "SimpleNumericalAggregation": "SUM"
+             }
+            }
+           },
+           {
+            "CalculatedMeasureField": {
+             "FieldId": "v11",
+             "Expression": "distinct_count({ORDER_ID})"
+            }
+           }
+          ]
+         }
+        },
+        "TotalOptions": {
+         "RowTotalOptions": {
+          "TotalsVisibility": "VISIBLE"
+         },
+         "ColumnSubtotalOptions": {
+          "TotalsVisibility": "VISIBLE"
+         }
+        },
+        "SortConfiguration": {
+         "FieldSortOptions": [
+          {
+           "FieldId": "r1",
+           "SortBy": {
+            "Column": {
+             "SortBy": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "REGION"
+             },
+             "Direction": "ASC"
+            }
+           }
+          }
+         ]
+        }
+       },
+       "ConditionalFormatting": {
+        "ConditionalFormattingOptions": [
+         {
+          "Cell": {
+           "FieldId": "v10",
+           "TextFormat": {
+            "BackgroundColor": {
+             "Gradient": {
+              "Color": {
+               "Stops": [
+                {
+                 "GradientOffset": 0,
+                 "Color": "#FFFFFF"
+                },
+                {
+                 "GradientOffset": 100,
+                 "Color": "#1A73E8"
+                }
+               ]
+              },
+              "Expression": "sum({NET_REVENUE})"
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     },
+     {
+      "TableVisual": {
+       "VisualId": "tableTop",
+       "Title": {
+        "Visibility": "VISIBLE",
+        "FormatText": {
+         "PlainText": "Top Products"
+        }
+       },
+       "ChartConfiguration": {
+        "FieldWells": {
+         "TableAggregatedFieldWells": {
+          "GroupBy": [
+           {
+            "CategoricalDimensionField": {
+             "FieldId": "g1",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "PRODUCT_NAME"
+             }
+            }
+           },
+           {
+            "CategoricalDimensionField": {
+             "FieldId": "g2",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "CATEGORY"
+             }
+            }
+           }
+          ],
+          "Values": [
+           {
+            "NumericalMeasureField": {
+             "FieldId": "v12",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "NET_REVENUE"
+             },
+             "AggregationFunction": {
+              "SimpleNumericalAggregation": "SUM"
+             },
+             "FormatConfiguration": {
+              "NumberDisplayFormatConfiguration": {
+               "Prefix": "$",
+               "SeparatorConfiguration": {
+                "ThousandsSeparator": {
+                 "Visibility": "VISIBLE"
+                }
+               },
+               "DecimalPlacesConfiguration": {
+                "DecimalPlaces": 2
+               }
+              }
+             }
+            }
+           },
+           {
+            "NumericalMeasureField": {
+             "FieldId": "v13",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "QUANTITY_ORDERED"
+             },
+             "AggregationFunction": {
+              "SimpleNumericalAggregation": "SUM"
+             }
+            }
+           },
+           {
+            "CalculatedMeasureField": {
+             "FieldId": "v14",
+             "Expression": "sum({NET_PROFIT}) / sum({NET_REVENUE})"
+            }
+           },
+           {
+            "CalculatedMeasureField": {
+             "FieldId": "v15",
+             "Expression": "denseRank([sum({NET_REVENUE}) DESC], [])"
+            }
+           }
+          ]
+         }
+        },
+        "SortConfiguration": {
+         "RowSort": [
+          {
+           "FieldSort": {
+            "FieldId": "v12",
+            "Direction": "DESC"
+           }
+          }
+         ],
+         "PaginationConfiguration": {
+          "PageSize": 25,
+          "PageNumber": 1
+         }
+        },
+        "FieldOptions": {
+         "SelectedFieldOptions": [
+          {
+           "FieldId": "g1",
+           "Width": "200px",
+           "CustomLabel": "Product"
+          },
+          {
+           "FieldId": "v13",
+           "Visibility": "HIDDEN"
+          }
+         ],
+         "Order": [
+          "g1",
+          "g2",
+          "v12",
+          "v14",
+          "v15",
+          "v13"
+         ]
+        },
+        "TotalOptions": {
+         "TotalsVisibility": "VISIBLE",
+         "Placement": "END"
+        }
+       },
+       "ConditionalFormatting": {
+        "ConditionalFormattingOptions": [
+         {
+          "Cell": {
+           "FieldId": "v14",
+           "TextFormat": {
+            "BackgroundColor": {
+             "Solid": {
+              "Expression": "sum({NET_PROFIT}) / sum({NET_REVENUE}) > 0.4",
+              "Color": "#CEEAD6"
+             }
+            }
+           }
+          }
+         },
+         {
+          "Cell": {
+           "FieldId": "v14",
+           "TextFormat": {
+            "BackgroundColor": {
+             "Solid": {
+              "Expression": "sum({NET_PROFIT}) / sum({NET_REVENUE}) < 0.1",
+              "Color": "#FAD2CF"
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     }
+    ],
+    "TextBoxes": [
+     {
+      "SheetTextBoxId": "tbIntro",
+      "Content": "<text-box><block><inline><strong>Retail KPIs</strong> \u2014 net of returns. Use the controls to filter.</inline></block></text-box>"
+     }
+    ],
+    "FilterControls": [
+     {
+      "Dropdown": {
+       "FilterControlId": "fcRegion",
+       "Title": "Region",
+       "SourceFilterId": "fRegion",
+       "Type": "MULTI_SELECT"
+      }
+     },
+     {
+      "RelativeDateTime": {
+       "FilterControlId": "fcDate",
+       "Title": "Order Date",
+       "SourceFilterId": "fDate"
+      }
+     },
+     {
+      "Slider": {
+       "FilterControlId": "fcAmount",
+       "Title": "Net Revenue",
+       "SourceFilterId": "fAmount",
+       "MaximumValue": 5000,
+       "MinimumValue": 0,
+       "StepSize": 50
+      }
+     }
+    ],
+    "ParameterControls": [
+     {
+      "Dropdown": {
+       "ParameterControlId": "pcMetric",
+       "Title": "Metric",
+       "SourceParameterName": "MetricSelector",
+       "SelectableValues": {
+        "Values": [
+         "Revenue",
+         "Orders",
+         "Units"
+        ]
+       }
+      }
+     },
+     {
+      "Slider": {
+       "ParameterControlId": "pcBig",
+       "Title": "Big Order Threshold",
+       "SourceParameterName": "BigOrderThreshold",
+       "MaximumValue": 2000,
+       "MinimumValue": 100,
+       "StepSize": 50
+      }
+     },
+     {
+      "DateTimePicker": {
+       "ParameterControlId": "pcAsOf",
+       "Title": "As Of",
+       "SourceParameterName": "AsOfDate"
+      }
+     }
+    ],
+    "Layouts": [
+     {
+      "Configuration": {
+       "GridLayout": {
+        "Elements": [
+         {
+          "ElementId": "kpiRevenue",
+          "ElementType": "VISUAL",
+          "ColumnIndex": 0,
+          "ColumnSpan": 12,
+          "RowIndex": 0,
+          "RowSpan": 8
+         },
+         {
+          "ElementId": "kpiOrders",
+          "ElementType": "VISUAL",
+          "ColumnIndex": 12,
+          "ColumnSpan": 12,
+          "RowIndex": 0,
+          "RowSpan": 8
+         },
+         {
+          "ElementId": "kpiMargin",
+          "ElementType": "VISUAL",
+          "ColumnIndex": 24,
+          "ColumnSpan": 12,
+          "RowIndex": 0,
+          "RowSpan": 8
+         },
+         {
+          "ElementId": "barCategory",
+          "ElementType": "VISUAL",
+          "ColumnIndex": 0,
+          "ColumnSpan": 12,
+          "RowIndex": 8,
+          "RowSpan": 8
+         },
+         {
+          "ElementId": "lineMonth",
+          "ElementType": "VISUAL",
+          "ColumnIndex": 12,
+          "ColumnSpan": 12,
+          "RowIndex": 8,
+          "RowSpan": 8
+         },
+         {
+          "ElementId": "comboTrend",
+          "ElementType": "VISUAL",
+          "ColumnIndex": 24,
+          "ColumnSpan": 12,
+          "RowIndex": 8,
+          "RowSpan": 8
+         },
+         {
+          "ElementId": "pieChannel",
+          "ElementType": "VISUAL",
+          "ColumnIndex": 0,
+          "ColumnSpan": 12,
+          "RowIndex": 16,
+          "RowSpan": 8
+         },
+         {
+          "ElementId": "pivotRegion",
+          "ElementType": "VISUAL",
+          "ColumnIndex": 12,
+          "ColumnSpan": 12,
+          "RowIndex": 16,
+          "RowSpan": 8
+         },
+         {
+          "ElementId": "tableTop",
+          "ElementType": "VISUAL",
+          "ColumnIndex": 24,
+          "ColumnSpan": 12,
+          "RowIndex": 16,
+          "RowSpan": 8
+         },
+         {
+          "ElementId": "tbIntro",
+          "ElementType": "VISUAL",
+          "ColumnIndex": 0,
+          "ColumnSpan": 12,
+          "RowIndex": 24,
+          "RowSpan": 8
+         }
+        ],
+        "CanvasSizeOptions": {
+         "ScreenCanvasSizeOptions": {
+          "ResizeOption": "FIXED",
+          "OptimizedViewPortWidth": "1600px"
+         }
+        }
+       }
+      }
+     }
+    ],
+    "SheetControlLayouts": [
+     {
+      "Configuration": {
+       "GridLayout": {
+        "Elements": [
+         {
+          "ElementId": "fcRegion",
+          "ElementType": "FILTER_CONTROL",
+          "ColumnSpan": 6,
+          "RowSpan": 1
+         },
+         {
+          "ElementId": "pcMetric",
+          "ElementType": "PARAMETER_CONTROL",
+          "ColumnSpan": 6,
+          "RowSpan": 1
+         }
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "SheetId": "sheet-detail",
+    "Name": "Detail",
+    "ContentType": "INTERACTIVE",
+    "Visuals": [
+     {
+      "ScatterPlotVisual": {
+       "VisualId": "scatterPrice",
+       "Title": {
+        "Visibility": "VISIBLE",
+        "FormatText": {
+         "PlainText": "Price vs Revenue by Product"
+        }
+       },
+       "ChartConfiguration": {
+        "FieldWells": {
+         "ScatterPlotCategoricallyAggregatedFieldWells": {
+          "XAxis": [
+           {
+            "NumericalMeasureField": {
+             "FieldId": "x1",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "LIST_PRICE"
+             },
+             "AggregationFunction": {
+              "SimpleNumericalAggregation": "AVERAGE"
+             }
+            }
+           }
+          ],
+          "YAxis": [
+           {
+            "NumericalMeasureField": {
+             "FieldId": "y1",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "NET_REVENUE"
+             },
+             "AggregationFunction": {
+              "SimpleNumericalAggregation": "SUM"
+             }
+            }
+           }
+          ],
+          "Category": [
+           {
+            "CategoricalDimensionField": {
+             "FieldId": "c3",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "PRODUCT_NAME"
+             }
+            }
+           }
+          ],
+          "Size": [
+           {
+            "CalculatedMeasureField": {
+             "FieldId": "s1",
+             "Expression": "distinct_count({ORDER_ID})"
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     },
+     {
+      "FilledMapVisual": {
+       "VisualId": "mapState",
+       "Title": {
+        "Visibility": "VISIBLE",
+        "FormatText": {
+         "PlainText": "Revenue by State"
+        }
+       },
+       "ChartConfiguration": {
+        "FieldWells": {
+         "FilledMapAggregatedFieldWells": {
+          "Geospatial": [
+           {
+            "CategoricalDimensionField": {
+             "FieldId": "geo1",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "STATE"
+             }
+            }
+           }
+          ],
+          "Values": [
+           {
+            "NumericalMeasureField": {
+             "FieldId": "v16",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "NET_REVENUE"
+             },
+             "AggregationFunction": {
+              "SimpleNumericalAggregation": "SUM"
+             }
+            }
+           }
+          ]
+         }
+        }
+       },
+       "ConditionalFormatting": {
+        "ConditionalFormattingOptions": [
+         {
+          "Shape": {
+           "FieldId": "geo1",
+           "Format": {
+            "BackgroundColor": {
+             "Gradient": {
+              "Color": {
+               "Stops": [
+                {
+                 "GradientOffset": 0,
+                 "Color": "#E8F0FE"
+                },
+                {
+                 "GradientOffset": 100,
+                 "Color": "#1A73E8"
+                }
+               ]
+              },
+              "Expression": "sum({NET_REVENUE})"
+             }
+            }
+           }
+          }
+         }
+        ]
+       }
+      }
+     },
+     {
+      "GeospatialMapVisual": {
+       "VisualId": "mapStores",
+       "Title": {
+        "Visibility": "VISIBLE",
+        "FormatText": {
+         "PlainText": "Store Revenue Bubbles"
+        }
+       },
+       "ChartConfiguration": {
+        "FieldWells": {
+         "GeospatialMapAggregatedFieldWells": {
+          "Geospatial": [
+           {
+            "CategoricalDimensionField": {
+             "FieldId": "geo2",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "STORE_LATITUDE"
+             }
+            }
+           },
+           {
+            "CategoricalDimensionField": {
+             "FieldId": "geo3",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "STORE_LONGITUDE"
+             }
+            }
+           }
+          ],
+          "Values": [
+           {
+            "NumericalMeasureField": {
+             "FieldId": "v17",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "NET_REVENUE"
+             },
+             "AggregationFunction": {
+              "SimpleNumericalAggregation": "SUM"
+             }
+            }
+           }
+          ],
+          "Colors": [
+           {
+            "CategoricalDimensionField": {
+             "FieldId": "c4",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "STORE_NAME"
+             }
+            }
+           }
+          ]
+         }
+        },
+        "PointStyleOptions": {
+         "SelectedPointStyle": "POINT"
+        }
+       }
+      }
+     },
+     {
+      "TreeMapVisual": {
+       "VisualId": "treeSub",
+       "Title": {
+        "Visibility": "VISIBLE",
+        "FormatText": {
+         "PlainText": "Revenue by Sub Category"
+        }
+       },
+       "ChartConfiguration": {
+        "FieldWells": {
+         "TreeMapAggregatedFieldWells": {
+          "Groups": [
+           {
+            "CategoricalDimensionField": {
+             "FieldId": "c5",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "SUB_CATEGORY"
+             }
+            }
+           }
+          ],
+          "Sizes": [
+           {
+            "NumericalMeasureField": {
+             "FieldId": "v18",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "NET_REVENUE"
+             },
+             "AggregationFunction": {
+              "SimpleNumericalAggregation": "SUM"
+             }
+            }
+           }
+          ],
+          "Colors": [
+           {
+            "NumericalMeasureField": {
+             "FieldId": "v19",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "NET_PROFIT"
+             },
+             "AggregationFunction": {
+              "SimpleNumericalAggregation": "SUM"
+             }
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     },
+     {
+      "FunnelChartVisual": {
+       "VisualId": "funnelStatus",
+       "Title": {
+        "Visibility": "VISIBLE",
+        "FormatText": {
+         "PlainText": "Order Status Funnel"
+        }
+       },
+       "ChartConfiguration": {
+        "FieldWells": {
+         "FunnelChartAggregatedFieldWells": {
+          "Category": [
+           {
+            "CategoricalDimensionField": {
+             "FieldId": "c6",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "ORDER_STATUS"
+             }
+            }
+           }
+          ],
+          "Values": [
+           {
+            "CalculatedMeasureField": {
+             "FieldId": "v20",
+             "Expression": "distinct_count({ORDER_ID})"
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     },
+     {
+      "GaugeChartVisual": {
+       "VisualId": "gaugeTarget",
+       "Title": {
+        "Visibility": "VISIBLE",
+        "FormatText": {
+         "PlainText": "Target Attainment"
+        }
+       },
+       "ChartConfiguration": {
+        "FieldWells": {
+         "Values": [
+          {
+           "NumericalMeasureField": {
+            "FieldId": "v21",
+            "Column": {
+             "DataSetIdentifier": "orders",
+             "ColumnName": "NET_REVENUE"
+            },
+            "AggregationFunction": {
+             "SimpleNumericalAggregation": "SUM"
+            }
+           }
+          }
+         ],
+         "TargetValues": [
+          {
+           "NumericalMeasureField": {
+            "FieldId": "t2",
+            "Column": {
+             "DataSetIdentifier": "targets",
+             "ColumnName": "TARGET_REVENUE"
+            },
+            "AggregationFunction": {
+             "SimpleNumericalAggregation": "SUM"
+            }
+           }
+          }
+         ]
+        },
+        "GaugeChartOptions": {
+         "Arc": {
+          "ArcAngle": 180
+         },
+         "ArcAxis": {
+          "Range": {
+           "Min": 0,
+           "Max": 1000000
+          }
+         }
+        }
+       }
+      }
+     },
+     {
+      "WaterfallVisual": {
+       "VisualId": "waterfallMargin",
+       "Title": {
+        "Visibility": "VISIBLE",
+        "FormatText": {
+         "PlainText": "Margin Bridge by Category"
+        }
+       },
+       "ChartConfiguration": {
+        "FieldWells": {
+         "WaterfallChartAggregatedFieldWells": {
+          "Categories": [
+           {
+            "CategoricalDimensionField": {
+             "FieldId": "c7",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "CATEGORY"
+             }
+            }
+           }
+          ],
+          "Values": [
+           {
+            "NumericalMeasureField": {
+             "FieldId": "v22",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "NET_PROFIT"
+             },
+             "AggregationFunction": {
+              "SimpleNumericalAggregation": "SUM"
+             }
+            }
+           }
+          ],
+          "Breakdowns": [
+           {
+            "CategoricalDimensionField": {
+             "FieldId": "c8",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "ORDER_CHANNEL"
+             }
+            }
+           }
+          ]
+         }
+        },
+        "WaterfallChartOptions": {
+         "TotalBarLabel": "Total"
+        }
+       }
+      }
+     },
+     {
+      "HeatMapVisual": {
+       "VisualId": "heatDow",
+       "Title": {
+        "Visibility": "VISIBLE",
+        "FormatText": {
+         "PlainText": "Orders by Weekday and Hour"
+        }
+       },
+       "ChartConfiguration": {
+        "FieldWells": {
+         "HeatMapAggregatedFieldWells": {
+          "Rows": [
+           {
+            "CategoricalDimensionField": {
+             "FieldId": "c9",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "Order Dow"
+             }
+            }
+           }
+          ],
+          "Columns": [
+           {
+            "CategoricalDimensionField": {
+             "FieldId": "c10",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "ORDER_CHANNEL"
+             }
+            }
+           }
+          ],
+          "Values": [
+           {
+            "CalculatedMeasureField": {
+             "FieldId": "v23",
+             "Expression": "distinct_count({ORDER_ID})"
+            }
+           }
+          ]
+         }
+        },
+        "ColorScale": {
+         "ColorFillType": "GRADIENT",
+         "Colors": [
+          {
+           "Color": "#FFFFFF"
+          },
+          {
+           "Color": "#D93025"
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "BoxPlotVisual": {
+       "VisualId": "boxLine",
+       "Title": {
+        "Visibility": "VISIBLE",
+        "FormatText": {
+         "PlainText": "Line Value Distribution by Region"
+        }
+       },
+       "ChartConfiguration": {
+        "FieldWells": {
+         "BoxPlotAggregatedFieldWells": {
+          "GroupBy": [
+           {
+            "CategoricalDimensionField": {
+             "FieldId": "c11",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "REGION"
+             }
+            }
+           }
+          ],
+          "Values": [
+           {
+            "NumericalMeasureField": {
+             "FieldId": "v24",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "NET_REVENUE"
+             },
+             "AggregationFunction": {
+              "SimpleNumericalAggregation": "SUM"
+             }
+            }
+           }
+          ]
+         }
+        }
+       }
+      }
+     },
+     {
+      "HistogramVisual": {
+       "VisualId": "histLine",
+       "Title": {
+        "Visibility": "VISIBLE",
+        "FormatText": {
+         "PlainText": "Line Value Histogram"
+        }
+       },
+       "ChartConfiguration": {
+        "FieldWells": {
+         "HistogramAggregatedFieldWells": {
+          "Values": [
+           {
+            "NumericalMeasureField": {
+             "FieldId": "v25",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "NET_REVENUE"
+             },
+             "AggregationFunction": {
+              "SimpleNumericalAggregation": "SUM"
+             }
+            }
+           }
+          ]
+         }
+        },
+        "BinOptions": {
+         "BinCount": {
+          "Value": 20
+         }
+        }
+       }
+      }
+     },
+     {
+      "InsightVisual": {
+       "VisualId": "insightTotal",
+       "Title": {
+        "Visibility": "VISIBLE",
+        "FormatText": {
+         "PlainText": "Revenue summary"
+        }
+       },
+       "DataSetIdentifier": "orders",
+       "InsightConfiguration": {
+        "Computations": [
+         {
+          "TotalAggregation": {
+           "ComputationId": "tot1",
+           "Name": "Total revenue",
+           "Value": {
+            "NumericalMeasureField": {
+             "FieldId": "i1",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "NET_REVENUE"
+             },
+             "AggregationFunction": {
+              "SimpleNumericalAggregation": "SUM"
+             }
+            }
+           }
+          }
+         },
+         {
+          "TopBottomRanked": {
+           "ComputationId": "top1",
+           "Name": "Top regions",
+           "Category": {
+            "CategoricalDimensionField": {
+             "FieldId": "i2",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "REGION"
+             }
+            }
+           },
+           "Value": {
+            "NumericalMeasureField": {
+             "FieldId": "i3",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "NET_REVENUE"
+             },
+             "AggregationFunction": {
+              "SimpleNumericalAggregation": "SUM"
+             }
+            }
+           },
+           "ResultSize": 3,
+           "Type": "TOP"
+          }
+         }
+        ],
+        "CustomNarrative": {
+         "Narrative": "Total revenue is <expr>Total revenue</expr>."
+        }
+       }
+      }
+     },
+     {
+      "TableVisual": {
+       "VisualId": "tableUnagg",
+       "Title": {
+        "Visibility": "VISIBLE",
+        "FormatText": {
+         "PlainText": "Order Lines"
+        }
+       },
+       "ChartConfiguration": {
+        "FieldWells": {
+         "TableUnaggregatedFieldWells": {
+          "Values": [
+           {
+            "UnaggregatedField": {
+             "FieldId": "u1",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "ORDER_ID"
+             }
+            }
+           },
+           {
+            "UnaggregatedField": {
+             "FieldId": "u2",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "ORDER_DATE"
+             }
+            }
+           },
+           {
+            "UnaggregatedField": {
+             "FieldId": "u3",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "CUSTOMER_NAME"
+             }
+            }
+           },
+           {
+            "UnaggregatedField": {
+             "FieldId": "u4",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "NET_REVENUE"
+             }
+            }
+           },
+           {
+            "UnaggregatedField": {
+             "FieldId": "u5",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "Days To Ship"
+             }
+            }
+           }
+          ]
+         }
+        },
+        "SortConfiguration": {
+         "RowSort": [
+          {
+           "FieldSort": {
+            "FieldId": "u2",
+            "Direction": "DESC"
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     {
+      "BarChartVisual": {
+       "VisualId": "barTargets",
+       "Title": {
+        "Visibility": "VISIBLE",
+        "FormatText": {
+         "PlainText": "Revenue vs Target by Region"
+        }
+       },
+       "ChartConfiguration": {
+        "FieldWells": {
+         "BarChartAggregatedFieldWells": {
+          "Category": [
+           {
+            "CategoricalDimensionField": {
+             "FieldId": "c12",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "REGION"
+             }
+            }
+           }
+          ],
+          "Values": [
+           {
+            "NumericalMeasureField": {
+             "FieldId": "v26",
+             "Column": {
+              "DataSetIdentifier": "orders",
+              "ColumnName": "NET_REVENUE"
+             },
+             "AggregationFunction": {
+              "SimpleNumericalAggregation": "SUM"
+             }
+            }
+           },
+           {
+            "NumericalMeasureField": {
+             "FieldId": "v27",
+             "Column": {
+              "DataSetIdentifier": "targets",
+              "ColumnName": "TARGET_REVENUE"
+             },
+             "AggregationFunction": {
+              "SimpleNumericalAggregation": "SUM"
+             }
+            }
+           }
+          ],
+          "Colors": []
+         }
+        },
+        "Orientation": "HORIZONTAL",
+        "BarsArrangement": "CLUSTERED"
+       }
+      }
+     }
+    ],
+    "Layouts": [
+     {
+      "Configuration": {
+       "GridLayout": {
+        "Elements": [
+         {
+          "ElementId": "scatterPrice",
+          "ElementType": "VISUAL",
+          "ColumnIndex": 0,
+          "ColumnSpan": 12,
+          "RowIndex": 0,
+          "RowSpan": 8
+         },
+         {
+          "ElementId": "mapState",
+          "ElementType": "VISUAL",
+          "ColumnIndex": 12,
+          "ColumnSpan": 12,
+          "RowIndex": 0,
+          "RowSpan": 8
+         },
+         {
+          "ElementId": "mapStores",
+          "ElementType": "VISUAL",
+          "ColumnIndex": 24,
+          "ColumnSpan": 12,
+          "RowIndex": 0,
+          "RowSpan": 8
+         },
+         {
+          "ElementId": "treeSub",
+          "ElementType": "VISUAL",
+          "ColumnIndex": 0,
+          "ColumnSpan": 12,
+          "RowIndex": 8,
+          "RowSpan": 8
+         },
+         {
+          "ElementId": "funnelStatus",
+          "ElementType": "VISUAL",
+          "ColumnIndex": 12,
+          "ColumnSpan": 12,
+          "RowIndex": 8,
+          "RowSpan": 8
+         },
+         {
+          "ElementId": "gaugeTarget",
+          "ElementType": "VISUAL",
+          "ColumnIndex": 24,
+          "ColumnSpan": 12,
+          "RowIndex": 8,
+          "RowSpan": 8
+         },
+         {
+          "ElementId": "waterfallMargin",
+          "ElementType": "VISUAL",
+          "ColumnIndex": 0,
+          "ColumnSpan": 12,
+          "RowIndex": 16,
+          "RowSpan": 8
+         },
+         {
+          "ElementId": "heatDow",
+          "ElementType": "VISUAL",
+          "ColumnIndex": 12,
+          "ColumnSpan": 12,
+          "RowIndex": 16,
+          "RowSpan": 8
+         },
+         {
+          "ElementId": "boxLine",
+          "ElementType": "VISUAL",
+          "ColumnIndex": 24,
+          "ColumnSpan": 12,
+          "RowIndex": 16,
+          "RowSpan": 8
+         },
+         {
+          "ElementId": "histLine",
+          "ElementType": "VISUAL",
+          "ColumnIndex": 0,
+          "ColumnSpan": 12,
+          "RowIndex": 24,
+          "RowSpan": 8
+         },
+         {
+          "ElementId": "insightTotal",
+          "ElementType": "VISUAL",
+          "ColumnIndex": 12,
+          "ColumnSpan": 12,
+          "RowIndex": 24,
+          "RowSpan": 8
+         },
+         {
+          "ElementId": "tableUnagg",
+          "ElementType": "VISUAL",
+          "ColumnIndex": 24,
+          "ColumnSpan": 12,
+          "RowIndex": 24,
+          "RowSpan": 8
+         },
+         {
+          "ElementId": "barTargets",
+          "ElementType": "VISUAL",
+          "ColumnIndex": 0,
+          "ColumnSpan": 12,
+          "RowIndex": 32,
+          "RowSpan": 8
+         }
+        ],
+        "CanvasSizeOptions": {
+         "ScreenCanvasSizeOptions": {
+          "ResizeOption": "FIXED",
+          "OptimizedViewPortWidth": "1600px"
+         }
+        }
+       }
+      }
+     }
+    ]
+   }
+  ],
+  "CalculatedFields": [
+   {
+    "DataSetIdentifier": "orders",
+    "Name": "Profit Margin",
+    "Expression": "ifelse({NET_REVENUE} = 0, 0, {NET_PROFIT} / {NET_REVENUE})"
+   },
+   {
+    "DataSetIdentifier": "orders",
+    "Name": "Profitability",
+    "Expression": "ifelse({NET_PROFIT} >= 100, 'High', {NET_PROFIT} >= 0, 'Profitable', 'Unprofitable')"
+   },
+   {
+    "DataSetIdentifier": "orders",
+    "Name": "Order Year Month",
+    "Expression": "formatDate({ORDER_DATE}, 'yyyy-MM')"
+   },
+   {
+    "DataSetIdentifier": "orders",
+    "Name": "Order Quarter",
+    "Expression": "truncDate('Q', {ORDER_DATE})"
+   },
+   {
+    "DataSetIdentifier": "orders",
+    "Name": "Days To Ship",
+    "Expression": "dateDiff({ORDER_DATE}, {SHIP_DATE}, 'DD')"
+   },
+   {
+    "DataSetIdentifier": "orders",
+    "Name": "Order Dow",
+    "Expression": "extract('WD', {ORDER_DATE})"
+   },
+   {
+    "DataSetIdentifier": "orders",
+    "Name": "Is Weekend",
+    "Expression": "ifelse(extract('WD', {ORDER_DATE}) = 1 OR extract('WD', {ORDER_DATE}) = 7, 1, 0)"
+   },
+   {
+    "DataSetIdentifier": "orders",
+    "Name": "Customer Label",
+    "Expression": "concat({CUSTOMER_NAME}, ' (', toString({CUSTOMER_KEY}), ')')"
+   },
+   {
+    "DataSetIdentifier": "orders",
+    "Name": "Region Clean",
+    "Expression": "coalesce({REGION}, 'Unknown')"
+   },
+   {
+    "DataSetIdentifier": "orders",
+    "Name": "Channel Group",
+    "Expression": "ifelse(in({ORDER_CHANNEL}, ['ONLINE', 'APP']), 'Digital', {ORDER_CHANNEL} = 'STORE', 'Retail', 'Other')"
+   },
+   {
+    "DataSetIdentifier": "orders",
+    "Name": "Big Order",
+    "Expression": "ifelse({NET_REVENUE} >= ${BigOrderThreshold}, 'Yes', 'No')"
+   },
+   {
+    "DataSetIdentifier": "orders",
+    "Name": "Revenue Share of Region",
+    "Expression": "sum({NET_REVENUE}) / sumOver(sum({NET_REVENUE}), [{REGION}], PRE_AGG)"
+   },
+   {
+    "DataSetIdentifier": "orders",
+    "Name": "Revenue Share Total",
+    "Expression": "sum({NET_REVENUE}) / sumOver(sum({NET_REVENUE}), [], POST_AGG_FILTER)"
+   },
+   {
+    "DataSetIdentifier": "orders",
+    "Name": "Running Revenue",
+    "Expression": "runningSum(sum({NET_REVENUE}), [{ORDER_DATE} ASC], [])"
+   },
+   {
+    "DataSetIdentifier": "orders",
+    "Name": "Revenue Rank",
+    "Expression": "denseRank([sum({NET_REVENUE}) DESC], [{REGION}])"
+   },
+   {
+    "DataSetIdentifier": "orders",
+    "Name": "Prev Month Revenue",
+    "Expression": "lag(sum({NET_REVENUE}), [{ORDER_DATE} ASC], 1, [])"
+   },
+   {
+    "DataSetIdentifier": "orders",
+    "Name": "Revenue MoM",
+    "Expression": "periodOverPeriodDifference(sum({NET_REVENUE}), {ORDER_DATE}, MONTH, 1)"
+   },
+   {
+    "DataSetIdentifier": "orders",
+    "Name": "Revenue 3mo Avg",
+    "Expression": "windowAvg(sum({NET_REVENUE}), [{ORDER_DATE} ASC], 2, 0, [])"
+   },
+   {
+    "DataSetIdentifier": "orders",
+    "Name": "P90 Line",
+    "Expression": "percentileOver(sum({NET_REVENUE}), 90, [{REGION}], PRE_FILTER)"
+   },
+   {
+    "DataSetIdentifier": "orders",
+    "Name": "Online Orders",
+    "Expression": "distinctCountIf({ORDER_ID}, {ORDER_CHANNEL} = 'ONLINE')"
+   },
+   {
+    "DataSetIdentifier": "orders",
+    "Name": "Avg Big Order",
+    "Expression": "avgIf({NET_REVENUE}, {NET_REVENUE} >= 500)"
+   },
+   {
+    "DataSetIdentifier": "orders",
+    "Name": "Order Count",
+    "Expression": "distinct_count({ORDER_ID})"
+   },
+   {
+    "DataSetIdentifier": "orders",
+    "Name": "Avg Order Value",
+    "Expression": "sum({NET_REVENUE}) / distinct_count({ORDER_ID})"
+   },
+   {
+    "DataSetIdentifier": "orders",
+    "Name": "Signup Parsed",
+    "Expression": "parseDate({SIGNUP_TEXT}, 'MM/dd/yyyy')"
+   },
+   {
+    "DataSetIdentifier": "orders",
+    "Name": "Name Upper",
+    "Expression": "toUpper(trim({CUSTOMER_NAME}))"
+   },
+   {
+    "DataSetIdentifier": "orders",
+    "Name": "Name Has Inc",
+    "Expression": "ifelse(locate({CUSTOMER_NAME}, 'Inc') > 0, 'Yes', 'No')"
+   },
+   {
+    "DataSetIdentifier": "orders",
+    "Name": "Target Attainment",
+    "Expression": "sum({NET_REVENUE}) / sum({TARGET_REVENUE})"
+   },
+   {
+    "DataSetIdentifier": "orders",
+    "Name": "First Order Channel",
+    "Expression": "firstValue({ORDER_CHANNEL}, [{ORDER_DATE} ASC], [{CUSTOMER_KEY}])"
+   },
+   {
+    "DataSetIdentifier": "orders",
+    "Name": "Rounded Discount",
+    "Expression": "round({DISCOUNT_PCT} * 100, 1)"
+   },
+   {
+    "DataSetIdentifier": "orders",
+    "Name": "Null Safe Margin",
+    "Expression": "nullIf({NET_PROFIT}, 0) / {NET_REVENUE}"
+   },
+   {
+    "DataSetIdentifier": "targets",
+    "Name": "Target Gap",
+    "Expression": "{TARGET_REVENUE} - {PRIOR_YEAR_REVENUE}"
+   }
+  ],
+  "ParameterDeclarations": [
+   {
+    "StringParameterDeclaration": {
+     "ParameterValueType": "SINGLE_VALUED",
+     "Name": "MetricSelector",
+     "DefaultValues": {
+      "StaticValues": [
+       "Revenue"
+      ]
+     }
+    }
+   },
+   {
+    "IntegerParameterDeclaration": {
+     "ParameterValueType": "SINGLE_VALUED",
+     "Name": "BigOrderThreshold",
+     "DefaultValues": {
+      "StaticValues": [
+       500
+      ]
+     }
+    }
+   },
+   {
+    "DateTimeParameterDeclaration": {
+     "Name": "AsOfDate",
+     "DefaultValues": {
+      "RollingDate": {
+       "DataSetIdentifier": "orders",
+       "Expression": "now()"
+      }
+     },
+     "TimeGranularity": "DAY"
+    }
+   },
+   {
+    "StringParameterDeclaration": {
+     "ParameterValueType": "MULTI_VALUED",
+     "Name": "RegionParam",
+     "DefaultValues": {
+      "DynamicValue": {
+       "DefaultValueColumn": {
+        "DataSetIdentifier": "orders",
+        "ColumnName": "REGION"
+       },
+       "UserNameColumn": {
+        "DataSetIdentifier": "orders",
+        "ColumnName": "OWNER_EMAIL"
+       }
+      }
+     }
+    }
+   }
+  ],
+  "FilterGroups": [
+   {
+    "FilterGroupId": "fgRegion",
+    "CrossDataset": "ALL_DATASETS",
+    "Status": "ENABLED",
+    "Filters": [
+     {
+      "CategoryFilter": {
+       "FilterId": "fRegion",
+       "Column": {
+        "DataSetIdentifier": "orders",
+        "ColumnName": "REGION"
+       },
+       "Configuration": {
+        "FilterListConfiguration": {
+         "MatchOperator": "CONTAINS",
+         "CategoryValues": [
+          "West",
+          "East"
+         ],
+         "SelectAllOptions": "FILTER_ALL_VALUES"
+        }
+       }
+      }
+     }
+    ],
+    "ScopeConfiguration": {
+     "SelectedSheets": {
+      "SheetVisualScopingConfigurations": [
+       {
+        "SheetId": "sheet-overview",
+        "Scope": "ALL_VISUALS"
+       },
+       {
+        "SheetId": "sheet-detail",
+        "Scope": "ALL_VISUALS"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "FilterGroupId": "fgDate",
+    "CrossDataset": "SINGLE_DATASET",
+    "Status": "ENABLED",
+    "Filters": [
+     {
+      "RelativeDatesFilter": {
+       "FilterId": "fDate",
+       "Column": {
+        "DataSetIdentifier": "orders",
+        "ColumnName": "ORDER_DATE"
+       },
+       "AnchorDateConfiguration": {
+        "AnchorOption": "NOW"
+       },
+       "TimeGranularity": "MONTH",
+       "RelativeDateType": "LAST",
+       "RelativeDateValue": 12,
+       "NullOption": "NON_NULLS_ONLY",
+       "MinimumGranularity": "DAY"
+      }
+     }
+    ],
+    "ScopeConfiguration": {
+     "SelectedSheets": {
+      "SheetVisualScopingConfigurations": [
+       {
+        "SheetId": "sheet-overview",
+        "Scope": "ALL_VISUALS"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "FilterGroupId": "fgAmount",
+    "CrossDataset": "SINGLE_DATASET",
+    "Status": "ENABLED",
+    "Filters": [
+     {
+      "NumericRangeFilter": {
+       "FilterId": "fAmount",
+       "Column": {
+        "DataSetIdentifier": "orders",
+        "ColumnName": "NET_REVENUE"
+       },
+       "IncludeMinimum": true,
+       "IncludeMaximum": true,
+       "RangeMinimum": {
+        "StaticValue": 0
+       },
+       "RangeMaximum": {
+        "StaticValue": 5000
+       },
+       "NullOption": "NON_NULLS_ONLY",
+       "AggregationFunction": {
+        "NumericalAggregationFunction": {
+         "SimpleNumericalAggregation": "SUM"
+        }
+       }
+      }
+     }
+    ],
+    "ScopeConfiguration": {
+     "SelectedSheets": {
+      "SheetVisualScopingConfigurations": [
+       {
+        "SheetId": "sheet-overview",
+        "Scope": "SELECTED_VISUALS",
+        "VisualIds": [
+         "tableTop"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "FilterGroupId": "fgStatus",
+    "CrossDataset": "SINGLE_DATASET",
+    "Status": "ENABLED",
+    "Filters": [
+     {
+      "CategoryFilter": {
+       "FilterId": "fStatus",
+       "Column": {
+        "DataSetIdentifier": "orders",
+        "ColumnName": "ORDER_STATUS"
+       },
+       "Configuration": {
+        "CustomFilterListConfiguration": {
+         "MatchOperator": "DOES_NOT_CONTAIN",
+         "CategoryValues": [
+          "CANCELLED",
+          "TEST"
+         ],
+         "NullOption": "NON_NULLS_ONLY"
+        }
+       }
+      }
+     }
+    ],
+    "ScopeConfiguration": {
+     "SelectedSheets": {
+      "SheetVisualScopingConfigurations": [
+       {
+        "SheetId": "sheet-overview",
+        "Scope": "ALL_VISUALS"
+       },
+       {
+        "SheetId": "sheet-detail",
+        "Scope": "ALL_VISUALS"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "FilterGroupId": "fgTop",
+    "CrossDataset": "SINGLE_DATASET",
+    "Status": "ENABLED",
+    "Filters": [
+     {
+      "TopBottomFilter": {
+       "FilterId": "fTop",
+       "Column": {
+        "DataSetIdentifier": "orders",
+        "ColumnName": "PRODUCT_NAME"
+       },
+       "Limit": 25,
+       "AggregationSortConfigurations": [
+        {
+         "Column": {
+          "DataSetIdentifier": "orders",
+          "ColumnName": "NET_REVENUE"
+         },
+         "SortDirection": "DESC",
+         "AggregationFunction": {
+          "NumericalAggregationFunction": {
+           "SimpleNumericalAggregation": "SUM"
+          }
+         }
+        }
+       ]
+      }
+     }
+    ],
+    "ScopeConfiguration": {
+     "SelectedSheets": {
+      "SheetVisualScopingConfigurations": [
+       {
+        "SheetId": "sheet-overview",
+        "Scope": "SELECTED_VISUALS",
+        "VisualIds": [
+         "tableTop"
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "FilterGroupId": "fgParam",
+    "CrossDataset": "SINGLE_DATASET",
+    "Status": "ENABLED",
+    "Filters": [
+     {
+      "CategoryFilter": {
+       "FilterId": "fParamRegion",
+       "Column": {
+        "DataSetIdentifier": "orders",
+        "ColumnName": "REGION"
+       },
+       "Configuration": {
+        "CustomFilterConfiguration": {
+         "MatchOperator": "EQUALS",
+         "ParameterName": "RegionParam",
+         "NullOption": "NON_NULLS_ONLY"
+        }
+       }
+      }
+     }
+    ],
+    "ScopeConfiguration": {
+     "SelectedSheets": {
+      "SheetVisualScopingConfigurations": [
+       {
+        "SheetId": "sheet-detail",
+        "Scope": "ALL_VISUALS"
+       }
+      ]
+     }
+    }
+   },
+   {
+    "FilterGroupId": "fgAsOf",
+    "CrossDataset": "SINGLE_DATASET",
+    "Status": "ENABLED",
+    "Filters": [
+     {
+      "TimeRangeFilter": {
+       "FilterId": "fAsOf",
+       "Column": {
+        "DataSetIdentifier": "orders",
+        "ColumnName": "ORDER_DATE"
+       },
+       "RangeMaximumValue": {
+        "Parameter": "AsOfDate"
+       },
+       "IncludeMaximum": true,
+       "NullOption": "NON_NULLS_ONLY",
+       "TimeGranularity": "DAY"
+      }
+     }
+    ],
+    "ScopeConfiguration": {
+     "SelectedSheets": {
+      "SheetVisualScopingConfigurations": [
+       {
+        "SheetId": "sheet-detail",
+        "Scope": "ALL_VISUALS"
+       }
+      ]
+     }
+    }
+   }
+  ],
+  "ColumnConfigurations": [
+   {
+    "Column": {
+     "DataSetIdentifier": "orders",
+     "ColumnName": "NET_REVENUE"
+    },
+    "FormatConfiguration": {
+     "NumberFormatConfiguration": {
+      "FormatConfiguration": {
+       "CurrencyDisplayFormatConfiguration": {
+        "Symbol": "USD",
+        "DecimalPlacesConfiguration": {
+         "DecimalPlaces": 2
+        }
+       }
+      }
+     }
+    }
+   }
+  ],
+  "AnalysisDefaults": {
+   "DefaultNewSheetConfiguration": {
+    "InteractiveLayoutConfiguration": {
+     "Grid": {
+      "CanvasSizeOptions": {
+       "ScreenCanvasSizeOptions": {
+        "ResizeOption": "FIXED",
+        "OptimizedViewPortWidth": "1600px"
+       }
+      }
+     }
+    },
+    "SheetContentType": "INTERACTIVE"
+   }
+  }
+ },
+ "RequestId": "req-1"
+}

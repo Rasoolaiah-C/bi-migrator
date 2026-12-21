@@ -1,0 +1,13 @@
+schema: SALES
+table_name: TARGETS
+dimensions:
+  region_code:
+    sql: '"REGION_CODE"'
+  year:
+    sql: '"YEAR"'
+  target:
+    sql: '"TARGET"'
+measures:
+  total_target:
+    sql: ${targets.target}
+    aggregate_type: sum

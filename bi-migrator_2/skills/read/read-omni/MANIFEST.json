@@ -1,0 +1,22 @@
+{
+  "skill": "read-omni",
+  "file_count": 9,
+  "copied_from": {
+    "plugins/omni-to-powerbi/skills/omni-to-powerbi": [
+      "scripts/lib/omni-api.mjs"
+    ],
+    "plugins/omni-to-sigma/skills/omni-assessment": [
+      "assessment/SKILL.md",
+      "assessment/scripts/dup-dashboards.py",
+      "assessment/scripts/omni-inventory.rb",
+      "scripts/lib/omni_model.rb"
+    ],
+    "plugins/omni-to-sigma/skills/omni-to-sigma": [
+      "refs/omni-source-contract.md",
+      "scripts/lib/omni_export.rb",
+      "scripts/lib/omni_rest.rb",
+      "scripts/omni-discover.rb"
+    ]
+  },
+  "skipped_variants": {}
+}

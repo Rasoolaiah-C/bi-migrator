@@ -1,0 +1,49 @@
+{
+  "qProperty": {
+    "qInfo": { "qId": "sheet1", "qType": "sheet" },
+    "qMetaDef": { "title": "Overview" },
+    "columns": 24, "rows": 12,
+    "cells": [
+      { "name": "fp", "type": "filterpane", "col": 0, "row": 0, "colspan": 24, "rowspan": 1 },
+      { "name": "kpi1", "type": "kpi", "col": 0, "row": 1, "colspan": 6, "rowspan": 1 },
+      { "name": "trend", "type": "linechart", "col": 0, "row": 2, "colspan": 12, "rowspan": 5 },
+      { "name": "top10", "type": "barchart", "col": 12, "row": 2, "colspan": 12, "rowspan": 5 },
+      { "name": "drill", "type": "barchart", "col": 0, "row": 7, "colspan": 8, "rowspan": 5 },
+      { "name": "piv", "type": "pivot-table", "col": 8, "row": 7, "colspan": 8, "rowspan": 5 },
+      { "name": "sc", "type": "scatterplot", "col": 16, "row": 7, "colspan": 8, "rowspan": 5 }
+    ]
+  },
+  "qChildren": [
+    {
+      "qProperty": { "qInfo": { "qId": "fp", "qType": "filterpane" }, "visualization": "filterpane" },
+      "qChildren": [
+        { "qProperty": { "qInfo": { "qId": "lbRegion", "qType": "listbox" }, "qListObjectDef": { "qDef": { "qFieldDefs": ["Region"], "qFieldLabels": ["Region"] } } } },
+        { "qProperty": { "qInfo": { "qId": "lbYear", "qType": "listbox" }, "title": "Order Year", "qListObjectDef": { "qDef": { "qFieldDefs": ["Order Date.autoCalendar.Year"], "qFieldLabels": ["Order Date.autoCalendar.Year"] } } } }
+      ]
+    },
+    { "qProperty": { "qInfo": { "qId": "kpi1", "qType": "kpi" }, "visualization": "kpi", "title": "",
+      "qHyperCubeDef": { "qDimensions": [], "qMeasures": [{ "qDef": { "qDef": "Sum(Sales)", "qLabel": "Total Sales" } }] } } },
+    { "qProperty": { "qInfo": { "qId": "trend", "qType": "linechart" }, "visualization": "linechart", "title": "Sales Trend By Month", "lineType": "area",
+      "dataPoint": { "show": true, "showLabels": "all" },
+      "qHyperCubeDef": { "qInterColumnSortOrder": [0, 1],
+        "qDimensions": [{ "qDef": { "qFieldDefs": ["Order Date.autoCalendar.Month"], "qFieldLabels": ["Order Date.Month"], "qSortCriterias": [{ "qSortByNumeric": 1 }] } }],
+        "qMeasures": [{ "qDef": { "qDef": "Sum(Sales)" }, "qSortBy": { "qSortByNumeric": -1 } }] } } },
+    { "qProperty": { "qInfo": { "qId": "top10", "qType": "barchart" }, "visualization": "barchart", "title": "Top 10 Products", "orientation": "vertical",
+      "qHyperCubeDef": { "qInterColumnSortOrder": [1, 0],
+        "qDimensions": [{ "qDef": { "qFieldDefs": ["Product Name"], "qSortCriterias": [{ "qSortByAscii": 1 }] },
+          "qOtherTotalSpec": { "qOtherMode": "OTHER_COUNTED", "qOtherCounted": { "qv": "10" }, "qOtherSortMode": "OTHER_SORT_DESCENDING" } }],
+        "qMeasures": [{ "qDef": { "qDef": "Sum(Sales)", "qLabel": "Sales" }, "qSortBy": { "qSortByNumeric": -1 } }] } } },
+    { "qProperty": { "qInfo": { "qId": "drill", "qType": "barchart" }, "visualization": "barchart", "title": "Sales Over Time", "orientation": "horizontal", "barGrouping": { "grouping": "stacked" },
+      "qHyperCubeDef": { "qInterColumnSortOrder": [0, 2, 1],
+        "qDimensions": [{ "qLibraryId": "DateH", "qDef": { "qFieldDefs": [] } }, { "qDef": { "qFieldDefs": ["Region"] } }],
+        "qMeasures": [{ "qDef": { "qDef": "Sum(Sales)" } }] } } },
+    { "qProperty": { "qInfo": { "qId": "piv", "qType": "pivot-table" }, "visualization": "pivot-table", "title": "Sales in Regions",
+      "qHyperCubeDef": { "qMode": "P", "qNoOfLeftDims": 1,
+        "qDimensions": [{ "qDef": { "qFieldDefs": ["Region"] } }, { "qDef": { "qFieldDefs": ["Category"] } }],
+        "qMeasures": [{ "qDef": { "qDef": "Sum(Sales)" } }] } } },
+    { "qProperty": { "qInfo": { "qId": "sc", "qType": "scatterplot" }, "visualization": "scatterplot", "title": "Sales and Profit by Region",
+      "filters": [{ "type": "values", "field": "Category", "options": { "values": ["Furniture", "Technology"] }, "exclude": false }],
+      "qHyperCubeDef": { "qDimensions": [{ "qDef": { "qFieldDefs": ["Region"] } }],
+        "qMeasures": [{ "qDef": { "qDef": "Sum(Sales)" } }, { "qDef": { "qDef": "Sum(Profit)" } }] } } }
+  ]
+}

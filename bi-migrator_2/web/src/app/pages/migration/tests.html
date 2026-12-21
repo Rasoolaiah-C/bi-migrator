@@ -1,0 +1,227 @@
+@if (liveMode()) {
+<app-tests-live />
+} @else {
+<div class="page page--wide tests">
+  <aside class="suite" aria-label="Test suite">
+    <button type="button" class="btn btn--lg btn--primary btn--block" (click)="notify.notConnected('New custom test')"><pt-icon icon="plus" [stroke]="2.25" />New custom test</button>
+    <section class="card suite__list">
+      <span class="eyebrow suite__cap">Custom tests · {{ suite.length }}</span>
+      @for (t of suite; track t.id) {
+        <button type="button" class="suite__item" [attr.aria-current]="selected() === t.id ? 'true' : null" (click)="selected.set(t.id); testName = t.name">
+          <span class="semibold fs-13">{{ t.name }}</span>
+          <span class="suite__meta"><span class="pill pill--xs" [class]="'pill pill--xs t-' + t.tone">{{ t.status }}</span><span class="fs-12 muted">{{ t.meta }}</span></span>
+        </button>
+      }
+      <span class="eyebrow suite__cap" style="padding-top: 14px">Built in</span>
+      <a class="suite__item" routerLink="../report">
+        <span class="semibold fs-13">Number checks</span>
+        <span class="suite__meta"><span class="pill pill--xs tone-warn">3/6 match</span><span class="fs-12 muted">Runs after publish</span></span>
+      </a>
+      <a class="suite__item" routerLink="../report">
+        <span class="semibold fs-13">Page look-alike</span>
+        <span class="suite__meta"><span class="pill pill--xs tone-ok">3 pages</span><span class="fs-12 muted">89–98% similar</span></span>
+      </a>
+    </section>
+  </aside>
+
+  <div class="stack main">
+    <section class="card card--pad name-row">
+      <div class="field" style="flex: 1 1 320px">
+        <label for="ts-name">Test name</label>
+        <input pInputText id="ts-name" type="text" class="name-input" [(ngModel)]="testName" />
+      </div>
+      <div class="row-actions">
+        <button type="button" class="btn btn--lg" (click)="notify.notConnected('Duplicate test')"><pt-icon icon="copy" />Duplicate</button>
+        <button type="button" class="btn btn--lg btn--primary" (click)="notify.notConnected('Run test')"><pt-icon icon="play" [filled]="true" [size]="14" />Run test</button>
+      </div>
+    </section>
+
+    @if (!hasDetail()) {
+      <section class="card card--pad">
+        <h2 class="card__title">{{ selectedTest().status }} · {{ selectedTest().meta }}</h2>
+        <p class="fs-13 muted" style="margin: 0">The sample data only has the full builder for “{{ suite[0].name }}”. Pick it on the left to see every step.</p>
+      </section>
+    } @else {
+      <!-- 1. Pick items -->
+      <section class="card" aria-labelledby="s1-h">
+        <div class="card__head" style="gap: 12px; padding-bottom: 14px">
+          <span class="step-num" aria-hidden="true">1</span>
+          <div class="stack" style="flex: 1 1 260px">
+            <h2 class="card__title" id="s1-h">Pick items from the report</h2>
+            <span class="fs-13 muted">Each item is paired with its match in the other tool. <span aria-live="polite">{{ selCount() }} selected.</span></span>
+          </div>
+          <div role="group" aria-label="Item type" class="chips">
+            @for (ty of types; track ty.id) {
+              <button type="button" class="chip" [attr.aria-pressed]="type() === ty.id" (click)="type.set(ty.id)">{{ ty.label }}</button>
+            }
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table items">
+            <thead><tr><th style="width: 44px"><span class="sr-only">Use in this test</span></th><th style="width: 120px">Type</th><th>In {{ fromName }}</th><th>In {{ toName }}</th><th style="width: 120px">Pairing</th></tr></thead>
+            <tbody>
+              @for (it of items(); track it.id) {
+                <tr [class.on]="sel()[it.id]">
+                  <td><input type="checkbox" class="checkbox" [id]="'it-' + it.id" [checked]="!!sel()[it.id]" (change)="toggleItem(it.id)" [attr.aria-label]="'Use ' + it.src + ' in this test'" /></td>
+                  <td><span class="ty" [class]="'ty ty-' + it.type">{{ it.type }}</span></td>
+                  <td><label [for]="'it-' + it.id" class="stack" style="cursor: pointer"><span class="semibold fs-13">{{ it.src }}</span><span class="fs-12 muted mono">{{ it.srcKind }}</span></label></td>
+                  <td><span class="stack"><span class="semibold fs-13" [style.color]="it.matched ? null : 'var(--yellow-700)'">{{ it.dst }}</span><span class="fs-12 muted mono">{{ it.dstKind }}</span></span></td>
+                  <td><span class="fs-12 semibold" [style.color]="it.matched ? 'var(--green-600)' : 'var(--yellow-700)'">{{ it.matched ? 'Matched' : 'Pick one' }}</span></td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2. Steps on each side -->
+      <section class="card" aria-labelledby="s2-h">
+        <div class="card__head" style="gap: 12px; padding-bottom: 14px">
+          <span class="step-num" aria-hidden="true">2</span>
+          <div class="stack" style="flex: 1 1 260px">
+            <h2 class="card__title" id="s2-h">Tell the test agent what to do on each side</h2>
+            <span class="fs-13 muted">Write it in your own words, or edit the steps. The agent turns them into actions.</span>
+          </div>
+          <span class="mirror">
+            <p-toggleswitch inputId="ts-mirror" [ngModel]="mirror()" (ngModelChange)="mirror.set($event)" />
+            <label for="ts-mirror" class="label">Same steps on both sides</label>
+          </span>
+        </div>
+        <div class="sides">
+          <div class="side">
+            <div class="side__head">
+              <pt-tool-tile [tool]="m.from" [size]="30" />
+              <span class="stack"><span class="strong">Source report · {{ fromName }}</span><span class="fs-12 muted">Acme Qlik Cloud (EU) · {{ m.name }}</span></span>
+            </div>
+            <label for="ts-ask-src" class="label">Ask or tell</label>
+            <textarea pTextarea id="ts-ask-src" rows="3" [(ngModel)]="srcAsk"></textarea>
+            <ol class="steps">
+              @for (st of sourceSteps; track $index) {
+                <li><span class="mono fs-12 muted steps__n">{{ $index + 1 }}</span><span class="verb" [class]="'verb v-' + st.verb.replace(' ', '-')">{{ st.verb }}</span><span class="fs-13"><span class="semibold">{{ st.item }}</span>&ngsp;<span class="muted">{{ st.value }}</span></span></li>
+              }
+            </ol>
+            <button type="button" class="btn btn--sm btn--dashed" style="align-self: flex-start" (click)="notify.notConnected('Add step')">Add step</button>
+          </div>
+          <div class="side">
+            <div class="side__head">
+              <pt-tool-tile [tool]="m.to" [size]="30" />
+              <span class="stack"><span class="strong">Target report · {{ toName }}</span><span class="fs-12 muted">{{ m.workspace }} · {{ m.name }}</span></span>
+            </div>
+            <label for="ts-ask-dst" class="label">Ask or tell</label>
+            @if (mirror()) {
+              <textarea pTextarea id="ts-ask-dst" rows="3" readonly class="readonly" aria-describedby="mirror-note">Same as the source.</textarea>
+              <span id="mirror-note" class="sr-only">Turn off “Same steps on both sides” to write different steps for the target.</span>
+            } @else {
+              <textarea pTextarea id="ts-ask-dst" rows="3" [(ngModel)]="dstAsk"></textarea>
+            }
+            <ol class="steps">
+              @for (st of targetSteps; track $index) {
+                <li><span class="mono fs-12 muted steps__n">{{ $index + 1 }}</span><span class="verb" [class]="'verb v-' + st.verb.replace(' ', '-')">{{ st.verb }}</span><span class="fs-13"><span class="semibold">{{ st.item }}</span>&ngsp;<span class="muted">{{ st.value }}</span></span></li>
+              }
+            </ol>
+            <button type="button" class="btn btn--sm btn--dashed" style="align-self: flex-start" (click)="notify.notConnected('Add step')">Add step</button>
+          </div>
+        </div>
+        <div class="note agent-note">
+          <pt-icon icon="message" style="color: var(--blue-700); margin-top: 2px" />
+          <span><span class="strong">Test agent:</span> In {{ toName }}, Region and Category are slicers on <span class="mono fs-12">Orders</span>, so I select them there. The Qlik filter pane keeps selections across sheets; I clear them first on both sides so each run starts clean.</span>
+        </div>
+      </section>
+
+      <!-- 3. What should match -->
+      <section class="card" aria-labelledby="s3-h">
+        <div class="card__head" style="gap: 12px; padding-bottom: 14px">
+          <span class="step-num" aria-hidden="true">3</span>
+          <div class="stack" style="flex: 1 1 260px">
+            <h2 class="card__title" id="s3-h">What should match</h2>
+            <span class="fs-13 muted">Checked after the last step on both sides</span>
+          </div>
+        </div>
+        <div class="asserts">
+          @for (a of asserts; track $index) {
+            <div class="assert">
+              <span class="ty ty-Filter">{{ a.kind }}</span>
+              <span class="fs-13" style="flex: 1 1 260px"><span class="semibold">{{ a.what }}</span>&ngsp;<span class="muted">{{ a.rule }}</span></span>
+              <span class="mono fs-12 tol">{{ a.tol }}</span>
+            </div>
+          }
+        </div>
+      </section>
+
+      <!-- 4. Playwright script -->
+      <section class="card" aria-labelledby="s4-h">
+        <div class="card__head" style="gap: 12px; padding-bottom: 14px">
+          <span class="step-num" aria-hidden="true">4</span>
+          <div class="stack" style="flex: 1 1 260px">
+            <h2 class="card__title" id="s4-h">Playwright script</h2>
+            <span class="fs-13 muted">Written by the test agent from steps 1 to 3 · regenerated 2m ago</span>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="btn btn--md" (click)="notify.notConnected('Regenerate script')"><pt-icon icon="refresh" />Regenerate</button>
+            <button type="button" class="btn btn--md" (click)="notify.notConnected('Edit script')"><pt-icon icon="pencil" />Edit script</button>
+            <button type="button" class="btn btn--md" (click)="downloadScript()"><pt-icon icon="download" />Download</button>
+          </div>
+        </div>
+        <div role="tablist" aria-label="Script files" class="files">
+          @for (f of files; track f.name) {
+            <button type="button" role="tab" class="file mono" [id]="'file-tab-' + $index" [attr.aria-selected]="file() === $index" aria-controls="script-panel" (click)="file.set($index)">{{ f.name }}</button>
+          }
+        </div>
+        <div class="code-panel" id="script-panel" role="tabpanel" [attr.aria-labelledby]="'file-tab-' + file()" tabindex="0">
+          <pre class="mono">{{ files[file()].code }}</pre>
+        </div>
+      </section>
+
+      <!-- 5. Last run -->
+      <section class="card" aria-labelledby="s5-h">
+        <div class="card__head" style="gap: 12px; padding-bottom: 14px">
+          <div class="stack" style="flex: 1 1 260px">
+            <h2 class="card__title" id="s5-h">Last run</h2>
+            <span class="fs-13 muted">Today 10:42 · 38 s · Chromium · ran as svc-bi-tests</span>
+          </div>
+          <span class="pill pill--lg tone-bad">Failed · 1 difference</span>
+        </div>
+        <div class="shots">
+          @for (sh of shots; track sh.caption) {
+            <figure>
+              <div class="shot" role="img" [attr.aria-label]="sh.aria">
+                <span class="fs-12 strong" style="color: var(--grey-800)">Sales by Month · West · Technology</span>
+                <div class="shot__bars">
+                  @for (b of sh.bars; track $index) {
+                    <div [style.height.px]="b * 1.2" [style.background]="$index === sh.diff ? 'var(--yellow-500)' : 'var(--brand)'"></div>
+                  }
+                </div>
+              </div>
+              <figcaption class="fs-12 muted">{{ sh.caption }}</figcaption>
+            </figure>
+          }
+        </div>
+        <div class="run">
+          <div class="table-wrap">
+            <table class="table run__table">
+              <thead><tr><th>Month</th><th class="num">{{ fromName }}</th><th class="num">{{ toName }}</th><th class="num">Difference</th><th>Result</th></tr></thead>
+              <tbody>
+                @for (r of rows; track r.m) {
+                  <tr [class.diff]="!r.ok">
+                    <td class="semibold">{{ r.m }}</td>
+                    <td class="num mono fs-12">{{ r.s }}</td>
+                    <td class="num mono fs-12">{{ r.t }}</td>
+                    <td class="num mono fs-12">{{ r.d }}</td>
+                    <td><span class="pill pill--xs" [class]="r.ok ? 'pill pill--xs tone-ok' : 'pill pill--xs tone-bad'">{{ r.ok ? 'Match' : 'Differs' }}</span></td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <div class="note note--warn explain">
+            <span style="flex: 1 1 320px"><span class="strong">Test agent:</span> {{ explanation }}</span>
+            <button type="button" class="btn btn--md" [disabled]="added()" (click)="addToChanges()">
+              @if (added()) { <pt-icon icon="check" />Added to changes required } @else { Add to changes required }
+            </button>
+          </div>
+        </div>
+      </section>
+    }
+  </div>
+</div>
+}

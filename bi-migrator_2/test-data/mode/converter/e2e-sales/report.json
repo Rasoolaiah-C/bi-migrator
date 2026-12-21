@@ -1,0 +1,15 @@
+{
+  "report": { "token": "rE2E", "name": "E2E Sales" },
+  "parameters": [ { "name": "min_amount", "default": "10" } ],
+  "queries": [
+    { "token": "q1", "name": "Monthly", "data_source_id": "wh", "raw_query": "-- monthly revenue\nselect substr(created_at, 1, 7) || '-01' as order_month, amount as revenue\nfrom orders\nwhere created_at is not null" },
+    { "token": "q2", "name": "Orders", "data_source_id": "wh", "raw_query": "select o.region, o.channel, o.amount, o.id as order_id from orders o where o.amount >= {{ min_amount }}" }
+  ],
+  "charts": [
+    { "token": "c1", "query_token": "q1", "view": { "selectedChart": "Line", "chartTitle": "Monthly Revenue", "x": ["order_month"], "y": ["revenue"] } },
+    { "token": "c2", "query_token": "q2", "view": { "selectedChart": "Bar", "chartTitle": "Amount by Region", "x": ["region"], "color": ["channel"], "y": ["amount"] } },
+    { "token": "c3", "query_token": "q2", "view": { "selectedChart": "Big Number", "chartTitle": "Average Order", "field": "amount", "aggregate": "avg" } },
+    { "token": "c4", "query_token": "q2", "view": { "selectedChart": "Pivot Table", "chartTitle": "Orders Pivot", "rows": ["region"], "columns": ["channel"], "values": [{ "column": "order_id", "aggregate": "count" }, { "column": "amount", "aggregate": "max" }] } }
+  ],
+  "filters": []
+}

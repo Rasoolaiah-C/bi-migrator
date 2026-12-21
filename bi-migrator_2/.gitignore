@@ -1,0 +1,10 @@
+# Generated: never commit; each is rebuilt by a tool (docs/development.md → Generated folders)
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+node_modules/
+.angular/
+dist/
+*.log

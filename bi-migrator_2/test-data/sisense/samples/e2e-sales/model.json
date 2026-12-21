@@ -1,0 +1,103 @@
+{
+ "oid": "m1",
+ "title": "Sales Live",
+ "datasets": [
+  {
+   "oid": "d1",
+   "type": "live",
+   "connection": {
+    "provider": "PostgreSQL",
+    "parameters": {
+     "Server": "localhost",
+     "Database": "e2e"
+    }
+   },
+   "schemaName": "main",
+   "schema": {
+    "tables": [
+     {
+      "oid": "t1",
+      "id": "commerce",
+      "name": "Commerce",
+      "type": "base",
+      "columns": [
+       {
+        "oid": "c1",
+        "id": "visit_id",
+        "name": "visit_id",
+        "type": 8
+       },
+       {
+        "oid": "c2",
+        "id": "brand_id",
+        "name": "brand_id",
+        "type": 8
+       },
+       {
+        "oid": "c3",
+        "id": "gender",
+        "name": "gender",
+        "type": 18
+       },
+       {
+        "oid": "c4",
+        "id": "revenue",
+        "name": "revenue",
+        "type": 5
+       },
+       {
+        "oid": "c5",
+        "id": "quantity",
+        "name": "quantity",
+        "type": 8
+       },
+       {
+        "oid": "c6",
+        "id": "order_date",
+        "name": "order_date",
+        "type": 4
+       }
+      ]
+     },
+     {
+      "oid": "t2",
+      "id": "brand",
+      "name": "Brand",
+      "type": "base",
+      "columns": [
+       {
+        "oid": "b1",
+        "id": "brand_id",
+        "name": "brand_id",
+        "type": 8
+       },
+       {
+        "oid": "b2",
+        "id": "brand",
+        "name": "brand",
+        "type": 18
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "relations": [
+  {
+   "oid": "r1",
+   "columns": [
+    {
+     "dataset": "d1",
+     "table": "t1",
+     "column": "c2"
+    },
+    {
+     "dataset": "d1",
+     "table": "t2",
+     "column": "b1"
+    }
+   ]
+  }
+ ]
+}

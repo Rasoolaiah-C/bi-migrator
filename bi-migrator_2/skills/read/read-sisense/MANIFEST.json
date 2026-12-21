@@ -1,0 +1,20 @@
+{
+  "skill": "read-sisense",
+  "file_count": 7,
+  "copied_from": {
+    "plugins/sisense-to-powerbi/skills/sisense-to-powerbi": [
+      "scripts/lib/sisense-api.mjs"
+    ],
+    "plugins/sisense-to-sigma/skills/sisense-assessment": [
+      "assessment/PRIVACY.md",
+      "assessment/SKILL.md",
+      "assessment/scripts/assess.py"
+    ],
+    "plugins/sisense-to-sigma/skills/sisense-to-sigma": [
+      "refs/sisense-rest-api.md",
+      "scripts/discover.py",
+      "scripts/sisense-auth.sh"
+    ]
+  },
+  "skipped_variants": {}
+}

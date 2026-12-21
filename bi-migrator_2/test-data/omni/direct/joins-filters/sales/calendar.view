@@ -1,0 +1,7 @@
+schema: SALES
+table_name: CALENDAR
+dimensions:
+  day:
+    sql: '"DAY"'
+  fiscal_period:
+    sql: '"FISCAL_PERIOD"'

@@ -1,0 +1,20 @@
+table Customer
+	lineageTag: 00000000-0000-0000-0000-000000000002
+
+	measure Customers = DISTINCTCOUNT(Customer[CustomerKey])
+
+	column CustomerKey
+		dataType: string
+		sourceColumn: CUSTOMER_KEY
+
+	column 'Customer Name'
+		dataType: string
+		sourceColumn: NAME
+
+	column Region
+		dataType: string
+		sourceColumn: REGION
+
+	partition Customer = m
+		mode: import
+		source = Value.NativeQuery(Snowflake.Databases(SfServer, "WH_S"){[Name="SHOP"]}[Data], "SELECT CUSTOMER_KEY, NAME, REGION FROM CORE.CUSTOMERS WHERE ACTIVE", null, [EnableFolding=true])

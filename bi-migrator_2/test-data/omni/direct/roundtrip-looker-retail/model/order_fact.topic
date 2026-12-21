@@ -1,0 +1,11 @@
+base_view: order_fact
+label: Order Fact
+joins:
+  customer_dim: {}
+  product_dim: {}
+  order_date: {}
+  ship_date: {}
+  customer_lifetime: {}
+access_filters:
+  - field: customer_dim.region
+    user_attribute: allowed_region

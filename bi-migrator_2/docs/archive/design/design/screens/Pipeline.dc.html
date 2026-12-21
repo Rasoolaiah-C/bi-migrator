@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BI Migrator — Sales Analysis pipeline</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/paltech-ds/colors_and_type.css">
+<script src="ds/paltech-ds/_ds_bundle.js"></script>
+<script src="ds/pt-palette/_ds_bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#3a3ac8}a:hover{color:#2b2b9a}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; align-items: stretch; background: var(--bg-app); font-family: 'Figtree', ui-sans-serif, system-ui, sans-serif; color: var(--fg-1); font-size: 14px; line-height: 20px">
+<dc-import name="Rail" active="migrations" hint-size="248px,100%" style="flex: 1 1 248px; display: flex"></dc-import>
+<main style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+<header style="display: flex; flex-direction: column; gap: 14px; padding: 16px 32px 0; background: var(--bg-surface); border-bottom: 1px solid var(--grey-200)">
+<div style="font-size: 13px; color: var(--grey-700)"><a href="Main.dc.html" style="color: var(--grey-700); text-decoration: none">FY25 Sales Migration</a> / <span style="color: var(--fg-1); font-weight: 600">Sales Analysis</span></div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px">
+<span style="display: inline-flex; align-items: center; gap: 6px">
+<span style="width: 40px; height: 40px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; background: var(--green-100); color: var(--green-700)">Ql</span>
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5353ef" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+<span style="width: 40px; height: 40px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; background: var(--yellow-100); color: var(--yellow-800)">PB</span>
+</span>
+<div style="flex: 1 1 260px; display: flex; flex-direction: column">
+<h1 style="margin: 0; font-size: 24px; line-height: 30px; letter-spacing: -0.01em; font-weight: 700">Sales Analysis</h1>
+<span style="font-size: 13px; color: var(--grey-700)">Qlik Sense → Power BI · <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px">JOB-2026-0112-01</span> · Review each stage · last activity 1m ago</span>
+</div>
+<span style="font-size: 12px; font-weight: 600; border-radius: 9999px; padding: 4px 12px; background: var(--yellow-100); color: #8a3f00">Waiting for you</span>
+<button type="button" style="height: 40px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--grey-200); background: #fff; font: inherit; font-weight: 600; font-size: 13px; color: var(--fg-1)">Download files</button>
+</div>
+<nav aria-label="Migration sections" style="display: flex; gap: 4px; flex-wrap: wrap">
+<a href="Pipeline.dc.html" style="padding: 10px 14px; font-weight: 500; color: var(--grey-700); text-decoration: none; border-bottom: 2px solid transparent; display: inline-flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1f845a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Connect</a>
+<a href="Pipeline.dc.html" style="padding: 10px 14px; font-weight: 500; color: var(--grey-700); text-decoration: none; border-bottom: 2px solid transparent; display: inline-flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1f845a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Analysis <span style="font-size: 12px; font-weight: 700; color: var(--grey-800); background: var(--grey-100); border-radius: 9999px; padding: 1px 7px">138</span></a>
+<a href="Pipeline.dc.html" style="padding: 10px 14px; font-weight: 500; color: var(--grey-700); text-decoration: none; border-bottom: 2px solid transparent; display: inline-flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#1f845a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>Scope <span style="font-size: 12px; font-weight: 700; color: var(--grey-800); background: var(--grey-100); border-radius: 9999px; padding: 1px 7px">48</span></a>
+<a href="Pipeline.dc.html" aria-current="page" style="padding: 10px 14px; font-weight: 700; color: var(--brand); text-decoration: none; border-bottom: 2px solid var(--brand)">Pipeline</a>
+<a href="Report.dc.html" style="padding: 10px 14px; font-weight: 500; color: var(--grey-700); text-decoration: none; border-bottom: 2px solid transparent">Report</a>
+<a href="Report.dc.html" style="padding: 10px 14px; font-weight: 500; color: var(--grey-700); text-decoration: none; border-bottom: 2px solid transparent">Changes required <span style="font-size: 12px; font-weight: 700; color: #8a3f00; background: var(--yellow-100); border-radius: 9999px; padding: 1px 7px">4</span></a>
+<a href="Tests.dc.html" style="padding: 10px 14px; font-weight: 500; color: var(--grey-700); text-decoration: none; border-bottom: 2px solid transparent">Tests</a>
+<a href="Pipeline.dc.html" style="padding: 10px 14px; font-weight: 500; color: var(--grey-700); text-decoration: none; border-bottom: 2px solid transparent">Activity</a>
+</nav>
+</header>
+
+<div style="width: 100%; max-width: 1280px; box-sizing: border-box; margin: 0 auto; padding: 24px 32px 48px; display: flex; flex-direction: column; gap: 20px">
+
+<ol aria-label="Pipeline stages" style="list-style: none; margin: 0; padding: 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; background: #fff; border: 1px solid var(--grey-100); border-radius: 16px; box-shadow: var(--shadow-card)">
+<sc-for list="{{stages}}" as="s" hint-placeholder-count="8">
+<li aria-current="{{s.current}}" style="display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 10px; background: {{s.bg}}; border: {{s.border}}">
+<span style="display: flex; align-items: center; gap: 6px">
+<span style="width: 22px; height: 22px; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex: none; background: {{s.dotBg}}; color: {{s.dotFg}}">{{s.mark}}</span>
+<span style="height: 2px; flex: 1; border-radius: 2px; background: {{s.lineBg}}"></span>
+</span>
+<span style="font-weight: 700; font-size: 13px; line-height: 17px">{{s.name}}</span>
+<span style="font-size: 12px; line-height: 16px; color: {{s.noteFg}}">{{s.note}}</span>
+</li>
+</sc-for>
+</ol>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div style="flex: 3 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+<section style="background: #fff; border: 1px solid var(--grey-100); border-radius: 16px; box-shadow: var(--shadow-card); padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<div style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 2px">
+<span style="font-family: 'Plus Jakarta Sans', 'Figtree', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.02em; color: var(--grey-700)">STAGE 2 OF 5 · GATE</span>
+<h2 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 700">Semantic model is waiting for your review</h2>
+<span style="font-size: 13px; color: var(--grey-700)">Built in 94.6 s. 3 issues found. Fix them and re-run, or approve to continue with them.</span>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button type="button" style="height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--grey-200); background: #fff; font: inherit; font-weight: 600; color: var(--fg-1)">Re-run stage</button>
+<button type="button" style="height: 44px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--red-500); background: #fff; font: inherit; font-weight: 600; color: var(--red-500)">Reject</button>
+<button type="button" style="height: 44px; padding: 0 18px; border-radius: 8px; border: 0; background: var(--brand); font: inherit; font-weight: 600; color: #fff">Approve and continue</button>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px">
+<sc-for list="{{stats}}" as="k" hint-placeholder-count="8">
+<div style="padding: 12px 14px; border-radius: 12px; background: var(--grey-50); border: 1px solid var(--grey-100); display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 20px; line-height: 26px; font-weight: 700; color: {{k.fg}}">{{k.v}}</span>
+<span style="font-size: 12px; color: var(--grey-700)">{{k.l}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section style="background: #fff; border: 1px solid var(--grey-100); border-radius: 16px; box-shadow: var(--shadow-card); display: flex; flex-direction: column">
+<div style="padding: 18px 20px; border-bottom: 1px solid var(--grey-100); display: flex; align-items: center; gap: 10px">
+<h2 style="margin: 0; font-size: 16px; line-height: 20px; font-weight: 700; flex: 1">What the Power BI instance rejected</h2>
+<span style="font-size: 12px; font-weight: 600; color: #7a1a14; background: var(--red-100); border-radius: 9999px; padding: 2px 10px">2 to fix</span>
+</div>
+<div style="display: flex; gap: 14px; padding: 16px 20px; border-bottom: 1px solid var(--grey-100)">
+<span style="width: 26px; height: 26px; flex: none; border-radius: 8px; background: var(--red-100); color: #7a1a14; font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; justify-content: center">1</span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="font-weight: 700">Returns</span><span style="font-size: 12px; color: var(--grey-700); border: 1px solid var(--grey-200); border-radius: 6px; padding: 0 6px">Table</span></div>
+<span style="color: var(--grey-800)">Deployed and loaded no rows. <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px">SALES_DW.PUBLIC.RETURNS</span> returned an empty result for the configured role.</span>
+<span style="font-size: 13px; padding: 8px 12px; border-radius: 8px; background: var(--blue-50); color: var(--grey-900)"><span style="font-weight: 700">Do this:</span> every measure over an empty table returns blank, so clear this first. Re-run from here once the table loads.</span>
+</div>
+</div>
+<div style="display: flex; gap: 14px; padding: 16px 20px">
+<span style="width: 26px; height: 26px; flex: none; border-radius: 8px; background: var(--red-100); color: #7a1a14; font-weight: 700; font-size: 13px; display: inline-flex; align-items: center; justify-content: center">2</span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="font-weight: 700">Sales[Rolling 3M Sales]</span><span style="font-size: 12px; color: var(--grey-700); border: 1px solid var(--grey-200); border-radius: 6px; padding: 0 6px">Measure</span></div>
+<span style="color: var(--grey-800)">DATESINPERIOD expects a column of dates; <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Calendar[MonthStart]</span> is Text.</span>
+<span style="font-size: 13px; padding: 8px 12px; border-radius: 8px; background: var(--blue-50); color: var(--grey-900)"><span style="font-weight: 700">Do this:</span> re-run from here to regenerate it, or ask the agent to cast MonthStart to a date.</span>
+</div>
+</div>
+</section>
+
+<section style="background: #fff; border: 1px solid var(--grey-100); border-radius: 16px; box-shadow: var(--shadow-card); display: flex; flex-direction: column">
+<div style="padding: 18px 20px; border-bottom: 1px solid var(--grey-100); display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+<h2 style="margin: 0; font-size: 16px; line-height: 20px; font-weight: 700; flex: 1 1 240px">Formula translations</h2>
+<span style="font-size: 13px; color: var(--grey-700)">Qlik expression → DAX, checked against the app</span>
+</div>
+<div style="overflow-x: auto">
+<table style="width: 100%; min-width: 760px; border-collapse: collapse; font-size: 13px">
+<thead><tr style="text-align: left; font-size: 12px; color: var(--grey-700)">
+<th style="padding: 10px 20px; font-weight: 600; border-bottom: 1px solid var(--grey-100)">Measure</th>
+<th style="padding: 10px 12px; font-weight: 600; border-bottom: 1px solid var(--grey-100)">In Qlik Sense</th>
+<th style="padding: 10px 12px; font-weight: 600; border-bottom: 1px solid var(--grey-100)">In Power BI</th>
+<th style="padding: 10px 20px; font-weight: 600; border-bottom: 1px solid var(--grey-100)">Result</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{formulas}}" as="r" hint-placeholder-count="5">
+<tr>
+<td style="padding: 12px 20px; border-bottom: 1px solid var(--grey-100); vertical-align: top"><div style="font-weight: 600">{{r.name}}</div><div style="font-size: 12px; color: var(--grey-700)">{{r.note}}</div></td>
+<td style="padding: 12px; border-bottom: 1px solid var(--grey-100); vertical-align: top"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--grey-900); background: var(--grey-50); border: 1px solid var(--grey-100); border-radius: 6px; padding: 4px 6px; display: inline-block">{{r.src}}</code></td>
+<td style="padding: 12px; border-bottom: 1px solid var(--grey-100); vertical-align: top"><code style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--blue-800); background: var(--blue-50); border: 1px solid var(--blue-100); border-radius: 6px; padding: 4px 6px; display: inline-block">{{r.dst}}</code></td>
+<td style="padding: 12px 20px; border-bottom: 1px solid var(--grey-100); vertical-align: top"><span style="font-size: 12px; font-weight: 600; border-radius: 9999px; padding: 3px 10px; white-space: nowrap; background: {{r.bg}}; color: {{r.fg}}">{{r.status}}</span></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+
+<aside aria-label="Migration agent" style="flex: 2 1 340px; min-width: 0; background: #fff; border: 1px solid var(--grey-100); border-radius: 16px; box-shadow: var(--shadow-card); display: flex; flex-direction: column">
+<div style="padding: 16px 20px; border-bottom: 1px solid var(--grey-100); display: flex; align-items: center; gap: 10px">
+<span style="width: 32px; height: 32px; border-radius: 9999px; background: var(--blue-100); color: var(--blue-700); display: inline-flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg></span>
+<span style="flex: 1; display: flex; flex-direction: column"><span style="font-weight: 700">Ask for changes</span><span style="font-size: 12px; color: var(--grey-700)">The agent edits this stage, then re-runs it</span></span>
+</div>
+<div style="padding: 16px 20px; display: flex; flex-direction: column; gap: 14px">
+<div style="align-self: flex-start; max-width: 92%; padding: 10px 12px; border-radius: 12px 12px 12px 4px; background: var(--grey-50); border: 1px solid var(--grey-100); font-size: 13px">I repaired <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px">Avg Order Value</span>: Qlik counts distinct orders and the first translation counted rows. It now returns 412.37, the same as the app.</div>
+<div style="align-self: flex-end; max-width: 92%; padding: 10px 12px; border-radius: 12px 12px 4px 12px; background: var(--brand); color: #fff; font-size: 13px">Cast Calendar[MonthStart] to a date and regenerate Rolling 3M Sales.</div>
+<div style="align-self: flex-start; max-width: 92%; padding: 10px 12px; border-radius: 12px 12px 12px 4px; background: var(--grey-50); border: 1px solid var(--grey-100); font-size: 13px; display: flex; flex-direction: column; gap: 8px">
+<span>Planned change, applied when you re-run:</span>
+<code style="font-family: 'JetBrains Mono', monospace; font-size: 12px; background: #fff; border: 1px solid var(--grey-200); border-radius: 6px; padding: 6px 8px; white-space: pre-wrap">Calendar[MonthStart]: Text → Date
+Rolling 3M Sales: regenerate</code>
+<span style="display: flex; gap: 8px"><button type="button" style="height: 32px; padding: 0 12px; border-radius: 8px; border: 0; background: var(--brand); color: #fff; font: inherit; font-size: 13px; font-weight: 600">Re-run with this</button><button type="button" style="height: 32px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--grey-200); background: #fff; color: var(--fg-1); font: inherit; font-size: 13px">Discard</button></span>
+</div>
+</div>
+<div style="margin-top: auto; padding: 14px 20px 18px; border-top: 1px solid var(--grey-100); display: flex; flex-direction: column; gap: 8px">
+<label for="pp-ask" style="font-size: 13px; font-weight: 600">Message</label>
+<textarea id="pp-ask" rows="3" placeholder="Describe what should change in this stage" style="resize: vertical; box-sizing: border-box; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--grey-400); font: inherit; font-size: 13px; color: inherit"></textarea>
+<div style="display: flex; align-items: center; gap: 8px"><span style="flex: 1; font-size: 12px; color: var(--grey-700)">Scoped to Semantic model</span><button type="button" style="height: 36px; padding: 0 14px; border-radius: 8px; border: 0; background: var(--brand); color: #fff; font: inherit; font-weight: 600; font-size: 13px">Send</button></div>
+</div>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    let n = 0;
+    const st = (name, note, kind) => {
+      const k = {
+        done: { bg: '#ffffff', border: '1px solid #f2f2f2', dotBg: '#1f845a', dotFg: '#fff', lineBg: '#1f845a', noteFg: '#646464' },
+        gate: { bg: '#f7f7ff', border: '2px solid #5353ef', dotBg: '#5353ef', dotFg: '#fff', lineBg: '#d9d9fd', noteFg: '#8a3f00' },
+        next: { bg: '#ffffff', border: '1px solid #f2f2f2', dotBg: '#f2f2f2', dotFg: '#4a4a4a', lineBg: '#e9e9e9', noteFg: '#646464' }
+      }[kind];
+      return { name, note, ...k, mark: String(++n), current: kind === 'gate' ? 'step' : 'false' };
+    };
+    const tone = { ok: ['#d9f3e2', '#10533a'], fix: ['#ececfe', '#2b2b9a'], read: ['#fef3c7', '#8a3f00'], bad: ['#ffe3e0', '#7a1a14'] };
+    const f = (name, note, src, dst, status, t) => ({ name, note, src, dst, status, bg: tone[t][0], fg: tone[t][1] });
+    return {
+      stages: [
+        st('Pre-check', 'Sources reachable', 'done'), st('Semantic model', '3 issues · review', 'gate'),
+        st('Visuals and pages', '3 pages, 27 visuals', 'next'), st('Validation', 'Parity vs Qlik', 'next'), st('Publish', 'Fabric workspace', 'next')
+      ],
+      stats: [
+        { v: '6/7', l: 'Tables loaded', fg: '#b45309' }, { v: '1,272,903', l: 'Rows loaded', fg: '#323232' },
+        { v: '7/8', l: 'Measures returning', fg: '#b45309' }, { v: '6/9', l: 'Formulas translated', fg: '#b45309' },
+        { v: '7/7', l: 'Relationships verified', fg: '#1f845a' }, { v: '42/42', l: 'Checks against the app', fg: '#1f845a' },
+        { v: '1', l: 'Repaired here', fg: '#3a3ac8' }, { v: '10', l: 'Files written', fg: '#323232' }
+      ],
+      formulas: [
+        f('Avg Order Value', 'Repaired and proven: 412.37', 'Sum(Sales)/Count(DISTINCT OrderID)', 'DIVIDE(SUM(Sales[Sales]), DISTINCTCOUNT(Sales[OrderID]))', 'Repaired', 'fix'),
+        f('Total Sales', 'Matches the app', 'Sum(Sales)', 'SUM(Sales[Sales])', 'Match', 'ok'),
+        f('Margin % (Set)', 'Set analysis over the max year', 'Sum({<Year={$(=Max(Year))}>} Margin)/Sum(Sales)', 'CALCULATE(DIVIDE([Margin],[Total Sales]), Calendar[Year] = MAX(Calendar[Year]))', 'Needs a read', 'read'),
+        f('YoY Growth %', 'Time intelligence', 'Sum({<Year={$(=Max(Year)-1)}>} Sales)', 'CALCULATE([Total Sales], SAMEPERIODLASTYEAR(Calendar[Date]))', 'Needs a read', 'read'),
+        f('Rolling 3M Sales', 'Rejected by the instance', 'RangeSum(Above(Sum(Sales),0,3))', 'CALCULATE([Total Sales], DATESINPERIOD(Calendar[MonthStart], MAX(Calendar[MonthStart]), -3, MONTH))', 'Failed', 'bad')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

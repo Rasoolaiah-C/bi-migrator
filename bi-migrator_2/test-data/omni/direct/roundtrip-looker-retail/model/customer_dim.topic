@@ -1,0 +1,6 @@
+base_view: customer_dim
+label: Customer Dim
+joins: {}
+access_filters:
+  - field: customer_dim.region
+    user_attribute: allowed_region

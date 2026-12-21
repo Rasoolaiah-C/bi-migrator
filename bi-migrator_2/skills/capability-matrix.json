@@ -1,0 +1,174 @@
+{
+  "architecture": "read-<source> -> bi-summary (plain English + neutral formulas) -> write-<target>",
+  "read": {
+    "cognos": {
+      "display": "IBM Cognos Analytics",
+      "skill": "read/read-cognos",
+      "reads": "Data modules, Framework Manager models, report specifications, content-store inventory (Cognos Analytics REST).",
+      "assessment": true,
+      "extract_to_warehouse": false,
+      "origin_maturity": "live"
+    },
+    "domo": {
+      "display": "Domo",
+      "skill": "read/read-domo",
+      "reads": "DataSets (schemas, connector lineage), Beast Modes, cards, pages, rendered card visuals; API/upload DataSets landed to Snowflake.",
+      "assessment": true,
+      "extract_to_warehouse": true,
+      "origin_maturity": "gold"
+    },
+    "gooddata": {
+      "display": "GoodData",
+      "skill": "read/read-gooddata",
+      "reads": "Workspace logical data model (LDM), MAQL metrics, insights (visualization objects), dashboards, filter contexts (GoodData Cloud / .CN and Platform APIs).",
+      "assessment": true,
+      "extract_to_warehouse": false,
+      "origin_maturity": "live"
+    },
+    "hex": {
+      "display": "Hex",
+      "skill": "read/read-hex",
+      "reads": "Project export file (YAML): SQL cells, single-value / METRIC cells, EXPLORE charts, input parameters, app layout.",
+      "assessment": true,
+      "extract_to_warehouse": false,
+      "origin_maturity": "live"
+    },
+    "looker": {
+      "display": "Looker",
+      "skill": "read/read-looker",
+      "reads": "LookML projects (models, views, explores, joins, dimension groups, measures), LookML / user-defined dashboards and Looks (Looker API), rendered tiles.",
+      "assessment": true,
+      "extract_to_warehouse": false,
+      "origin_maturity": "live"
+    },
+    "metabase": {
+      "display": "Metabase",
+      "skill": "read/read-metabase",
+      "reads": "Questions (MBQL and native SQL), models, dashboards and dashcards, collections (Metabase REST API).",
+      "assessment": true,
+      "extract_to_warehouse": false,
+      "origin_maturity": "live"
+    },
+    "microstrategy": {
+      "display": "MicroStrategy (Strategy One)",
+      "skill": "read/read-microstrategy",
+      "reads": "Schema objects (attributes, facts, tables), metrics, cubes, dossiers and reports (MicroStrategy REST).",
+      "assessment": true,
+      "extract_to_warehouse": false,
+      "origin_maturity": "live"
+    },
+    "mode": {
+      "display": "Mode",
+      "skill": "read/read-mode",
+      "reads": "Reports: SQL queries, charts, filters and parameters; live-run column samples (Mode REST API).",
+      "assessment": true,
+      "extract_to_warehouse": false,
+      "origin_maturity": "foundation"
+    },
+    "omni": {
+      "display": "Omni",
+      "skill": "read/read-omni",
+      "reads": "Model YAML (views, topics, relationships, measures), dashboards and query views (Omni API, read-only).",
+      "assessment": true,
+      "extract_to_warehouse": false,
+      "origin_maturity": "foundation"
+    },
+    "powerbi": {
+      "display": "Power BI",
+      "skill": "read/read-powerbi",
+      "reads": "Semantic models (TMSL model.bim / TMDL), DAX measures, calculated columns and tables, Power Query (M), relationships, RLS roles, reports (PBIR / legacy Report-Layout), bookmarks; from .pbix/.pbit/PBIP files or Power BI Service / Fabric workspaces. Import-mode data can be landed to Snowflake.",
+      "assessment": true,
+      "extract_to_warehouse": true,
+      "origin_maturity": "live"
+    },
+    "qlik": {
+      "display": "Qlik Sense / Qlik Cloud",
+      "skill": "read/read-qlik",
+      "reads": "Qlik Sense / Qlik Cloud apps: load script, variables, set-analysis expressions, master items, sheets and objects, data connections (on-prem and cloud).",
+      "assessment": true,
+      "extract_to_warehouse": false,
+      "origin_maturity": "live"
+    },
+    "quicksight": {
+      "display": "Amazon QuickSight",
+      "skill": "read/read-quicksight",
+      "reads": "Analysis and dashboard definitions, datasets (joins, custom SQL, data prep), data sources, calculated fields, parameters, FilterGroups, sheets and visuals (AWS CLI / API).",
+      "assessment": true,
+      "extract_to_warehouse": false,
+      "origin_maturity": "foundation"
+    },
+    "sisense": {
+      "display": "Sisense",
+      "skill": "read/read-sisense",
+      "reads": "ElastiCube / Live data models, dashboards and widgets, JAQL formulas (Sisense REST).",
+      "assessment": true,
+      "extract_to_warehouse": false,
+      "origin_maturity": "live"
+    },
+    "spotfire": {
+      "display": "Spotfire",
+      "skill": "read/read-spotfire",
+      "reads": "Analysis files (.dxp) and the exported manifest + source map: data tables, relations, expressions, visualizations, filtering schemes, document properties.",
+      "assessment": true,
+      "extract_to_warehouse": false,
+      "origin_maturity": "foundation"
+    },
+    "streamlit": {
+      "display": "Streamlit",
+      "skill": "read/read-streamlit",
+      "reads": "Streamlit app Python source, read statically: queries, transforms, charts, widgets, pages.",
+      "assessment": true,
+      "extract_to_warehouse": false,
+      "origin_maturity": "gold"
+    },
+    "tableau": {
+      "display": "Tableau",
+      "skill": "read/read-tableau",
+      "reads": "Workbooks (.twb/.twbx), published datasources (.tds/.tdsx), calculated fields, LODs, table calcs, parameters, filters, dashboards and layout zones, custom SQL, view data (CSV) for parity, extracts / published-datasource data (landed to Snowflake or Databricks). Access: Tableau REST with a PAT, Tableau MCP, or local files.",
+      "assessment": true,
+      "extract_to_warehouse": true,
+      "origin_maturity": "gold"
+    },
+    "thoughtspot": {
+      "display": "ThoughtSpot",
+      "skill": "read/read-thoughtspot",
+      "reads": "TML for models/worksheets, formulas, Liveboards and Answers; instance inventory through the REST API; rendered source screenshots.",
+      "assessment": true,
+      "extract_to_warehouse": false,
+      "origin_maturity": "live"
+    }
+  },
+  "write": {
+    "omni": {
+      "display": "Omni",
+      "skill": "write/write-omni",
+      "writes": "Omni model files (views, topics, relationships, measures, access filters) published to a new branch, plus dashboards.",
+      "readiness": "Agent-authored. Ships the Omni REST client (`omni-api.mjs`: publish to branch, create dashboard, run query); the agent writes the YAML. Omni measures are SQL, so the neutral formulas map almost directly."
+    },
+    "powerbi": {
+      "display": "Power BI",
+      "skill": "write/write-powerbi",
+      "writes": "A Power BI Project (PBIP): semantic model (TMSL, Power Query partitions, relationships, DAX measures and calculated columns, what-if parameters, RLS) + PBIR report (pages, visuals, slicers). Optional publish to a Fabric / Power BI workspace; optional local check in Power BI Desktop.",
+      "readiness": "Deterministic builder. `PbiKit` builds the model + report from neutral calls, and `sqlexpr.mjs` translates the summary's neutral formulas to DAX."
+    },
+    "quicksight": {
+      "display": "Amazon QuickSight",
+      "skill": "write/write-quicksight",
+      "writes": "Amazon QuickSight data source, datasets (joins, custom SQL, calculated fields), analysis (sheets, visuals, filter groups, controls, parameters) and dashboard, deployed with the AWS CLI.",
+      "readiness": "Deterministic builder. `QsKit` builds the definition from neutral calls; `qsdeploy.mjs` deploys it."
+    },
+    "streamlit": {
+      "display": "Streamlit",
+      "skill": "write/write-streamlit",
+      "writes": "A multi-page Streamlit app: one warehouse SQL query per visual, Altair charts, sidebar filters and parameters, page layout, plus a parity exporter.",
+      "readiness": "Deterministic builder. `appgen.mjs` turns a neutral app spec into the app files; the neutral formulas are already SQL."
+    },
+    "tableau": {
+      "display": "Tableau",
+      "skill": "write/write-tableau",
+      "writes": "A Tableau workbook (.twb): datasources with object-model relationships, calculated fields (incl. LOD and table calcs), parameters, worksheets, dashboards, filter actions. Optional publish via Tableau REST.",
+      "readiness": "Agent-authored. Ships a Tableau-style XML writer (`xmlw.mjs`) and a REST client (`tableau-rest.mjs`); the agent generates the .twb XML from the summary and validates it by opening or publishing it."
+    }
+  },
+  "routes": 80
+}

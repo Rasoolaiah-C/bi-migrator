@@ -1,0 +1,1074 @@
+{
+ "dossier": {
+  "id": "D1",
+  "name": "E2E Sales",
+  "datasets": [
+   {
+    "id": "R1",
+    "name": "Regional",
+    "rows": [
+     {
+      "id": "A2",
+      "name": "Region",
+      "type": "attribute"
+     },
+     {
+      "id": "A3",
+      "name": "Category",
+      "type": "attribute"
+     }
+    ],
+    "columns": [
+     {
+      "type": "templateMetrics",
+      "elements": [
+       {
+        "id": "M1",
+        "name": "Revenue Total",
+        "type": "metric"
+       },
+       {
+        "id": "M3",
+        "name": "Orders",
+        "type": "metric"
+       },
+       {
+        "id": "M4",
+        "name": "Revenue per Order",
+        "type": "metric"
+       },
+       {
+        "id": "M10",
+        "name": "Region Total"
+       },
+       {
+        "id": "M11",
+        "name": "Share of Region"
+       },
+       {
+        "id": "M14",
+        "name": "Online Revenue"
+       },
+       {
+        "id": "M16",
+        "name": "Running Revenue"
+       },
+       {
+        "id": "M18",
+        "name": "Raw SQL Metric"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "R2",
+    "name": "Stores",
+    "rows": [
+     {
+      "id": "A1",
+      "name": "Store",
+      "type": "attribute"
+     }
+    ],
+    "columns": [
+     {
+      "id": "A5",
+      "name": "Channel",
+      "type": "attribute"
+     },
+     {
+      "type": "templateMetrics",
+      "elements": [
+       {
+        "id": "M2",
+        "name": "Units",
+        "type": "metric"
+       },
+       {
+        "id": "M5",
+        "name": "Avg Revenue",
+        "type": "metric"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "chapters": [
+   {
+    "key": "C1",
+    "name": "Regional",
+    "filters": [
+     {
+      "key": "F1",
+      "name": "Region",
+      "source": {
+       "id": "A2",
+       "name": "Region"
+      }
+     }
+    ],
+    "pages": [
+     {
+      "key": "P1",
+      "name": "Page 1",
+      "visualizations": [
+       {
+        "key": "V1",
+        "name": "Visualization 1",
+        "visualizationType": "grid"
+       },
+       {
+        "key": "V2",
+        "name": "Revenue Bars",
+        "visualizationType": "vertical_bar"
+       },
+       {
+        "key": "V9",
+        "name": "Share Pie",
+        "visualizationType": "ring"
+       },
+       {
+        "key": "V10",
+        "name": "Network",
+        "visualizationType": "network"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "key": "C2",
+    "name": "Stores",
+    "pages": [
+     {
+      "key": "P2",
+      "name": "Page 1",
+      "visualizations": [
+       {
+        "key": "V3",
+        "name": "Visualization 1",
+        "visualizationType": "grid"
+       }
+      ],
+      "selectors": [
+       {
+        "key": "S1",
+        "name": "Channel",
+        "selectorType": "attribute_selector_lists",
+        "source": {
+         "id": "A5",
+         "name": "Channel"
+        },
+        "multiSelectionAllowed": false,
+        "targets": [
+         {
+          "key": "V3"
+         }
+        ]
+       },
+       {
+        "key": "S2",
+        "name": "Metric Picker",
+        "selectorType": "metric_selector"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "prompts": [
+   {
+    "key": "P1",
+    "name": "Min Revenue",
+    "type": "VALUE",
+    "dataType": "double",
+    "defaultAnswer": 100,
+    "min": 0,
+    "max": 1000
+   },
+   {
+    "key": "P2",
+    "name": "Pick Objects",
+    "type": "OBJECTS"
+   }
+  ]
+ },
+ "reports": {
+  "R1": {
+   "information": {
+    "objectId": "R1",
+    "name": "Regional",
+    "subType": "report_grid"
+   },
+   "dataSource": {
+    "filter": {
+     "qualification": {
+      "tree": {
+       "type": "operator",
+       "function": "and",
+       "children": [
+        {
+         "type": "predicate_form_qualification",
+         "predicateTree": {
+          "attribute": {
+           "objectId": "A3",
+           "name": "Category"
+          },
+          "function": "not_equals",
+          "parameters": [
+           {
+            "parameterType": "constant",
+            "constant": {
+             "type": "string",
+             "value": "Misc"
+            }
+           }
+          ]
+         }
+        },
+        {
+         "type": "predicate_metric_qualification",
+         "predicateText": "Revenue Total > 0",
+         "predicateTree": {
+          "function": "greater"
+         }
+        }
+       ]
+      }
+     }
+    }
+   }
+  },
+  "R2": {
+   "information": {
+    "objectId": "R2",
+    "name": "Stores",
+    "subType": "report_grid"
+   },
+   "dataSource": {
+    "filter": {
+     "qualification": {
+      "tree": {
+       "type": "predicate_form_qualification",
+       "predicateTree": {
+        "attribute": {
+         "objectId": "A5",
+         "name": "Channel"
+        },
+        "function": "in",
+        "parameters": [
+         {
+          "parameterType": "constant",
+          "constant": {
+           "type": "string",
+           "value": "ONLINE"
+          }
+         },
+         {
+          "parameterType": "constant",
+          "constant": {
+           "type": "string",
+           "value": "STORE"
+          }
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "attributes": {
+  "A1": {
+   "information": {
+    "objectId": "A1",
+    "name": "Store",
+    "subType": "attribute"
+   },
+   "attributeLookupTable": {
+    "name": "STORE_DIM",
+    "subType": "logical_table"
+   },
+   "forms": [
+    {
+     "category": "ID",
+     "expressions": [
+      {
+       "expression": {
+        "text": "STORE_KEY"
+       },
+       "tables": [
+        {
+         "name": "STORE_DIM",
+         "subType": "logical_table"
+        }
+       ]
+      },
+      {
+       "expression": {
+        "text": "ORDER_STORE_KEY"
+       },
+       "tables": [
+        {
+         "name": "ORDER_FACT",
+         "subType": "logical_table"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "category": "DESC",
+     "expressions": [
+      {
+       "expression": {
+        "text": "STORE_NAME"
+       },
+       "tables": [
+        {
+         "name": "STORE_DIM",
+         "subType": "logical_table"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "A2": {
+   "information": {
+    "objectId": "A2",
+    "name": "Region",
+    "subType": "attribute"
+   },
+   "attributeLookupTable": {
+    "name": "STORE_DIM",
+    "subType": "logical_table"
+   },
+   "forms": [
+    {
+     "category": "ID",
+     "expressions": [
+      {
+       "expression": {
+        "text": "REGION"
+       },
+       "tables": [
+        {
+         "name": "STORE_DIM",
+         "subType": "logical_table"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "A3": {
+   "information": {
+    "objectId": "A3",
+    "name": "Category",
+    "subType": "attribute"
+   },
+   "attributeLookupTable": {
+    "name": "PRODUCT_DIM",
+    "subType": "logical_table"
+   },
+   "forms": [
+    {
+     "category": "ID",
+     "expressions": [
+      {
+       "expression": {
+        "text": "CATEGORY"
+       },
+       "tables": [
+        {
+         "name": "PRODUCT_DIM",
+         "subType": "logical_table"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "A4": {
+   "information": {
+    "objectId": "A4",
+    "name": "Product",
+    "subType": "attribute"
+   },
+   "attributeLookupTable": {
+    "name": "PRODUCT_DIM",
+    "subType": "logical_table"
+   },
+   "forms": [
+    {
+     "category": "ID",
+     "expressions": [
+      {
+       "expression": {
+        "text": "PRODUCT_KEY"
+       },
+       "tables": [
+        {
+         "name": "PRODUCT_DIM",
+         "subType": "logical_table"
+        },
+        {
+         "name": "ORDER_FACT",
+         "subType": "logical_table"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "A5": {
+   "information": {
+    "objectId": "A5",
+    "name": "Channel",
+    "subType": "attribute"
+   },
+   "attributeLookupTable": {
+    "name": "ORDER_FACT",
+    "subType": "logical_table"
+   },
+   "forms": [
+    {
+     "category": "ID",
+     "expressions": [
+      {
+       "expression": {
+        "text": "CHANNEL"
+       },
+       "tables": [
+        {
+         "name": "ORDER_FACT",
+         "subType": "logical_table"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "A6": {
+   "information": {
+    "objectId": "A6",
+    "name": "Store Label",
+    "subType": "attribute"
+   },
+   "attributeLookupTable": {
+    "name": "STORE_DIM"
+   },
+   "forms": [
+    {
+     "category": "ID",
+     "expressions": [
+      {
+       "expression": {
+        "text": "STORE_KEY"
+       },
+       "tables": [
+        {
+         "name": "STORE_DIM"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "D6",
+     "category": "DESC",
+     "expressions": [
+      {
+       "expression": {
+        "text": "Concat(STORE_NAME, \" - \", REGION)"
+       },
+       "tables": [
+        {
+         "name": "STORE_DIM"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "A7": {
+   "information": {
+    "objectId": "A7",
+    "name": "Store Code",
+    "subType": "attribute"
+   },
+   "attributeLookupTable": {
+    "name": "STORE_DIM"
+   },
+   "forms": [
+    {
+     "category": "ID",
+     "expressions": [
+      {
+       "expression": {
+        "text": "ApplySimple(\"LPAD(#0, 5, 0)\", STORE_KEY)"
+       },
+       "tables": [
+        {
+         "name": "STORE_DIM"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "metrics": {
+  "M1": {
+   "information": {
+    "objectId": "M1",
+    "name": "Revenue Total",
+    "subType": "metric"
+   },
+   "expression": {
+    "text": "Sum({Revenue})"
+   }
+  },
+  "M2": {
+   "information": {
+    "objectId": "M2",
+    "name": "Units",
+    "subType": "metric"
+   },
+   "expression": {
+    "text": "Sum({Quantity})"
+   }
+  },
+  "M3": {
+   "information": {
+    "objectId": "M3",
+    "name": "Orders",
+    "subType": "metric"
+   },
+   "expression": {
+    "text": "Count<Distinct=True>({Order Id})"
+   }
+  },
+  "M4": {
+   "information": {
+    "objectId": "M4",
+    "name": "Revenue per Order",
+    "subType": "metric"
+   },
+   "expression": {
+    "text": "{Revenue Total} / {Orders}"
+   }
+  },
+  "M5": {
+   "information": {
+    "objectId": "M5",
+    "name": "Avg Revenue",
+    "subType": "metric"
+   },
+   "expression": {
+    "text": "Avg({Revenue})"
+   }
+  },
+  "M6": {
+   "information": {
+    "objectId": "M6",
+    "name": "Region Share",
+    "subType": "metric"
+   },
+   "expression": {
+    "text": "{Revenue Total} / {~+, Region}"
+   }
+  },
+  "M10": {
+   "information": {
+    "objectId": "M10",
+    "name": "Region Total",
+    "subType": "metric"
+   },
+   "expression": {
+    "text": "Sum(Revenue) {~+, !Region}"
+   }
+  },
+  "M11": {
+   "information": {
+    "objectId": "M11",
+    "name": "Share of Region",
+    "subType": "metric"
+   },
+   "expression": {
+    "text": "Sum(Revenue) / Sum(Revenue) {~+, !Store}"
+   }
+  },
+  "M12": {
+   "information": {
+    "objectId": "M12",
+    "name": "Category Revenue",
+    "subType": "metric"
+   },
+   "expression": {
+    "text": "Sum(Revenue) {Category+}"
+   }
+  },
+  "M13": {
+   "information": {
+    "objectId": "M13",
+    "name": "Grand Total",
+    "subType": "metric"
+   },
+   "expression": {
+    "text": "Sum(Revenue) {}"
+   }
+  },
+  "M14": {
+   "information": {
+    "objectId": "M14",
+    "name": "Online Revenue",
+    "subType": "metric"
+   },
+   "expression": {
+    "text": "Sum(Revenue) <[Online Orders]>"
+   }
+  },
+  "M15": {
+   "information": {
+    "objectId": "M15",
+    "name": "East Revenue",
+    "subType": "metric"
+   },
+   "expression": {
+    "text": "Sum(Revenue)"
+   },
+   "conditionality": {
+    "filter": {
+     "objectId": "FL2",
+     "name": "East Stores",
+     "subType": "filter"
+    },
+    "embedMethod": "report_into_metric_filter",
+    "removeElements": true
+   }
+  },
+  "M16": {
+   "information": {
+    "objectId": "M16",
+    "name": "Running Revenue",
+    "subType": "metric"
+   },
+   "expression": {
+    "text": "RunningSum<SortBy=(Region)>(Sum(Revenue))"
+   }
+  },
+  "M17": {
+   "information": {
+    "objectId": "M17",
+    "name": "Revenue Rank",
+    "subType": "metric"
+   },
+   "expression": {
+    "text": "Rank<ASC=False>([Revenue Total])"
+   }
+  },
+  "M18": {
+   "information": {
+    "objectId": "M18",
+    "name": "Raw SQL Metric",
+    "subType": "metric"
+   },
+   "expression": {
+    "text": "ApplyAgg(\"SUM(#0)\", Revenue)"
+   }
+  },
+  "M19": {
+   "information": {
+    "objectId": "M19",
+    "name": "Ignore Category",
+    "subType": "metric"
+   },
+   "expression": {
+    "text": "Sum(Revenue) {Category*}"
+   }
+  },
+  "M20": {
+   "information": {
+    "objectId": "M20",
+    "name": "Absolute Region",
+    "subType": "metric"
+   },
+   "expression": {
+    "text": "Sum(Revenue) {Region%}"
+   }
+  },
+  "M21": {
+   "information": {
+    "objectId": "M21",
+    "name": "Store Count",
+    "subType": "metric"
+   },
+   "expression": {
+    "text": "Count<Distinct=True>(Store)"
+   }
+  },
+  "M22": {
+   "information": {
+    "objectId": "M22",
+    "name": "Gross Margin",
+    "subType": "metric"
+   },
+   "expression": {
+    "text": "Sum(Margin)"
+   }
+  },
+  "M23": {
+   "information": {
+    "objectId": "M23",
+    "name": "Safe Ratio",
+    "subType": "metric"
+   },
+   "expression": {
+    "text": "If(Sum(Quantity) = 0, 0, NullToZero(Sum(Revenue)) / Sum(Quantity))"
+   }
+  },
+  "M24": {
+   "information": {
+    "objectId": "M24",
+    "name": "Big Order Revenue",
+    "subType": "metric"
+   },
+   "expression": {
+    "text": "Sum(If(Revenue > 100, Revenue, 0))"
+   }
+  },
+  "M25": {
+   "information": {
+    "objectId": "M25",
+    "name": "Level by dimty",
+    "subType": "metric"
+   },
+   "expression": {
+    "text": "Sum(Revenue)"
+   },
+   "dimty": {
+    "dimtyUnits": [
+     {
+      "dimtyUnitType": "report_base_level",
+      "aggregation": "normal",
+      "filtering": "none",
+      "groupBy": true
+     },
+     {
+      "dimtyUnitType": "attribute",
+      "target": {
+       "name": "Region",
+       "objectId": "A2",
+       "subType": "attribute"
+      },
+      "aggregation": "none",
+      "filtering": "apply",
+      "groupBy": false
+     }
+    ]
+   }
+  }
+ },
+ "facts": {
+  "F1": {
+   "information": {
+    "objectId": "F1",
+    "name": "Revenue",
+    "subType": "fact"
+   },
+   "expressions": [
+    {
+     "expression": {
+      "text": "NET_REVENUE"
+     },
+     "tables": [
+      {
+       "name": "ORDER_FACT",
+       "subType": "logical_table"
+      }
+     ]
+    }
+   ]
+  },
+  "F2": {
+   "information": {
+    "objectId": "F2",
+    "name": "Quantity",
+    "subType": "fact"
+   },
+   "expressions": [
+    {
+     "expression": {
+      "text": "QTY"
+     },
+     "tables": [
+      {
+       "name": "ORDER_FACT",
+       "subType": "logical_table"
+      }
+     ]
+    }
+   ]
+  },
+  "F3": {
+   "information": {
+    "objectId": "F3",
+    "name": "Order Id",
+    "subType": "fact"
+   },
+   "expressions": [
+    {
+     "expression": {
+      "text": "ORDER_ID"
+     },
+     "tables": [
+      {
+       "name": "ORDER_FACT",
+       "subType": "logical_table"
+      }
+     ]
+    }
+   ]
+  },
+  "F4": {
+   "information": {
+    "objectId": "F4",
+    "name": "Margin",
+    "subType": "fact"
+   },
+   "expressions": [
+    {
+     "expression": {
+      "text": "NET_REVENUE - COST"
+     },
+     "tables": [
+      {
+       "name": "ORDER_FACT"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "tables": {
+  "T1": {
+   "information": {
+    "objectId": "T1",
+    "name": "ORDER_FACT",
+    "subType": "logical_table"
+   },
+   "physicalTable": {
+    "tableName": "ORDER_FACT",
+    "namespace": "main",
+    "columns": [
+     {
+      "information": {
+       "name": "ORDER_ID"
+      },
+      "columnName": "ORDER_ID",
+      "dataType": {
+       "type": "string"
+      }
+     },
+     {
+      "information": {
+       "name": "ORDER_STORE_KEY"
+      },
+      "columnName": "ORDER_STORE_KEY",
+      "dataType": {
+       "type": "integer"
+      }
+     },
+     {
+      "information": {
+       "name": "PRODUCT_KEY"
+      },
+      "columnName": "PRODUCT_KEY",
+      "dataType": {
+       "type": "integer"
+      }
+     },
+     {
+      "information": {
+       "name": "CHANNEL"
+      },
+      "columnName": "CHANNEL",
+      "dataType": {
+       "type": "string"
+      }
+     },
+     {
+      "information": {
+       "name": "NET_REVENUE"
+      },
+      "columnName": "NET_REVENUE",
+      "dataType": {
+       "type": "double"
+      }
+     },
+     {
+      "information": {
+       "name": "QTY"
+      },
+      "columnName": "QTY",
+      "dataType": {
+       "type": "integer"
+      }
+     },
+     {
+      "columnName": "COST",
+      "dataType": {
+       "type": "double"
+      }
+     }
+    ]
+   }
+  },
+  "T2": {
+   "information": {
+    "objectId": "T2",
+    "name": "STORE_DIM",
+    "subType": "logical_table"
+   },
+   "physicalTable": {
+    "tableName": "STORE_DIM",
+    "namespace": "main",
+    "columns": [
+     {
+      "information": {
+       "name": "STORE_KEY"
+      },
+      "columnName": "STORE_KEY",
+      "dataType": {
+       "type": "integer"
+      }
+     },
+     {
+      "information": {
+       "name": "STORE_NAME"
+      },
+      "columnName": "STORE_NAME",
+      "dataType": {
+       "type": "string"
+      }
+     },
+     {
+      "information": {
+       "name": "REGION"
+      },
+      "columnName": "REGION",
+      "dataType": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "T3": {
+   "information": {
+    "objectId": "T3",
+    "name": "PRODUCT_DIM",
+    "subType": "logical_table"
+   },
+   "physicalTable": {
+    "tableName": "PRODUCT_DIM",
+    "namespace": "main",
+    "columns": [
+     {
+      "information": {
+       "name": "PRODUCT_KEY"
+      },
+      "columnName": "PRODUCT_KEY",
+      "dataType": {
+       "type": "integer"
+      }
+     },
+     {
+      "information": {
+       "name": "CATEGORY"
+      },
+      "columnName": "CATEGORY",
+      "dataType": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  }
+ },
+ "relationships": {},
+ "filters": {
+  "FL1": {
+   "information": {
+    "objectId": "FL1",
+    "name": "Online Orders",
+    "subType": "filter"
+   },
+   "qualification": {
+    "tree": {
+     "type": "predicate_form_qualification",
+     "predicateTree": {
+      "attribute": {
+       "objectId": "A5",
+       "name": "Channel"
+      },
+      "form": {
+       "name": "ID"
+      },
+      "function": "equals",
+      "parameters": [
+       {
+        "parameterType": "constant",
+        "constant": {
+         "type": "string",
+         "value": "ONLINE"
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  "FL2": {
+   "information": {
+    "objectId": "FL2",
+    "name": "East Stores",
+    "subType": "filter"
+   },
+   "qualification": {
+    "tree": {
+     "type": "predicate_element_list",
+     "predicateTree": {
+      "attribute": {
+       "objectId": "A2",
+       "name": "Region"
+      },
+      "function": "in",
+      "elements": [
+       {
+        "elementId": "hEast;6140BFA7309B406AA76A90454BC7BB53",
+        "display": "East"
+       },
+       {
+        "elementId": "hNortheast;6140BFA7309B406AA76A90454BC7BB53",
+        "display": "Northeast"
+       }
+      ]
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,53 @@
+<report xmlns="http://developer.cognos.com/schemas/report/17.5/" expressionLocale="en-us">
+  <!-- Hand-written for the direct reader's tests: Cognos expression features over the sample data module. -->
+  <reportName>Feature check</reportName>
+  <modelPath type="module">/content/folder[@name='Samples']/module[@name='Sample data module']</modelPath>
+  <layouts><layout><reportPages>
+    <page name="Shares">
+      <pageBody><contents>
+        <selectValue name="RegionPrompt" parameter="pType" required="false"><selectOptions><selectOption useValue="Outdoors Shop"/><selectOption useValue="Golf Shop"/></selectOptions></selectValue>
+        <list name="Shares by line" refQuery="qShares"><listColumns>
+          <listColumn><listColumnBody><contents><textItem><dataSource><dataItemValue refDataItem="Product line"/></dataSource></textItem></contents></listColumnBody></listColumn>
+          <listColumn><listColumnBody><contents><textItem><dataSource><dataItemValue refDataItem="Revenue"/></dataSource></textItem></contents></listColumnBody></listColumn>
+          <listColumn><listColumnBody><contents><textItem><dataSource><dataItemValue refDataItem="Share of total"/></dataSource></textItem></contents></listColumnBody></listColumn>
+          <listColumn><listColumnBody><contents><textItem><dataSource><dataItemValue refDataItem="Country revenue"/></dataSource></textItem></contents></listColumnBody></listColumn>
+          <listColumn><listColumnBody><contents><textItem><dataSource><dataItemValue refDataItem="Running revenue"/></dataSource></textItem></contents></listColumnBody></listColumn>
+          <listColumn><listColumnBody><contents><textItem><dataSource><dataItemValue refDataItem="Margin band"/></dataSource></textItem></contents></listColumnBody></listColumn>
+          <listColumn><listColumnBody><contents><textItem><dataSource><dataItemValue refDataItem="Moving revenue"/></dataSource></textItem></contents></listColumnBody></listColumn>
+        </listColumns></list>
+        <list name="Staff" refQuery="qStaff"><listColumns>
+          <listColumn><listColumnBody><contents><textItem><dataSource><dataItemValue refDataItem="Staff name"/></dataSource></textItem></contents></listColumnBody></listColumn>
+          <listColumn><listColumnBody><contents><textItem><dataSource><dataItemValue refDataItem="Ship due"/></dataSource></textItem></contents></listColumnBody></listColumn>
+        </listColumns></list>
+        <v2_combinationChart name="Combination chart" refQuery="qShares">
+          <v2_commonAxis><v2_ordinalAxis/><chartNodes><chartNode><chartNodeMembers><chartNodeMember refDataItem="Product line"/></chartNodeMembers></chartNode></chartNodes></v2_commonAxis>
+          <v2_topLeftAxis><v2_combinationChartTypes>
+            <v2_bar><chartNodes><chartNode><chartNodeMembers><chartNodeMember refDataItem="Revenue"/></chartNodeMembers></chartNode></chartNodes></v2_bar>
+            <v2_line><chartNodes><chartNode><chartNodeMembers><chartNodeMember refDataItem="Share of total"/></chartNodeMembers></chartNode></chartNodes></v2_line>
+          </v2_combinationChartTypes></v2_topLeftAxis>
+        </v2_combinationChart>
+      </contents></pageBody>
+    </page>
+  </reportPages></layout></layouts>
+  <queries>
+    <query name="qShares"><source><model/></source><selection>
+      <dataItem name="Product line" aggregate="none"><expression>[C].[Sample_data_module].[M1_SampleFile_GOSales_xls].[Product_line]</expression></dataItem>
+      <dataItem name="Country" aggregate="none"><expression>[C].[Sample_data_module].[M1_SampleFile_GOSales_xls].[Retailer_country]</expression></dataItem>
+      <dataItem name="Revenue" aggregate="total"><expression>[C].[Sample_data_module].[M1_SampleFile_GOSales_xls].[Revenue]</expression></dataItem>
+      <dataItem name="Share of total" aggregate="calculated"><expression>[Revenue] / total([Revenue] for report)</expression></dataItem>
+      <dataItem name="Country revenue"><expression>total([C].[Sample_data_module].[M1_SampleFile_GOSales_xls].[Revenue] for [Country])</expression></dataItem>
+      <dataItem name="Running revenue"><expression>running-total([Revenue])</expression></dataItem>
+      <dataItem name="Moving revenue"><expression>moving-average([Revenue], 3)</expression></dataItem>
+      <dataItem name="Margin band" aggregate="none"><expression>if ([C].[Sample_data_module].[M1_SampleFile_GOSales_xls].[Gross_profit] &gt; 1000) then ('High') else ('Low')</expression></dataItem>
+    </selection>
+    <detailFilters>
+      <detailFilter><filterExpression>[C].[Sample_data_module].[M1_SampleFile_GOSales_xls].[Year_] between 2022 and 2024</filterExpression></detailFilter>
+      <detailFilter use="optional"><filterExpression>[C].[Sample_data_module].[M1_SampleFile_GOSales_xls].[Retailer_type] = ?pType?</filterExpression></detailFilter>
+      <detailFilter use="prohibited"><filterExpression>[Country] = 'Nowhere'</filterExpression></detailFilter>
+    </detailFilters></query>
+    <query name="qStaff"><source><model/></source><selection>
+      <dataItem name="Staff name" aggregate="none"><expression>[C].[Sample_data_module].[Sales_Staff_xlsx].[Staff_name]</expression></dataItem>
+      <dataItem name="Ship due" aggregate="none"><expression>_add_days([C].[Sample_data_module].[Sales_Staff_xlsx].[Date_hired], 7)</expression></dataItem>
+    </selection></query>
+  </queries>
+</report>

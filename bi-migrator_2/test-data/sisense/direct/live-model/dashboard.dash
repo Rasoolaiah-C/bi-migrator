@@ -1,0 +1,650 @@
+{
+ "oid": "d1",
+ "title": "Store Performance",
+ "desc": "Weekly store review.",
+ "datasource": {
+  "title": "Retail Live"
+ },
+ "filters": [
+  {
+   "jaql": {
+    "dim": "[Stores.Region]",
+    "table": "Stores",
+    "column": "Region",
+    "title": "Region",
+    "datatype": "text",
+    "filter": {
+     "members": [
+      "West",
+      "East"
+     ]
+    }
+   }
+  },
+  {
+   "jaql": {
+    "dim": "[Orders.Order Date]",
+    "table": "Orders",
+    "column": "Order Date",
+    "title": "Year",
+    "datatype": "datetime",
+    "level": "years",
+    "filter": {
+     "members": [
+      "2025-01-01T00:00:00"
+     ]
+    }
+   }
+  },
+  {
+   "jaql": {
+    "dim": "[Orders.Channel]",
+    "table": "Orders",
+    "column": "Channel",
+    "title": "Channel",
+    "datatype": "text",
+    "filter": {
+     "startsWith": "Web"
+    }
+   }
+  },
+  {
+   "jaql": {
+    "dim": "[Orders.Status]",
+    "table": "Orders",
+    "column": "Status",
+    "title": "Status",
+    "datatype": "text",
+    "filter": {
+     "or": [
+      {
+       "members": [
+        "Open"
+       ]
+      },
+      {
+       "contains": "ship"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "jaql": {
+    "dim": "[Orders.Amount]",
+    "table": "Orders",
+    "column": "Amount",
+    "title": "Amount",
+    "datatype": "numeric",
+    "filter": {
+     "fromNotEqual": 0
+    }
+   }
+  }
+ ],
+ "layout": {
+  "columns": [
+   {
+    "width": 60,
+    "cells": [
+     {
+      "subcells": [
+       {
+        "width": 50,
+        "elements": [
+         {
+          "widgetid": "k1",
+          "height": 160
+         }
+        ]
+       },
+       {
+        "width": 50,
+        "elements": [
+         {
+          "widgetid": "k2",
+          "height": 160
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "subcells": [
+       {
+        "width": 100,
+        "elements": [
+         {
+          "widgetid": "c1",
+          "height": 400
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "width": 40,
+    "cells": [
+     {
+      "subcells": [
+       {
+        "width": 100,
+        "elements": [
+         {
+          "widgetid": "c2",
+          "height": 400
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "subcells": [
+       {
+        "width": 100,
+        "elements": [
+         {
+          "widgetid": "c3",
+          "height": 300
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "widgets": [
+  {
+   "oid": "k1",
+   "type": "indicator",
+   "subtype": "indicator/numeric",
+   "title": "Web share",
+   "datasource": {
+    "title": "Retail Live"
+   },
+   "metadata": {
+    "panels": [
+     {
+      "name": "value",
+      "items": [
+       {
+        "jaql": {
+         "title": "Web share",
+         "formula": "([A], [C]) / ([A], ALL([C]))",
+         "context": {
+          "[A]": {
+           "dim": "[Orders.Amount]",
+           "table": "Orders",
+           "column": "Amount",
+           "title": "Amount",
+           "datatype": "numeric",
+           "agg": "sum"
+          },
+          "[C]": {
+           "dim": "[Orders.Channel]",
+           "table": "Orders",
+           "column": "Channel",
+           "title": "Channel",
+           "datatype": "text",
+           "filter": {
+            "members": [
+             "Web"
+            ]
+           }
+          }
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "dashboardFiltersMode": "filter"
+   }
+  },
+  {
+   "oid": "k2",
+   "type": "indicator",
+   "subtype": "indicator/numeric",
+   "title": "Avg store total",
+   "datasource": {
+    "title": "Retail Live"
+   },
+   "metadata": {
+    "panels": [
+     {
+      "name": "value",
+      "items": [
+       {
+        "jaql": {
+         "title": "Avg store total",
+         "formula": "AVG([S], [A])",
+         "context": {
+          "[A]": {
+           "dim": "[Orders.Amount]",
+           "table": "Orders",
+           "column": "Amount",
+           "title": "Amount",
+           "datatype": "numeric",
+           "agg": "sum"
+          },
+          "[S]": {
+           "dim": "[Stores.Store]",
+           "table": "Stores",
+           "column": "Store",
+           "title": "Store",
+           "datatype": "text"
+          }
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "dashboardFiltersMode": "filter"
+   }
+  },
+  {
+   "oid": "c1",
+   "type": "chart/line",
+   "subtype": "line/basic",
+   "title": "Monthly trend",
+   "datasource": {
+    "title": "Retail Live"
+   },
+   "metadata": {
+    "panels": [
+     {
+      "name": "x-axis",
+      "items": [
+       {
+        "jaql": {
+         "dim": "[Orders.Order Date]",
+         "table": "Orders",
+         "column": "Order Date",
+         "title": "Month",
+         "datatype": "datetime",
+         "level": "months"
+        }
+       }
+      ]
+     },
+     {
+      "name": "values",
+      "items": [
+       {
+        "jaql": {
+         "dim": "[Orders.Amount]",
+         "table": "Orders",
+         "column": "Amount",
+         "title": "Amount",
+         "datatype": "numeric",
+         "agg": "sum",
+         "sort": "desc"
+        }
+       },
+       {
+        "jaql": {
+         "title": "Amount LY",
+         "formula": "PASTYEAR([A])",
+         "context": {
+          "[A]": {
+           "dim": "[Orders.Amount]",
+           "table": "Orders",
+           "column": "Amount",
+           "title": "Amount",
+           "datatype": "numeric",
+           "agg": "sum"
+          }
+         }
+        }
+       },
+       {
+        "jaql": {
+         "title": "YoY change",
+         "formula": "DIFFPASTYEAR([A])",
+         "context": {
+          "[A]": {
+           "dim": "[Orders.Amount]",
+           "table": "Orders",
+           "column": "Amount",
+           "title": "Amount",
+           "datatype": "numeric",
+           "agg": "sum"
+          }
+         }
+        }
+       },
+       {
+        "jaql": {
+         "title": "YoY growth",
+         "formula": "GROWTHPASTYEAR([A])",
+         "context": {
+          "[A]": {
+           "dim": "[Orders.Amount]",
+           "table": "Orders",
+           "column": "Amount",
+           "title": "Amount",
+           "datatype": "numeric",
+           "agg": "sum"
+          }
+         }
+        }
+       },
+       {
+        "jaql": {
+         "title": "YTD Amount",
+         "formula": "YTDSUM([A])",
+         "context": {
+          "[A]": {
+           "dim": "[Orders.Amount]",
+           "table": "Orders",
+           "column": "Amount",
+           "title": "Amount",
+           "datatype": "numeric",
+           "agg": "sum"
+          }
+         }
+        }
+       },
+       {
+        "jaql": {
+         "title": "Prev month",
+         "formula": "PREV([A], 1)",
+         "context": {
+          "[A]": {
+           "dim": "[Orders.Amount]",
+           "table": "Orders",
+           "column": "Amount",
+           "title": "Amount",
+           "datatype": "numeric",
+           "agg": "sum"
+          }
+         }
+        }
+       },
+       {
+        "jaql": {
+         "title": "Next month",
+         "formula": "NEXT([A])",
+         "context": {
+          "[A]": {
+           "dim": "[Orders.Amount]",
+           "table": "Orders",
+           "column": "Amount",
+           "title": "Amount",
+           "datatype": "numeric",
+           "agg": "sum"
+          }
+         }
+        }
+       },
+       {
+        "jaql": {
+         "title": "Running avg",
+         "formula": "RAVG([A])",
+         "context": {
+          "[A]": {
+           "dim": "[Orders.Amount]",
+           "table": "Orders",
+           "column": "Amount",
+           "title": "Amount",
+           "datatype": "numeric",
+           "agg": "sum"
+          }
+         }
+        }
+       },
+       {
+        "jaql": {
+         "title": "Net per order",
+         "formula": "SUM([N]) / COUNT([O])",
+         "context": {
+          "[N]": {
+           "dim": "[Orders.Net]",
+           "table": "Orders",
+           "column": "Net",
+           "title": "Net",
+           "datatype": "numeric"
+          },
+          "[O]": {
+           "dim": "[Orders.Order ID]",
+           "table": "Orders",
+           "column": "Order ID",
+           "title": "Order ID",
+           "datatype": "numeric"
+          }
+         }
+        }
+       }
+      ]
+     },
+     {
+      "name": "filters",
+      "items": [
+       {
+        "jaql": {
+         "dim": "[Orders.Order Date]",
+         "table": "Orders",
+         "column": "Order Date",
+         "title": "Order Date",
+         "datatype": "datetime",
+         "level": "months",
+         "filter": {
+          "next": {
+           "count": 3,
+           "offset": 1
+          }
+         }
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "dashboardFiltersMode": "filter"
+   }
+  },
+  {
+   "oid": "c2",
+   "type": "chart/bar",
+   "subtype": "bar/stacked",
+   "title": "Stores",
+   "datasource": {
+    "title": "Retail Live"
+   },
+   "metadata": {
+    "panels": [
+     {
+      "name": "categories",
+      "items": [
+       {
+        "jaql": {
+         "dim": "[Stores.Store]",
+         "table": "Stores",
+         "column": "Store",
+         "title": "Store",
+         "datatype": "text",
+         "filter": {
+          "bottom": 5,
+          "by": {
+           "dim": "[Orders.Amount]",
+           "table": "Orders",
+           "column": "Amount",
+           "title": "Amount",
+           "datatype": "numeric",
+           "agg": "sum"
+          }
+         }
+        }
+       }
+      ]
+     },
+     {
+      "name": "values",
+      "items": [
+       {
+        "jaql": {
+         "title": "Store rank",
+         "formula": "RANK([A], \"ASC\", \"1223\")",
+         "context": {
+          "[A]": {
+           "dim": "[Orders.Amount]",
+           "table": "Orders",
+           "column": "Amount",
+           "title": "Amount",
+           "datatype": "numeric",
+           "agg": "sum"
+          }
+         }
+        }
+       },
+       {
+        "jaql": {
+         "title": "Share flag",
+         "formula": "IF(CONTRIBUTION([A]) > 0.1, 1, 0)",
+         "context": {
+          "[A]": {
+           "dim": "[Orders.Amount]",
+           "table": "Orders",
+           "column": "Amount",
+           "title": "Amount",
+           "datatype": "numeric",
+           "agg": "sum"
+          }
+         }
+        }
+       },
+       {
+        "jaql": {
+         "dim": "[Orders.Order ID]",
+         "table": "Orders",
+         "column": "Order ID",
+         "title": "Orders",
+         "datatype": "numeric",
+         "agg": "count"
+        }
+       }
+      ]
+     },
+     {
+      "name": "break by",
+      "items": [
+       {
+        "jaql": {
+         "dim": "[Orders.Big Order]",
+         "table": "Orders",
+         "column": "Big Order",
+         "title": "Big Order",
+         "datatype": "text"
+        }
+       }
+      ]
+     },
+     {
+      "name": "filters",
+      "items": [
+       {
+        "jaql": {
+         "dim": "[Orders.Amount]",
+         "table": "Orders",
+         "column": "Amount",
+         "title": "Amount filter",
+         "datatype": "numeric",
+         "agg": "sum",
+         "filter": {
+          "from": 100
+         }
+        }
+       }
+      ]
+     },
+     {
+      "name": "tooltip",
+      "items": [
+       {
+        "jaql": {
+         "dim": "[Stores.Region]",
+         "table": "Stores",
+         "column": "Region",
+         "title": "Region",
+         "datatype": "text"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "dashboardFiltersMode": "filter"
+   }
+  },
+  {
+   "oid": "c3",
+   "type": "tablewidget",
+   "subtype": "tablewidget",
+   "title": "Detail",
+   "datasource": {
+    "title": "Retail Live"
+   },
+   "metadata": {
+    "panels": [
+     {
+      "name": "columns",
+      "items": [
+       {
+        "jaql": {
+         "dim": "[Orders.Order ID]",
+         "table": "Orders",
+         "column": "Order ID",
+         "title": "Order ID",
+         "datatype": "numeric"
+        }
+       },
+       {
+        "jaql": {
+         "dim": "[Orders.Order Date]",
+         "table": "Orders",
+         "column": "Order Date",
+         "title": "Week",
+         "datatype": "datetime",
+         "level": "weeks"
+        }
+       },
+       {
+        "jaql": {
+         "dim": "[Orders.Store Region]",
+         "table": "Orders",
+         "column": "Store Region",
+         "title": "Store Region",
+         "datatype": "text"
+        }
+       },
+       {
+        "jaql": {
+         "dim": "[Targets.Target]",
+         "table": "Targets",
+         "column": "Target",
+         "title": "Target",
+         "datatype": "numeric",
+         "agg": "sum"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "dashboardFiltersMode": "none"
+   }
+  }
+ ]
+}

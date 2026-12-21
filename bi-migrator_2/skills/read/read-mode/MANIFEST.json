@@ -1,0 +1,18 @@
+{
+  "skill": "read-mode",
+  "file_count": 5,
+  "copied_from": {
+    "plugins/mode-to-powerbi/skills/mode-to-powerbi": [
+      "scripts/lib/mode-api.mjs"
+    ],
+    "plugins/mode-to-sigma/skills/mode-assessment": [
+      "assessment/SKILL.md",
+      "assessment/scripts/dup-dashboards.py"
+    ],
+    "plugins/mode-to-sigma/skills/mode-to-sigma": [
+      "scripts/lib/mode_rest.rb",
+      "scripts/mode-discover.rb"
+    ]
+  },
+  "skipped_variants": {}
+}

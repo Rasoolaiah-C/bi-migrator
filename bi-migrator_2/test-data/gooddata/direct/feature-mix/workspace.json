@@ -1,0 +1,751 @@
+{
+ "ldm": {
+  "datasets": [
+   {
+    "id": "store",
+    "title": "Store",
+    "dataSourceTableId": {
+     "dataSourceId": "wh",
+     "id": "stores",
+     "path": [
+      "RETAIL",
+      "PUBLIC",
+      "STORES"
+     ]
+    },
+    "attributes": [
+     {
+      "id": "store_id",
+      "title": "Store Id",
+      "sourceColumn": "STORE_ID",
+      "sourceColumnDataType": "INT",
+      "labels": [
+       {
+        "id": "store_id.name",
+        "title": "Store Id",
+        "sourceColumn": "STORE_ID",
+        "sourceColumnDataType": "INT"
+       }
+      ]
+     },
+     {
+      "id": "country",
+      "title": "Country",
+      "sourceColumn": "COUNTRY",
+      "sourceColumnDataType": "STRING",
+      "labels": [
+       {
+        "id": "country.name",
+        "title": "Country",
+        "sourceColumn": "COUNTRY",
+        "sourceColumnDataType": "STRING"
+       }
+      ]
+     },
+     {
+      "id": "store_code",
+      "title": "Store Code",
+      "sourceColumn": "STORE_CODE",
+      "sourceColumnDataType": "STRING",
+      "labels": [
+       {
+        "id": "store_code.code",
+        "title": "Store Code",
+        "sourceColumn": "STORE_CODE",
+        "sourceColumnDataType": "STRING"
+       }
+      ]
+     }
+    ],
+    "facts": [],
+    "grain": [
+     {
+      "id": "store_id",
+      "type": "attribute"
+     },
+     {
+      "id": "store_code",
+      "type": "attribute"
+     }
+    ],
+    "references": []
+   },
+   {
+    "id": "sales",
+    "title": "Sales",
+    "sql": {
+     "dataSourceId": "wh",
+     "statement": "SELECT * FROM RETAIL.PUBLIC.SALES WHERE NOT TEST"
+    },
+    "attributes": [
+     {
+      "id": "sale_id",
+      "title": "Sale Id",
+      "sourceColumn": "SALE_ID",
+      "sourceColumnDataType": "STRING",
+      "labels": [
+       {
+        "id": "sale_id.name",
+        "title": "Sale Id",
+        "sourceColumn": "SALE_ID",
+        "sourceColumnDataType": "STRING"
+       }
+      ]
+     },
+     {
+      "id": "channel",
+      "title": "Channel",
+      "sourceColumn": "CHANNEL",
+      "sourceColumnDataType": "STRING",
+      "labels": [
+       {
+        "id": "channel.name",
+        "title": "Channel",
+        "sourceColumn": "CHANNEL",
+        "sourceColumnDataType": "STRING"
+       }
+      ]
+     }
+    ],
+    "facts": [
+     {
+      "id": "amount",
+      "title": "Amount",
+      "sourceColumn": "AMOUNT",
+      "sourceColumnDataType": "NUMERIC"
+     },
+     {
+      "id": "cost",
+      "title": "Cost",
+      "sourceColumn": "COST",
+      "sourceColumnDataType": "NUMERIC"
+     }
+    ],
+    "grain": [
+     {
+      "id": "sale_id",
+      "type": "attribute"
+     }
+    ],
+    "references": [
+     {
+      "identifier": {
+       "id": "store",
+       "type": "dataset"
+      },
+      "multivalue": false,
+      "sources": [
+       {
+        "column": "STORE_ID",
+        "dataType": "INT",
+        "target": {
+         "id": "store_id",
+         "type": "attribute"
+        }
+       },
+       {
+        "column": "STORE_CODE",
+        "dataType": "STRING",
+        "target": {
+         "id": "store_code",
+         "type": "attribute"
+        }
+       }
+      ]
+     },
+     {
+      "identifier": {
+       "id": "sdate",
+       "type": "dateInstance"
+      },
+      "multivalue": false,
+      "sources": [
+       {
+        "column": "SOLD_AT",
+        "dataType": "TIMESTAMP"
+       }
+      ]
+     }
+    ],
+    "workspaceDataFilterColumns": [
+     {
+      "name": "TENANT",
+      "dataType": "STRING"
+     }
+    ]
+   }
+  ],
+  "dateInstances": [
+   {
+    "id": "sdate",
+    "title": "Sold",
+    "granularities": [
+     "DAY",
+     "WEEK",
+     "MONTH",
+     "YEAR"
+    ]
+   }
+  ]
+ },
+ "analytics": {
+  "metrics": [
+   {
+    "id": "m_amt",
+    "title": "Amount",
+    "content": {
+     "maql": "SELECT SUM({fact/amount})",
+     "format": "#,##0;[red]-#,##0"
+    }
+   },
+   {
+    "id": "m_margin",
+    "title": "Margin",
+    "content": {
+     "maql": "SELECT SUM({fact/amount} - {fact/cost}) / SUM({fact/amount})"
+    }
+   },
+   {
+    "id": "m_this_year",
+    "title": "Amount This Year",
+    "content": {
+     "maql": "SELECT {metric/m_amt} WHERE {attribute/sdate.year} = THIS"
+    }
+   },
+   {
+    "id": "m_last3",
+    "title": "Amount Last 3 Months",
+    "content": {
+     "maql": "SELECT {metric/m_amt} WHERE {label/sdate.month} BETWEEN THIS - 3 AND PREVIOUS"
+    }
+   },
+   {
+    "id": "m_by_country",
+    "title": "Amount per Country",
+    "content": {
+     "maql": "SELECT {metric/m_amt} BY {attribute/country}"
+    }
+   },
+   {
+    "id": "m_total",
+    "title": "Amount Total",
+    "content": {
+     "maql": "SELECT {metric/m_amt} BY ALL IN ALL OTHER DIMENSIONS"
+    }
+   },
+   {
+    "id": "m_pm",
+    "title": "Amount PM",
+    "content": {
+     "maql": "SELECT {metric/m_amt} FOR PREVIOUS({attribute/sdate.month})"
+    }
+   },
+   {
+    "id": "m_if",
+    "title": "Big Or Small",
+    "content": {
+     "maql": "SELECT IF SUM({fact/amount}) > 1000 THEN 1 ELSE 0 END"
+    }
+   },
+   {
+    "id": "m_stores",
+    "title": "Stores With Sales",
+    "content": {
+     "maql": "SELECT COUNT({attribute/store_id}, {dataset/sales})"
+    }
+   },
+   {
+    "id": "m_next",
+    "title": "Amount Next",
+    "content": {
+     "maql": "SELECT {metric/m_amt} FOR NEXT({attribute/sdate.year})"
+    }
+   },
+   {
+    "id": "m_bad",
+    "title": "Broken",
+    "content": {
+     "maql": "SELECT SUM({fact/amount}"
+    }
+   },
+   {
+    "id": "m_uses_bad",
+    "title": "Uses Broken",
+    "content": {
+     "maql": "SELECT {metric/m_bad} * 2"
+    }
+   },
+   {
+    "id": "m_nopf",
+    "title": "No PF",
+    "content": {
+     "maql": "SELECT {metric/m_amt} WITHOUT PF"
+    }
+   }
+  ],
+  "visualizationObjects": [
+   {
+    "id": "i_mix",
+    "title": "Mix",
+    "content": {
+     "visualizationUrl": "local:combo2",
+     "buckets": [
+      {
+       "localIdentifier": "measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "a",
+          "title": "m_amt",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_amt",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        },
+        {
+         "measure": {
+          "localIdentifier": "web",
+          "title": "Web Amount",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_amt",
+              "type": "metric"
+             }
+            },
+            "filters": [
+             {
+              "positiveAttributeFilter": {
+               "displayForm": {
+                "identifier": {
+                 "id": "channel.name"
+                }
+               },
+               "in": {
+                "values": [
+                 "web"
+                ]
+               }
+              }
+             }
+            ]
+           }
+          }
+         }
+        },
+        {
+         "measure": {
+          "localIdentifier": "diff",
+          "title": "Amount minus web",
+          "definition": {
+           "arithmeticMeasure": {
+            "measureIdentifiers": [
+             "a",
+             "web"
+            ],
+            "operator": "difference"
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "secondary_measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "pop",
+          "title": "Amount LY",
+          "definition": {
+           "popMeasureDefinition": {
+            "measureIdentifier": "a",
+            "popAttribute": {
+             "identifier": {
+              "id": "sdate.year",
+              "type": "attribute"
+             }
+            }
+           }
+          }
+         }
+        },
+        {
+         "measure": {
+          "localIdentifier": "avgc",
+          "title": "Average cost",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "cost",
+              "type": "fact"
+             }
+            },
+            "aggregation": "avg",
+            "filters": []
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "view",
+       "items": [
+        {
+         "attribute": {
+          "localIdentifier": "w",
+          "displayForm": {
+           "identifier": {
+            "id": "sdate.week",
+            "type": "label"
+           }
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "filters": [
+      {
+       "relativeDateFilter": {
+        "dataSet": {
+         "identifier": {
+          "id": "sdate"
+         }
+        },
+        "granularity": "GDC.time.month",
+        "from": -5,
+        "to": 0
+       }
+      },
+      {
+       "rankingFilter": {
+        "measure": {
+         "localIdentifier": "a"
+        },
+        "attributes": [
+         {
+          "localIdentifier": "w"
+         }
+        ],
+        "operator": "TOP",
+        "value": 5
+       }
+      },
+      {
+       "measureValueFilter": {
+        "measure": {
+         "localIdentifier": "a"
+        },
+        "condition": {
+         "comparison": {
+          "operator": "GREATER_THAN",
+          "value": 10
+         }
+        }
+       }
+      }
+     ],
+     "properties": {
+      "controls": {
+       "primaryChartType": "column",
+       "secondaryChartType": "line"
+      }
+     }
+    }
+   },
+   {
+    "id": "i_countries",
+    "title": "Countries",
+    "content": {
+     "visualizationUrl": "local:bar",
+     "buckets": [
+      {
+       "localIdentifier": "measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "a",
+          "title": "m_amt",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_amt",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        },
+        {
+         "measure": {
+          "localIdentifier": "b",
+          "title": "m_by_country",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_by_country",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        }
+       ]
+      },
+      {
+       "localIdentifier": "view",
+       "items": [
+        {
+         "attribute": {
+          "localIdentifier": "c",
+          "displayForm": {
+           "identifier": {
+            "id": "country.name",
+            "type": "label"
+           }
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "filters": [],
+     "properties": {
+      "sortItems": [
+       {
+        "attributeSortItem": {
+         "attributeIdentifier": "c",
+         "direction": "asc"
+        }
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "i_orphan",
+    "title": "Orphan",
+    "content": {
+     "visualizationUrl": "local:headline",
+     "buckets": [
+      {
+       "localIdentifier": "measures",
+       "items": [
+        {
+         "measure": {
+          "localIdentifier": "a",
+          "title": "m_amt",
+          "definition": {
+           "measureDefinition": {
+            "item": {
+             "identifier": {
+              "id": "m_amt",
+              "type": "metric"
+             }
+            },
+            "filters": []
+           }
+          }
+         }
+        }
+       ]
+      }
+     ],
+     "filters": []
+    }
+   }
+  ],
+  "filterContexts": [
+   {
+    "id": "fc",
+    "content": {
+     "filters": [
+      {
+       "dateFilter": {
+        "type": "absolute",
+        "granularity": "GDC.time.date",
+        "from": "2024-01-01",
+        "to": "2024-06-30",
+        "dataSet": {
+         "identifier": {
+          "id": "sdate"
+         }
+        }
+       }
+      },
+      {
+       "attributeFilter": {
+        "displayForm": {
+         "identifier": {
+          "id": "channel.name"
+         }
+        },
+        "negativeSelection": false,
+        "attributeElements": {
+         "uris": [
+          "web"
+         ]
+        },
+        "selectionMode": "single",
+        "localIdentifier": "fch"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "analyticalDashboards": [
+   {
+    "id": "d_main",
+    "title": "Feature Mix",
+    "content": {
+     "filterContextRef": {
+      "identifier": {
+       "id": "fc"
+      }
+     },
+     "layout": {
+      "sections": [
+       {
+        "header": {
+         "title": "Overview"
+        },
+        "items": [
+         {
+          "size": {
+           "xl": {
+            "gridWidth": 8,
+            "gridHeight": 20
+           }
+          },
+          "widget": {
+           "type": "insight",
+           "insight": {
+            "identifier": {
+             "id": "i_mix"
+            }
+           },
+           "title": "Mix",
+           "drills": [
+            {
+             "type": "drillToDashboard",
+             "target": {
+              "identifier": {
+               "id": "d_detail"
+              }
+             },
+             "origin": {
+              "type": "drillFromAttribute",
+              "attribute": {
+               "localIdentifier": "w"
+              }
+             }
+            },
+            {
+             "type": "drillToCustomUrl",
+             "target": {
+              "url": "https://example.com/{attribute_title(channel)}"
+             }
+            }
+           ]
+          }
+         },
+         {
+          "size": {
+           "xl": {
+            "gridWidth": 4,
+            "gridHeight": 20
+           }
+          },
+          "widget": {
+           "type": "insight",
+           "insight": {
+            "identifier": {
+             "id": "i_countries"
+            }
+           },
+           "title": "Countries",
+           "dateDataSet": {
+            "identifier": {
+             "id": "sdate"
+            }
+           },
+           "ignoreDashboardFilters": [
+            {
+             "type": "attributeFilterReference",
+             "displayForm": {
+              "identifier": {
+               "id": "channel.name"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "size": {
+           "xl": {
+            "gridWidth": 12,
+            "gridHeight": 6
+           }
+          },
+          "widget": {
+           "type": "iframe",
+           "title": "Embed"
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   },
+   {
+    "id": "d_detail",
+    "title": "Detail",
+    "content": {
+     "layout": {
+      "sections": [
+       {
+        "items": [
+         {
+          "widget": {
+           "type": "kpi",
+           "title": "Margin",
+           "kpi": {
+            "metric": {
+             "identifier": {
+              "id": "m_margin"
+             }
+            },
+            "comparisonType": "none"
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    }
+   }
+  ]
+ }
+}

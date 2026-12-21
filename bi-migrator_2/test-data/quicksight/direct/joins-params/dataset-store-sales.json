@@ -1,0 +1,285 @@
+{
+ "Status": 200,
+ "DataSet": {
+  "Arn": "arn:aws:quicksight:us-east-1:111122223333:dataset/store-sales",
+  "DataSetId": "store-sales",
+  "Name": "Store Sales",
+  "ImportMode": "DIRECT_QUERY",
+  "PhysicalTableMap": {
+   "pSales": {
+    "RelationalTable": {
+     "DataSourceArn": "arn:aws:quicksight:us-east-1:111122223333:datasource/retail-sf",
+     "Schema": "SALES",
+     "Name": "SALES_FACT",
+     "InputColumns": [
+      {
+       "Name": "SALE_ID",
+       "Type": "STRING"
+      },
+      {
+       "Name": "STORE_ID",
+       "Type": "INTEGER"
+      },
+      {
+       "Name": "REGION_CODE",
+       "Type": "STRING"
+      },
+      {
+       "Name": "PRODUCT_CODE",
+       "Type": "STRING"
+      },
+      {
+       "Name": "SALE_DATE",
+       "Type": "DATETIME"
+      },
+      {
+       "Name": "AMOUNT",
+       "Type": "DECIMAL"
+      },
+      {
+       "Name": "UNITS",
+       "Type": "INTEGER"
+      },
+      {
+       "Name": "CHANNEL",
+       "Type": "STRING"
+      },
+      {
+       "Name": "SALE_DAY_TEXT",
+       "Type": "STRING"
+      }
+     ]
+    }
+   },
+   "pStore": {
+    "CustomSql": {
+     "DataSourceArn": "arn:aws:quicksight:us-east-1:111122223333:datasource/retail-sf",
+     "Name": "stores",
+     "SqlQuery": "select STORE_ID, REGION_CODE, STORE_NAME, OPENED_ON from RETAIL.SALES.STORES where ACTIVE = 1",
+     "Columns": [
+      {
+       "Name": "STORE_ID",
+       "Type": "INTEGER"
+      },
+      {
+       "Name": "REGION_CODE",
+       "Type": "STRING"
+      },
+      {
+       "Name": "STORE_NAME",
+       "Type": "STRING"
+      },
+      {
+       "Name": "OPENED_ON",
+       "Type": "STRING"
+      }
+     ]
+    }
+   },
+   "pProd": {
+    "RelationalTable": {
+     "DataSourceArn": "arn:aws:quicksight:us-east-1:111122223333:datasource/retail-sf",
+     "Schema": "SALES",
+     "Name": "PRODUCT",
+     "InputColumns": [
+      {
+       "Name": "PRODUCT_CODE",
+       "Type": "STRING"
+      },
+      {
+       "Name": "PRODUCT_NAME",
+       "Type": "STRING"
+      },
+      {
+       "Name": "CATEGORY",
+       "Type": "STRING"
+      }
+     ]
+    }
+   }
+  },
+  "LogicalTableMap": {
+   "lSales": {
+    "Alias": "sales",
+    "Source": {
+     "PhysicalTableId": "pSales"
+    },
+    "DataTransforms": [
+     {
+      "RenameColumnOperation": {
+       "ColumnName": "CHANNEL",
+       "NewColumnName": "Channel"
+      }
+     },
+     {
+      "CastColumnTypeOperation": {
+       "ColumnName": "SALE_DAY_TEXT",
+       "NewColumnType": "DATETIME",
+       "Format": "yyyy-MM-dd"
+      }
+     },
+     {
+      "FilterOperation": {
+       "ConditionExpression": "{AMOUNT} > 0 AND {Channel} <> 'TEST'"
+      }
+     }
+    ]
+   },
+   "lStore": {
+    "Alias": "stores",
+    "Source": {
+     "PhysicalTableId": "pStore"
+    },
+    "DataTransforms": [
+     {
+      "CastColumnTypeOperation": {
+       "ColumnName": "OPENED_ON",
+       "NewColumnType": "DATETIME",
+       "Format": "yyyy-MM-dd"
+      }
+     }
+    ]
+   },
+   "lProd": {
+    "Alias": "products",
+    "Source": {
+     "PhysicalTableId": "pProd"
+    }
+   },
+   "lJ1": {
+    "Alias": "sales_stores",
+    "Source": {
+     "JoinInstruction": {
+      "LeftOperand": "lSales",
+      "RightOperand": "lStore",
+      "Type": "LEFT",
+      "OnClause": "{lSales.STORE_ID} = {lStore.STORE_ID} AND {lSales.REGION_CODE} = {lStore.REGION_CODE}",
+      "RightJoinKeyProperties": {
+       "UniqueKey": true
+      }
+     }
+    }
+   },
+   "lJ2": {
+    "Alias": "store_sales",
+    "Source": {
+     "JoinInstruction": {
+      "LeftOperand": "lJ1",
+      "RightOperand": "lProd",
+      "Type": "INNER",
+      "OnClause": "{PRODUCT_CODE} = {lProd.PRODUCT_CODE}",
+      "RightJoinKeyProperties": {
+       "UniqueKey": true
+      }
+     }
+    },
+    "DataTransforms": [
+     {
+      "FilterOperation": {
+       "ConditionExpression": "{CATEGORY} <> 'Internal'"
+      }
+     },
+     {
+      "CreateColumnsOperation": {
+       "Columns": [
+        {
+         "ColumnName": "Store Label",
+         "ColumnId": "c1",
+         "Expression": "concat({STORE_NAME}, ' #', toString({STORE_ID}))"
+        },
+        {
+         "ColumnName": "Unit Price",
+         "ColumnId": "c2",
+         "Expression": "ifelse({UNITS} = 0, NULL, {AMOUNT} / {UNITS})"
+        }
+       ]
+      }
+     },
+     {
+      "ProjectOperation": {
+       "ProjectedColumns": [
+        "SALE_ID",
+        "STORE_ID",
+        "REGION_CODE",
+        "PRODUCT_CODE",
+        "SALE_DATE",
+        "AMOUNT",
+        "UNITS",
+        "Channel",
+        "SALE_DAY_TEXT",
+        "STORE_NAME",
+        "OPENED_ON",
+        "PRODUCT_NAME",
+        "CATEGORY",
+        "Store Label",
+        "Unit Price"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  "OutputColumns": [
+   {
+    "Name": "SALE_ID",
+    "Type": "STRING"
+   },
+   {
+    "Name": "STORE_ID",
+    "Type": "INTEGER"
+   },
+   {
+    "Name": "REGION_CODE",
+    "Type": "STRING"
+   },
+   {
+    "Name": "PRODUCT_CODE",
+    "Type": "STRING"
+   },
+   {
+    "Name": "SALE_DATE",
+    "Type": "DATETIME"
+   },
+   {
+    "Name": "AMOUNT",
+    "Type": "DECIMAL"
+   },
+   {
+    "Name": "UNITS",
+    "Type": "INTEGER"
+   },
+   {
+    "Name": "Channel",
+    "Type": "STRING"
+   },
+   {
+    "Name": "SALE_DAY_TEXT",
+    "Type": "DATETIME"
+   },
+   {
+    "Name": "STORE_NAME",
+    "Type": "STRING"
+   },
+   {
+    "Name": "OPENED_ON",
+    "Type": "DATETIME"
+   },
+   {
+    "Name": "PRODUCT_NAME",
+    "Type": "STRING"
+   },
+   {
+    "Name": "CATEGORY",
+    "Type": "STRING"
+   },
+   {
+    "Name": "Store Label",
+    "Type": "STRING"
+   },
+   {
+    "Name": "Unit Price",
+    "Type": "DECIMAL"
+   }
+  ]
+ }
+}

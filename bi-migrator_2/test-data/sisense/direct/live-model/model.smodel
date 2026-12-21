@@ -1,0 +1,191 @@
+{
+ "oid": "lm1",
+ "title": "Retail Live",
+ "type": "live",
+ "datasets": [
+  {
+   "oid": "ds1",
+   "type": "live",
+   "schemaName": "SALES",
+   "connection": {
+    "provider": "Snowflake",
+    "parameters": {
+     "Server": "acme.snowflakecomputing.com",
+     "Database": "RETAIL",
+     "Warehouse": "BI_WH"
+    }
+   },
+   "schema": {
+    "tables": [
+     {
+      "oid": "t1",
+      "id": "ORDERS",
+      "name": "Orders",
+      "type": "base",
+      "columns": [
+       {
+        "oid": "o1",
+        "id": "ORDER_ID",
+        "name": "Order ID",
+        "type": 8
+       },
+       {
+        "oid": "o2",
+        "id": "STORE_ID",
+        "name": "Store ID",
+        "type": 8
+       },
+       {
+        "oid": "o3",
+        "id": "ORDER_DATE",
+        "name": "Order Date",
+        "type": 31
+       },
+       {
+        "oid": "o4",
+        "id": "AMOUNT",
+        "name": "Amount",
+        "type": 5
+       },
+       {
+        "oid": "o5",
+        "id": "DISCOUNT",
+        "name": "Discount",
+        "type": 5
+       },
+       {
+        "oid": "o6",
+        "id": "CHANNEL",
+        "name": "Channel",
+        "type": 18
+       },
+       {
+        "oid": "o7",
+        "id": "STATUS",
+        "name": "Status",
+        "type": 18,
+        "description": "Order status"
+       },
+       {
+        "oid": "o8",
+        "id": "Net",
+        "name": "Net",
+        "type": 5,
+        "isCustom": true,
+        "expression": {
+         "expression": "[Amount] - [Discount]"
+        }
+       },
+       {
+        "oid": "o9",
+        "id": "Big",
+        "name": "Big Order",
+        "type": 18,
+        "isCustom": true,
+        "expression": {
+         "expression": "CASE WHEN [Amount] > 1000 THEN 'Big' ELSE 'Small' END"
+        }
+       },
+       {
+        "oid": "o10",
+        "id": "Region Lookup",
+        "name": "Store Region",
+        "type": 18,
+        "isCustom": true,
+        "expression": {
+         "expression": "[Stores].[Region]"
+        }
+       },
+       {
+        "oid": "o11",
+        "id": "Ship Days",
+        "name": "Ship Days",
+        "type": 8,
+        "isCustom": true,
+        "expression": {
+         "expression": "DAYDIFF(ADDDAYS([Order Date], 3), [Order Date])"
+        }
+       },
+       {
+        "oid": "o12",
+        "id": "Code",
+        "name": "Amount Rank",
+        "type": 8,
+        "isCustom": true,
+        "expression": {
+         "expression": "RANKASC([Amount])"
+        }
+       }
+      ]
+     },
+     {
+      "oid": "t2",
+      "id": "STORES",
+      "name": "Stores",
+      "type": "base",
+      "columns": [
+       {
+        "oid": "s1",
+        "id": "STORE_ID",
+        "name": "Store ID",
+        "type": 8
+       },
+       {
+        "oid": "s2",
+        "id": "STORE_NAME",
+        "name": "Store",
+        "type": 18
+       },
+       {
+        "oid": "s3",
+        "id": "REGION",
+        "name": "Region",
+        "type": 18
+       }
+      ]
+     },
+     {
+      "oid": "t3",
+      "id": "Targets",
+      "name": "Targets",
+      "type": "custom",
+      "expression": {
+       "expression": "SELECT REGION, SUM(TARGET) AS TARGET FROM SALES.TARGETS GROUP BY REGION"
+      },
+      "columns": [
+       {
+        "oid": "g1",
+        "id": "REGION",
+        "name": "Region",
+        "type": 18
+       },
+       {
+        "oid": "g2",
+        "id": "TARGET",
+        "name": "Target",
+        "type": 5
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "relations": [
+  {
+   "oid": "r1",
+   "columns": [
+    {
+     "dataset": "ds1",
+     "table": "t1",
+     "column": "o2"
+    },
+    {
+     "dataset": "ds1",
+     "table": "t2",
+     "column": "s1"
+    }
+   ]
+  }
+ ]
+}

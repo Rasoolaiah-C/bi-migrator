@@ -1,0 +1,62 @@
+{
+  "skill": "read-domo",
+  "file_count": 47,
+  "copied_from": {
+    "plugins/domo-to-powerbi/skills/domo-to-powerbi": [
+      "scripts/lib/domo-api.mjs"
+    ],
+    "plugins/domo-to-sigma/skills/domo-assessment": [
+      "assessment/PRIVACY.md",
+      "assessment/README.md",
+      "assessment/SKILL.md",
+      "assessment/fixtures/tier-a/activity-log.json",
+      "assessment/fixtures/tier-a/beast-modes.json",
+      "assessment/fixtures/tier-a/card-defs.json",
+      "assessment/fixtures/tier-a/cards.json",
+      "assessment/fixtures/tier-a/dataflows.json",
+      "assessment/fixtures/tier-a/datasets.json",
+      "assessment/fixtures/tier-a/pages.json",
+      "assessment/fixtures/tier-a/pdp.json",
+      "assessment/fixtures/tier-a/users.json",
+      "assessment/fixtures/tier-b/activity-log.json",
+      "assessment/fixtures/tier-b/cards.json",
+      "assessment/fixtures/tier-b/dataflows.json",
+      "assessment/fixtures/tier-b/datasets.json",
+      "assessment/fixtures/tier-b/pages.json",
+      "assessment/fixtures/tier-b/pdp.json",
+      "assessment/fixtures/tier-b/users.json",
+      "assessment/refs/complexity-scoring.md",
+      "assessment/refs/governance-datasets.md",
+      "assessment/refs/output-shapes.md",
+      "assessment/refs/readout-template.md",
+      "assessment/run-offline.sh",
+      "assessment/scripts/discover-domo.rb",
+      "assessment/scripts/dup-dashboards.py",
+      "assessment/scripts/probe-governance.rb",
+      "assessment/scripts/render-readout.rb",
+      "assessment/scripts/score-coverage.rb"
+    ],
+    "plugins/domo-to-sigma/skills/domo-import-to-snowflake": [
+      "extract-to-warehouse/domo-import-to-snowflake/PRIVACY.md",
+      "extract-to-warehouse/domo-import-to-snowflake/README.md",
+      "extract-to-warehouse/domo-import-to-snowflake/SKILL.md",
+      "extract-to-warehouse/domo-import-to-snowflake/refs/live-validation.md",
+      "extract-to-warehouse/domo-import-to-snowflake/refs/naming-and-sentinel.md",
+      "extract-to-warehouse/domo-import-to-snowflake/refs/type-mapping.md",
+      "extract-to-warehouse/domo-import-to-snowflake/scripts/domo_import_to_snowflake.rb",
+      "extract-to-warehouse/domo-import-to-snowflake/scripts/lib/domo_extract.rb",
+      "extract-to-warehouse/domo-import-to-snowflake/scripts/lib/landing_manifest.rb",
+      "extract-to-warehouse/domo-import-to-snowflake/scripts/lib/snowflake_ddl.rb",
+      "extract-to-warehouse/domo-import-to-snowflake/scripts/lib/snowflake_load.rb"
+    ],
+    "plugins/domo-to-sigma/skills/domo-to-sigma": [
+      "scripts/domo-capture-visuals.rb",
+      "scripts/domo-discover.rb",
+      "scripts/get-domo-token.sh",
+      "scripts/lib/domo_rest.rb",
+      "scripts/lib/domo_util.rb",
+      "scripts/lib/ruby_compat.rb"
+    ]
+  },
+  "skipped_variants": {}
+}

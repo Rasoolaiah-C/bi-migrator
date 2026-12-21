@@ -1,0 +1,158 @@
+<header class="topbar"><div class="crumbs">Workspace / <span class="here">Assistant</span></div></header>
+
+<div class="asst">
+  <!-- Conversations -->
+  <aside class="asst__side" aria-label="Conversations">
+    <a class="btn btn--md btn--primary asst__new" routerLink="/assistant" [queryParams]="{}"><pt-icon icon="plus" [stroke]="2.25" />New chat</a>
+    @if ((overview()?.chats?.length ?? 0) > 6) {
+      <label class="searchbox asst__search">
+        <span class="sr-only">Search conversations</span>
+        <pt-icon icon="search" />
+        <input type="search" placeholder="Search chats" [value]="filter()" (input)="filter.set($any($event.target).value)" />
+      </label>
+    }
+    <nav class="asst__list">
+      @for (c of chats(); track c.id) {
+        <a class="asst__chat" [routerLink]="['/assistant', c.id]" [attr.aria-current]="chatId() === c.id ? 'page' : null">
+          <span class="asst__chat-title">{{ c.title }}</span>
+          <span class="asst__chat-meta">
+            @if (c.waiting) { <span class="asst__dot asst__dot--warn" aria-hidden="true"></span>Waiting for your approval }
+            @else if (c.busy) { <span class="asst__dot asst__dot--live" aria-hidden="true"></span>Answering… } @else { {{ when(c.updatedAt) }} }
+          </span>
+          <button type="button" class="asst__del" (click)="remove(c, $event)" [attr.aria-label]="'Delete ' + c.title"><pt-icon icon="trash" [size]="14" /></button>
+        </a>
+      } @empty {
+        <p class="asst__none">Your conversations appear here.</p>
+      }
+    </nav>
+
+    <div class="asst__tools" aria-label="What the Assistant can use">
+      <span class="eyebrow">Connected</span>
+      <span class="asst__tool"><span class="asst__dot asst__dot--ok" aria-hidden="true"></span>BI Migrator: migrations, files, docs</span>
+      @for (t of tools(); track t.id) {
+        <span class="asst__tool" [title]="t.detail || t.status">
+          <span class="asst__dot" [class]="'asst__dot asst__dot--' + toolState(t)" aria-hidden="true"></span>
+          {{ t.name }}<span class="asst__tool-st">{{ !t.enabled ? 'off' : t.status === 'Ready' ? '' : t.status }}</span>
+        </span>
+      }
+      <a class="linkish fs-12" routerLink="/customize" [queryParams]="{ kind: 'mcp' }"><pt-icon icon="plug" [size]="13" /> Connect more (Customize → MCP servers)</a>
+    </div>
+  </aside>
+
+  <!-- Conversation -->
+  <section class="asst__main" aria-label="Conversation">
+    @if (offline()) {
+      <div class="asst__banner asst__banner--warn" role="status">The backend isn’t running, so the Assistant can’t answer. Start BI Migrator’s backend and reload.</div>
+    } @else if (overview() && !overview()!.ready) {
+      <div class="asst__banner asst__banner--warn" role="status">The Assistant needs Claude Code. The backend is running with the {{ overview()!.agent }} agent.</div>
+    }
+
+    <div class="asst__log" #log role="log" aria-live="polite">
+      @if (!chatId()) {
+        <div class="asst__hello">
+          <span class="asst__mark" aria-hidden="true"><pt-icon icon="zap" [size]="22" /></span>
+          <h1 class="asst__h">What can I help with?</h1>
+          <p class="asst__lede">
+            Ask about your migrations, plan work and turn it into Jira issues, read or write Confluence, work in git, or ask any BI question.
+            I check with you before I change anything outside this chat.
+          </p>
+          @if (jobId()) { <p class="asst__ctx"><pt-icon icon="migrate" [size]="14" /> About migration {{ jobId() }}</p> }
+          <div class="asst__sugg">
+            @for (s of suggestions; track s.text) {
+              <button type="button" class="asst__card" (click)="use(s.text)"><pt-icon [icon]="s.icon" [size]="16" /><span>{{ s.text }}</span></button>
+            }
+          </div>
+          @if (tools().length && !readyTools().length) {
+            <p class="asst__hint"><pt-icon icon="info" [size]="14" />
+              Jira, Confluence and Git aren’t connected yet. In <a routerLink="/customize" [queryParams]="{ kind: 'mcp' }">Customize → MCP servers</a>, press
+              <b>Test</b> on “Atlassian Rovo MCP” (your browser opens to sign in to Atlassian) and on “Git MCP”.</p>
+          }
+        </div>
+      } @else if (chat(); as c) {
+        @for (m of c.messages; track m.id) {
+          @if (m.role === 'user') {
+            <div class="bub bub--me"><div class="bub__body">{{ m.text }}</div></div>
+          } @else {
+            <div class="bub" [class.bub--err]="m.role === 'error'">
+              <span class="bub__who" aria-hidden="true"><pt-icon icon="zap" [size]="14" /></span>
+              <div class="bub__col">
+                @if (m.data.steps?.length) {
+                  <button type="button" class="steps__toggle" (click)="toggleSteps(m.id)" [attr.aria-expanded]="openSteps().has(m.id)">
+                    <pt-icon icon="wrench" [size]="13" />{{ meta(m) }}<span class="steps__chev" aria-hidden="true">{{ openSteps().has(m.id) ? '▾' : '▸' }}</span>
+                  </button>
+                  @if (openSteps().has(m.id)) {
+                    <ol class="steps">
+                      @for (s of m.data.steps!; track $index) { <li [class.steps__warn]="s.warn || s.approval === 'rejected'" [class.steps__ok]="s.approval === 'approved'">{{ stepLabel(s) }}</li> }
+                    </ol>
+                  }
+                }
+                <div class="bub__body md" [innerHTML]="md(m.text)"></div>
+              </div>
+            </div>
+          }
+        }
+        @if (c.busy && c.live; as live) {
+          <div class="bub bub--live">
+            <span class="bub__who" aria-hidden="true"><pt-icon icon="zap" [size]="14" /></span>
+            <div class="bub__col">
+              <div class="live">
+                <span class="live__spin" aria-hidden="true"></span>
+                <span>{{ live.steps.length ? 'Working' : 'Thinking' }} · {{ live.seconds }} s</span>
+                <button type="button" class="btn btn--sm" (click)="stop()"><pt-icon icon="x" [size]="13" />Stop</button>
+              </div>
+              @if (live.steps.length) {
+                <ol class="steps steps--live">
+                  @for (s of live.steps; track $index) { <li [class.steps__warn]="s.warn || s.approval === 'rejected'" [class.steps__ok]="s.approval === 'approved'">{{ stepLabel(s) }}</li> }
+                </ol>
+              }
+              @if (live.text) { <div class="bub__body md bub__body--draft" [innerHTML]="md(live.text)"></div> }
+              @for (a of live.approvals; track a.id) {
+                <div class="appr" role="group" [attr.aria-label]="'Approval needed: ' + a.title">
+                  <div class="appr__head">
+                    <pt-icon icon="shield" [size]="16" />
+                    <div class="appr__titles">
+                      <span class="appr__eyebrow">Needs your approval · {{ a.server }}</span>
+                      <span class="appr__title">{{ a.title }}</span>
+                    </div>
+                  </div>
+                  @if (a.fields.length) {
+                    <dl class="appr__fields" [class.appr__fields--open]="openFields().has(a.id)">
+                      @for (f of a.fields; track f.name) { <dt>{{ f.name }}</dt><dd>{{ f.value }}</dd> }
+                    </dl>
+                    @if (a.fields.length > 3) {
+                      <button type="button" class="appr__more" (click)="toggleFields(a.id)">{{ openFields().has(a.id) ? 'Show less' : 'Show all ' + a.fields.length + ' details' }}</button>
+                    }
+                  }
+                  <label class="sr-only" [for]="'note-' + a.id">Note for the Assistant</label>
+                  <input class="appr__note" [id]="'note-' + a.id" type="text" placeholder="Note for the Assistant (optional, e.g. why not)"
+                    [value]="notes()[a.id] ?? ''" (input)="setNote(a.id, $any($event.target).value)" />
+                  <div class="appr__btns">
+                    <button type="button" class="btn btn--md btn--primary" [disabled]="!!deciding()" (click)="decide(a, 'approve')"><pt-icon icon="check" [size]="15" />Approve</button>
+                    <button type="button" class="btn btn--md" [disabled]="!!deciding()" (click)="decide(a, 'approve_all')" title="Approve this and every other call of the same tool in this reply">Approve all like this</button>
+                    <button type="button" class="btn btn--md btn--danger" [disabled]="!!deciding()" (click)="decide(a, 'reject')"><pt-icon icon="x" [size]="14" />Decline</button>
+                  </div>
+                </div>
+              }
+            </div>
+          </div>
+        }
+      } @else {
+        <p class="asst__none">Opening the conversation…</p>
+      }
+    </div>
+
+    <form class="composer" (submit)="$event.preventDefault(); send()">
+      <label class="sr-only" for="asst-box">Message the Assistant</label>
+      <textarea id="asst-box" #box rows="1" [ngModel]="draft()" (ngModelChange)="draft.set($event)" name="box" (keydown)="onKey($event)"
+        [placeholder]="chatId() ? 'Reply, or ask something else…' : 'Ask anything about your BI work…'" [disabled]="offline()"></textarea>
+      <div class="composer__row">
+        <span class="composer__hint">Enter to send · Shift+Enter for a new line @if (chat()?.costUsd) { · this chat ${{ chat()!.costUsd.toFixed(2) }} }</span>
+        <button type="submit" class="btn btn--md btn--primary" [disabled]="!draft().trim() || busy() || offline()">
+          {{ sending() ? 'Sending…' : 'Send' }}<pt-icon icon="arrow-right" [size]="15" />
+        </button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<p-confirmdialog />

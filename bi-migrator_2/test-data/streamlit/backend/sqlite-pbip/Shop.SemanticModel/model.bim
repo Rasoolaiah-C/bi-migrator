@@ -1,0 +1,188 @@
+{
+ "name": "Shop",
+ "compatibilityLevel": 1567,
+ "model": {
+  "culture": "en-US",
+  "tables": [
+   {
+    "name": "Sales",
+    "columns": [
+     {
+      "name": "OrderId",
+      "dataType": "int64",
+      "sourceColumn": "ORDER_ID",
+      "summarizeBy": "none"
+     },
+     {
+      "name": "OrderDate",
+      "dataType": "dateTime",
+      "sourceColumn": "ORDER_DATE",
+      "formatString": "Short Date"
+     },
+     {
+      "name": "CustomerKey",
+      "dataType": "int64",
+      "sourceColumn": "CUSTOMER_KEY",
+      "isHidden": true
+     },
+     {
+      "name": "Channel",
+      "dataType": "string",
+      "sourceColumn": "CHANNEL"
+     },
+     {
+      "name": "Amount",
+      "dataType": "double",
+      "sourceColumn": "AMOUNT",
+      "formatString": "\\$#,0.00"
+     },
+     {
+      "name": "Cost",
+      "dataType": "double",
+      "sourceColumn": "COST"
+     },
+     {
+      "name": "Size",
+      "type": "calculated",
+      "dataType": "string",
+      "expression": "IF(Sales[Amount] >= 100, \"Big\", \"Small\")"
+     }
+    ],
+    "measures": [
+     {
+      "name": "Total Sales",
+      "expression": "SUM(Sales[Amount])",
+      "formatString": "\\$#,0.00"
+     },
+     {
+      "name": "Online Sales",
+      "expression": "CALCULATE([Total Sales], Sales[Channel] = \"Online\")"
+     },
+     {
+      "name": "Orders",
+      "expression": "DISTINCTCOUNT(Sales[OrderId])"
+     },
+     {
+      "name": "Avg Order",
+      "expression": [
+       "VAR o = [Orders]",
+       "RETURN DIVIDE([Total Sales], o)"
+      ]
+     },
+     {
+      "name": "Share",
+      "expression": "DIVIDE([Total Sales], CALCULATE([Total Sales], ALLSELECTED(Customer)))",
+      "formatString": "0.0%"
+     },
+     {
+      "name": "Net Sales",
+      "expression": "SUMX(Sales, Sales[Amount] * (1 - SELECTEDVALUE('Discount'[Discount], 0.1)))"
+     },
+     {
+      "name": "Margin",
+      "expression": "SUMX(Sales, Sales[Amount] - Sales[Cost])"
+     },
+     {
+      "name": "Region Rank",
+      "expression": "RANKX(ALL(Customer[Region]), [Total Sales])"
+     },
+     {
+      "name": "Sales LY",
+      "expression": "CALCULATE([Total Sales], SAMEPERIODLASTYEAR(Sales[OrderDate]))"
+     }
+    ],
+    "partitions": [
+     {
+      "name": "Sales",
+      "mode": "import",
+      "source": {
+       "type": "m",
+       "expression": [
+        "let",
+        "    Source = Value.NativeQuery(PostgreSQL.Database(\"localhost\", \"shop\"), \"SELECT * FROM SALES\", null, [EnableFolding=true])",
+        "in",
+        "    Source"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "name": "Customer",
+    "columns": [
+     {
+      "name": "CustomerKey",
+      "dataType": "int64",
+      "sourceColumn": "CUSTOMER_KEY"
+     },
+     {
+      "name": "Name",
+      "dataType": "string",
+      "sourceColumn": "NAME"
+     },
+     {
+      "name": "Region",
+      "dataType": "string",
+      "sourceColumn": "REGION"
+     }
+    ],
+    "measures": [
+     {
+      "name": "Customers",
+      "expression": "DISTINCTCOUNT(Customer[CustomerKey])"
+     }
+    ],
+    "partitions": [
+     {
+      "name": "Customer",
+      "mode": "import",
+      "source": {
+       "type": "m",
+       "expression": [
+        "let",
+        "    Source = Value.NativeQuery(PostgreSQL.Database(\"localhost\", \"shop\"), \"SELECT * FROM CUSTOMERS\", null, [EnableFolding=true])",
+        "in",
+        "    Source"
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "name": "Discount",
+    "columns": [
+     {
+      "name": "Discount",
+      "dataType": "double",
+      "sourceColumn": "[Value]"
+     }
+    ],
+    "measures": [
+     {
+      "name": "Discount Value",
+      "expression": "SELECTEDVALUE('Discount'[Discount], 0.1)"
+     }
+    ],
+    "partitions": [
+     {
+      "name": "Discount",
+      "mode": "import",
+      "source": {
+       "type": "calculated",
+       "expression": "GENERATESERIES(0, 0.5, 0.05)"
+      }
+     }
+    ]
+   }
+  ],
+  "relationships": [
+   {
+    "name": "r1",
+    "fromTable": "Sales",
+    "fromColumn": "CustomerKey",
+    "toTable": "Customer",
+    "toColumn": "CustomerKey"
+   }
+  ]
+ }
+}
