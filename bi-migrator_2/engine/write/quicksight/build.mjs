@@ -1106,7 +1106,7 @@ function sourceOf(t, dsById) {
 }
 
 function readme(title, built, counts) {
-  return [`# ${title} → Amazon QuickSight`, '', 'Built by BI Migrator\'s compiler (write/quicksight) from the approved BI summary.', '',
+  return [`# ${title} → Amazon QuickSight`, '', 'Built by BI Migrator\'s compiler (engine/write/quicksight) from the approved BI summary.', '',
     `- ${counts.datasets} dataset(s) in \`quicksight/datasets/\`, the analysis in \`quicksight/analysis.json\`, the dashboard in \`quicksight/dashboard.json\`.`,
     `- Validation: ${built.errors.length ? `${built.errors.length} error(s) in validation.json` : 'no structural errors'}.`, '',
     '## Data sources', '', 'Each dataset reads a QuickSight data source. Create one per connection below (QuickSight console → Datasets → New data source), then map its id in `sources.json` and rebuild, or replace `REPLACE-WITH-DATA-SOURCE-ID` in the dataset files.', '',

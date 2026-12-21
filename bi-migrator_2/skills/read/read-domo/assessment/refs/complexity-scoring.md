@@ -34,7 +34,7 @@ inputs: Beast Mode buckets, card-type coverage, and structural flags (PDP / Data
 
 Beast Mode is MySQL-style SQL, so **most Beast Modes are bucket-a (auto)**:
 convertibility is far flatter than Power BI DAX. Bucket each Beast Mode as below
-(the Domo direct reader, `compile/frontends/domo-direct/beast.mjs`, follows the same split):
+(the Domo direct reader, `engine/read/domo/direct/beast.mjs`, follows the same split):
 
 | Bucket | Tier | Examples |
 |---|---|---|
