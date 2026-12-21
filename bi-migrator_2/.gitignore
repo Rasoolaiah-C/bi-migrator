@@ -8,3 +8,33 @@ node_modules/
 .angular/
 dist/
 *.log
+
+# Web build leftovers (Angular CLI)
+web/tmp/
+web/out-tsc/
+web/bazel-out/
+web/coverage/
+web/typings/
+web/connect.lock
+.sass-cache/
+__screenshots__/
+
+# Editors and IDEs
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/mcp.json
+.history/
+
+# System files
+.DS_Store
+Thumbs.db
