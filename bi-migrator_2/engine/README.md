@@ -56,6 +56,10 @@ app reader (`qdisc.mjs`), the Tableau XML writer, QuickSight's QsKit and Streaml
 Four skills ship their own copy of the Power BI library (`scripts/lib/powerbi/`), because the agent gets each skill
 folder on its own. `python tools/check_shared_libs.py` checks those copies still match `lib/powerbi/`.
 
+`lib/powerbi/kit.mjs` also holds `runParity()`, which runs number checks live against Power BI in Fabric. Only the
+write-powerbi skill uses it, so its helper `fabric.mjs` (Power BI service sign-in, publish, queries) lives only in
+`skills/write/write-powerbi/scripts/lib/powerbi/`; the converter never calls it.
+
 ## Run
 
 ```powershell
